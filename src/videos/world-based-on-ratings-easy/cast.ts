@@ -254,7 +254,7 @@ const GUEST5_O: Outfit = { jacket: "#2f4a3a", pants: "#2a2f45", boots: "#1a1a1a"
 const stand = (cam: CamInfo, t: number, f: number, out: Stage, i: number, o: Outfit, okey: string, x: number, z: number, expr: Expr, opts: { prop?: FrontOpts["prop"]; headTilt?: number; look?: number; wave?: number } = {}) => {
   void f;
   out.places.push(person(cam, { i, o, okey }, x, 0, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, i, []), prop: opts.prop ?? null, headTilt: opts.headTilt ?? 0, look: opts.look ?? 0, phase: 0, wave: opts.wave ?? 0 },
+    { mode: "stand", expr, blink: lidAt(t, i, []), prop: opts.prop ?? null, headTilt: opts.headTilt ?? 0, look: opts.look ?? 0, phase: expr === "laugh" ? (t % 1) : 0, wave: opts.wave ?? 0 },
     { mode: "march", phase: 0, stride: 1 }));
   blob(out, x, 0, z);
 };
@@ -269,7 +269,7 @@ const guest5 = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
 const onlooker = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, wave = 0, headTilt = 0) => {
   const i = 7870 + k;
   out.places.push(person(cam, { i, o: townsfolk(10 + k), okey: `town${k}` }, x, 0, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, i, []), wave, headTilt }, {}));
+    { mode: "stand", expr, blink: lidAt(t, i, []), wave, headTilt, phase: expr === "laugh" ? (t % 1) : 0 }, {}));
   blob(out, x, 0, z);
 };
 
@@ -507,8 +507,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         x: w.x + 0.3, y: 1.05, z: w.z + 0.3, w: 0.5, h: 0.38 });
       const sp = spillAt(f);
       if (sp > 0.02) {
+        // Kartu cipratan BESAR dan MENEMPEL di depan gaun Mia (stills v2: genangan
+        // 0,8 m di z=4,2 terbaca sebagai nampan cokelat di tepi meja, bukan kopi
+        // di gaun). 1,0 m, z=4,35 = tepat di depan gaun (pusat Mia z=4,5).
         out.fx.push({ key: `spill${Math.round(sp * 12)}`, cw: 400, ch: 400, draw: drawCoffeeSpill(sp),
-          x: 4.7, y: 0.9, z: 4.2, w: 0.8, h: 0.8 });
+          x: 4.7, y: 1.0, z: 4.35, w: 1.0, h: 1.0 });
       }
       if (f >= 866) {
         phoneAt(out, w.x, w.z, "phoneWaiter5", true);
@@ -533,7 +536,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
           x: m.x, y: 2.4, z: m.z, w: 0.8, h: 1.0 });
       }
       if (f >= 1062) {
-        [[-2, 9.5], [2.5, 9]].forEach(([x, z], k) => onlooker(cam, t, f, out, 30 + k, x, z, "shock"));
+        // S6b onlookers flank Mia inside the frame (old [2.5,9] was 3.5 m off
+        // the look axis — outside the narrow 9:16 frame).
+        [[-2.2, 9.3], [-0.2, 9.6]].forEach(([x, z], k) => onlooker(cam, t, f, out, 30 + k, x, z, "shock"));
       }
       break;
     }
@@ -544,15 +549,20 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       const m = miaAt(f);
       mia(cam, t, f, out, "nervous", m.x, m.z, MIA_WEDDING_O, "mia-wedding", { wave: 1 });
       ratingBadge(out, m.x, m.z, 1.2);
-      guest5(cam, t, f, out, "stern", 15, -12);
-      ratingBadge(out, 15, -12, 5.0);
+      // guest5 stands CLOSE to Mia (Kondo 5 Des gate: S7b high angle showed an
+      // empty hall — the old guest at [15,-12] + onlookers at x 0-4 were all
+      // outside the narrow 9:16 frame). S7a OTS target = guest5's new spot.
+      guest5(cam, t, f, out, "stern", 13.8, -12.5);
+      ratingBadge(out, 13.8, -12.5, 5.0);
       if (f >= 1267) {
         const bf = boyfriendAt(f), br = brideAt(f);
         boyfriend(cam, t, f, out, "smile", bf.x, bf.z);
         ratingBadge(out, bf.x, bf.z, 4.8);
         bride(cam, t, f, out, "smile", br.x, br.z);
         ratingBadge(out, br.x, br.z, 5.0);
-        [[0, -13], [1, -13.5], [3, -12], [4, -10.5]].forEach(([x, z], k) =>
+        // laughing guests CLUSTERED around the S7b look target [14,-11] — all
+        // inside the frame, none out in the empty hall.
+        [[12.2, -11.8], [13.4, -12.9], [15.8, -10.3], [17.2, -11.8]].forEach(([x, z], k) =>
           onlooker(cam, t, f, out, 40 + k, x, z, "laugh"));
       }
       break;
@@ -596,13 +606,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       mia(cam, t, f, out, f < 1560 ? "nervous" : "shock", m.x, m.z, MIA_WEDDING_O, "mia-wedding");
       ratingBadge(out, m.x, m.z, miaRatingAt(f));
       if (f < 1560) {
-        [[11, -13], [12.5, -13.5], [18.5, -12]].forEach(([x, z], k) =>
+        // laughers CLUSTERED around the S9a look target [13.5,-10.5] (old spots
+        // at x 11-18.5 were outside the narrow 9:16 frame — empty hall).
+        [[12.5, -11.5], [14.5, -12], [15.5, -10.8]].forEach(([x, z], k) =>
           onlooker(cam, t, f, out, 60 + k, x, z, "laugh", 0, 0.15));
       } else {
         const sf = starsFallAt(f);
         out.fx.push({ key: `fallStars9_${Math.round(sf * 12)}`, cw: 400, ch: 500, draw: drawFallingStars(sf),
           x: m.x, y: 2.4, z: m.z, w: 0.8, h: 1.0 });
-        [[11, -13], [18.5, -12]].forEach(([x, z], k) =>
+        [[12.3, -11.2], [14.4, -11.4]].forEach(([x, z], k) =>
           onlooker(cam, t, f, out, 60 + k, x, z, "laugh"));
       }
       break;
@@ -614,7 +626,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       mia(cam, t, f, out, "shock", m.x, m.z, MIA_WEDDING_O, "mia-wedding");
       ratingBadge(out, m.x, m.z, 0);
       police(cam, t, f, out, "stern", 16, -7, 0);
-      police(cam, t, f, out, "stern", 17.2, -6.2, 1);
+      // second officer moved in (old [17.2,-6.2] was outside the S10a frame).
+      police(cam, t, f, out, "stern", 16.2, -6.9, 1);
       if (f >= 1747) {
         const ar = arrestAt(f);
         if (ar > 0.02) {

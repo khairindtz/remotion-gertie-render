@@ -33,7 +33,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { D0 } from "./story";
-import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD, grassHD } from "./paint";
+import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD, grassHD, soilTex } from "./paint";
 import { NOINK } from "./ink";
 import { twoTone } from "./shade";
 
@@ -233,6 +233,62 @@ const hedgeGeo = () => {
 const yawQ = (a: number) => new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a);
 /** half-width of a cartoon plant of kind k and height h (for the sight-line test) */
 const vegRad = (k: VegKind, h: number) => (k === "hedge" ? 1.7 : k === "bush" ? 0.85 * h : k === "tall" ? 0.2 * h : k === "cone" ? 0.27 * h : k === "fat" ? 0.44 * h : 0.39 * h);
+/** ONE tapered, slightly curved grass blade, unit height, base at y=0 (Kondo
+ *  5 Des, DIPERKETAT: bilah melengkung sedikit + ujung meruncing — BUKAN
+ *  kerucut/piramida hijau). */
+const bladeGeo = () => {
+  let g = vegGeo.get("blade");
+  if (!g) {
+    g = new THREE.PlaneGeometry(0.05, 1, 1, 4).translate(0, 0.5, 0);
+    const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i), u = y; // 0 base .. 1 tip
+      p.setX(i, p.getX(i) * (1 - u * 0.92)); // taper to a point
+      p.setZ(i, 0.1 * u * u + 0.02 * u);     // gentle forward curve
+    }
+    g.computeVertexNormals();
+    vegGeo.set("blade", g);
+  }
+  return g;
+};
+const BLADE_COLS = ["#86c244", "#5d9c33", "#4a7d28", "#a9bf4e"]; // light / mid / dark / yellowish-green, PER BLADE
+const bladeMat = () => lam("grassBlade", () => ({ vertexColors: true, side: THREE.DoubleSide }));
+/** Real grass tuft: 8-11 tapered curved blades on a bare-soil disc (tanah
+ *  terlihat di sela rumpun). Returned as a Group so world.ts can sway it
+ *  gently in the wind. */
+export const makeGrassTuft = (x: number, z: number, seed: number): { g: THREE.Group; phase: number } => {
+  const r = rng(Math.abs(Math.floor(seed)) % 200000 + 7);
+  const grp = new THREE.Group();
+  grp.position.set(x, 0.02, z);
+  const soil = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20).rotateX(-Math.PI / 2),
+    lam("grassSoil", () => ({ map: soilTex() })));
+  soil.receiveShadow = true;
+  grp.add(soil);
+  const geos: THREE.BufferGeometry[] = [];
+  const n = 8 + Math.floor(r() * 4);
+  const col = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const geo = bladeGeo().clone();
+    const m = new THREE.Matrix4()
+      .makeRotationY(r() * Math.PI * 2)
+      .multiply(new THREE.Matrix4().makeRotationZ((r() - 0.5) * 0.45))
+      .multiply(new THREE.Matrix4().makeRotationX((r() - 0.5) * 0.3))
+      .scale(new THREE.Vector3(0.8 + r() * 0.6, 0.22 + r() * 0.23, 1))
+      .setPosition((r() - 0.5) * 0.3, 0, (r() - 0.5) * 0.3);
+    geo.applyMatrix4(m);
+    col.set(BLADE_COLS[Math.floor(r() * BLADE_COLS.length)]);
+    const cnt = geo.attributes.position.count;
+    const cols = new Float32Array(cnt * 3);
+    for (let v = 0; v < cnt; v++) { cols[v * 3] = col.r; cols[v * 3 + 1] = col.g; cols[v * 3 + 2] = col.b; }
+    geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+    geos.push(geo);
+  }
+  const mesh = new THREE.Mesh(mergeGeometries(geos, false), bladeMat());
+  mesh.receiveShadow = true;
+  grp.add(mesh);
+  return { g: grp, phase: r() * Math.PI * 2 };
+};
+
 /** add one cartoon plant to a batch: base at (x, y, z), height h, q = lobe detail (0 near .. 2 far) */
 export const addVeg = (b: Batch, k: VegKind, x: number, y: number, z: number, h: number, seed: number, q = 0) => {
   const r = rng(Math.abs(Math.floor(seed)) % 200000 + 7), U = (a: number, c: number) => a + (c - a) * r();
@@ -1033,6 +1089,14 @@ const weddingArch = (b: Batch) => {
   // long table with white cloth (11,0,-13)
   b.add(boxGeo(V(10.1, 0, -13.45), V(11.9, 0.72, -12.55)), white);
   b.add(boxGeo(V(10.05, 0.72, -13.5), V(11.95, 0.78, -12.5)), lam("wedCloth", () => ({ color: "#ffffff" })));
+  // table runner (pink) + glasses + plates — the bare white box read as a plain block
+  b.add(boxGeo(V(10.3, 0.78, -13.3), V(11.7, 0.82, -12.7)), lam("wedRunner", () => ({ color: "#e8a0b8" })));
+  const glassM = lam("wedGlass", () => ({ color: "#cfe8f2" }));
+  for (const [gx, gz] of [[10.5, -13.1], [11.5, -12.9], [10.7, -12.8]] as const)
+    b.add(new THREE.CylinderGeometry(0.045, 0.04, 0.13, 10), glassM, TX(gx, 0.88, gz));
+  const plateM = lam("wedPlate", () => ({ color: "#ffffff" }));
+  for (const [px, pz] of [[10.9, -13.2], [11.3, -12.8]] as const)
+    b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.02, 16), plateM, TX(px, 0.83, pz));
 };
 /** prison cell (-20.5,0,-2): back wall x=-23, side walls z=-4.5 / z=0.5,
  *  iron bars front x=-18.4 (z -4..0, 11 bars + 2 rails), bench (-21.5,0,-2),
@@ -1070,6 +1134,7 @@ const prisonCell = (b: Batch) => {
 // ---------------- World Based On Ratings (Video 78) ----------------
 export type RatingsSet = {
   tower: THREE.Group; towerWallEast: THREE.Mesh; walkway: THREE.Group;
+  grassTufts: { g: THREE.Group; phase: number }[];
 };
 
 /** build the whole static plaza. Returns the hero pieces: the tower group, its
@@ -1109,16 +1174,18 @@ export const buildRatings = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   curvedHall(b);
 
   // ---- layered trees (7, HARUS BANYAK — never a ball on a stick) ----
+  // ---- layered-canopy trees (Kondo 5 Des: tajuk BERLAPIS, bukan bola di
+  // tongkat — "tall" stacks lobes at 4 heights, "fat" rings 5 lobes) ----
   const TREES: [number, number, VegKind, number][] = [
-    [-26, -18, "round", 5.5], [-22, 16, "fat", 6], [26, -16, "tall", 6.5],
-    [24, 16, "round", 5], [-6, 18, "fat", 5.5], [14, 18, "tall", 6], [-24, -12, "round", 5],
+    [-26, -18, "fat", 5.5], [-22, 16, "tall", 6], [26, -16, "tall", 6.5],
+    [24, 16, "fat", 5], [-6, 18, "tall", 5.5], [14, 18, "fat", 6], [-24, -12, "tall", 5],
   ];
   TREES.forEach(([x, z, k, h], i) => {
     const rad = vegRad(k, h);
     if (inTheWay(x - rad, x + rad, 0, h, z - rad, z + rad, true)) return;
     addVeg(b, k, x, 0, z, h, 300 + i);
   });
-  // ---- bushes (14) + grass tufts (12) along the plaza edges ----
+  // ---- bushes (14, round shrubs — correctly shrubs) along the plaza edges ----
   const BUSHES: [number, number][] = [
     [-28, 18], [-20, 19], [-12, 19], [20, 19], [26, 2], [26, -14], [-28, -16],
     [-27, 6], [14, -19], [12, -19], [-18, -19], [8, 19], [-24, 17], [25, 17],
@@ -1127,13 +1194,21 @@ export const buildRatings = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
     if (inTheWay(x - 0.9, x + 0.9, 0, 1.3, z - 0.9, z + 0.9, true)) return;
     addVeg(b, "bush", x, 0.06, z, 0.8 + r() * 0.5, 400 + i);
   });
+  // ---- REAL grass tufts (Kondo 5 Des, DIPERKETAT): tapered curved blades,
+  // per-blade colour, bare-soil disc under each cluster, gentle wind sway
+  // (world.ts). On the LAWN strips outside the plaza (z = +/-21), NOT on
+  // the tiles — grass grows on soil. (The old "tufts" were small round
+  // bushes sitting on plaza tiles — that read as shrubs, not grass.)
   const TUFTS: [number, number][] = [
-    [-25, 17], [-15, 18.5], [-5, 18.5], [5, 18.5], [15, 18.5], [22, 18.5],
-    [-26, 2], [24, -2], [-27, -14], [27, -18], [-16, -19.5], [10, -19.5],
+    [-27, -21], [-18, -21], [-9, -21], [0, -21], [9, -21], [18, -21], [25, -21],
+    [-24, 21], [-12, 21], [2, 21], [14, 21], [24, 21],
   ];
+  const grassTufts: { g: THREE.Group; phase: number }[] = [];
   TUFTS.forEach(([x, z], i) => {
     if (inTheWay(x - 0.5, x + 0.5, 0, 0.6, z - 0.5, z + 0.5, true)) return;
-    addVeg(b, "bush", x, 0.06, z, 0.35 + r() * 0.2, 500 + i);
+    const tu = makeGrassTuft(x, z, 500 + i);
+    root.add(tu.g);
+    grassTufts.push(tu);
   });
 
   // ---- street furniture: benches (3), lamps (4), fence (S4), barrels, crates ----
@@ -1153,5 +1228,5 @@ export const buildRatings = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   b.build(root);
 
   sight = [];
-  return { tower: tower.group, towerWallEast: tower.wallEast, walkway: tower.walkway };
+  return { tower: tower.group, towerWallEast: tower.wallEast, walkway: tower.walkway, grassTufts };
 };

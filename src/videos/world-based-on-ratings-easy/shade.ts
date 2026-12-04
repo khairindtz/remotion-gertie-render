@@ -57,21 +57,31 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
 }
 
 // ---------------- tone-map inversion ----------------
-// The composer ends in PBR-Neutral tone mapping, so a colour written to the scene buffer is NOT what lands on screen
-// (toe: -0.04 linear offset, shoulder above 0.76). Self-lit things whose on-screen colour is a measured target (sky,
-// fog, river) are written as untone(target): the linear value that the Neutral curve maps onto the target.
-const neutral = (c: number[]) => {
-  const x = Math.min(c[0], c[1], c[2]), off = x < 0.08 ? x - 6.25 * x * x : 0.04;
-  const v = c.map((k) => k - off), peak = Math.max(v[0], v[1], v[2]), S = 0.76;
-  if (peak < S) return v;
-  const d = 1 - S, np = 1 - (d * d) / (peak + d - S), g = 1 - 1 / (0.15 * (peak - np) + 1);
-  return v.map((k) => (k * np) / peak * (1 - g) + np * g);
+// TEMPLATE UPGRADE (standar wajib, 5 Des 2026 — terverifikasi aman di Video 75,
+// run 47393281258, 22/22 chunk): the composer now ends in ACES tone mapping
+// (three.js 0.187 ACESFilmicToneMapping, exposure 1.0), so a colour written to the scene
+// buffer is NOT what lands on screen. Self-lit things whose on-screen colour is a measured
+// target (sky, fog, river) are written as untone(target): the linear value that the ACES
+// curve maps onto the target. The forward model below mirrors three's chunk exactly:
+//   color *= exposure/0.6; color = ACESInputMat * color; color = RRTAndODTFit(color);
+//   color = ACESOutputMat * color; saturate(color)
+// (the chunk's mat3 columns become rows here.)
+const ACES_IN = [[0.59719, 0.35458, 0.04823], [0.07600, 0.90834, 0.01566], [0.02840, 0.13383, 0.83777]];
+const ACES_OUT = [[1.60475, -0.53108, -0.07367], [-0.10208, 1.10813, -0.00605], [-0.00327, -0.07276, 1.07602]];
+const aces = (c: number[]) => {
+  const mat = (M: number[][], x: number[]) => [0, 1, 2].map((i) => M[i][0] * x[0] + M[i][1] * x[1] + M[i][2] * x[2]);
+  const f = mat(ACES_IN, c.map((k) => k / 0.6)).map((k) => {
+    const a = k * (k + 0.0245786) - 0.000090537, b = k * (0.983729 * k + 0.4329510) + 0.238081;
+    return a / b;
+  });
+  return mat(ACES_OUT, f).map((k) => Math.min(1, Math.max(0, k)));
 };
-/** linear input that the Neutral tone map turns into the given on-screen colour (hex or THREE.Color, sRGB target) */
+/** linear input that the ACES tone map turns into the given on-screen colour (hex or THREE.Color, sRGB target) */
 export const untone = (target: THREE.ColorRepresentation, out = new THREE.Color()) => {
   const t = new THREE.Color(target); // linear working space
   const tt = [t.r, t.g, t.b].map((k) => Math.min(k, 0.985));
   let c = tt.slice();
-  for (let i = 0; i < 60; i++) { const y = neutral(c); c = c.map((k, j) => Math.max(0, k + (tt[j] - y[j]))); }
+  // damped fixed-point inversion (the ACES slope can exceed 1 mid-curve; 0.5 keeps it convergent)
+  for (let i = 0; i < 80; i++) { const y = aces(c); c = c.map((k, j) => Math.max(0, k + 0.5 * (tt[j] - y[j]))); }
   return out.setRGB(c[0], c[1], c[2]);
 };

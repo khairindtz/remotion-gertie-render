@@ -502,11 +502,20 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
     const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 120, 320), light = r() > 0.5;
     wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.4, light ? "140,198,80" : "92,154,48", 0.35));
   }
+  // BARE SOIL patches between blade clusters (Kondo 5 Des: tanah terlihat di
+  // sela rumpun, bukan karpet hijau penuh) — worn earth, 0.25-0.55 m across.
+  for (let i = 0; i < 12; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 60, 140);
+    wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.3, "107,74,47", U(r, 0.3, 0.45)));
+    wrap2(S, S, x, y, rad * 0.7, (xx, yy) => blotch(g, xx, yy, rad * 0.55, 1.2, "88,58,36", U(r, 0.3, 0.45)));
+  }
   g.lineWidth = 2; g.lineCap = "round"; g.lineJoin = "round";
   for (let i = 0; i < 1400; i++) { // tufts ~90 per m2
-    const x = U(r, 0, S), y = U(r, 0, S), h = U(r, 7, 16), lean = U(r, -3, 3), light = r() < 0.4;
+    const x = U(r, 0, S), y = U(r, 0, S), h = U(r, 7, 16), lean = U(r, -3, 3);
     wrap2(S, S, x, y, 20, (xx, yy) => {
-      g.strokeStyle = light ? "rgba(165,218,98,0.35)" : "rgba(78,138,38,0.45)";
+      // per-blade colour: light green / dark green / yellowish green
+      const tone = r();
+      g.strokeStyle = tone < 0.35 ? "rgba(165,218,98,0.35)" : tone < 0.75 ? "rgba(78,138,38,0.45)" : "rgba(168,196,80,0.4)";
       g.beginPath(); g.moveTo(xx - 3 + lean, yy - h); g.lineTo(xx, yy); g.lineTo(xx + 3 + lean, yy - h * 0.8); g.stroke();
     });
   }
@@ -516,6 +525,25 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
       g.fillStyle = c; g.beginPath(); g.arc(xx, yy, 3.5, 0, TAU); g.fill();
       g.fillStyle = "rgba(240,190,60,0.9)"; g.beginPath(); g.arc(xx, yy, 1.3, 0, TAU); g.fill();
     });
+  }
+});
+
+/** Bare soil for the ground under a grass tuft (Kondo 5 Des: tanah terlihat di
+ *  sela rumpun) — brown base + darker/lighter speckles + tiny pebbles. */
+export const soilTex = () => ctex("soilHD", 256, 256, (g, r) => {
+  const S = 256;
+  g.fillStyle = "#6b4a2f"; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 14; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 20, 60);
+    wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.4, r() > 0.5 ? "88,58,36" : "133,99,62", 0.4));
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = pick(r, ["rgba(60,38,22,0.5)", "rgba(150,115,75,0.5)", "rgba(90,60,35,0.5)"]);
+    g.beginPath(); g.arc(r() * S, r() * S, U(r, 1, 3), 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 24; i++) { // tiny pebbles
+    g.fillStyle = pick(r, ["#9a938a", "#7d766c", "#b0a89c"]);
+    g.beginPath(); g.arc(r() * S, r() * S, U(r, 2, 4.5), 0, TAU); g.fill();
   }
 });
 

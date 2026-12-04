@@ -2,6 +2,9 @@
 // A warm town plaza where every resident wears their rating: paved tiles, cream houses with
 // red roofs, a curved colonnade building (wedding backdrop), layered trees, a café terrace
 // with parasol + cookie stand, a wedding arch, a prison cell with iron bars.
+// TEMPLATE UPGRADE (standar wajib, 5 Des 2026 — terverifikasi aman di Video 75,
+// run 47393281258, 22/22 chunk): ACES tone mapping + MSAA 4 + GTAO (N8AO) + shadow map 4096
+// + PMREM environment from the sky.
 // Golden hour (shot 12); warm day (shots 1-11).
 // Camera safety (Video 17 lesson): no tall prop within 5 m of any camera path —
 // enforced at build time by camClear() (every camera, every 3 f) and verified by
@@ -96,11 +99,13 @@ export class World {
   private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private fill: THREE.DirectionalLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
+  private pmrem: THREE.PMREMGenerator | null = null; private envRT: THREE.WebGLRenderTarget | null = null; private envKey = "";
   private fog = new THREE.Fog("#b8d0ec", 25, 600);
   private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
   private clouds: THREE.Mesh[] = [];
   private birds: { g: THREE.Group; wl: THREE.Mesh; wr: THREE.Mesh; r: number; y: number; a0: number }[] = [];
+  private grass: { g: THREE.Group; phase: number }[] = [];
   private field: ReturnType<typeof buildRatings>;
   private set: RatingsSet;
   private dummy = new THREE.Object3D();
@@ -135,7 +140,7 @@ export class World {
     this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.6);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(1024, 1024); // EASY: 1024 shadow map
+    this.sun.shadow.mapSize.set(4096, 4096); // TEMPLATE UPGRADE: 4096 shadow map (was 1024)
     this.fill = new THREE.DirectionalLight("#9fb8ff", 0.35);
     R.add(this.hemi, this.sun, this.sun.target, this.fill, this.fill.target);
     // ---- 10 big puff clouds, always visible (billboarded toward the camera) ----
@@ -168,6 +173,7 @@ export class World {
       });
       this.field = buildRatings(R, {}, rays);
       this.set = this.field;
+      this.grass = this.field.grassTufts;
     }
     // ---- birds circling over the town (day + golden) ----
     {
@@ -212,6 +218,26 @@ export class World {
   }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
+  /** PMREM environment from the sky dome itself (template upgrade: ACES + PMREM).
+   *  Regenerates only when the light preset changes; call after update() so the sky
+   *  uniforms are current. The dome clone is put on layer 0 (the PMREM cube camera
+   *  does not have the NOINK layer) and centred on the origin; far 2000 covers the
+   *  r=1100 dome. NOTE: twoTone materials zero their indirect term, so the env only
+   *  lights non-twoTone (Standard/Lambert) materials. */
+  public applySkyEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Scene, lightKey: string): void {
+    if (this.envKey === lightKey && this.envRT) { scene.environment = this.envRT.texture; return; }
+    this.pmrem ??= new THREE.PMREMGenerator(renderer);
+    const skyScene = new THREE.Scene();
+    const dome = this.sky.clone();
+    dome.position.set(0, 0, 0);
+    dome.layers.set(0);
+    skyScene.add(dome);
+    this.envRT?.dispose();
+    this.envRT = this.pmrem.fromScene(skyScene, 0.04, 0.1, 2000);
+    scene.environment = this.envRT.texture;
+    this.envKey = lightKey;
+  }
+
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1];
     const tau = s.tau(t);
@@ -231,7 +257,13 @@ export class World {
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
-    this.fill.intensity = 0;
+    // ---- cool rim/fill (gaya film, Kondo 5 Des ~02:30 WIB): key hangat +
+    // fill dingin + rim light. Fill diposisikan BERLAWANAN dengan matahari
+    // (di belakang subjek relatif terhadap matahari) jadi sisi gelap dapat
+    // tepi dingin — tadinya intensity 0 (mati). 0.4 = ~15% dari key 2.6.
+    this.fill.position.copy(focus).addScaledVector(sunDir, -220);
+    this.fill.target.position.copy(focus);
+    this.fill.intensity = 0.4;
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LOOK[s.light].bounce); TONE.uSat.value = LOOK[s.light].sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
@@ -284,6 +316,12 @@ export class World {
       const flap = Math.sin(f * 0.25 + i * 1.3) * 0.5;
       bd.wl.rotation.z = flap; bd.wr.rotation.z = -flap;
     });
+    // ---- grass tufts sway gently in the wind (Kondo 5 Des: halus, pelan —
+    // period ~10 s, ~1 deg — BUKAN getar) ----
+    for (const tu of this.grass) {
+      tu.g.rotation.z = Math.sin(f * 0.02 + tu.phase) * 0.02;
+      tu.g.rotation.x = Math.sin(f * 0.017 + tu.phase * 1.7) * 0.012;
+    }
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, f, { pos: cam.position, right });

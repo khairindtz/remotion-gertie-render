@@ -152,9 +152,9 @@ export const BOYFRIEND_AT: [number, number] = [15, -12];
 export const DRIVER_AT: [number, number] = [17, -9];
 export const GUEST_TABLE: [number, number] = [11, -13];  // strangers' table
 export const POLICE_AT: [number, number] = [15, -7.5];   // arrest spot
-export const PRISON_CELL: [number, number] = [-20.5, -2]; // Mia in the cell
+export const PRISON_CELL: [number, number] = [-20.5, -1.8]; // Mia in the cell — z=-1.8 sits HALFWAY between bars (bars every 0.4 m: -2.0/-1.6), so the "0.0" badge is never split by a bar (Kondo 5 Des gate)
 export const BARS_X = -18.4; // prison bars plane (faces east, z -4..0)
-export const BRIDE_AT: [number, number] = [16.5, -13.5]; // bride by the arch
+export const BRIDE_AT: [number, number] = [16.0, -12.3]; // bride by the arch — inside the S7b high-angle frame (Kondo 5 Des gate: no empty hall)
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const PRISON = 49;     // "prison." 1.64 s — hook punch word (first line)
@@ -251,9 +251,9 @@ const MIA_X: [number, number][] = [
   [1861, -20.5], [2105, -20.5],
 ];
 const MIA_Z: [number, number][] = [
-  [0, -2], [49, -2], [50, 4], [344, 4], [345, 4.5], [553, 4.5], [554, 8], [716, 8],
+  [0, -1.8], [49, -1.8], [50, 4], [344, 4], [345, 4.5], [553, 4.5], [554, 8], [716, 8],
   [717, 4.5], [930, 4.5], [931, 8], [1147, 8], [1148, -10.5], [1677, -10.5], [1678, -8],
-  [1860, -8], [1861, -2], [2105, -2],
+  [1860, -8], [1861, -1.8], [2105, -1.8],
 ];
 export const miaAt = (f: number): CharState => {
   const mode = f < 49 ? "shock" : f < 344 ? "smile" : f < 553 ? "smile" : f < 716 ? "grin"
@@ -338,9 +338,11 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // CATATAN 9:16: horizontal half-fov cuma ~12° di fov 40 — karakter HARUS
 // dekat garis pandang (look = posisi karakter). Semua kamera dihitung supaya
 // kaki karakter utuh.
-// S1 hook — low angle dari timur sel: kamera di timur jeruji (x=-15.2), Mia
+// S1 hook — low angle dari timur sel: kamera di timur jeruji (x=-16.4), Mia
 // BESAR di balik jeruji (jeruji = foreground), rating 0.0 di atas kepala.
-const S1a = (f: number) => dolly([-15.2, 1.1, -2], [-20.5, 1.35, -2], pushK(f, 0, 0.0022), { fov: 48 });
+// Kondo 5 Des gate: Mia 65-70% tinggi frame — ukur stills v2: 59% di fov 44,
+// jadi fov 44 -> 40 (65%). Badge "0.0" tidak terbelah jeruji (z=-1,8 di celah).
+const S1a = (f: number) => dolly([-16.4, 1.25, -1.9], [-20.5, 1.4, -1.8], pushK(f, 0, 0.0022), { fov: 40 });
 // S2: jalan lebar — S2a dari tenggara atas (toko + kafe + pohon latar, Mia +
 // keramaian di tengah); S2b cut f=179: medium 3/4 Mia + 2 penonton, geser ~60°.
 const S2a = (f: number) => dolly([16, 6.0, 18], [0, 1.8, 2], pushK(f, 49, 0.0012), { fov: 50 });
@@ -367,7 +369,7 @@ const S6b = (f: number) => dolly([5.2, 2.0, 12.2], [-1, 1.2, 8.5], pushK(f, 1062
 // S7: pernikahan — S7a OTS (camera3d ots): lensa di belakang bahu Mia, menatap
 // tamu 5 bintang; S7b cut f=1267: HIGH ANGLE (camera3d highAngle) aula
 // pernikahan + lengkung bunga.
-const S7a = toCamFn(ots([15, 0, -12], "right", { shoulderPos: [13, 0, -10.5], behind: 1.4, eyeH: 1.7, lookY: 1.2, fov: 42 }), 1147, 120);
+const S7a = toCamFn(ots([13.8, 0, -12.5], "right", { shoulderPos: [13, 0, -10.5], behind: 2.5, shoulderOff: 0.25, eyeH: 1.7, lookY: 1.2, fov: 42 }), 1147, 120);
 const S7b = toCamFn(highAngle([14, 0, -11], 9, 4.5, { azDeg: 30, lookY: 0.8, fov: 50 }), 1267, 53);
 // S8: tiga bintang satu — S8a pacar (3/4 dari timur, look TEPAT di pacar —
 // look lama 1 m meleset, pacar terpotong di tepi 9:16), S8b sopir (3/4 dari
@@ -375,22 +377,37 @@ const S7b = toCamFn(highAngle([14, 0, -11], 9, 4.5, { azDeg: 30, lookY: 0.8, fov
 // terpotong atas), S8c orang asing di meja sebelah (medium dari selatan).
 const S8a = (f: number) => dolly([17.6, 1.9, -8.4], [15, 1.4, -12], pushK(f, 1320, 0.0015), { fov: 44 });
 const S8b = (f: number) => dolly([18.2, 1.9, -12.6], [17, 1.5, -9], pushK(f, 1371, 0.0015), { fov: 44 });
-const S8c = (f: number) => dolly([13.6, 1.9, -9.6], [11.5, 1.4, -13], pushK(f, 1414, 0.0015), { fov: 44 });
+const S8c = (f: number) => dolly([11.2, 1.9, -9.6], [11.2, 1.4, -13], pushK(f, 1414, 0.0015), { fov: 44 });
 // S9: ditertawakan — S9a HIGH ANGLE (camera3d highAngle): tamu menatap ke bawah
 // ke Mia; S9b cut f=1560 ("speech,"): close-up Mia, bintang jatuh beruntun,
 // angka di atas kepala mencapai 0.0.
 const S9a = toCamFn(highAngle([13.5, 0, -10.5], 7, 3.5, { azDeg: 30, lookY: 0.8, fov: 44 }), 1478, 82);
-const S9b = (f: number) => dolly([15.2, 1.7, -8.2], [13.5, 1.4, -10.5], pushK(f, 1560, 0.002), { fov: 48 });
+const S9b = (f: number) => dolly([15.2, 1.7, -8.2], [13.5, 1.65, -10.5], pushK(f, 1560, 0.002), { fov: 48 });
 // S10: polisi — S10a LOW ANGLE (camera3d lowAngle): polisi menjulang; S10b cut
 // f=1747 ("Unluckily,"): close-up borgol + penangkapan.
 const S10a = toCamFn(lowAngle([15, 0, -7.5], 5, 1.0, { azDeg: 90, lookY: 1.3, fov: 42 }), 1677, 70);
 const S10b = (f: number) => dolly([16.6, 1.7, -5.2], [14.6, 1.1, -8], pushK(f, 1747, 0.0018), { fov: 46 });
 // S11: sel tenang — close-up Mia dari timur-laut (sudut beda dari S1 yang dari
 // timur lurus): jeruji foreground kiri, cahaya hangat dari jendela kecil.
-const S11a = (f: number) => dolly([-16.2, 1.5, 0.6], [-20.5, 1.3, -2], pushK(f, 1860, 0.0006), { fov: 44 });
+// Kondo 5 Des gate: Mia 60-70% — ukur stills v2: 52,5% di fov 44, jadi
+// fov 44 -> 38 (62%). Sightline memotong bidang jeruji di z=-0,6 = celah
+// (badge "0.0" tidak terbelah).
+const S11a = (f: number) => dolly([-17.0, 1.45, 0.2], [-20.5, 1.35, -1.8], pushK(f, 1860, 0.0006), { fov: 38 });
 // S12: finale golden — SIGNATURE MOVE (camera3d pushIn3d): push-in pelan ke
 // wajah Mia tersenyum, kota golden hour di belakang, end card overlay.
-const S12a = toCamFn(pushIn3d([-20.5, 0, -2], 4.6, 3.6, 3.2, { azDeg: 55, elevDeg: 6, lookY: 1.35, fov: 40 }), 2010, 95);
+// NOTE: d1 3.2 DICOBA lalu DIBATALKAN (5 Des ~02:00 WIB) — clearance FAIL:
+// kamera akhir 0,45 m dari jeruji + 1,41 m dari atap sel. 4.6→3.6 LULUS
+// clearance; Mia di akhir push ~65% tinggi frame (lolos gerbang 60-70%).
+// NOTE 2 (stills v2, 5 Des ~02:30 WIB): az 55 MENEMBUS WAJAH Mia dengan jeruji
+// (sightline memotong bidang jeruji di z=-0,33, cuma 0,07 m dari jeruji -0,4).
+// az 55 -> 60: sightline memotong di z=-0,59 = celah jeruji (jeruji membingkai
+// wajah, bukan menembusnya — jeruji terdekat 9,4 derajat dari tengah frame).
+// az 53 DICOBA lalu DIBATALKAN: wajah bersih, TAPI clearance FAIL atap sel
+// 1,36 m (< 1,5). az 60: atap sel 1,62 m LULUS. lookY tetap 1,35 (lookY 1,5
+// juga bikin atap sel FAIL) — badge "0.0" terpotong tepi atas di akhir
+// push-in, tapi itu sudah begitu sejak desain awal v1 (fokus S12 = senyum Mia
+// + end card, badge sudah tampil penuh sepanjang video + awal S12).
+const S12a = toCamFn(pushIn3d([-20.5, 0, -1.8], 4.6, 3.6, 3.2, { azDeg: 60, elevDeg: 6, lookY: 1.35, fov: 40 }), 2010, 95);
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],

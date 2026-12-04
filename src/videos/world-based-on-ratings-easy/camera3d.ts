@@ -267,6 +267,7 @@ export const ots = (
     lookY?: number;
     fov?: number;
     creep?: number;
+    shoulderOff?: number;
   } = {},
 ): CamMove => {
   const lookY = opts.lookY ?? 1.2;
@@ -274,6 +275,11 @@ export const ots = (
   const behind = opts.behind ?? 1.2;
   const eyeH = opts.eyeH ?? 1.7;
   const creep = opts.creep ?? 0.04;
+  // shoulderOff: how far the shoulder sits off the lens axis (default 0.45).
+  // In 9:16 the frame is narrow — 0.45 at 2 m puts the shoulder's head
+  // OUTSIDE the frame (S7a v2/v3: Mia's face cropped at the edge). 0.25 at
+  // behind 2.5 keeps the OTS head fully in frame (Kondo 5 Des, gate audit).
+  const shoulderOff = opts.shoulderOff ?? 0.45;
   const sideSign = shoulderSide === "right" ? 1 : -1;
   return (u: number): CamKey => {
     const c = targetAt(target, 0);
@@ -282,7 +288,7 @@ export const ots = (
       : new Vector3(c.x + sideSign * 0.55, c.y, c.z - 3.5);
     // sumbu bahu -> subjek (horizontal), lensa di belakang bahu sepanjang sumbu itu
     const axis = new Vector3(c.x - shoulder.x, 0, c.z - shoulder.z).normalize();
-    const perp = new Vector3(-axis.z, 0, axis.x).multiplyScalar(sideSign * 0.45);
+    const perp = new Vector3(-axis.z, 0, axis.x).multiplyScalar(sideSign * shoulderOff);
     const d = behind * (1 - creep * smootherstep(u));
     const pos = shoulder.clone().addScaledVector(axis, -d).add(perp);
     pos.y = c.y + eyeH;
