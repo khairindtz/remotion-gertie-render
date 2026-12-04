@@ -102,13 +102,13 @@ jobs:
           echo "Chunk yang dijahit:"; cat concat.txt
           ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "mona-lisa-theft-long-video.mp4"
           ffmpeg -y -v error -i "mona-lisa-theft-long-video.mp4" -i "audio-mona-lisa-theft-long/mix.wav" \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "mona-lisa-theft-long-1080p.mp4"
-          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "mona-lisa-theft-long-1080p.mp4"
-          ls -lh "mona-lisa-theft-long-1080p.mp4"
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "nasseri-airport-long-1080p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "nasseri-airport-long-1080p.mp4"
+          ls -lh "nasseri-airport-long-1080p.mp4"
 
       - name: Upload video jadi
         uses: actions/upload-artifact@v4
         with:
-          name: mona-lisa-theft-long-1080p
-          path: mona-lisa-theft-long-1080p.mp4
+          name: nasseri-airport-long-1080p
+          path: nasseri-airport-long-1080p.mp4
           retention-days: 7
