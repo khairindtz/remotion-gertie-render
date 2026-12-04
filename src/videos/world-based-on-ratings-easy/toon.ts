@@ -507,7 +507,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // + laugh shake (Kondo 5 Des ~02:27 WIB: tertawa HARUS kelihatan badannya
   // bergoyang — stand + expr laugh gets a gentle 2 Hz bob; phase is driven
   // by time in cast.ts stand()).
-  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : mode === "stand" && expr === "laugh" ? 0.012 * tall * Math.cos(2 * two * phase) : 0;
+  // + MOVING HOLD / breathing (Kondo 5 Des ~03:11 WIB: tokoh TIDAK PERNAH
+  // benar-benar diam — tanpa napas karakter terlihat seperti stiker. Stand
+  // non-laugh gets a slow breath: 1 breath per 4 s (phase cycles 0..1 over
+  // 4 s from cast.ts), amplitude 0.4 % of height — subtle, never jitter.)
+  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : mode === "stand" && expr === "laugh" ? 0.012 * tall * Math.cos(2 * two * phase) : mode === "stand" ? 0.004 * tall * Math.cos(two * phase) : 0;
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
@@ -548,7 +552,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // ---- upper body: rotates about the hips (tilt + a small weight-shift sway on every step) ----
   // + laugh sway (Kondo 5 Des ~02:27 WIB: badan bergoyang saat tertawa).
-  const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : mode === "stand" && expr === "laugh" ? 1.2 * Math.sin(two * phase) : 0;
+  // + MOVING HOLD sway (Kondo 5 Des ~03:11 WIB): stand non-laugh sways gently
+  // 0.5 deg over the same 4 s breath cycle — tokoh tidak pernah diam.
+  const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : mode === "stand" && expr === "laugh" ? 1.2 * Math.sin(two * phase) : mode === "stand" ? 0.5 * Math.sin(two * phase) : 0;
   const A = tilt + sway;
   p.rot = A ? [rad(A), 300, hipY] : null;
   const dress = !!o.dress && mode !== "sit" && mode !== "fall";
@@ -576,7 +582,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
     } else if (wave !== undefined) {
       const S = sh(1);
-      arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
+      // + MOVING HOLD (Kondo 5 Des ~03:11 WIB): tangan yang terangkat (memohon /
+      // melambai) tidak diam — naik-turun halus mengikuti siklus napas 4 dtk.
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH + 2.5 * u * Math.sin(two * phase)]], front: false });
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });

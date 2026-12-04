@@ -254,7 +254,10 @@ const GUEST5_O: Outfit = { jacket: "#2f4a3a", pants: "#2a2f45", boots: "#1a1a1a"
 const stand = (cam: CamInfo, t: number, f: number, out: Stage, i: number, o: Outfit, okey: string, x: number, z: number, expr: Expr, opts: { prop?: FrontOpts["prop"]; headTilt?: number; look?: number; wave?: number } = {}) => {
   void f;
   out.places.push(person(cam, { i, o, okey }, x, 0, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, i, []), prop: opts.prop ?? null, headTilt: opts.headTilt ?? 0, look: opts.look ?? 0, phase: expr === "laugh" ? (t % 1) : 0, wave: opts.wave ?? 0 },
+    // MOVING HOLD (Kondo 5 Des ~03:11 WIB): phase SELALU digerakkan waktu —
+    // laugh = siklus 1 dtk (bob 2 Hz), lainnya = siklus 4 dtk (napas + sway).
+    // Sebelumnya stand non-laugh phase 0 = pose beku kecuali kedip (stiker).
+    { mode: "stand", expr, blink: lidAt(t, i, []), prop: opts.prop ?? null, headTilt: opts.headTilt ?? 0, look: opts.look ?? 0, phase: expr === "laugh" ? (t % 1) : ((t % 4) / 4), wave: opts.wave ?? 0 },
     { mode: "march", phase: 0, stride: 1 }));
   blob(out, x, 0, z);
 };
@@ -269,7 +272,9 @@ const guest5 = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
 const onlooker = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, wave = 0, headTilt = 0) => {
   const i = 7870 + k;
   out.places.push(person(cam, { i, o: townsfolk(10 + k), okey: `town${k}` }, x, 0, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, i, []), wave, headTilt, phase: expr === "laugh" ? (t % 1) : 0 }, {}));
+    // MOVING HOLD (Kondo 5 Des ~03:11 WIB): sama seperti stand() — phase
+    // selalu digerakkan waktu (laugh 1 dtk, lainnya napas 4 dtk).
+    { mode: "stand", expr, blink: lidAt(t, i, []), wave, headTilt, phase: expr === "laugh" ? (t % 1) : ((t % 4) / 4) }, {}));
   blob(out, x, 0, z);
 };
 
