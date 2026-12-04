@@ -185,8 +185,19 @@ export const DAY = 2096;      // "day." 69.86 s — last word
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
 /** no white flash in this video (no explosion, no lightning) */
-export const FLASHES: number[] = [];
-export const flashAt = (_f: number): number => 0;
+/** Flash putih 7 frame di TWIST (skill stickman-2.5d-video §5.5/§7 + QA 14 poin:
+ *  "1 flash di twist" — kaget + zoom cepat). f1677 = polisi datang ("Luckily,
+ *  the police arrived quickly") — S10a low angle + wajah kaget Mia + flash.
+ *  Opacity 0.9 di frame pertama, memudar linear sampai 0 di frame ke-7.
+ *  Overlay putih sudah terpasang di WorldBasedOnRatingsEasy.tsx
+ *  ({flash > 0 && <AbsoluteFill background #ffffff opacity flash />}). */
+export const FLASHES: number[] = [1677];
+export const flashAt = (f: number): number => {
+  for (const s of FLASHES) {
+    if (f >= s && f < s + 7) return 0.9 * (1 - (f - s) / 7);
+  }
+  return 0;
+};
 /** Mia's rating (the number above her head): 4.9 until the waiter's star
  *  (f930), then 4.9 -> 3.1 -> 1.2 as the numbers are spoken (f986-1062),
  *  1.2 until the wedding avalanche (f1560), then falling to 0.0 by f1677
