@@ -1,0 +1,141 @@
+name: Render Remotion Video (Direct Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: 'Nama Video (StHelensShort, GertieShort, WrightShort, dll)'
+        required: true
+        default: 'Apollo11Short'
+      resolution:
+        description: 'Pilihan: 480p atau 720p'
+        required: true
+        default: '480p'
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 📦 Install FFmpeg & Rclone
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg rclone
+
+      - name: 📥 Install Dependencies
+        run: npm ci || npm install
+
+      - name: 💾 Cache / Restore Rendered Frames
+        id: cache-frames
+        uses: actions/cache@v4
+        with:
+          path: out/${{ github.event.inputs.composition }}_frames
+          key: frames-${{ github.event.inputs.composition }}-${{ github.event.inputs.resolution }}-${{ github.sha }}
+          restore-keys: |
+            frames-${{ github.event.inputs.composition }}-${{ github.event.inputs.resolution }}-
+
+      - name: 🌐 Ensure Remotion Headless Chrome
+        if: steps.cache-frames.outputs.cache-hit != 'true'
+        run: npx remotion browser ensure
+
+      - name: 🎬 Render Remotion Video
+        if: steps.cache-frames.outputs.cache-hit != 'true'
+        run: |
+          COMP="${{ github.event.inputs.composition }}"
+          RES="${{ github.event.inputs.resolution }}"
+          mkdir -p "out/${COMP}_frames" out
+
+          SCALE="--scale=0.4444"
+          if [ "$RES" = "720p" ]; then
+            SCALE="--scale=0.6667"
+          fi
+
+          echo "🚀 Memulai render $COMP mode $RES ($SCALE) dengan Concurrency Stabil (3x)..."
+          npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE --concurrency=3 --gl=angle-egl --chromium-flags='{"enable-unsafe-swiftshader": true, "disable-gpu-sandbox": true}' --overwrite
+
+      - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
+        run: |
+          COMP="${{ github.event.inputs.composition }}"
+          OUT_DIR="out/${COMP}_frames"
+          OUTPUT_MP4="out/${COMP}.mp4"
+
+          AUDIO_FILE=""
+          COMP_LOWER=$(echo "$COMP" | sed 's/Short//I' | tr '[:upper:]' '[:lower:]')
+          
+          if [ -f "audio-all/${COMP}.wav" ]; then
+            AUDIO_FILE="audio-all/${COMP}.wav"
+          elif [ -f "audio-all/${COMP_LOWER}.wav" ]; then
+            AUDIO_FILE="audio-all/${COMP_LOWER}.wav"
+          elif [ -f "audio-all/${COMP_LOWER/11/-11}.wav" ]; then
+            AUDIO_FILE="audio-all/${COMP_LOWER/11/-11}.wav"
+          elif [ -f "audio-all/${COMP_LOWER/13/-13}.wav" ]; then
+            AUDIO_FILE="audio-all/${COMP_LOWER/13/-13}.wav"
+          elif [ "$COMP" = "Apollo11Short" ] && [ -f "audio-all/apollo-11.wav" ]; then
+            AUDIO_FILE="audio-all/apollo-11.wav"
+          elif [ "$COMP" = "Apollo13Short" ] && [ -f "audio-all/apollo-13.wav" ]; then
+            AUDIO_FILE="audio-all/apollo-13.wav"
+          elif [ "$COMP" = "StHelensShort" ] && [ -f "audio-all/st-helens.wav" ]; then
+            AUDIO_FILE="audio-all/st-helens.wav"
+          elif [ "$COMP" = "AlaskaQuakeShort" ] && [ -f "audio-all/alaska-quake.wav" ]; then
+            AUDIO_FILE="audio-all/alaska-quake.wav"
+          elif [ "$COMP" = "ChicagoFireShort" ] && [ -f "audio-all/chicago-fire.wav" ]; then
+            AUDIO_FILE="audio-all/chicago-fire.wav"
+          elif [ "$COMP" = "WrightShort" ] && [ -f "audio-all/wright-brothers.wav" ]; then
+            AUDIO_FILE="audio-all/wright-brothers.wav"
+          elif [ "$COMP" = "NiagaraBarrelShort" ] && [ -f "audio-all/niagara-barrel.wav" ]; then
+            AUDIO_FILE="audio-all/niagara-barrel.wav"
+          elif [ "$COMP" = "GertieShort" ] && [ -f "audio-gertie/mix.wav" ]; then
+            AUDIO_FILE="audio-gertie/mix.wav"
+          fi
+
+          if [ -f "$OUT_DIR/element-0000.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
+          elif [ -f "$OUT_DIR/element-0.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%d.jpeg"
+          else
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
+          fi
+
+          VF_FILTER="scale=trunc(iw/2)*2:trunc(ih/2)*2"
+
+          if [ -n "$AUDIO_FILE" ] && [ -f "$AUDIO_FILE" ]; then
+            echo "Menggabungkan video dengan audio: $AUDIO_FILE..."
+            ffmpeg -y -framerate 30 -i "$PATTERN" -i "$AUDIO_FILE" \
+              -vf "$VF_FILTER" \
+              -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
+              -c:a aac -b:a 192k -shortest \
+              "$OUTPUT_MP4"
+          else
+            echo "Audio narasi tidak ditemukan, membuat video tanpa audio..."
+            ffmpeg -y -framerate 30 -i "$PATTERN" \
+              -vf "$VF_FILTER" \
+              -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
+              "$OUTPUT_MP4"
+          fi
+
+      - name: ☁️ Upload Otomatis ke Google Drive Dev
+        if: ${{ env.RCLONE_CONFIG != '' }}
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          COMP="${{ github.event.inputs.composition }}"
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
+          echo "Mengunggah $COMP.mp4 ke Google Drive folder Remotion_Renders..."
+          rclone copy "out/${COMP}.mp4" Drive:Remotion_Renders/ -v
+          echo "✅ Selesai diunggah ke Google Drive!"
+
+      - name: 📤 Upload Artifact Cadangan ke GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.composition }}-MP4
+          path: out/${{ github.event.inputs.composition }}.mp4
+          retention-days: 7
