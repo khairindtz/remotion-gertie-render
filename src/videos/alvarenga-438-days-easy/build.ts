@@ -411,20 +411,27 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
   ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.02; ocean.receiveShadow = true;
   root.add(ocean);
   // ---- big swell waves (flattened spheres, crest-white tops) ----
+  // v5 (verifikasi render v2: ombak S3 mulus tanpa buih): crest kini material
+  // BASIC terang (bukan Lambert — di bawah cahaya badai yang redup, Lambert
+  // #cfeef8 jadi abu-abu gelap dan tidak terbaca sebagai buih) + menunggangi
+  // puncak swell (userData.isCrest/swellSY dibaca world.ts).
   const swellM = lam("alvSwell", () => ({ color: "#2a7ab8" }));
-  const crestM = lam("alvCrest", () => ({ color: "#cfeef8" }));
+  const crestM = new THREE.MeshBasicMaterial({ color: "#e8f8ff", fog: true });
   const swells: THREE.Mesh[] = [];
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2 + 0.3, d = 14 + (i % 4) * 9;
+    const swellSY = 1.6 + hh(i, 5) * 1.2;
     const s = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), swellM);
-    s.scale.set(9 + hh(i, 3) * 6, 1.6 + hh(i, 5) * 1.2, 5 + hh(i, 7) * 3);
+    s.scale.set(9 + hh(i, 3) * 6, swellSY, 5 + hh(i, 7) * 3);
     s.position.set(Math.cos(a) * d, -0.4, Math.sin(a) * d - 6);
     s.rotation.y = a;
     swells.push(s); root.add(s);
     const crest = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), crestM);
     crest.scale.set(8 + hh(i, 3) * 5, 0.5, 4 + hh(i, 7) * 2.5);
-    crest.position.set(Math.cos(a) * d, 1.0 + hh(i, 9) * 0.4, Math.sin(a) * d - 6);
+    // duduk DI ATAS puncak swell (puncak = −0,4 + swellSY), bukan di y tetap
+    crest.position.set(Math.cos(a) * d, -0.4 + swellSY - 0.15, Math.sin(a) * d - 6);
     crest.rotation.y = a;
+    crest.userData.isCrest = true; crest.userData.swellSY = swellSY;
     swells.push(crest); root.add(crest);
   }
   // ---- foam rings: around the boat + around the atoll shore ----
@@ -511,9 +518,15 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
     }
     const bushM = lam("alvBush", () => ({ color: "#2a7a3a" }));
     for (let i = 0; i < 10; i++) {
-      const a = (i / 10) * Math.PI * 2 + 0.2, d = 5 + hh(i, 3) * 12;
+      let a = (i / 10) * Math.PI * 2 + 0.2, d = 5 + hh(i, 3) * 12;
+      let bx = Math.cos(a) * d, bz = -55 + Math.sin(a) * d;
+      // v5 (verifikasi render v2: bush2 (a≈1,46, d≈14) mendarat 2,3 m dari
+      // kamera S9 — gumpalan gelap memenuhi pojok kanan bawah f1700/f1770/
+      // f1850): semak yang terlalu dekat dengan kamera S9 digeser sudutnya
+      // +0,6 rad menjauhi kamera.
+      if (Math.hypot(bx - 0.5, bz + 39) < 4.5) { a += 0.6; bx = Math.cos(a) * d; bz = -55 + Math.sin(a) * d; }
       const bush = new THREE.Mesh(new THREE.SphereGeometry(0.8 + hh(i, 5) * 0.7, 10, 8), bushM);
-      bush.scale.y = 0.7; bush.position.set(Math.cos(a) * d, 0.4, -55 + Math.sin(a) * d);
+      bush.scale.y = 0.7; bush.position.set(bx, 0.4, bz);
       bush.castShadow = true;
       atoll.add(bush);
     }
@@ -605,12 +618,24 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
   }
   root.add(bolt);
   // ---- extra sea birds' perches: driftwood + buoys near the boat (density) ----
+  // v5 (verifikasi render v2: bola merah SETENGAH lingkaran di horizon f150/
+  // f841/f920 — pelampung bola r=0,35 di y=0,1: setengahnya tenggelam, terbaca
+  // seperti bola merah melayang): bola dinaikkan (pusat y=0,36 — lingkaran
+  // PENUH di atas garis air) + tiang penanda supaya terbaca sebagai pelampung.
   const buoyM = lam("alvBuoy", () => ({ color: "#c0353a" }));
+  const buoyMastM = lam("alvBuoyMast", () => ({ color: "#3a3a44" }));
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + 0.8, d = 10 + i * 3;
+    const bx = Math.cos(a) * d, bz = Math.sin(a) * d;
     const buoy = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8), buoyM);
-    buoy.position.set(Math.cos(a) * d, 0.1, Math.sin(a) * d);
+    buoy.position.set(bx, 0.36, bz);
     root.add(buoy);
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 6), buoyMastM);
+    mast.position.set(bx, 0.95, bz);
+    root.add(mast);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), buoyM);
+    tip.position.set(bx, 1.32, bz);
+    root.add(tip);
   }
   void grass; void stone;
   return {

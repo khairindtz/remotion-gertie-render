@@ -378,13 +378,12 @@ export class World {
     const beached = id >= 9;
     F.boat.visible = onSea;
     if (beached) {
-      // v4 (verifikasi render v85): perahu di (4.5, 0.55, -42) cuma 2,5 m di
-      // depan kamera S9 — memenuhi sepertiga kanan frame sebagai kotak gelap
-      // (lambung dari belakang, dekat). Dipindah JAUH ke belakang Alvarenga
-      // (0.2,-52) dan diputar 0,9 rad (miring memanjang ke dalam frame):
-      // perahu 7,7 m TIDAK muat menyamping di frame selebar ~4 m di jarak 8 m,
-      // jadi harus memanjang menjauh dari kamera supaya haluan+buritan terbaca.
-      F.boat.position.set(0.2, 0.55, -52); F.boat.rotation.set(0, 0.9, 0);
+      // v5 (verifikasi render v2: perahu terdampar = kotak panjang pucat seperti
+      // dinding — yaw +0,9 rad menghadapkan buritan ke kamera, haluan menjauh
+      // dan terpotong): yaw −0,9 rad = haluan (+x, runcing) mengarah ke
+      // kamera-kanan, lambung 3/4 terbaca; pusat digeser kiri (x −0,8) supaya
+      // haluan (px ~625) + buritan (px ~140) sama-sama masuk frame.
+      F.boat.position.set(-0.8, 0.55, -52); F.boat.rotation.set(0, -0.9, 0);
     } else {
       F.boat.position.set(0, Math.sin(t * 0.9) * 0.12 * wave, 0);
       F.boat.rotation.set(Math.sin(t * 0.55 + 1) * 0.04 * wave, 0, Math.sin(t * 0.7) * 0.06 * wave);
@@ -421,11 +420,20 @@ export class World {
     for (const sw of F.swells) {
       sw.visible = wave > 0.4;
       if (sw.visible) {
-        sw.position.y = (sw.userData.baseY ?? (sw.userData.baseY = sw.position.y)) + Math.sin(t * 0.8 + sw.position.x) * 0.25 * wave;
-        // v4 (S3: ombak = lempeng putih datar): di badai, swell + crest
-        // ditinggikan 1,9x supaya melengkung + menjulang, bukan lempeng datar.
-        const baseSY = sw.userData.baseSY ?? (sw.userData.baseSY = sw.scale.y);
-        sw.scale.y = id === 3 ? baseSY * 1.9 : baseSY;
+        // v5 (verifikasi render v2: ombak S3 mulus tanpa buih — crest TERKUBUR
+        // di dalam swell: crest di y≈1,0 padahal puncak swell di y≈2,4 (S3:
+        // 4,9 setelah ×1,9)): crest kini MENUNGGANGI puncak swell — posisinya
+        // dihitung dari tinggi swell (naik ×1,9 di S3), bukan y tetap.
+        const ud = sw.userData as { baseY?: number; baseSY?: number; isCrest?: boolean; swellSY?: number };
+        const baseSY = ud.baseSY ?? (ud.baseSY = sw.scale.y);
+        const k = id === 3 ? 1.9 : 1;
+        sw.scale.y = baseSY * k;
+        const bob = Math.sin(t * 0.8 + sw.position.x) * 0.25 * wave;
+        if (ud.isCrest) {
+          sw.position.y = -0.4 + (ud.swellSY ?? 1.6) * k - 0.15 + bob;
+        } else {
+          sw.position.y = (ud.baseY ?? (ud.baseY = sw.position.y)) + bob;
+        }
       }
     }
     // ---- lightning bolt (S3): petir bercabang di langit, BUKAN flash penuh

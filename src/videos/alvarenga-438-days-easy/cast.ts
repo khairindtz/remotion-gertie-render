@@ -15,7 +15,7 @@
 import * as THREE from "three";
 import {
   Pen, bodyFront, bodySide, townsfolk, KID, fxNote, fxStars, fxShadow, fxContact,
-  Outfit, Expr, FrontOpts, SideOpts, RIFLEMAN, OFFICER, mix,
+  Outfit, Expr, FrontOpts, SideOpts, RIFLEMAN, OFFICER, mix, INK,
 } from "./toon";
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
@@ -272,14 +272,17 @@ const alvarenga = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x
 const cordoba = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, y: number, z: number, fo: Partial<FrontOpts> = {}) => {
   const i = 2801;
   const lie = lieAt(f);
-  // v4 (verifikasi render v85): roll +1,45 mengayun kepala ke -x = tepi KIRI
-  // frame (f750 cuma selip hijau, f780 keluar total). Roll NEGATIF mengayun
-  // kepala ke +x = ke tengah frame, ke arah Alvarenga; keyframe S4b (dolly-out
-  // + look x 0,2) menjaga tubuh rebahan utuh f720-780.
-  const roll = lie * -1.45; // SLEEP: body tips over flat onto the boat deck
-  const blink = lie > 0.5 ? 1 : lidAt(t, i, [CORDOBA_WEAK / FPS, NOT_WAKE / FPS]);
+  if (lie > 0) {
+    // v5 (verifikasi render v2: f750 tersandar 45° mata spiral, f780 HILANG
+    // TOTAL — roll kartu vertikal tidak bisa menampilkan tubuh rebahan, tubuh
+    // jatuh DI DALAM lambung solid): rebahan digambar kartu lieFx, bukan roll
+    // Aktor. Aktor biasa disembunyikan selama f>=720.
+    lieFx(f, out, cam, x, z);
+    return;
+  }
+  const blink = lidAt(t, i, [CORDOBA_WEAK / FPS, NOT_WAKE / FPS]);
   out.places.push(person(cam, { i, o: CORDOBA_O, okey: "cor" }, x, y, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink, phase: fq(f) / 66.7 + 2.2, ...fo }, {}, 1, roll));
+    { mode: "stand", expr, blink, phase: fq(f) / 66.7 + 2.2, ...fo }, {}, 1, 0));
   blob(out, x, y, z);
 };
 /** one harbour villager / beach islander, front-facing.
@@ -302,52 +305,116 @@ const drawFish = (p: Pen) => {
   p.dot(108, 142, 6, "#1a1a1a");
   p.arc(140, 150, 18, 22, 60, 300, 4, "#7a9ab0");
 };
-/** EAT: fish travels hand -> mouth at ~1.5 Hz; head bobs (chew 3 Hz) via tilt
- *  passed in FrontOpts. Grip `mouth`: the fish sits AT the mouth, not floating.
- *  v4 (verifikasi render v85: ikan menempel di dada/janggut, x+0,32 tetap):
- *  ikan kini berlabuh di mulut — x mengecil 0,18->0,05 dan y naik 0,85->1,10
- *  mengikuti siklus tangan->mulut; lengan terangkat (wave 0,55 di stage)
- *  sehingga tangan yang terangkat memegang ikan di mulut. */
-const fishFx = (f: number, out: Stage, x: number, z: number, yBase: number, active: boolean) => {
+/** Raised-hand anchor (bodyFront `wave: 0.55`): the hand sits at design
+ *  (459, 458) — 0.343 m to the character's left of the mouth, 1.117 m above
+ *  the soles. The Actor card is yawed to face the camera, so the hand's world
+ *  offset is (0.343·cos yaw, 1.117, −0.343·sin yaw), yaw from the camera.
+ *  Props are placed AT that hand (v5: v2 put the fish/cup at the mouth,
+ *  0.34 m from the hand — the hand was visibly not holding anything). */
+const handAt = (cam: CamInfo, x: number, yBase: number, z: number): [number, number, number] => {
+  const yaw = Math.atan2(cam.pos.x - x, cam.pos.z - z);
+  return [x + 0.343 * Math.cos(yaw), yBase + 1.117, z - 0.343 * Math.sin(yaw)];
+};
+/** EAT: fish held by its tail in the raised hand, head at the mouth.
+ *  v5: the fish NO LONGER cycles down to the chest (v2: f657 fish on the
+ *  chest — the low point of the 1.5 Hz cycle); it stays at mouth height
+ *  with a small ±0.03 m bob. Card 0.7 m wide so the drawn fish (0.42 m)
+ *  spans from the mouth (left end) to the raised hand (right end). */
+const fishFx = (f: number, out: Stage, cam: CamInfo, x: number, z: number, yBase: number, active: boolean) => {
   if (!active) return;
-  const cyc = 0.5 + 0.5 * Math.sin((f / 30) * Math.PI * 2 * 1.5);
-  const hy = yBase + 0.85 + cyc * 0.25; // hand-low (0.85) -> mouth (1.10) above the deck
+  const [hx, hy, hz] = handAt(cam, x, yBase, z);
+  const bob = 0.03 * Math.sin((f / 30) * Math.PI * 2 * 1.5);
+  const r = cam.right;
+  const dx = cam.pos.x - x, dz = cam.pos.z - z, dl = Math.hypot(dx, dz) || 1;
   out.fx.push({
-    key: `fish${Math.round(cyc * 8)}`, cw: 300, ch: 300,
+    key: `fish${Math.round(f / 2.5)}`, cw: 300, ch: 300,
     draw: drawFish,
-    x: x + 0.18 - 0.13 * cyc, y: hy, z: z + 0.3, w: 0.5, h: 0.5, soft: false,
+    // centre 0.12 m toward the mouth from the hand (screen-left = −right),
+    // nudged 0.06 m toward the camera so the card never z-fights the Actor
+    x: hx - r.x * 0.12 + (dx / dl) * 0.06, y: hy - 0.04 + bob, z: hz - r.z * 0.12 + (dz / dl) * 0.06, w: 0.7, h: 0.7, soft: false,
   });
 };
-/** DRINK: cup held at the mouth (grip `mouth`), head tilted back.
- *  v4: cangkir dipindah dari x+0,30 (melayang di pipi) ke x+0,08, y mulut
- *  (yBase+1,02); lengan terangkat (wave 0,55 di stage S6c). */
-const cupFx = (f: number, out: Stage, x: number, z: number, yBase: number) => {
+/** DRINK: cup IN the raised hand (v5: v2 had the cup at the mouth, the hand
+ *  0.34 m away — the cup looked stuck to the face). */
+const cupFx = (f: number, out: Stage, cam: CamInfo, x: number, z: number, yBase: number) => {
+  const [hx, hy, hz] = handAt(cam, x, yBase, z);
+  const dx = cam.pos.x - x, dz = cam.pos.z - z, dl = Math.hypot(dx, dz) || 1;
   out.fx.push({
-    key: `cup${Math.round(f / 6) % 2}`, cw: 300, ch: 300,
+    key: "cup", cw: 300, ch: 300,
     draw: (p) => {
       p.poly([[120, 110], [180, 110], [172, 210], [128, 210]], "#3a6ab5", 5);
       p.ell(150, 110, 30, 10, "#9fd4ff", 4);
       p.arc(180, 160, 18, 22, -70, 70, 7, "#3a6ab5");
     },
-    x: x + 0.08, y: yBase + 1.02, z: z + 0.3, w: 0.35, h: 0.35, soft: false,
+    x: hx + (dx / dl) * 0.06, y: hy - 0.02, z: hz + (dz / dl) * 0.06, w: 0.7, h: 0.7, soft: false,
   });
 };
-/** SWIM (S8b): body horizontal sideways — bodySide drawn rotated 90 deg on a
- *  billboarded fx card at water level + white splash rings around it.
- *  v4 (verifikasi render v85: perenang TIDAK KELIHATAN — kartu di y=-0,15,
- *  DI BAWAH permukaan air y=0, 43 frame cuma air kosong): kartu dinaikkan ke
- *  y=+0,22 — kepala + bahu + lengan di ATAS air (bagian bawah kartu tetap
- *  terpotong permukaan air, seperti perenang sungguhan). */
+/** LYING (Córdoba S4 f720-806) — v5 REBUILD (verifikasi render v2: f750
+ *  tersandar 45° mata spiral, f780 HILANG TOTAL; AKAR: (1) roll kartu vertikal
+ *  −1,45 rad tidak bisa menampilkan tubuh rebahan — kartu tetap vertikal dan
+ *  tubuhnya jatuh DI DALAM lambung solid (cap dek y=0,45 menutupi semua yang
+ *  di bawahnya; kepala f780 tersembunyi di balik gunwale jauh); (2) mata
+ *  "dazed" = spiral — blink=1 tidak menutup mata spiral (eyeKind
+ *  mengecualikan spiral dari "dash").
+ *  Perbaikan: kartu fx khusus yang menggambar bodyFront dengan rotasi KANVAS
+ *  0 -> −90° (kepala menjauhi Alvarenga, ke kiri layar) selama f720-780,
+ *  sekaligus NAIK 0,64 m supaya tubuh rebahan (garis tengah y≈0,72) berada
+ *  DI ATAS cap dek 0,45; ekspresi "neutral" + blink=1 = mata TERTUTUP
+ *  (garis dash), mulut garis lurus. Rotasi lewat transform KANVAS (g.rotate),
+ *  bukan p.rot — bodyFront menimpa p.rot di awal (itu juga akar BLOKER S8b). */
+const lieFx = (f: number, out: Stage, cam: CamInfo, x: number, z: number) => {
+  const u = smooth((f - 720) / 60); // 0 (berdiri) -> 1 (rebahan)
+  const ang = -u * Math.PI / 2;
+  const rise = u * 0.64;
+  const light = light2D(cam, false);
+  out.fx.push({
+    key: `lie${Math.round(f / 2.5)}`, cw: 1200, ch: 1200,
+    draw: (p) => {
+      const g = p.g;
+      g.save();
+      // pivot = kaki (300,975) -> kanvas (720,900); rotasi −90° = kepala ke kiri
+      g.translate(720, 900); g.rotate(ang); g.translate(-300, -975);
+      bodyFront(p, CORDOBA_O, { mode: "stand", expr: "neutral", blink: 1, phase: fq(f) / 66.7 + 2.2, light, seed: 1 });
+      g.restore();
+    },
+    x: x - 0.264, y: 0.74 + rise, z, w: 2.64, h: 2.64, soft: false,
+  });
+  // bayangan kontak di bawah tubuh rebahan (di atas cap dek 0,45)
+  blob(out, x - 0.8, 0.45, z, 1.6);
+};
+/** SWIM (S8b): body horizontal sideways — v5 REBUILD (verifikasi render v2:
+ *  hanya kepala oval raksasa melayang; AKAR: (1) p.rot di sini DITIMPA
+ *  bodySide (p.rot=null di awal bodySide/bodyFront) — kartu TIDAK PERNAH
+ *  berputar, tubuh tergambar tegak; (2) kanvas portrait 600x1000 dipetakan
+ *  ke kartu landscape 2,2x1,3 m = regang horizontal 2,8x — kepala jadi oval
+ *  lebar; (3) tubuh di bawah garis air tersembunyi.
+ *  Perbaikan: kanvas LANDSCAPE 1000x600 (aspek = kartu 2,2x1,32 m), rotasi
+ *  lewat transform KANVAS (g.rotate — bukan p.rot), bodyFront diputar +90°
+ *  (kepala ke arah pantai / kanan layar, wajah menghadap kamera = gaya
+ *  punggung, terbaca dalam 1 detik), garis-garis + janggut ikut berputar,
+ *  satu lengan digambar TERANGKAT keluar air + splash di garis air. Kartu
+ *  dipusatkan y=0,15 supaya kepala + bahu di atas air, tubuh di garis air. */
 const swimFx = (f: number, out: Stage, x: number, z: number) => {
   const ph = (f / 30) * 1.8;
   out.fx.push({
-    key: `swim${Math.round(f / 2.5)}`, cw: 600, ch: 1000,
+    key: `swim${Math.round(f / 2.5)}`, cw: 1000, ch: 600,
     draw: (p) => {
-      p.rot = [Math.PI / 2 * 0.94, 300, 500];
-      bodySide(p, ALVARENGA_O, { mode: "march", expr: "nervous", blink: 0, phase: (ph % 1), light: 0, seed: 1 });
-      p.rot = null;
+      const g = p.g;
+      g.save();
+      // rotate the standing body +90° about its centre (300,615): head to the
+      // right (toward the shore / screen-right), feet to the left.
+      g.translate(500, 300); g.rotate(Math.PI / 2); g.translate(-300, -615);
+      bodyFront(p, ALVARENGA_O, { mode: "stand", expr: "grin", blink: 0, phase: ph % 1, light: 0, seed: 1 });
+      drawStripes(p);
+      drawBeard(p, 4);
+      g.restore();
+      // recovery arm, raised OUT of the water: from the upper shoulder
+      // (canvas ~(524,224)) up to (575,130); arm colour = bodyFront's arm mix.
+      // The hanging left arm already lies on the surface; this one rises.
+      p.stroke([[524, 224], [552, 175], [575, 130]], 12, mix(ALVARENGA_O.jacket, INK, 0.5));
+      p.dot(575, 130, 13);
     },
-    x, y: 0.22, z, w: 2.2, h: 1.3, soft: false,
+    x, y: 0.15, z, w: 2.2, h: 1.32, soft: false,
   });
   // splash rings: two expanding white ellipses at the waterline
   for (let k = 0; k < 2; k++) {
@@ -409,8 +476,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       alvarenga(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : "nervous", at.x, at.y, at.z, 4, { tilt: chew, wave: f < 780 ? 0.55 : undefined });
       cordoba(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : f < NOT_WAKE ? "dazed" : "dazed", co.x, co.y, co.z, f < CORDOBA_WEAK ? { wave: 0.55 } : {});
       // both eat until Córdoba stops (f690); Alvarenga keeps eating
-      fishFx(f, out, at.x, at.z, at.y, f < 780);
-      if (f < CORDOBA_WEAK) fishFx(f + 15, out, co.x, co.z, co.y, true);
+      fishFx(f, out, cam, at.x, at.z, at.y, f < 780);
+      if (f < CORDOBA_WEAK) fishFx(f + 15, out, cam, co.x, co.z, co.y, true);
       break;
     }
     case 5: { // DAWN: Alvarenga alone in the half-empty boat, staring at the sea
@@ -422,12 +489,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (f < 959) { // a: catch + eat fish by hand
         const chew = 0.04 * Math.sin((f / 30) * Math.PI * 2 * 3);
         alvarenga(cam, t, f, out, "grin", at.x, at.y, at.z, 6, { tilt: 0.12 + chew, wave: 0.55 });
-        fishFx(f, out, at.x, at.z, at.y, true);
+        fishFx(f, out, cam, at.x, at.z, at.y, true);
       } else if (f < 1017) { // b: sea turtle macro beside the boat
         alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { tilt: 0.15, wave: 0.5 });
       } else if (f < 1051) { // c: drink rainwater / turtle blood
         alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { headTilt: -0.18, wave: 0.55 });
-        cupFx(f, out, at.x, at.z, at.y);
+        cupFx(f, out, cam, at.x, at.z, at.y);
       } else if (f < 1089) { // d: full moon — POINT_UP at the moon
         alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { wave: 1, headTilt: -0.2 });
       } else { // e: big ship passes far away — WAVE, unseen
@@ -465,6 +532,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
 export type Stage = { places: Place[]; fx: FxPlace[] };
 export { FPS };
 void D0; void TURTLE_POS; void KID; void fxNote; void fxStars; void RIFLEMAN; void OFFICER; void mix;
+void bodySide; // v5: swimFx memakai bodyFront (bukan bodySide) — import dipertahankan
 void NOV17; void TRIP; void AWAY; void FOUR_MONTHS; void ALONE; void AHEAD; void TURTLES_W;
 void TURTLE_BLOOD; void FIFTEEN; void NONE_SAW; void CRAZY; void CURRENTS; void MILES6700;
 void JAN30; void ISLAND; void EBON; void MARSHALL; void FIRST_PERSON; void DAYS438; void SHARE; void DAY_LAST;

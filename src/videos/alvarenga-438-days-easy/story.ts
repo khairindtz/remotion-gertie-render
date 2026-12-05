@@ -342,10 +342,18 @@ const S3 = (f: number) => dolly([-7.5, 3.4, 7.5], [0, 1.5, 0], pushK(f, 375, 0.0
 // v2: look x 0.0 + Alvarenga x 0.5 (was look -0.3 / x 0.8 — Alvarenga clipped right at f750).
 // v4 (verifikasi render v85): push-in DIBEKUKAN di f700 (pushK dihitung dari
 // min(f,700)) supaya kamera tidak bergerak melewati Córdoba saat rebahan;
-// keyframe S4b di f720: dolly-out + look ke tengah tubuh rebahan (x 0,2)
-// supaya Córdoba rebahan utuh di frame f720-780.
+// keyframe S4b di f720: kamera mundur ke [5,4, 2,6, 6,7] + look ke kiri
+// (x −0,5) — tubuh rebahan lieFx (kepala di x≈−2,0) utuh di frame f720-780.
 const S4 = (f: number) => dolly([3.0, 1.6, 3.6], [0, 1.0, 0], pushK(Math.min(f, 700), 508, 0.0005), { fov: 42 });
-const S4b = (_f: number) => dolly([4.6, 2.3, 5.6], [0.2, 0.8, 0], 0.78, { fov: 42 });
+// v5 (verifikasi render v2: f750 tersandar, f780 HILANG — tubuh rebahan di
+// y 0,08-0,33 tersembunyi di dalam lambung solid + di balik gunwale jauh):
+// rebahan digambar kartu lieFx di ATAS dek (kepala di x≈-2,0, y≈0,72 —
+// JAUH di kiri); kamera HARUS mundur + melihat ke kiri supaya kepala
+// rebahan masuk frame (kamera v4 (3,63,1,97,4,37) efektif: kepala di px -142
+// = keluar kiri). Pos efektif [5.4,2.6,6.7] (TANPA dolly-shrink k=0,78 v4 —
+// k=1,0 supaya posisi tertulis = posisi efektif), look [-0.5,0.9,0], fov 44:
+// kepala rebahan px ~130, kaki px ~316, Alvarenga px ~499 — semua di frame.
+const S4b = (_f: number): Shot => ({ pos: [5.4, 2.6, 6.7], look: [-0.5, 0.9, 0], fov: 44, roll: 0 });
 // S5 dawn — Alvarenga alone in the half-empty boat, orange dawn sky, wide ocean.
 const S5 = (f: number) => dolly([-2.8, 1.5, 3.8], [0.3, 1.1, 0], pushK(f, 807, 0.001), { fov: 42 });
 // S6a catch + eat fish by hand — medium, Alvarenga leaning over the gunwale.
@@ -385,9 +393,13 @@ const S8a = (f: number) => {
   return { pos, look, fov: 40, roll: 0 };
 };
 // S8b swim — tracking camera beside the swimmer (head + shoulders above water).
+// v5 (verifikasi render v2: hanya kepala oval raksasa — kartu 2,2 m mengisi
+// ~96% lebar frame): kamera DIDEKATKAN ([+3,2,+4,5] -> [+2,8,+3,9], jarak
+// 5,6 -> 4,9 m) supaya perenang 1,6 m mengisi ~77% lebar frame — kepala +
+// torso + lengan terangkat terbaca, bukan raksasa.
 const S8b = (f: number) => {
   const at = alvarengaAt(f);
-  return dolly([at.x + 3.2, 1.3, at.z + 4.5], [at.x, 0.6, at.z], pushK(f, 1595, 0.0008), { fov: 40 });
+  return dolly([at.x + 2.8, 1.25, at.z + 3.9], [at.x, 0.45, at.z], pushK(f, 1595, 0.0008), { fov: 40 });
 };
 // S9 beach golden — Alvarenga on the sand, boat beached, palms + turquoise lagoon.
 // v4 (verifikasi render v85: perahu terdampar terpotong di pojok kanan bawah +

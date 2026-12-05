@@ -104,34 +104,39 @@ export const AlvarengaEasy: React.FC = () => {
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash * 0.22 }} />}
       {endU > 0 && (
         <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", pointerEvents: "none" }}>
+          {/* v5 (verifikasi render v2: REGRESI — marginTop 260 MENURUNKAN panel
+              ke wajah, menutupi mata + dahi f2004/f2050; v1 hanya menyentuh
+              ujung topi): panel DIPINDAH KE ATAS kepala (marginTop 70) +
+              diperkecil (tinggi ~281 px -> panel 70..351, kepala mulai ~py 405
+              di f2100 — wajah utuh di bawah panel). JANGAN turunkan lagi. */}
           <div style={{
-            marginTop: 260, width: 560, padding: "26px 28px 24px", borderRadius: 24,
+            marginTop: 70, width: 540, padding: "20px 24px 18px", borderRadius: 24,
             background: "rgba(18,14,10,0.78)", border: "4px solid #fff8e7",
-            display: "flex", flexDirection: "column", alignItems: "center", gap: 22,
+            display: "flex", flexDirection: "column", alignItems: "center", gap: 18,
             opacity: endU, transform: `translateY(${(1 - endU) * 24}px)`,
           }}>
             <div style={{
-              background: "#ff0000", color: "#ffffff", borderRadius: 14, padding: "14px 40px",
+              background: "#ff0000", color: "#ffffff", borderRadius: 14, padding: "12px 36px",
               fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900,
-              fontSize: 44, letterSpacing: 2, lineHeight: 1,
+              fontSize: 40, letterSpacing: 2, lineHeight: 1,
             }}>SUBSCRIBE</div>
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 56 }}>
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 52 }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 92, height: 92, borderRadius: "50%", background: "#2f7de1", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="52" height="52" viewBox="0 0 24 24"><path fill="#ffffff" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+                <div style={{ width: 84, height: 84, borderRadius: "50%", background: "#2f7de1", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="48" height="48" viewBox="0 0 24 24"><path fill="#ffffff" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
                 </div>
-                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 22, letterSpacing: 2 }}>LIKE</div>
+                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 20, letterSpacing: 2 }}>LIKE</div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 92, height: 92, borderRadius: "50%", background: "#2fae5f", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="52" height="52" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2l6 6h-3.5v5.5h-5V8H6l6-6zM5 17h14v3H5v-3z" /></svg>
+                <div style={{ width: 84, height: 84, borderRadius: "50%", background: "#2fae5f", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="48" height="48" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2l6 6h-3.5v5.5h-5V8H6l6-6zM5 17h14v3H5v-3z" /></svg>
                 </div>
-                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 22, letterSpacing: 2 }}>SHARE</div>
+                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 20, letterSpacing: 2 }}>SHARE</div>
               </div>
             </div>
             <div style={{
               color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif",
-              fontWeight: 900, fontSize: 30, letterSpacing: 1, lineHeight: 1.1, textAlign: "center",
+              fontWeight: 900, fontSize: 28, letterSpacing: 1, lineHeight: 1.1, textAlign: "center",
             }}>Subscribe • Like • Share</div>
           </div>
         </AbsoluteFill>
