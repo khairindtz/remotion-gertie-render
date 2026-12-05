@@ -135,7 +135,7 @@ const tier = (d: number): [number, number, number] =>
 // ---------------- light ----------------
 const SUN = new THREE.Vector3(0.5, 0.75, -0.4).normalize();
 const tmp = new THREE.Vector3();
-let LNAME: "day" | "golden" | "night" | "silver" = "day";
+let LNAME: "day" | "golden" | "night" | "silver" | "storm" = "day";
 const sunOf = (root: THREE.Object3D) => {
   let s: THREE.DirectionalLight | null = null;
   root.traverse((o) => { if (!s && o instanceof THREE.DirectionalLight && o.castShadow) s = o; });
@@ -234,8 +234,8 @@ const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: {
   };
 };
 
-const CONTACT: Record<"day" | "golden" | "night" | "silver", [number, number, number]> = {
-  day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], night: [0.12, 0.12, 0.2], silver: [0.16, 0.16, 0.26],
+const CONTACT: Record<"day" | "golden" | "night" | "silver" | "storm", [number, number, number]> = {
+  day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], night: [0.12, 0.12, 0.2], silver: [0.16, 0.16, 0.26], storm: [0.16, 0.17, 0.22],
 };
 const TAIL: [number, number, number] = [0.42, 0.44, 0.62];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
@@ -272,14 +272,22 @@ const alvarenga = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x
 const cordoba = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, y: number, z: number, fo: Partial<FrontOpts> = {}) => {
   const i = 2801;
   const lie = lieAt(f);
-  const roll = lie * 1.45; // SLEEP: body tips over flat onto the boat deck
+  // v4 (verifikasi render v85): roll +1,45 mengayun kepala ke -x = tepi KIRI
+  // frame (f750 cuma selip hijau, f780 keluar total). Roll NEGATIF mengayun
+  // kepala ke +x = ke tengah frame, ke arah Alvarenga; keyframe S4b (dolly-out
+  // + look x 0,2) menjaga tubuh rebahan utuh f720-780.
+  const roll = lie * -1.45; // SLEEP: body tips over flat onto the boat deck
   const blink = lie > 0.5 ? 1 : lidAt(t, i, [CORDOBA_WEAK / FPS, NOT_WAKE / FPS]);
   out.places.push(person(cam, { i, o: CORDOBA_O, okey: "cor" }, x, y, z, { side: false, mirror: false },
     { mode: "stand", expr, blink, phase: fq(f) / 66.7 + 2.2, ...fo }, {}, 1, roll));
   blob(out, x, y, z);
 };
-/** one harbour villager / beach islander, front-facing. */
-const villager = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, y: number, expr: Expr) => {
+/** one harbour villager / beach islander, front-facing.
+ *  v4 (verifikasi render v85: 0 orang di dermaga/atol — AKAR: parameter di sini
+ *  tertulis (x, z, y) sehingga panggilan villager(..., x, 0.45, z) menaruh
+ *  kerumunan di y = z dermaga (-7,5) / y = z pantai (-47..-51), jauh di bawah
+ *  laut. Urutan diperbaiki ke (x, y, z); panggilan tidak berubah. */
+const villager = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, y: number, z: number, expr: Expr) => {
   const i = 2870 + k;
   out.places.push(person(cam, { i, o: townsfolk(40 + k), okey: `villager${k}` }, x, y, z, { side: false, mirror: false },
     { mode: "stand", expr, blink: lidAt(t, i, [TODAY / FPS, CTA / FPS]), phase: fq(f) / 66.7 + ((2870 + k) % 7) * 0.37 }, {}));
@@ -295,18 +303,24 @@ const drawFish = (p: Pen) => {
   p.arc(140, 150, 18, 22, 60, 300, 4, "#7a9ab0");
 };
 /** EAT: fish travels hand -> mouth at ~1.5 Hz; head bobs (chew 3 Hz) via tilt
- *  passed in FrontOpts. Grip `mouth`: the fish sits AT the mouth, not floating. */
+ *  passed in FrontOpts. Grip `mouth`: the fish sits AT the mouth, not floating.
+ *  v4 (verifikasi render v85: ikan menempel di dada/janggut, x+0,32 tetap):
+ *  ikan kini berlabuh di mulut — x mengecil 0,18->0,05 dan y naik 0,85->1,10
+ *  mengikuti siklus tangan->mulut; lengan terangkat (wave 0,55 di stage)
+ *  sehingga tangan yang terangkat memegang ikan di mulut. */
 const fishFx = (f: number, out: Stage, x: number, z: number, yBase: number, active: boolean) => {
   if (!active) return;
   const cyc = 0.5 + 0.5 * Math.sin((f / 30) * Math.PI * 2 * 1.5);
-  const hy = yBase + 0.55 + cyc * 0.55; // hand (0.55) -> mouth (1.10) above the deck
+  const hy = yBase + 0.85 + cyc * 0.25; // hand-low (0.85) -> mouth (1.10) above the deck
   out.fx.push({
     key: `fish${Math.round(cyc * 8)}`, cw: 300, ch: 300,
     draw: drawFish,
-    x: x + 0.32, y: hy, z: z + 0.3, w: 0.5, h: 0.5, soft: false,
+    x: x + 0.18 - 0.13 * cyc, y: hy, z: z + 0.3, w: 0.5, h: 0.5, soft: false,
   });
 };
-/** DRINK: cup held at the mouth (grip `mouth`), head tilted back. */
+/** DRINK: cup held at the mouth (grip `mouth`), head tilted back.
+ *  v4: cangkir dipindah dari x+0,30 (melayang di pipi) ke x+0,08, y mulut
+ *  (yBase+1,02); lengan terangkat (wave 0,55 di stage S6c). */
 const cupFx = (f: number, out: Stage, x: number, z: number, yBase: number) => {
   out.fx.push({
     key: `cup${Math.round(f / 6) % 2}`, cw: 300, ch: 300,
@@ -315,11 +329,15 @@ const cupFx = (f: number, out: Stage, x: number, z: number, yBase: number) => {
       p.ell(150, 110, 30, 10, "#9fd4ff", 4);
       p.arc(180, 160, 18, 22, -70, 70, 7, "#3a6ab5");
     },
-    x: x + 0.3, y: yBase + 1.05, z: z + 0.3, w: 0.35, h: 0.35, soft: false,
+    x: x + 0.08, y: yBase + 1.02, z: z + 0.3, w: 0.35, h: 0.35, soft: false,
   });
 };
 /** SWIM (S8b): body horizontal sideways — bodySide drawn rotated 90 deg on a
- *  billboarded fx card at water level + white splash rings around it. */
+ *  billboarded fx card at water level + white splash rings around it.
+ *  v4 (verifikasi render v85: perenang TIDAK KELIHATAN — kartu di y=-0,15,
+ *  DI BAWAH permukaan air y=0, 43 frame cuma air kosong): kartu dinaikkan ke
+ *  y=+0,22 — kepala + bahu + lengan di ATAS air (bagian bawah kartu tetap
+ *  terpotong permukaan air, seperti perenang sungguhan). */
 const swimFx = (f: number, out: Stage, x: number, z: number) => {
   const ph = (f / 30) * 1.8;
   out.fx.push({
@@ -329,7 +347,7 @@ const swimFx = (f: number, out: Stage, x: number, z: number) => {
       bodySide(p, ALVARENGA_O, { mode: "march", expr: "nervous", blink: 0, phase: (ph % 1), light: 0, seed: 1 });
       p.rot = null;
     },
-    x, y: -0.15, z, w: 2.2, h: 1.3, soft: false,
+    x, y: 0.22, z, w: 2.2, h: 1.3, soft: false,
   });
   // splash rings: two expanding white ellipses at the waterline
   for (let k = 0; k < 2; k++) {
@@ -386,26 +404,29 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 4: { // MEDIUM calm boat: eat raw fish by hand; Córdoba weakens, lies down
       const chew = 0.04 * Math.sin((f / 30) * Math.PI * 2 * 3); // chew 3 Hz
-      alvarenga(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : "nervous", at.x, at.y, at.z, 4, { tilt: chew });
-      cordoba(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : f < NOT_WAKE ? "dazed" : "dazed", co.x, co.y, co.z);
+      // v4: wave 0,55 = lengan kanan terangkat ke mulut (memegang ikan, cocok
+      // dengan fishFx yang kini berlabuh di mulut).
+      alvarenga(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : "nervous", at.x, at.y, at.z, 4, { tilt: chew, wave: f < 780 ? 0.55 : undefined });
+      cordoba(cam, t, f, out, f < CORDOBA_WEAK ? "neutral" : f < NOT_WAKE ? "dazed" : "dazed", co.x, co.y, co.z, f < CORDOBA_WEAK ? { wave: 0.55 } : {});
       // both eat until Córdoba stops (f690); Alvarenga keeps eating
       fishFx(f, out, at.x, at.z, at.y, f < 780);
       if (f < CORDOBA_WEAK) fishFx(f + 15, out, co.x, co.z, co.y, true);
       break;
     }
     case 5: { // DAWN: Alvarenga alone in the half-empty boat, staring at the sea
-      alvarenga(cam, t, f, out, "dazed", at.x, at.y, at.z, 5, { look: 0.4 });
+      // v4: "dazed" = mata SPIRAL (terbaca pusing/sakit) -> "neutral" (sendu).
+      alvarenga(cam, t, f, out, "neutral", at.x, at.y, at.z, 5, { look: 0.4 });
       break;
     }
     case 6: { // SURVIVAL MONTAGE (internal hard cuts by frame)
       if (f < 959) { // a: catch + eat fish by hand
         const chew = 0.04 * Math.sin((f / 30) * Math.PI * 2 * 3);
-        alvarenga(cam, t, f, out, "grin", at.x, at.y, at.z, 6, { tilt: 0.12 + chew });
+        alvarenga(cam, t, f, out, "grin", at.x, at.y, at.z, 6, { tilt: 0.12 + chew, wave: 0.55 });
         fishFx(f, out, at.x, at.z, at.y, true);
       } else if (f < 1017) { // b: sea turtle macro beside the boat
         alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { tilt: 0.15, wave: 0.5 });
       } else if (f < 1051) { // c: drink rainwater / turtle blood
-        alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { headTilt: -0.18 });
+        alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { headTilt: -0.18, wave: 0.55 });
         cupFx(f, out, at.x, at.z, at.y);
       } else if (f < 1089) { // d: full moon — POINT_UP at the moon
         alvarenga(cam, t, f, out, "relief", at.x, at.y, at.z, 6, { wave: 1, headTilt: -0.2 });

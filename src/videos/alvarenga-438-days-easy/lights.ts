@@ -12,7 +12,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
 };
-export const LIGHTS: Record<"day" | "golden" | "night" | "silver", LightPreset> = {
+export const LIGHTS: Record<"day" | "golden" | "night" | "silver" | "storm", LightPreset> = {
   day: {
     az: 75, el: 48,
     lit: [1.58, 1.5, 1.33], shade: [0.36, 0.31, 0.28], lift: [0.07, 0.06, 0.05], lambert: 0.35, sideK: 0.84, term: 0.2,
@@ -27,7 +27,9 @@ export const LIGHTS: Record<"day" | "golden" | "night" | "silver", LightPreset> 
     // golden shot showed the subjects' SHADOW side — dark blue-purple, like night. az 135
     // puts the warm sun behind-left of the camera, lighting the fronts; hemiI up so the
     // shadow side is never black; shade/lift warmed (was blue [0.15,0.15,0.3]).
-    az: 135, el: 12,
+    // v4 (6 Des 2026): el 12 -> 16 — piringan matahari S5 tidak lagi setengah
+    // terpotong horizon (terbaca seperti pelampung merah).
+    az: 135, el: 16,
     lit: [1.5, 0.68, 0.24], shade: [0.24, 0.17, 0.2], lift: [0.06, 0.05, 0.08], lambert: 0.35, sideK: 0.82, term: 0.07,
     charTint: [1.0, 0.78, 0.56], charShade: 0.88, charGrad: 0.1, bodyGrad: 0.25, sideTint: [0.85, 0.80, 0.95],
     blob: [0.75, 0.74, 0.9], actorShadow: true,
@@ -59,6 +61,19 @@ export const LIGHTS: Record<"day" | "golden" | "night" | "silver", LightPreset> 
     sunCol: "#c8d4ff", sunI: 1.2, sky: "#a8b8d8", ground: "#5a6070", hemiI: 1.3,
     bias: -0.00025, normalBias: 0.015,
   },
+  storm: {
+    // Video 85 S3 (6 Des 2026, verifikasi render v85): langit badai — gelap
+    // abu-abu kebiruan, matahari redup di balik awan, laut gelap. BUKAN "day":
+    // langit biru cerah + awan putih membuat narasi "storm slammed into them"
+    // tidak terbaca. Key redup dingin, hemi cukup supaya wajah tetap terbaca.
+    az: 75, el: 25,
+    lit: [0.9, 0.95, 1.1], shade: [0.25, 0.28, 0.38], lift: [0.05, 0.06, 0.1], lambert: 0.35, sideK: 0.84, term: 0.2,
+    charTint: [0.9, 0.92, 1.0], charShade: 0.8, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.85, 0.87, 0.95],
+    blob: [0.4, 0.4, 0.5], actorShadow: false,
+    top: "#3a4458", hor: "#8a94a8", skyCurve: [0.0, 0.5, 0.6], fog: "#7a8498", fogNear: 25, fogFar: 320, sunDisc: "#cfd8e8",
+    sunCol: "#b8c4d8", sunI: 1.0, sky: "#7a8498", ground: "#4a5258", hemiI: 0.9,
+    bias: -0.00025, normalBias: 0.015,
+  },
 };
 
 /** world-only look per light (sky stops by elevation in degrees, river colours, cloud palette). All colours are
@@ -70,7 +85,7 @@ export type WorldLook = {
   sat: number;                                                // shade.ts uSat: world albedo saturation (1 = as painted)
   cloud: { lit: string; mid: string; shade: string };
 };
-export const LOOK: Record<"day" | "golden" | "night" | "silver", WorldLook> = {
+export const LOOK: Record<"day" | "golden" | "night" | "silver" | "storm", WorldLook> = {
   day: {
     // depth.md 2.2: horizon #b8d0ec just above the skyline, upper sky #5e93d9 at ~20 deg, top #3e7fd2
     sky: { c: ["#b8d0ec", "#a8c4e8", "#7ba7dd", "#5e93d9", "#3e7fd2"], e: [0, 3, 8, 16, 40] },
@@ -104,5 +119,14 @@ export const LOOK: Record<"day" | "golden" | "night" | "silver", WorldLook> = {
     cloud: { lit: "#f4f6fb", mid: "#d8deee", shade: "#b8c2dd" },
     bounce: [0, 0, 0],
     sat: 0.95,
+  },
+  storm: {
+    // Video 85 S3: langit badai gelap — horizon abu-abu, atas biru-gelap;
+    // laut gelap kehijauan, buih putih kontras, awan gelap.
+    sky: { c: ["#8a94a8", "#6a7488", "#4a5468", "#3a4458", "#2a3244"], e: [0, 3, 8, 16, 40] },
+    water: { near: "#1a5a6e", mid: "#144a62", far: "#0e3550", crest: "#d8eef8", trough: "#0a2438", glint: "#e8f4ff", shade: [0.35, 0.4, 0.55] },
+    cloud: { lit: "#5a5a68", mid: "#4a4a58", shade: "#33333f" },
+    bounce: [0, 0, 0],
+    sat: 0.9,
   },
 };

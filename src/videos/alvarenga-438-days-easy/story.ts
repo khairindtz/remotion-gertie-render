@@ -64,7 +64,7 @@ export const BOAT: [number, number] = [0, 0]; // boat centre (x,z); deck y = 0.4
 export const DECK_Y = 0.08; // feet on the boat's interior floor (gunwale 0.45, hull bottom -0.4)
 export const ATOLL: [number, number] = [0, -55]; // atoll sand centre (x,z)
 export const ATOLL_R = 20;
-export const SHIP_POS: [number, number] = [-28, -70];
+export const SHIP_POS: [number, number] = [-22, -54]; // v4: lebih dekat + besar (dulu -28,-70); haluan di -10 supaya tidak keluar tepi kanan frame S6e
 export const TURTLE_POS: [number, number] = [2.2, 1.8];
 export const MAP_POS: [number, number] = [0, -14];
 export const MOON_POS: V3 = [-25, 28, -90];
@@ -74,7 +74,11 @@ export const PIER_CROWD: [number, number][] = [
   [-4.5, -6.8], [0.5, -6.8], [4.5, -6.8],
 ];
 // islanders welcoming on the beach (S9) — Tile Islet locals
-export const BEACH_CROWD: [number, number][] = [[-4, -47], [4.5, -48], [-6, -50], [6, -51]];
+// v4 (6 Des 2026, verifikasi render v85): posisi LAMA x ±4..6, z -47..-51 di
+// LUAR frustum 9:16 (kamera S9 fov 42-44, half-width cuma ~2 m di jarak 8 m).
+// Baru: berimpit di sekitar Alvarenga (z -44), x ±1,2..1,6, z -45,8..-47,2
+// (half-width frame di kedalaman itu cuma ~1,9 m — lebih lebar pasti keluar).
+export const BEACH_CROWD: [number, number][] = [[-1.2, -45.8], [1.2, -46.2], [-1.6, -47.0], [1.6, -47.2]];
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const HOOK_END = 101;   // "alive." ends 3.38 s
@@ -165,11 +169,11 @@ export const waveAt = (f: number): number => {
   return 0.2; // lagoon calm
 };
 export const fogAt = (f: number): number => {
-  // S8 mist: thick at the reveal, clearing as he swims (f1445-1600)
+  // S8 mist v4 (6 Des 2026): TERBALIK dari v1 — kabut TEBAL di f1445 (reveal
+  // belum terjadi) lalu MENGHILANG f1445->1560, atol hijau makin jelas.
+  // v1: smooth((f-1445)/55) MENAIKKAN kabut sesudah reveal (f1540 putih pucat).
   if (f < 1445 || f >= 1639) return 0;
-  if (f < 1500) return smooth((f - 1445) / 55);
-  if (f >= 1560) return 1 - smooth((f - 1560) / 40);
-  return 1;
+  return 1 - smooth((f - 1445) / 115);
 };
 export const gateOpenAt = (_f: number): number => 0;
 export const flagDropAt = (_f: number): number => 0;
@@ -211,7 +215,8 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 const ALV_X: [number, number][] = [
   [0, 0.3], [101, 0.3], [102, -0.8], [374, -0.8], [375, 0.6], [507, 0.6],
   [508, 0.5], [806, 0.5], [807, 0.5], [875, 0.5], [876, 0.4], [1088, 0.4],
-  [1089, -1.2], [1140, -1.2], [1141, 0.5], [1444, 0.5], [1445, 0.5], [1594, 0.5], [1595, 0.2], [1638, 0],
+  [1089, 0.2], [1140, 0.2], // v4: S6e Alvarenga di tengah perahu (dulu -1,2, jatuh ke tepi kiri frame)
+  [1141, 0.5], [1444, 0.5], [1445, 0.5], [1594, 0.5], [1595, 0.2], [1638, 0],
   [1639, 0], [2100, 0],
 ];
 const ALV_Z: [number, number][] = [
@@ -252,13 +257,13 @@ export const NY_POD: [number, number] = [0, 0];
 export const TOKYO_POD: [number, number] = [0, -55];
 
 // ---------------- shots ----------------
-export type Light = "day" | "golden" | "night" | "silver";
+export type Light = "day" | "golden" | "night" | "silver" | "storm";
 export type Crowd = "hook" | "wide" | "crowd" | "scan" | "tokyo" | "glitch" | "two" | "alone" | "phone" | "finale";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number };
 export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 102, light: "day", crowd: "hook", tau: (t) => t },
   { id: 2, a: 102, b: 375, light: "day", crowd: "wide", tau: (t) => t },
-  { id: 3, a: 375, b: 508, light: "day", crowd: "crowd", tau: (t) => t },
+  { id: 3, a: 375, b: 508, light: "storm", crowd: "crowd", tau: (t) => t },
   { id: 4, a: 508, b: 807, light: "day", crowd: "scan", tau: (t) => t },
   { id: 5, a: 807, b: 876, light: "golden", crowd: "alone", tau: (t) => t },
   { id: 6, a: 876, b: 1141, light: "day", crowd: "tokyo", tau: (t) => t },
@@ -275,6 +280,7 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
  *  night only for the moon sub-beat S6d (f1051-1088). */
 export const lightAt = (f: number): Light => {
   if (f >= 1051 && f < 1089) return "night";
+  if (f >= 375 && f < 508) return "storm"; // S3 badai: langit gelap (bukan "day")
   if (f >= 807 && f < 876) return "golden";
   if (f >= 1639) return "golden";
   return "day";
@@ -315,17 +321,31 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // v3c (STRICT 6 Des 2026): jarak 4.8 -> 3.6 m — karakter TERLIHAT cuma 1,57 m
 // (kepala di kanvas y~250, bukan 2,1 m), jadi di 4,8 m dia cuma 40-47% frame.
 // Target hook 60-70%: jarak ~3,6 m.
-const S1 = (f: number) => dolly([1.7, 1.37, 3.26], [0.2, 1.15, 0], pushK(f, 0, 0.0012, 0.003), { fov: 38, roll: 0.06 });
+// v4 (verifikasi render v85): tampak cuma 42-45% (tubuh bawah tertutup lambung)
+// -> jarak 3,6 -> 3,3 m.
+// v4b (STRICT: kaki f100 py 1316 keluar bawah — push-in terlalu jauh):
+// rate 0,0012 -> 0,0008, punch 0,003 -> 0,002 supaya kaki tetap di frame.
+const S1 = (f: number) => dolly([1.58, 1.35, 2.99], [0.2, 1.15, 0], pushK(f, 0, 0.0008, 0.002), { fov: 38, roll: 0.06 });
 // S2 wide harbour — boat at the pier, houses + palms behind, crowd on the pier.
 // v2: more frontal (was x 10 — Alvarenga clipped at the left edge at f300).
-const S2 = (f: number) => dolly([6, 5, 16], [0, 1.2, -12], pushK(f, 102, 0.0004), { fov: 58 });
+// v4: kamera mundur + fov 70 (half-width di desa ~15 m) + desa dirapatkan di
+// build.ts supaya 6 rumah + 7 palem masuk frame (v1: cuma ~3,5 rumah + 3 palem).
+const S2 = (f: number) => dolly([5, 6, 19], [0, 1.5, -14], pushK(f, 102, 0.0004), { fov: 70 });
 // S3 storm — low side angle, boat heeling on a giant wave, rain + lightning.
 // v3b (framing numerik 6 Des 2026): kamera mundur lagi ke [-6.4, 2.6, 6.4]
 // (haluan masih ndc x 1.01-1.06 — persis di luar tepi).
-const S3 = (f: number) => dolly([-6.4, 2.6, 6.4], [0, 1.2, 0], pushK(f, 375, 0.0006), { fov: 48, roll: 0.07 });
+// v4 (verifikasi render v85: badai tidak terbaca, lambung putih menutupi
+// setengah bawah frame, karakter kecil): mundur + NAIK ([-7.5, 3.4, 7.5],
+// look y 1.5, fov 50) supaya karakter + ombak raksasa terbaca, lambung ≤30%.
+const S3 = (f: number) => dolly([-7.5, 3.4, 7.5], [0, 1.5, 0], pushK(f, 375, 0.0006), { fov: 50, roll: 0.07 });
 // S4 medium — both men in the boat, eating raw fish; Córdoba weakens, lies down.
 // v2: look x 0.0 + Alvarenga x 0.5 (was look -0.3 / x 0.8 — Alvarenga clipped right at f750).
-const S4 = (f: number) => dolly([3.0, 1.6, 3.6], [0, 1.0, 0], pushK(f, 508, 0.0005), { fov: 42 });
+// v4 (verifikasi render v85): push-in DIBEKUKAN di f700 (pushK dihitung dari
+// min(f,700)) supaya kamera tidak bergerak melewati Córdoba saat rebahan;
+// keyframe S4b di f720: dolly-out + look ke tengah tubuh rebahan (x 0,2)
+// supaya Córdoba rebahan utuh di frame f720-780.
+const S4 = (f: number) => dolly([3.0, 1.6, 3.6], [0, 1.0, 0], pushK(Math.min(f, 700), 508, 0.0005), { fov: 42 });
+const S4b = (_f: number) => dolly([4.6, 2.3, 5.6], [0.2, 0.8, 0], 0.78, { fov: 42 });
 // S5 dawn — Alvarenga alone in the half-empty boat, orange dawn sky, wide ocean.
 const S5 = (f: number) => dolly([-2.8, 1.5, 3.8], [0.3, 1.1, 0], pushK(f, 807, 0.001), { fov: 42 });
 // S6a catch + eat fish by hand — medium, Alvarenga leaning over the gunwale.
@@ -346,18 +366,23 @@ const S6d = (f: number) => dolly([2.2, 1.5, 4.6], [-6, 3.8, -25], pushK(f, 1051,
 // S6e ship passes — wide toward the north-west, Alvarenga waves in the foreground.
 // v2: camera far south-east + look bisects boat/ship (was looking straight at the
 // ship — Alvarenga fell completely out of frame left at f1120); fov 55.
-const S6e = (f: number) => dolly([7, 2.5, 9], [0.6, 1.4, -1.1], pushK(f, 1089, 0.0005), { fov: 55 });
+// v4b (STRICT: kepala f1120 px -39 keluar kiri — kamera x 2,6 terlalu ke
+// kanan Alvarenga): kamera x 1,8 + look x 0,2 (membidik Alvarenga).
+const S6e = (f: number) => dolly([1.8, 1.7, 3.8], [0.2, 1.3, -4], pushK(f, 1089, 0.0005), { fov: 55 });
 // S7 map cutaway — straight-on to the current map board.
 // v2: camera pulled back to z 6 (was -6.5 — the 8 m board filled 3x the frame).
 const S7 = (f: number) => dolly([0, 2.6, 6], [0, 2.4, -14], pushK(f, 1141, 0.0004), { fov: 46 });
 // S8a crane-up reveal — SIGNATURE MOVE: low at the boat, crane up to reveal the atoll.
 // v3 (framing numerik 6 Des 2026): crane 6.0 -> 4.2 m (kaki Alvarenga terpotong
 // bawah ndc y -1.21 di tengah crane) — perahu + karakter tetap utuh selama reveal.
+// v4 (verifikasi render v85: Alvarenga cuma ~5% frame di puncak crane):
+// crane direndahkan/didekatkan lagi (naik 1,5 m bukan 3,0 m; z +1,5 bukan +4;
+// look tidak menjauh sejauh dulu) supaya karakter tetap terbaca saat reveal.
 const S8a = (f: number) => {
   const u = glide((f - 1445) / 92);
-  const pos: V3 = [0 + 0 * u, 1.2 + 3.0 * u, 6 + 4 * u];
-  const look: V3 = [0, 1.5 - 0.5 * u, -20 - 15 * u];
-  return { pos, look, fov: 42, roll: 0 };
+  const pos: V3 = [0 + 0 * u, 1.2 + 1.5 * u, 6 + 1.5 * u];
+  const look: V3 = [0, 1.3 - 0.2 * u, -18 - 6 * u];
+  return { pos, look, fov: 40, roll: 0 };
 };
 // S8b swim — tracking camera beside the swimmer (head + shoulders above water).
 const S8b = (f: number) => {
@@ -365,17 +390,31 @@ const S8b = (f: number) => {
   return dolly([at.x + 3.2, 1.3, at.z + 4.5], [at.x, 0.6, at.z], pushK(f, 1595, 0.0008), { fov: 40 });
 };
 // S9 beach golden — Alvarenga on the sand, boat beached, palms + turquoise lagoon.
-const S9 = (f: number) => dolly([1.2, 1.6, -39.5], [0, 1.15, -44], pushK(f, 1639, 0.0006), { fov: 42 });
+// v4 (verifikasi render v85: perahu terdampar terpotong di pojok kanan bawah +
+// kotak gelap menutupi sepertiga kanan — perahu di (4.5,-42) cuma 2,5 m di
+// depan kamera): kamera mundur (z -38, fov 46) + perahu dipindah JAUH ke
+// belakang Alvarenga (0.2,-52, miring 0,9 rad — memanjang ke dalam frame,
+// bukan menyamping) supaya haluan+buritan utuh terbaca di world.ts.
+const S9 = (f: number) => dolly([0.5, 2.0, -38.0], [0, 1.1, -45], pushK(f, 1639, 0.0006), { fov: 46 });
 // S10 finale golden — Alvarenga faces the camera, asks the question.
 // v3b (framing numerik 6 Des 2026): kamera z -39.4 (JAUH dari karakter di z -44 —
 // -41.5 SALAH arah, malah mendekat ke 2.5 m). Target tinggi 65-70% di ujung shot.
-const S10 = (f: number) => dolly([0, 1.7, -39.4], [0, 1.2, -44], pushK(f, 1908, 0.0003), { fov: 40 });
+// v4 (verifikasi render v85: karakter cuma ~38% — diukur dari tinggi tergambar
+// 1,37 m, bukan 2,1 m): kamera z -40,5 (jarak 3,5 m -> ~55% tergambar; z -41,0
+// memberi ~60% tapi titik kepala +2,1 m frame-check keluar frame 14 px) +
+// panel end card diturunkan di AlvarengaEasy.tsx.
+const S10 = (f: number) => dolly([0, 1.7, -40.5], [0, 1.2, -44], pushK(f, 1908, 0.0003), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],
   2: [{ f: 102, s: S2 }],
   3: [{ f: 375, s: S3 }],
-  4: [{ f: 508, s: S4 }],
+  4: [
+    { f: 508, s: S4 },
+    // v4: keyframe dolly-out f720 (tanpa cut) — kamera berhenti mendekat dan
+    // mundur sedikit supaya Córdoba rebahan utuh di frame f720-780.
+    { f: 720, s: S4b },
+  ],
   5: [{ f: 807, s: S5 }],
   6: [
     { f: 876, s: S6a },

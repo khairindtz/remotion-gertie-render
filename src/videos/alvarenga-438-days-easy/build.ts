@@ -149,7 +149,11 @@ const mapTex = () => ctex("alvMap", 1024, 640, (g) => {
   // labels
   g.fillStyle = "#ffffff"; g.font = "bold 44px Arial"; g.textAlign = "center";
   g.fillText("MEXICO", 150, 420);
-  g.fillText("MARSHALL ISLANDS", 890, 400);
+  // v4 (verifikasi render v85: "MARSHALL ISLA" terpotong — teks 44px di x=890
+  // lebar ~430 px, meluber melewati kanvas 1024): font 34px, pusat x=820
+  // (lebar ~330 px -> 655..985, utuh di dalam papan).
+  g.font = "bold 34px Arial";
+  g.fillText("MARSHALL ISLANDS", 820, 400);
   g.fillStyle = "#ffd23a"; g.font = "bold 40px Arial";
   g.fillText("6,700 MILES", 560, 120);
   g.fillStyle = "#ffffff"; g.font = "bold 34px Arial";
@@ -337,7 +341,18 @@ const shipGroup = (): THREE.Group => {
     const c = new THREE.Mesh(boxGeo(V(-12 + i * 3.2, 3.2, -1.6), V(-9.4 + i * 3.2, 5.2, 1.6)), lam("alvCont" + i, () => ({ color: contCols[i % 4] })));
     g.add(c);
   }
-  g.position.set(-28, 0, -70); g.rotation.y = 0.35; g.scale.setScalar(0.55); // far away: ~15 m long on screen
+  // bridge windows (dark row on the white superstructure) + radar bar on top
+  const winM = lam("alvShipWin", () => ({ color: "#1a2a3a" }));
+  for (let i = 0; i < 5; i++) {
+    const w = new THREE.Mesh(boxGeo(V(-5 + i * 2.1, 4.6, 1.82), V(-3.6 + i * 2.1, 5.6, 1.9)), winM);
+    g.add(w);
+  }
+  const radar = new THREE.Mesh(boxGeo(V(-1.2, 8.5, -0.15), V(1.2, 8.8, 0.15)), whiteM);
+  g.add(radar);
+  // v4 (verifikasi render v85: kapal seperti balok mainan kecil di horizon):
+  // dipindah (-28,-70) -> (-22,-54) + skala 0,55 -> 0,85 (panjang ~24 m,
+  // terbaca sebagai kapal besar, bukan balok).
+  g.position.set(-22, 0, -54); g.rotation.y = 0.35; g.scale.setScalar(0.85); // far away: ~24 m long on screen
   return g;
 };
 
@@ -380,7 +395,7 @@ export type PattimuraSet = {
   boat: THREE.Group; swells: THREE.Mesh[]; foamBoat: THREE.Mesh; foamShore: THREE.Mesh;
   turtle: THREE.Group; ship: THREE.Group; moon: THREE.Group;
   mapBoard: THREE.Group; mapBoat: THREE.Group; stormClouds: THREE.Group;
-  harbour: THREE.Group; atoll: THREE.Group;
+  harbour: THREE.Group; atoll: THREE.Group; bolt: THREE.Group;
   grassMats: THREE.MeshLambertMaterial[];
 };
 
@@ -434,11 +449,16 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
     b.build(harbour);
     const wallCols = ["#e8d8b0", "#d8a878", "#b8d0c8", "#e8b8a0", "#c8b8d8", "#f0e0c0"];
     const roofCols = ["#a84a3a", "#8a5a3a", "#4a6a8a", "#b03a3a", "#6a4a3a", "#a84a3a"];
+    // v4 (verifikasi render v85: cuma ~3,5 rumah + 3 palem terbaca — desa
+    // terlalu lebar untuk frustum 9:16 S2): dirapatkan ke x -13,5..13,5 (jarak
+    // 5,4 m, lebar 4,5-6 m) dan z -20 supaya 6 rumah + 7 palem masuk frame
+    // (kamera S2 juga mundur + fov 70; camtest-v4: rumah5/palem6 sempat keluar
+    // 6-30 px -> dipersempit lagi).
     for (let i = 0; i < 6; i++) {
-      harbour.add(houseGroup(-22 + i * 8.5, -26 - (i % 2) * 3, (hh(i, 3) - 0.5) * 0.3, 5 + hh(i, 5) * 2, 4.5, 3 + hh(i, 7) * 1.2, wallCols[i], roofCols[i]));
+      harbour.add(houseGroup(-13.5 + i * 5.4, -20 - (i % 2) * 1, (hh(i, 3) - 0.5) * 0.3, 4.5 + hh(i, 5) * 1.5, 4.5, 3 + hh(i, 7) * 1.2, wallCols[i], roofCols[i]));
     }
     // palms along the shore
-    for (let i = 0; i < 7; i++) harbour.add(palmGroup(-26 + i * 8.5, -19 - (i % 3) * 2, 0.9 + hh(i, 11) * 0.4, (hh(i, 13) - 0.5) * 0.3));
+    for (let i = 0; i < 7; i++) harbour.add(palmGroup(-11.5 + i * 3.83, -15 - (i % 3) * 2, 0.9 + hh(i, 11) * 0.4, (hh(i, 13) - 0.5) * 0.3));
     // crates + barrels on the pier
     const crateM = lam("alvCrate", () => ({ color: "#a8724a" }));
     for (let i = 0; i < 5; i++) {
@@ -554,6 +574,36 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
     }
   }
   root.add(stormClouds);
+  // ---- lightning bolt (S3 storm): jagged branched bolt, NOT a full-frame
+  //  white flash (v4, verifikasi render v85: kilat f420 = flash putih penuh
+  //  frame). Dibangun di origin; posisi + hadap kamera diatur world.ts saat
+  //  flashAt(f) > 0; cabang kecil di tengah menambah bentuk petir bercabang.
+  const bolt = new THREE.Group();
+  {
+    const boltM = new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false, transparent: true, opacity: 0.95 });
+    const boltM2 = new THREE.MeshBasicMaterial({ color: "#cfe4ff", fog: false, transparent: true, opacity: 0.7 });
+    const pts: [number, number][] = [[0, 6], [0.9, 3.2], [-0.7, 0.4], [0.8, -2.6], [-0.3, -6]];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.35, len, 0.1), boltM);
+      seg.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0);
+      seg.rotation.z = Math.atan2(x1 - x0, y1 - y0);
+      bolt.add(seg);
+    }
+    // branch: short zigzag off the middle joint
+    const bpts: [number, number][] = [[-0.7, 0.4], [-2.2, -0.8], [-3.0, -2.4]];
+    for (let i = 0; i < bpts.length - 1; i++) {
+      const [x0, y0] = bpts[i], [x1, y1] = bpts[i + 1];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.22, len, 0.1), boltM2);
+      seg.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0);
+      seg.rotation.z = Math.atan2(x1 - x0, y1 - y0);
+      bolt.add(seg);
+    }
+    bolt.visible = false;
+  }
+  root.add(bolt);
   // ---- extra sea birds' perches: driftwood + buoys near the boat (density) ----
   const buoyM = lam("alvBuoy", () => ({ color: "#c0353a" }));
   for (let i = 0; i < 4; i++) {
@@ -565,6 +615,6 @@ export const buildFuture = (root: THREE.Object3D, _kit: Kit, _rays: unknown[] = 
   void grass; void stone;
   return {
     boat, swells, foamBoat, foamShore, turtle, ship, moon,
-    mapBoard, mapBoat, stormClouds, harbour, atoll, grassMats: [],
+    mapBoard, mapBoat, stormClouds, harbour, atoll, bolt, grassMats: [],
   };
 };

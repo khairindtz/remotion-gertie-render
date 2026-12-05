@@ -50,7 +50,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     // constant inside a shot (lightAt changes only on cuts), so the mid-frame
     // light is the shot's light; the memo is keyed on [fx, id].
     const bloomLight = lightAt(Math.floor((s.a + s.b) / 2));
-    const bloomI = { day: 0.15, golden: 0.2, night: 0.5, silver: 0.35 }[bloomLight];
+    const bloomI = { day: 0.15, golden: 0.2, night: 0.5, silver: 0.35, storm: 0.25 }[bloomLight];
     return (
     <EffectComposer multisampling={4}>
       <primitive object={fx.ink} dispose={null} />
@@ -99,11 +99,13 @@ export const AlvarengaEasy: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} />)}
-      {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      {/* v4: kilat = petir bercabang (mesh bolt di world.ts), BUKAN flash putih
+          penuh frame — overlay diredupkan ke 0,22x supaya langit tidak memutih. */}
+      {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash * 0.22 }} />}
       {endU > 0 && (
         <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", pointerEvents: "none" }}>
           <div style={{
-            marginTop: 200, width: 560, padding: "26px 28px 24px", borderRadius: 24,
+            marginTop: 260, width: 560, padding: "26px 28px 24px", borderRadius: 24,
             background: "rgba(18,14,10,0.78)", border: "4px solid #fff8e7",
             display: "flex", flexDirection: "column", alignItems: "center", gap: 22,
             opacity: endU, transform: `translateY(${(1 - endU) * 24}px)`,

@@ -22,7 +22,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
-  fogAt, rainAt, waveAt, mapBoatU } from "./story";
+  fogAt, rainAt, waveAt, mapBoatU, flashAt } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -366,9 +366,10 @@ export class World {
       const m2 = this.clouds[i];
       m2.lookAt(cam.position.x, m2.position.y, cam.position.z);
       m2.visible = true;
+      // v4: awan putih cerah di S3 badai dilarang — jadi abu-abu gelap.
       (m2.material as THREE.MeshBasicMaterial).color.set(
-        golden ? "#ffd2a8" : night ? "#5a6488" : "#fbf8f1");
-      (m2.material as THREE.MeshBasicMaterial).opacity = 0.95;
+        id === 3 ? "#5a5a68" : golden ? "#ffd2a8" : night ? "#5a6488" : "#fbf8f1");
+      (m2.material as THREE.MeshBasicMaterial).opacity = id === 3 ? 0.85 : 0.95;
     }
     // ---- per-shot world visibility (hard cuts only — no pop inside a shot) ----
     const F = this.field;
@@ -377,14 +378,21 @@ export class World {
     const beached = id >= 9;
     F.boat.visible = onSea;
     if (beached) {
-      F.boat.position.set(4.5, 0.55, -42); F.boat.rotation.set(0, -0.4, 0);
+      // v4 (verifikasi render v85): perahu di (4.5, 0.55, -42) cuma 2,5 m di
+      // depan kamera S9 — memenuhi sepertiga kanan frame sebagai kotak gelap
+      // (lambung dari belakang, dekat). Dipindah JAUH ke belakang Alvarenga
+      // (0.2,-52) dan diputar 0,9 rad (miring memanjang ke dalam frame):
+      // perahu 7,7 m TIDAK muat menyamping di frame selebar ~4 m di jarak 8 m,
+      // jadi harus memanjang menjauh dari kamera supaya haluan+buritan terbaca.
+      F.boat.position.set(0.2, 0.55, -52); F.boat.rotation.set(0, 0.9, 0);
     } else {
       F.boat.position.set(0, Math.sin(t * 0.9) * 0.12 * wave, 0);
       F.boat.rotation.set(Math.sin(t * 0.55 + 1) * 0.04 * wave, 0, Math.sin(t * 0.7) * 0.06 * wave);
     }
     F.harbour.visible = id === 2;
     F.atoll.visible = id >= 8;
-    F.turtle.visible = f >= 959 && f < 1141;
+    // v4 (verifikasi render v85: kura-kura BOCOR ke S6e f1120): hanya S6b.
+    F.turtle.visible = f >= 959 && f < 1017;
     if (F.turtle.visible) {
       F.turtle.position.y = 0.02 + Math.sin(t * 1.1) * 0.05;
       F.turtle.rotation.y = 0.3 + Math.sin(t * 0.4) * 0.1;
@@ -404,22 +412,46 @@ export class World {
     F.foamBoat.visible = onSea && !beached;
     F.foamShore.visible = id >= 8;
     if (F.foamBoat.visible) {
-      const s = 1 + 0.06 * Math.sin(t * 1.3) * wave;
+      // v4: cincin wake S2 terlalu dominan (opacity 0,55 + radius 5,6 m) —
+      // redupkan + kecilkan di S2 supaya tidak menutupi setengah bawah frame.
+      const s = (1 + 0.06 * Math.sin(t * 1.3) * wave) * (id === 2 ? 0.75 : 1);
       F.foamBoat.scale.set(s, s, 1);
-      (F.foamBoat.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.35 * Math.min(1, wave);
+      (F.foamBoat.material as THREE.MeshBasicMaterial).opacity = id === 2 ? 0.3 : 0.5 + 0.35 * Math.min(1, wave);
     }
     for (const sw of F.swells) {
       sw.visible = wave > 0.4;
-      if (sw.visible) sw.position.y = (sw.userData.baseY ?? (sw.userData.baseY = sw.position.y)) + Math.sin(t * 0.8 + sw.position.x) * 0.25 * wave;
+      if (sw.visible) {
+        sw.position.y = (sw.userData.baseY ?? (sw.userData.baseY = sw.position.y)) + Math.sin(t * 0.8 + sw.position.x) * 0.25 * wave;
+        // v4 (S3: ombak = lempeng putih datar): di badai, swell + crest
+        // ditinggikan 1,9x supaya melengkung + menjulang, bukan lempeng datar.
+        const baseSY = sw.userData.baseSY ?? (sw.userData.baseSY = sw.scale.y);
+        sw.scale.y = id === 3 ? baseSY * 1.9 : baseSY;
+      }
+    }
+    // ---- lightning bolt (S3): petir bercabang di langit, BUKAN flash penuh
+    // frame (flash overlay putih di AlvarengaEasy.tsx juga diredupkan v4).
+    // Posisi (14,10,-14) = di sumbu pandang kamera S3, ujung bawah di
+    // tengah-atas frame, ujung atas keluar frame (wajar: dari awan).
+    {
+      const fl = flashAt(f);
+      F.bolt.visible = id === 3 && fl > 0.02;
+      if (F.bolt.visible) {
+        F.bolt.position.set(14, 10, -14);
+        F.bolt.rotation.y = Math.atan2(cam.position.x - 14, cam.position.z + 14);
+        ((F.bolt.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.5 + fl;
+      }
     }
     // ---- rain (S1 drizzle, S3 storm, S6c rain-drink) ----
     {
       const amt = rainAt(f);
-      this.rainMat.opacity = 0.55 * amt;
+      // v4: hujan S3 samar (titik-titik putih) -> opacity 0,8 + streak 2,5x
+      // lebih tebal + 1,5x lebih panjang supaya deras terbaca.
+      this.rainMat.opacity = (id === 3 ? 0.8 : 0.55) * amt;
       const on = amt > 0.01;
       this.rain.forEach((streak, i) => {
         streak.visible = on;
         if (!on) return;
+        streak.scale.set(id === 3 ? 2.5 : 1, id === 3 ? 1.5 : 1, 1);
         const sx = hh(i, 3) * 36 - 18, sz = hh(i, 7) * 36 - 18;
         const fall = ((f * 0.55 + hh(i, 11) * 14) % 14);
         streak.position.set(cam.position.x + sx, cam.position.y + 7 - fall, cam.position.z + sz);
