@@ -255,9 +255,10 @@ const leo = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: numb
   const swaps = [HOOK_END / FPS, DEAD / FPS, POISON / FPS, STORM / FPS, BLISTERS / FPS, SWEET / FPS, BITE / FPS, GLASS / FPS, LEAF / FPS, DEATH / FPS, SMOKE / FPS, BLIND / FPS, LUCKILY / FPS, RESCUE / FPS, SO_W / FPS, CTA / FPS];
   const red = faceRedAt(f);
   const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, swaps), phase: fq(f) / 66.7 + 1.11 };
-  if (red > 0.6) fo.headTint = "#d94a35";
+  const so: SideOpts = {};
+  if (red > 0.6) { fo.headTint = "#d94a35"; so.headTint = "#d94a35"; }
   if (waveArm) fo.wave = 1;
-  out.places.push(person(cam, { i, o: LEO_O, okey: "leo" }, x, yOff, z, { side, mirror: false }, fo, {}));
+  out.places.push(person(cam, { i, o: LEO_O, okey: "leo" }, x, yOff, z, { side, mirror: false }, fo, so));
   blob(out, x, 0, z);
 };
 /** one tourist in the far background (S4 only), front-facing, small. */
@@ -408,13 +409,15 @@ const smokeFx = (f: number, out: Stage) => {
     key: `smoke${Math.floor(f / 5)}`, cw: 300, ch: 360,
     draw: (p) => {
       const g = p.g;
-      g.save(); g.globalAlpha = 0.75 * s;
+      g.save(); g.globalAlpha = 0.5 * s;
+      // irregular wisps (bukan gelembung bulat sempurna): elips pipih,
+      // alpha rendah, warna abu gelap — asap, bukan sabun
       for (let i = 0; i < 5; i++) {
         const rise = ((f * 1.1 + i * 70) % 300);
-        const cx = 150 + Math.sin((rise / 300) * Math.PI * 3 + i) * 34;
+        const cx = 150 + Math.sin((rise / 300) * Math.PI * 3 + i) * 55;
         const cy = 330 - rise;
-        const rr = 16 + rise * 0.09;
-        p.ell(cx, cy, rr, rr * 0.8, "rgba(148,158,178,0.55)", 0);
+        const rr = 12 + rise * 0.1 + (i % 2) * 6;
+        p.ell(cx, cy, rr, rr * 0.62, "rgba(110,118,140,0.5)", 0);
       }
       g.restore();
     },
