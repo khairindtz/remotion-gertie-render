@@ -24,7 +24,7 @@ import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   HOOK_END, TODAY, CTA,
   JAR, OXYGEN, SCREEN, CHAIR, OPTABLE, BOARD, SLICER, BENCH,
-  QUEUE_8, LAB_6, LAB_2,
+  QUEUE_8, LAB_6, LAB_2, LAB_9,
   alexAt, novaAt, novaVisible, repAt,
   neuronFadeAt, oxygenAt, brainGlowAt, memoryAt, flowAt, sliceAt,
   BURST_FRAMES, flashU, helmetAt, copyWakeAt,
@@ -45,6 +45,12 @@ const makeEntry = (w: number, h: number): Entry => {
   cv.width = w; cv.height = h;
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // v2: NO mipmaps on character/fx card textures — with alphaTest 0.5 the
+  // mipmap blend of a thin limb stroke (arm/leg, ~6 px) against transparency
+  // drops its alpha below 0.5 at minification, so the limb breaks into
+  // DASHES (v1 f100: dashed line below NOVA's hand). LinearFilter keeps the
+  // strokes continuous at distance (same fix as Fx blob textures in bind()).
+  tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
   return { cv, tex, w, h };
 };
 export class Pool {
@@ -280,7 +286,14 @@ const scientist = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x:
  *  bubbles rising (faster when the oxygen pump runs), pink glow when the
  *  brain "wakes" (brainGlowAt). Drawn on a 300x400 card, centre y 1.38 m
  *  (jar base rests on the bench, top y=0.9; the bench edge occludes the card
- *  below y~1.07 from the low S1 camera, so the brain sits just above it). */
+ *  below y~1.07 from the low S1 camera, so the brain sits just above it).
+ *  v2 REDRAW vs ref-photos/brain-top.jpg (real brain, top view): a real brain
+ *  is an elongated oval split by a LONGITUDINAL FISSURE down the middle and
+ *  covered in winding GYRI (ridges) separated by dark SULCI (grooves) — v1
+ *  was 8 bumps + 4 short squiggles and read as a pink cloud. Now: bigger
+ *  brain, centre fissure, 11 winding gyri curves across the whole surface.
+ *  Glass v2: thicker outline + 2 highlight streaks + blue tint wash so the
+ *  jar reads as GLASS (v1 glass was nearly invisible). */
 const drawBrain = (p: Pen, f: number, glow: number, pump: number) => {
   const g = p.g;
   // glow halo (brain waking up)
@@ -292,18 +305,27 @@ const drawBrain = (p: Pen, f: number, glow: number, pump: number) => {
   }
   // liquid
   p.poly([[70, 150], [230, 150], [230, 350], [70, 350]], "rgba(120,200,255,0.35)", 0);
-  // the brain: bumpy pink blob (overlapping circles + squiggle folds)
+  // the brain: elongated oval of overlapping bumps (bigger than v1)
   const bumps: [number, number, number][] = [
-    [150, 190, 52], [115, 205, 38], [185, 205, 38], [130, 160, 34], [172, 162, 32],
-    [110, 235, 30], [190, 235, 30], [150, 225, 40],
+    [150, 195, 58], [112, 210, 42], [188, 210, 42], [128, 162, 38], [174, 164, 36],
+    [106, 240, 34], [194, 240, 34], [150, 232, 44], [150, 155, 30],
   ];
-  for (const [bx, by, br] of bumps) p.ell(bx, by, br, br * 0.92, "#ff7fa8", 0);
+  for (const [bx, by, br] of bumps) p.ell(bx, by, br, br * 0.95, "#ff7fa8", 0);
+  // longitudinal fissure: the deep centre groove splitting the two halves
   g.save();
+  g.strokeStyle = "#c2456f"; g.lineWidth = 7; g.lineCap = "round";
+  g.beginPath(); g.moveTo(150, 138); g.quadraticCurveTo(146, 195, 150, 252); g.stroke();
+  // gyri: winding ridges all over the surface (real brain = folded worms)
   g.strokeStyle = "#d14d7e"; g.lineWidth = 5; g.lineCap = "round";
-  for (const [sx, sy, len] of [[120, 175, 34], [165, 185, 30], [135, 215, 36], [175, 220, 28]] as const) {
+  const gyri: [number, number, number, number][] = [
+    [112, 172, 30, -14], [168, 176, 32, 10], [118, 200, 34, -8], [172, 204, 30, 12],
+    [120, 228, 32, -10], [170, 230, 30, 8], [136, 152, 26, -12], [164, 156, 24, 14],
+    [104, 214, 22, -16], [196, 218, 22, 16], [150, 188, 26, 0],
+  ];
+  for (const [sx, sy, len, dy] of gyri) {
     g.beginPath();
     g.moveTo(sx, sy);
-    g.quadraticCurveTo(sx + len / 2, sy - 12, sx + len, sy + 2);
+    g.quadraticCurveTo(sx + len / 2, sy + dy - 10, sx + len, sy + dy);
     g.stroke();
   }
   g.restore();
@@ -319,15 +341,20 @@ const drawBrain = (p: Pen, f: number, glow: number, pump: number) => {
     g.beginPath(); g.arc(bx, by, 5 + hh(i, 5) * 5, 0, Math.PI * 2); g.stroke();
     g.restore();
   }
-  // glass jar: outline + highlight + lid
+  // glass jar: blue tint wash + outline + 2 highlight streaks + lid
+  // (v2: the glass must READ as glass — v1 was thin white lines, invisible)
   g.save();
-  g.strokeStyle = "#cfe8ff"; g.lineWidth = 7;
+  g.fillStyle = "rgba(180,220,255,0.10)";
+  g.fillRect(62, 60, 176, 302);
+  g.strokeStyle = "#cfe8ff"; g.lineWidth = 9;
   g.beginPath();
   g.moveTo(62, 60); g.lineTo(62, 340); g.quadraticCurveTo(62, 362, 84, 362);
   g.lineTo(216, 362); g.quadraticCurveTo(238, 362, 238, 340); g.lineTo(238, 60);
   g.stroke();
-  g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineWidth = 9; g.lineCap = "round";
+  g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 10; g.lineCap = "round";
   g.beginPath(); g.moveTo(84, 90); g.lineTo(84, 300); g.stroke();
+  g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(214, 100); g.lineTo(214, 260); g.stroke();
   g.fillStyle = "#8a94a6";
   g.fillRect(52, 40, 196, 22);
   g.restore();
@@ -459,37 +486,92 @@ const flowFx = (f: number, out: Stage) => {
   });
 };
 /** the digital fly (S5 cutaway): on the big screen, a fly walks in a virtual
- *  world looking for food — body + wings + legs, walking back and forth. */
+ *  world looking for food — body + wings + legs, walking back and forth.
+ *  v2 REBUILD vs ref-photos/fruit-fly.webp (real Drosophila): a real fruit fly
+ *  is TAN/AMBER (not black), has HUGE RED compound eyes (the dominant
+ *  feature), TRANSPARENT veined wings held flat over the back, 6 long thin
+ *  jointed legs and a striped abdomen. v1 was a small black blob with red
+ *  dots on a transparent card over a DARK screen (~85% black void, f870-930).
+ *  Now the card carries its own BRIGHT virtual world (sky gradient + sun +
+ *  clouds + green ground + food crumbs) and a BIG fly (~40% of card height),
+ *  card 3.0 x 2.0 m covering most of the 3.6 x 2.4 m screen. */
 const flyFx = (f: number, out: Stage) => {
   if (f < 664 || f >= 989) return;
-  const walk = Math.sin(f * 0.12) * 55;
+  // v2.1: walk ±30 (v2 ±90 pushed the fly out of the macro's visible
+  // window [171,429] of the 600 px card — head cut at the right edge,
+  // f800/f900) + cx 310 so the 188 px body sits symmetric in the window.
+  const walk = Math.sin(f * 0.12) * 30;
   out.fx.push({
-    key: `fly${Math.floor(f / 4)}`, cw: 300, ch: 300,
+    key: `fly${Math.floor(f / 4)}`, cw: 600, ch: 400,
     draw: (p) => {
       const g = p.g;
-      // virtual ground + food crumbs
-      p.poly([[20, 250], [280, 250], [280, 290], [20, 290]], "#7ec850", 0);
-      for (let i = 0; i < 5; i++) p.dot(200 + i * 14, 244 - (i % 2) * 6, 4, "#8a5a2a");
-      // the fly: body, head, wings, legs
-      const cx = 150 + walk, cy = 222;
+      // BRIGHT virtual world: sky gradient + sun + clouds
+      // (v2.1: sun/clouds/crumbs moved INTO the visible window [171,429]
+      // — v2 had the sun at x 500 and crumbs at 420-530, off-frame right)
+      const sky = g.createLinearGradient(0, 0, 0, 280);
+      sky.addColorStop(0, "#8ec9f2"); sky.addColorStop(1, "#dff2ff");
+      g.fillStyle = sky; g.fillRect(0, 0, 600, 400);
+      g.fillStyle = "#ffe14d";
+      g.beginPath(); g.arc(390, 60, 34, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.9)";
+      for (const [cx0, cy0, cr] of [[200, 70, 34], [300, 48, 26], [400, 110, 22]] as const) {
+        g.beginPath(); g.arc(cx0, cy0, cr, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(cx0 + cr, cy0 + 6, cr * 0.7, 0, Math.PI * 2); g.fill();
+      }
+      // green ground + food crumbs the fly is looking for
+      p.poly([[0, 280], [600, 280], [600, 400], [0, 400]], "#7ec850", 0);
+      p.poly([[0, 280], [600, 280], [600, 296], [0, 296]], "#93d96a", 0);
+      for (let i = 0; i < 6; i++) p.dot(330 + i * 18, 290 - (i % 2) * 6, 6, "#8a5a2a");
+      // the fly: tan/amber body, striped abdomen, huge red eyes, clear wings, 6 legs
+      const cx = 310 + walk, cy = 250;
       g.save();
+      // transparent wings held flat over the back (veins visible)
+      // v2.1: fill 0.55 -> 0.75 + outline stroke so the wing SHAPE reads
+      // (v2 wings were nearly invisible against the light sky, f800)
       g.fillStyle = "rgba(255,255,255,0.75)";
-      g.beginPath(); g.ellipse(cx - 8, cy - 26, 26, 12, -0.5, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.ellipse(cx + 10, cy - 26, 26, 12, 0.5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(100,130,160,0.9)"; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(cx - 30, cy - 42, 78, 26, -0.28, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(cx + 34, cy - 44, 74, 24, 0.24, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.strokeStyle = "rgba(120,140,160,0.7)"; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(cx - 90, cy - 28); g.lineTo(cx + 20, cy - 52); g.stroke();
+      g.beginPath(); g.moveTo(cx - 20, cy - 56); g.lineTo(cx + 92, cy - 30); g.stroke();
       g.restore();
-      p.ell(cx, cy, 26, 20, "#3a3a44", 5);
-      p.ell(cx + 24, cy - 6, 12, 12, "#3a3a44", 4);
-      p.dot(cx + 28, cy - 10, 3, "#ff5a5a");
-      p.dot(cx + 28, cy - 2, 3, "#ff5a5a");
+      // abdomen: tan with dark stripes
+      p.ell(cx - 52, cy + 6, 52, 34, "#c89058", 5);
       g.save();
-      g.strokeStyle = "#3a3a44"; g.lineWidth = 4; g.lineCap = "round";
-      for (let i = -1; i <= 1; i++) {
-        const sw = Math.sin(f * 0.5 + i * 2) * 6;
-        g.beginPath(); g.moveTo(cx + i * 14, cy + 12); g.lineTo(cx + i * 14 + sw, cy + 28); g.stroke();
+      g.strokeStyle = "#8a5a2a"; g.lineWidth = 5;
+      for (let i = 0; i < 3; i++) {
+        g.beginPath(); g.arc(cx - 52, cy + 6, 18 + i * 12, -1.1, 1.1); g.stroke();
+      }
+      g.restore();
+      // thorax (hairy amber) + head
+      p.ell(cx + 8, cy, 42, 36, "#d8a860", 5);
+      p.ell(cx + 46, cy - 8, 24, 22, "#d8a860", 4);
+      // HUGE red compound eyes (the fly's signature)
+      p.ell(cx + 56, cy - 16, 15, 18, "#d42a2a", 3);
+      p.ell(cx + 62, cy + 4, 11, 13, "#d42a2a", 3);
+      g.save();
+      g.fillStyle = "rgba(255,255,255,0.7)";
+      g.beginPath(); g.arc(cx + 51, cy - 22, 4, 0, Math.PI * 2); g.fill();
+      g.restore();
+      // antennae
+      g.save();
+      g.strokeStyle = "#8a5a2a"; g.lineWidth = 3; g.lineCap = "round";
+      g.beginPath(); g.moveTo(cx + 66, cy - 14); g.lineTo(cx + 82, cy - 30); g.stroke();
+      g.beginPath(); g.moveTo(cx + 68, cy - 4); g.lineTo(cx + 84, cy - 12); g.stroke();
+      // 6 thin jointed legs (3 per side, walking)
+      for (let i = 0; i < 3; i++) {
+        const lx = cx - 28 + i * 30, sw = Math.sin(f * 0.5 + i * 2.1) * 10;
+        g.beginPath(); g.moveTo(lx, cy + 26); g.lineTo(lx - 12 + sw, cy + 52); g.lineTo(lx - 20 + sw, cy + 74); g.stroke();
       }
       g.restore();
     },
-    x: SCREEN[0], y: 2.2, z: SCREEN[1] + 0.15, w: 1.5, h: 1.5, soft: false,
+    // v2.1: card moved FORWARD +0.8 m and WEST to x 4.13 (ON the S5 view
+    // axis at z -5.7) — v2 sat at z -6.35 (only 0.15 in front of the
+    // screen); the -25 deg billboard swung its west edge to z -6.98,
+    // BEHIND the screen plane, so the dark screen occluded the card's
+    // left 38% (f800/f900: dark left third) and the fly slid right.
+    x: 4.13, y: 2.2, z: SCREEN[1] + 0.8, w: 3.0, h: 2.0, soft: false,
   });
 };
 /** the slicer (S6 top-down cutaway): blade descends with sliceAt, a paper-thin
@@ -539,13 +621,23 @@ const boardFx = (f: number, out: Stage) => {
       g.fillStyle = "#f4f0e6";
       g.font = "900 34px 'Arial Black', sans-serif";
       g.fillText("LIVE FOREVER", 210, 116);
-      // small brain icon
+      // small brain icon (v2: real brain shape — oval + centre fissure +
+      // winding gyri, like drawBrain; v1 was a flat pink egg)
       p.ell(210, 200, 52, 42, "#ff7fa8", 5);
-      p.ell(182, 196, 20, 18, "#ff7fa8", 0);
-      p.ell(238, 196, 20, 18, "#ff7fa8", 0);
+      g.save();
+      g.strokeStyle = "#c2456f"; g.lineWidth = 4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(210, 162); g.lineTo(210, 238); g.stroke();
+      g.strokeStyle = "#d14d7e"; g.lineWidth = 3;
+      for (const [sx, sy, len] of [[182, 178, 22], [212, 186, 22], [184, 206, 22], [210, 214, 22]] as const) {
+        g.beginPath();
+        g.moveTo(sx, sy);
+        g.quadraticCurveTo(sx + len / 2, sy - 8, sx + len, sy + 2);
+        g.stroke();
+      }
+      g.restore();
       g.fillStyle = "#f4f0e6";
       g.font = "900 26px 'Arial Black', sans-serif";
-      g.fillText("SIGN UP TODAY", 210, 262);
+      g.fillText("SIGN UP TODAY", 210, 250);
       g.restore();
     },
     x: BOARD[0], y: 1.5, z: BOARD[1], w: 2.9, h: 2.07, soft: false,
@@ -597,11 +689,14 @@ const copyFx = (f: number, out: Stage) => {
     x: SCREEN[0], y: 2.2, z: SCREEN[1] + 0.15, w: 2.0, h: 2.0, soft: false,
   });
 };
-/** scanner helmet (S8): dome + ring lowering onto ALEX's head with helmetAt. */
+/** scanner helmet (S8): dome + ring lowering onto ALEX's head with helmetAt.
+ *  v2: y = 2.35 - h*0.83 (rest 1.52) — the dome ring lands at ~1.45 m, ON the
+ *  seated head; v1 rested at 1.63 (ring ~1.56, floating ~0.15 m above the
+ *  head, read as a UFO at f1400). */
 const helmetFx = (f: number, out: Stage) => {
   if (f < 1341 || f >= 1470) return;
   const h = helmetAt(f);
-  const y = 2.35 - h * 0.72; // lowers from 2.35 to 1.63 (onto the head)
+  const y = 2.35 - h * 0.83; // lowers from 2.35 to 1.52 (ring onto the head)
   out.fx.push({
     key: `helmet${Math.round(h * 10)}`, cw: 300, ch: 300,
     draw: (p) => {
@@ -745,13 +840,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case 9: { // CRANE UP KLIMAKS (night): still body on the table + copy wakes
       nova(cam, t, f, out, f < 1560 ? "shock" : "nervous", nv.x, nv.z);
       copyFx(f, out);
-      LAB_2.forEach(([x, z], k) => scientist(cam, t, f, out, 80 + k, x, z, "shock"));
+      LAB_9.forEach(([x, z], k) => scientist(cam, t, f, out, 80 + k, x, z, "shock"));
       break;
     }
     case 10: { // WIDE punch (night): copy insists vs the still body
       nova(cam, t, f, out, "shock", nv.x, nv.z);
       copyFx(f, out);
-      LAB_2.forEach(([x, z], k) => scientist(cam, t, f, out, 90 + k, x, z, "shock"));
+      LAB_9.forEach(([x, z], k) => scientist(cam, t, f, out, 90 + k, x, z, "shock"));
       break;
     }
     case 11: { // FINALE golden: ALEX faces the camera, asks + CTA VOICE (no UI)

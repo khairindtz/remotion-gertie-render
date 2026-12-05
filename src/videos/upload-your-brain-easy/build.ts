@@ -272,14 +272,14 @@ const LEAF = ["#5aa83c", "#4c9a37", "#69b545", "#55a243", "#3f8f3c"];
 /** canopy paint (equal px per metre on a unit sphere: 256 around x 128 pole to pole): light crown, darker belly,
  *  soft leaf-clump dabs (kept low contrast: the two-tone sun term does the main modelling) */
 const leafTex = (i: number) => ctex("leafHD" + i, 256, 128, (g, r) => {
-  const base = new THREE.Color(LEAF[i]), top = base.clone().offsetHSL(0.012, 0.03, 0.08), bot = base.clone().offsetHSL(-0.015, 0.0, -0.08);
+  const base = new THREE.Color(LEAF[i]), top = base.clone().offsetHSL(0.012, 0.03, 0.04), bot = base.clone().offsetHSL(-0.015, 0.0, -0.04);
   const gr = g.createLinearGradient(0, 0, 0, 128);
   gr.addColorStop(0, "#" + top.getHexString()); gr.addColorStop(0.42, "#" + base.getHexString()); gr.addColorStop(1, "#" + bot.getHexString());
   g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
   for (let k = 0; k < 46; k++) {
     const x = r() * 256, y = 10 + r() * 108, rad = 5 + r() * 9, light = y < 64 ? r() < 0.7 : r() < 0.25;
     for (const ox of [-256, 0, 256]) {
-      g.strokeStyle = light ? "rgba(225,255,170,0.22)" : "rgba(20,70,30,0.2)"; g.lineWidth = 2.5; g.lineCap = "round";
+      g.strokeStyle = light ? "rgba(225,255,170,0.12)" : "rgba(20,70,30,0.1)"; g.lineWidth = 2.5; g.lineCap = "round";
       g.beginPath(); g.arc(x + ox, y + rad * 0.6, rad, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
     }
   }
@@ -351,10 +351,15 @@ const addVeg = (b: Batch, k: VegKind, x: number, y: number, z: number, h: number
     ring(f ? 5 : 4, (f ? 0.22 : 0.18) * h, (f ? 0.19 : 0.17) * h, (f ? 0.23 : 0.21) * h, cy - 0.05 * h, 0.04 * h);
     put(U(-0.05, 0.05) * h, cy + (f ? 0.15 : 0.17) * h, U(-0.05, 0.05) * h, (f ? 0.19 : 0.17) * h);
   } else if (k === "tall") {
+    // v2.1: 4 lobes, heavily overlapped (v2: 3 lobes at 0.47/0.65/0.82 h
+    // left visible horizontal bands — f1800 read as stacked stripes).
+    // Overlapping extents (0.24..0.72 / 0.38..0.82 / 0.54..0.90 /
+    // 0.70..0.98) blend into one continuous layered canopy.
     trunk(0.34 * h, 0.045 * h);
-    put(0, 0.47 * h, 0, 0.17 * h, 1.3);
-    put(U(-0.03, 0.03) * h, 0.65 * h, U(-0.03, 0.03) * h, 0.15 * h, 1.3);
-    put(0, 0.82 * h, 0, 0.11 * h, 1.25);
+    put(0, 0.48 * h, 0, 0.18 * h, 1.35);
+    put(U(-0.03, 0.03) * h, 0.60 * h, U(-0.03, 0.03) * h, 0.16 * h, 1.35);
+    put(0, 0.72 * h, 0, 0.14 * h, 1.3);
+    put(0, 0.84 * h, 0, 0.11 * h, 1.25);
     ring(3, 0.1 * h, 0.1 * h, 0.12 * h, 0.55 * h, 0.06 * h);
   } else if (k === "cone") {
     trunk(0.2 * h, 0.05 * h);
@@ -2004,7 +2009,7 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   const woodDark = lam("labWoodDark", () => ({ color: "#5a4632" }));
   const screenM = lam("labScreen", () => ({ color: "#1f2a44" }));
   const rackM = lam("labRack", () => ({ color: "#2e3440" }));
-  const chairM = lam("labChair", () => ({ color: "#2a6a5e" }));
+  const chairM = lam("labChair", () => ({ color: "#b0b8c0" })); // light grey-blue vinyl (ref: dental-chair.png) — v1 was dark teal #2a6a5e, same hue as ALEX's jacket, so his torso blended into the chair (v1 f1400)
   const sheetM = lam("labSheet", () => ({ color: "#f4f1ea" }));
   const grassM = lam("labGrass", () => ({ map: grass() }));
 
@@ -2031,6 +2036,19 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   // ---- NO full ceiling: beams + hanging lamp panels (sun enters) ----
   for (const bz of [-8, -4, 0, 4, 8] as const) {
     b.add(boxGeo(V(-14, 5.5, bz - 0.15), V(14, 5.8, bz + 0.15)), woodDark);
+  }
+  // ---- CEILING (v2, Kondo 6 Des ~04:44 WIB — v1 read as OUTDOORS: sky
+  // showed above the 6 m walls in S1/S3/S4/S11, beams crossed the sky, the
+  // hanging lamp panels read as floating ladders). Flat plane at y 6.2,
+  // built as a SEPARATE mesh with castShadow=false (Batch meshes cast
+  // shadows by default — a Batch ceiling would block the sun and darken
+  // the whole lab); the beams (5.5-5.8) and lamp panels (5.15) hang below
+  // it, so from inside they now read as a lab ceiling, not open sky. ----
+  {
+    const ceilM = lam("labCeiling", () => ({ color: "#e8e4da" }));
+    const ceil = new THREE.Mesh(boxGeo(V(-14, 6.2, -12), V(14, 6.35, 10)), ceilM);
+    ceil.castShadow = false; ceil.receiveShadow = true;
+    root.add(ceil);
   }
   const lampM = lam("labLampPanel", () => ({ color: "#fff2c8" }));
   for (const [lx, lz] of [[-4, -4], [4, -4], [0, 3]] as const) {
@@ -2083,30 +2101,40 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   }
   // sheet-covered body (STAGE-IT-AS: a sheet shape, NOT a lying character —
   // the rig cannot lie a character down; visible S9-S10 only, world.ts)
+  // v2: head + chest + hip mounds with slight gaps so it reads as a BODY
+  // under a sheet (v1 f1550 was one smooth mound = a white slug/pill).
   const sheetBody = new THREE.Group();
   {
     const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), sheetM);
-    mound.scale.set(1.0, 0.26, 0.4);
-    mound.position.set(4.6, 1.02, 2.0);
+    mound.scale.set(0.85, 0.24, 0.38);
+    mound.position.set(4.95, 1.0, 2.0);
     mound.castShadow = true;
     sheetBody.add(mound);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), sheetM);
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), sheetM);
+    chest.scale.set(0.42, 0.3, 0.36);
+    chest.position.set(4.35, 1.04, 2.0);
+    chest.castShadow = true;
+    sheetBody.add(chest);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), sheetM);
     head.scale.set(1.15, 0.85, 1);
-    head.position.set(3.62, 1.0, 2.0);
+    head.position.set(3.62, 1.02, 2.0);
     head.castShadow = true;
     sheetBody.add(head);
     const feet = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), sheetM);
     feet.scale.set(0.8, 0.7, 1.2);
-    feet.position.set(5.5, 0.98, 2.0);
+    feet.position.set(5.55, 0.98, 2.0);
     sheetBody.add(feet);
   }
   sheetBody.visible = false;
   root.add(sheetBody);
 
   // ---- EVERMORE board easel (-6,0,-6.5): legs + crossbar + tray (the Fx
-  // board card hangs on this frame so it never floats) ----
+  // board card hangs on this frame so it never floats). v2: the whole easel
+  // sits at z -6.62 (0.12 BEHIND the board card at -6.5) — v1 had the
+  // crossbars at the card's own z, so the top crossbar (y 2.2-2.32) crossed
+  // the "EVERMORE" title (v1 f1250). ----
   {
-    const m = new THREE.Matrix4().makeTranslation(-6, 0, -6.5);
+    const m = new THREE.Matrix4().makeTranslation(-6, 0, -6.62);
     for (const s of [-1, 1] as const)
       b.add(boxGeo(V(s * 1.35 - 0.06, 0, -0.06), V(s * 1.35 + 0.06, 2.3, 0.06)), woodDark, m);
     b.add(boxGeo(V(-1.45, 2.2, -0.06), V(1.45, 2.32, 0.06)), woodDark, m);
@@ -2126,7 +2154,10 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   }
 
   // ---- plant pots as foreground props ----
-  for (const [px, pz] of [[-2, 3.5], [3.2, 4.2], [-8, 5.5]] as const) {
+  // v2: the (3.2, 4.2) pot sat dead on the S9 camera axis (3.6 m ahead) and
+  // filled ~25% of the frame, blocking NOVA (v1 f1550) — moved to (6.0, 4.8),
+  // far right of the S9/S10 axis.
+  for (const [px, pz] of [[-2, 3.5], [6.0, 4.8], [-8, 5.5]] as const) {
     const potM = lam("labPot", () => ({ color: "#a85a3a" }));
     b.add(new THREE.CylinderGeometry(0.42, 0.32, 0.55, 12), potM,
       new THREE.Matrix4().makeTranslation(px, 0.28, pz));
@@ -2134,13 +2165,20 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   }
 
   // ---- garden outside the window (z -14..-24): HARUS BANYAK ----
+  // v2 TREES (Kondo 6 Des ~04:44 WIB — v1 trees read as WATERMELON BALLS:
+  // single big spheres with grey bands): the 10 "fat" trees (one centre
+  // lobe + ring = one ball) are now "tall" — stacked lobes at 0.47/0.65/0.82 h
+  // + a ring = a LAYERED canopy with a visible trunk, like the live-oak ref
+  // (ref-photos/tree-live-oak.jpg: trunk splitting into branches, foliage in
+  // clusters at the branch tips, never one ball on a stick). leafTex gradient
+  // + dab contrast halved so no grey band reads across the crown.
   house(b, -10, -21, 0.1, 7, 6, 6.5, 0);
   house(b, -2, -22, -0.05, 6, 5.5, 5.5, 1);
   house(b, 6, -22, 0, 7.5, 6, 7, 2);
   house(b, 12, -21, -0.1, 7, 6, 6.5, 3);
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + 0.3, d = 17 + r() * 5;
-    addVeg(b, "fat", Math.cos(a) * d, 0, -19 + Math.sin(a) * 4, 4 + r() * 3, 2800 + i);
+    addVeg(b, "tall", Math.cos(a) * d, 0, -19 + Math.sin(a) * 4, 3.5 + r() * 2.5, 2800 + i);
   }
   for (let i = 0; i < 6; i++) {
     addVeg(b, "tall", -14 + i * 5.5 + r() * 2, 0, -23 + r() * 2, 5 + r() * 3, 2900 + i);
@@ -2164,10 +2202,12 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Patt
   const { group: flag, flag: flagMesh } = flagGroup(-9, -14);
   root.add(flag);
   // ---- night lamps: warm glow spheres above bench + table (visible only
-  // at night — world.ts toggles the torches group) ----
+  // at night — world.ts toggles the torches group). v2: shrunk r 0.22 -> 0.15
+  // and the bench lamp moved (0,4.6,-2) -> (-2,4.6,-2) — v1 f1550 the big
+  // pale ball on a cord read as a MOON at the top of the S9 frame. ----
   const torches = new THREE.Group();
-  for (const [lx, lz] of [[0, -2], [4.5, 2], [-4.5, 1]] as const) {
-    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8),
+  for (const [lx, lz] of [[-2, -2], [4.5, 2], [-4.5, 1]] as const) {
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8),
       new THREE.MeshBasicMaterial({ color: "#ffd9a0" }));
     glow.position.set(lx, 4.6, lz);
     torches.add(glow);

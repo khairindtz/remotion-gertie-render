@@ -266,6 +266,9 @@ export class World {
       }
     }
     // ---- dust motes: 40 fine specks in a box around the look point ----
+    // v2: round soft dots — v1 used a bare PointsMaterial (no map), so each
+    // mote rendered as a WHITE SQUARE (visible on the sky in f1800/f300).
+    // A radial-gradient sprite texture makes them soft round dust.
     {
       const n = 40, pos = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) {
@@ -274,7 +277,15 @@ export class World {
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      this.dustMat = new THREE.PointsMaterial({ color: "#fff2cc", size: 0.06, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+      const dotTex = (() => {
+        const cv = document.createElement("canvas"); cv.width = cv.height = 64;
+        const g = cv.getContext("2d")!;
+        const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(255,242,204,1)"); gr.addColorStop(0.4, "rgba(255,242,204,0.5)"); gr.addColorStop(1, "rgba(255,242,204,0)");
+        g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+        const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+      })();
+      this.dustMat = new THREE.PointsMaterial({ color: "#fff2cc", size: 0.05, map: dotTex, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, alphaTest: 0.01 });
       this.dust = new THREE.Points(geo, this.dustMat);
       this.dust.layers.set(NOINK); this.dust.frustumCulled = false;
       R.add(this.dust);

@@ -33,31 +33,55 @@
 // - Shelves with jars on the west wall; plant pots as foreground props.
 //
 // 11 SHOT (11 narration segments = 11 shots, storyboard 1:1):
-// S1 hook f0-88: LOW ANGLE CU — glowing pink brain in the glass jar, bubbles
-//   rising, tubes to the oxygen machine. Jar fills 64% of frame height / 85%
-//   of width (dist 1.9 m, fov 55) — the impossible object IS the hook; first
-//   subtitle word "What" at f0. ALEX enters in S2 (out of frame in S1).
+// S1 hook f0-88: LOW ANGLE CU — ALEX SHOCKED, BIG (60-70%+ of frame, face +
+//   emotion readable in 1 s) beside the glowing pink brain in the glass jar,
+//   bubbles rising. v2 REBUILD (Kondo 6 Des ~04:44 WIB): v1 had NO character
+//   in the first 3 s (jar only) — HOOK FAILED. Now ALEX stands at (0.7,-1.1)
+//   facing the camera, shocked, jar over his left shoulder; first subtitle
+//   word "What" at f0. ALEX enters S2 at his home (0.9,-0.6) — the jump is
+//   hidden by the hard cut at f88.
 // S2 f88-228: OTS — DR. NOVA (over ALEX's shoulder) points at the jar; neurons
 //   dim one by one (red dots fading); ALEX pales.
 // S3 f228-395: ORBIT 60° — oxygen machine pumps (fast bubbles, green lamp),
 //   brain lights up bright, memory icons float up (cake, family, bike).
+//   lookY 0.3 (v2): the low orbit no longer sees sky over the 6 m wall.
 // S4 f395-664: HIGH ANGLE WIDE — whole lab: jar -> cables -> big screen, the
 //   connection pattern flows from brain to screen; 6 scientists watch.
+//   v2: target z -3 / lookY 0.5 — less empty foreground floor in frame.
 // S5 f664-989: THREE-QUARTER MACRO on the big screen — CUTAWAY digital fly:
 //   the fly walks in a virtual world looking for food; "139,000 neurons".
-// S6 f989-1213: TOP-DOWN — slicer over the bench (clean cutaway): blade slices
-//   a thin layer, red "100% FATAL" warning; ALEX covers his mouth.
+//   v2 REBUILD (Kondo 6 Des ~04:44 WIB): v1 was ~85% black void for >=2 s —
+//   the fly card now carries its own BRIGHT virtual world (sky + sun +
+//   clouds + green ground) and a BIG tan fly with huge red eyes (ref:
+//   fruit-fly.webp), card 3.0 x 2.0 m covering most of the screen.
+// S6 f989-1213: STEEP HIGH ANGLE (v2 OVERRIDE of top-down — true top-down put
+//   the lens ABOVE the ceiling beams at y 7.0 (giant brown band in frame),
+//   squashed the billboarded characters flat and cut "100% FATAL" off the
+//   right edge; v1 f1050 BROKEN) — lens 4.4 m, 38 deg down, below the beams:
+//   slicer + jar + thin slice readable, red "100% FATAL" warning in frame;
+//   ALEX covers his mouth.
 // S7 f1213-1341: PUSH-IN — REP EVERMORE points at the "EVERMORE — LIVE FOREVER"
 //   board; queue of 8 people signing up, raising hands.
 // S8 f1341-1470: CRANE DOWN — ALEX SITS in the UPLOAD CHAIR (chair + backrest
 //   visible, contact clear), scanner helmet lowers onto his head; nervous.
+//   v2: chair is LIGHT GREY-BLUE vinyl (dental-chair.png ref) so ALEX's teal
+//   jacket no longer blends into it; helmet rests ON the head (ring at 1.45 m).
 // S9 f1470-1700: CRANE UP KLIMAKS — operating table (ALEX's body under a sheet,
 //   still) + big screen: the digital copy WAKES UP, smiles, "It's me!"
+//   v2: NOVA stands EAST of the table (5.4, 0.6) — v1 had her cut at the
+//   bottom-left edge; the (3.2, 4.2) plant pot that blocked her is moved to
+//   (6.0, 4.8); sheet body reshaped (head + chest + hip mounds, reads as a
+//   body, not a slug); night lamps shrunk + the bench lamp moved off-axis
+//   (v1 lamp read as a moon).
 // S10 f1700-1753: WIDE punch — screen copy insists ("I remember my birthday...
 //   my bike!") vs the still body; DR. NOVA looks back and forth, shock.
 //   53 f punch cut (deliberate — Ricks-style deadpan beat, same set as S9).
+//   v2: camera pulled back (dist 10.5, fov 50) + look lowered (1.6) — v1 cut
+//   the table/sheet body at the bottom edge and cut NOVA at the left edge.
 // S11 f1753-1890: FINALE push-in to ALEX's face — he faces the camera, asks
 //   "would you still sign up?" + CTA VOICE over this scene (no UI), fade out.
+//   v2: look lowered to his chest (1.3) + dist 3.4 -> 2.8 — v1 aimed at y 2.3
+//   (above his head) so he read only ~30% with his legs cut; now 60-70%+.
 //
 // ANGLE PLAN (camera3d anglePlan + 2 documented overrides — see SHOT_SPEC.md):
 // S1 low (lowAngle) | S2 ots | S3 orbit (override: subject is static — tracking
@@ -108,15 +132,23 @@ export const SLICER: [number, number] = [1.9, -2.2];  // slicer machine (on the 
 export const ALEX_HOME: [number, number] = [0.9, -0.6];
 export const NOVA_HOME: [number, number] = [-1.2, -0.8];
 // queue signing up (S7): line facing north toward the board
+// v2: back-row member (-5.5,-3.4) moved to (-3.2,-3.4) EAST of the board —
+// v1 his head projected onto "SIGN UP TODAY"; (-3.0,-4.2) -> (-3.5,-4.2)
+// (was cut at the frame's right edge in S7).
 export const QUEUE_8: [number, number][] = [
   [-9.0, -4.6], [-8.0, -4.2], [-7.0, -4.6], [-5.0, -4.2],
-  [-4.0, -4.6], [-3.0, -4.2], [-8.5, -3.4], [-5.5, -3.4],
+  [-4.0, -4.6], [-3.5, -4.2], [-8.8, -3.4], [-3.2, -3.4],
 ];
 // lab scientists watching (S4): ring around the bench/screen axis
 export const LAB_6: [number, number][] = [
   [-3.4, 0.6], [3.4, 0.6], [-2.6, 2.2], [2.8, 2.0], [-4.6, -0.6], [5.6, -0.4],
 ];
 export const LAB_2: [number, number][] = [[-3.2, 1.2], [3.2, 1.0]];
+// v2.1: scientists for S9-S10 ONLY — the S9/S10 cameras look at the table
+// (4.5, 2.0) from the south, so LAB_2's (-3.2, 1.2) is 62 deg off-axis
+// (invisible) and (3.2, 1.0) sits at the frame's left edge, half cut off
+// (f1550). LAB_9 flanks the table inside the S9/S10 frames.
+export const LAB_9: [number, number][] = [[4.0, 0.5], [6.0, 0.5]];
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const HOOK_END = 88;    // seg 0 ends ("jar." f77-82)
@@ -244,24 +276,29 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
 export type CharState = { x: number; y: number; z: number; mode: string };
 // ALEX: at the jar S1-S7, in the UPLOAD CHAIR S8 (sit), body under sheet S9-S10
 // (not a card — the sheet shape in build.ts), facing camera S11.
+// v2: S1 he stands BESIDE the jar at (0.7,-1.1) facing the camera, shocked
+// (the hook — v1 had him at (0.9,-0.6), 26 deg off the S1 axis, out of
+// frame); the jump to (0.9,-0.6) at f89 is hidden by the hard cut at f88.
+// (0.7, not 0.85: at 0.85 his head's right edge sat 12 px past the strict
+// frame margin at f1/f44.)
 const ALEX_X: [number, number][] = [
-  [0, 0.9], [1213, 0.9], [1214, -4.5], [1470, -4.5], [1471, 0.9], [1890, 0.9],
+  [0, 0.7], [88, 0.7], [89, 0.9], [1213, 0.9], [1214, -4.5], [1470, -4.5], [1471, 0.9], [1890, 0.9],
 ];
 const ALEX_Z: [number, number][] = [
-  [0, -0.6], [1213, -0.6], [1214, 1.0], [1470, 1.0], [1471, -0.6], [1890, -0.6],
+  [0, -1.1], [88, -1.1], [89, -0.6], [1213, -0.6], [1214, 1.0], [1470, 1.0], [1471, -0.6], [1890, -0.6],
 ];
 export const alexAt = (f: number): CharState => ({
   x: lerpKeys(ALEX_X, f), y: 0, z: lerpKeys(ALEX_Z, f),
   mode: f >= 1341 && f < 1470 ? "sit" : "stand",
 });
 // DR. NOVA: at the jar S1-S6, gone S7-S8, beside the operating table S9-S10
-// (3.4, -0.5 — between bench and table, inside the S9/S10 frame; 2.6, 0.4
-// was out of frame left, 3.4, 0.8 cut her feet in S10), gone S11.
+// (v2: 5.4, 0.6 — EAST of the table, near the S9/S10 view axis; v1 had her
+// at 3.4, -0.5, cut at the frame edge in both shots), gone S11.
 const NOVA_X: [number, number][] = [
-  [0, -1.2], [1213, -1.2], [1214, -1.2], [1470, 3.4], [1753, 3.4], [1890, 3.4],
+  [0, -1.2], [1213, -1.2], [1214, -1.2], [1470, 5.4], [1753, 5.4], [1890, 5.4],
 ];
 const NOVA_Z: [number, number][] = [
-  [0, -0.8], [1213, -0.8], [1214, -0.8], [1470, -0.5], [1753, -0.5], [1890, -0.5],
+  [0, -0.8], [1213, -0.8], [1214, -0.8], [1470, 0.6], [1753, 0.6], [1890, 0.6],
 ];
 export const novaAt = (f: number): CharState => ({
   x: lerpKeys(NOVA_X, f), y: 0, z: lerpKeys(NOVA_Z, f), mode: "stand",
@@ -329,16 +366,16 @@ export const BEATS: Beat[] = [
  *  (finale needs eye-level eye contact with the viewer). */
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
-  { id: 1, angle: "low", move: "lowAngle", note: "hook — brain jar looks huge / impossible" },
+  { id: 1, angle: "low", move: "lowAngle", note: "hook v2 — ALEX shocked BIG (60-70%+) + brain jar beside him; the impossible moment WITH the character reacting" },
   { id: 2, angle: "ots", move: "ots", note: "emotion — over ALEX's shoulder to NOVA + jar" },
   { id: 3, angle: "orbit", move: "orbit3d", note: "OVERRIDE of side-tracking — waking brain, energy rising" },
   { id: 4, angle: "high", move: "highAngle", note: "establishing — whole lab + flow to the screen" },
-  { id: 5, angle: "three-quarter", move: "pushIn3d (az -25)", note: "macro on the screen — the digital fly" },
-  { id: 6, angle: "top-down", move: "highAngle (lens 7 m, steep down)", note: "the slicer — pattern / cut seen at once" },
+  { id: 5, angle: "three-quarter", move: "pushIn3d (az -25)", note: "macro on the screen — the digital fly in its BRIGHT virtual world" },
+  { id: 6, angle: "high", move: "highAngle (lens 4.4 m, 38 deg down)", note: "OVERRIDE of top-down (v2) — true top-down put the lens above the beams + squashed billboarded characters; steep high keeps slicer + ALEX readable" },
   { id: 7, angle: "push-in", move: "pushIn3d", note: "tension rising — REP + EVERMORE board + queue" },
   { id: 8, angle: "crane", move: "craneDown", note: "arrival — descending into the upload chair" },
   { id: 9, angle: "crane", move: "craneUp", note: "climax — rising over table + waking copy" },
-  { id: 10, angle: "wide", move: "pushIn3d (dist far, fov 46)", note: "punch — body AND screen in one frame" },
+  { id: 10, angle: "wide", move: "pushIn3d (dist far, fov 50)", note: "punch — body AND screen in one frame" },
   { id: 11, angle: "push-in", move: "pushIn3d", note: "OVERRIDE of worms-eye — eye contact with the viewer" },
 ];
 
@@ -362,34 +399,52 @@ const run = (keys: Key[], f: number) => {
   return cur;
 };
 
-// S1 hook — LOW ANGLE CU on the jar (target jar centre, lens 0.7 m up,
-// dist 1.9 m, fov 55): the jar fills 64% of frame height / 85% of width —
-// the impossible object IS the hook (brain in a jar, readable in 1 s).
-// ALEX is out of frame here (behind the bench edge); he enters in S2.
-const S1 = toCamFn(lowAngle([0, 0.4, -2], 1.9, 0.7, { azDeg: 0, lookY: 1.0, fov: 55, creep: 0.06 }), 0, 88);
+// S1 hook v2 — LOW ANGLE CU on ALEX + the jar (target between them, lens
+// 0.9 m up, dist 3.3 m, fov 50, look 1.4 m = ALEX's chest): ALEX fills ~75%
+// of frame height head-to-toe (60-70%+ gate), jar 47% of frame width over
+// his left shoulder — the impossible moment WITH the character reacting,
+// readable in 1 s. v1 aimed at the jar alone (dist 1.9, fov 55) with ALEX
+// 26 deg off-axis — NO character in the first 3 s, HOOK FAILED.
+const S1 = toCamFn(lowAngle([0.35, 0.5, -1.5], 3.3, 0.9, { azDeg: 0, lookY: 0.9, fov: 50, creep: 0.05 }), 0, 88);
 // S2 — OTS: over ALEX's right shoulder (shoulder = ALEX at 0.9,-0.6) to NOVA + jar.
 // Target y=0 (ground) so eyeH 1.7 puts the lens at 1.7 m — low enough that
 // ALEX's shoulder enters the frame edge (OTS grammar); target y=1.2 would
 // lift the lens to 2.9 m and lose the shoulder entirely (strict f100).
 const S2 = toCamFn(ots([-1.2, 0, -0.8], "right", { shoulderPos: [0.9, 1.6, -0.6], behind: 1.2, eyeH: 1.7, lookY: 1.2, fov: 46, creep: 0.04 }), 88, 140);
 // S3 — ORBIT 60° around the jar (energy rising as the brain wakes).
-const S3 = toCamFn(orbit3d([0, 1.2, -2], 4.2, 1.9, 60, 5.57, { startAzDeg: 20, lookY: 1.0, fov: 50 }), 228, 167);
+// lookY 0.3 (v2): the low orbit's top ray stays below the 6 m wall top, so
+// no sky shows above the wall (v1 f300 read as outdoors).
+const S3 = toCamFn(orbit3d([0, 1.2, -2], 4.2, 1.9, 60, 5.57, { startAzDeg: 20, lookY: 0.3, fov: 50 }), 228, 167);
 // S4 — HIGH ANGLE WIDE: whole lab, jar -> screen flow.
-const S4 = toCamFn(highAngle([0, 1.0, -2], 10, 3.4, { azDeg: 0, lookY: 0.8, fov: 55, creep: 0.05 }), 395, 269);
+// v2: target z -3 / lookY 0.5 / height 3.2 — the frame's bottom edge lands
+// at z ~1.9, so the empty south floor (v1 f500: bottom half blank) is out.
+const S4 = toCamFn(highAngle([0, 1.0, -3], 9, 3.2, { azDeg: 0, lookY: 0.5, fov: 55, creep: 0.05 }), 395, 269);
 // S5 — THREE-QUARTER MACRO push-in on the big screen (the digital fly).
 const S5 = toCamFn(pushIn3d([4.5, 2.2, -6.5], 4.2, 3.3, 10.83, { azDeg: -25, elevDeg: 0, lookY: 0, fov: 42 }), 664, 325);
-// S6 — TOP-DOWN steep over the bench (slicer + jar + thin slice).
-const S6 = toCamFn(highAngle([0.8, 1.0, -2], 2.6, 7.0, { azDeg: 15, lookY: 0.6, fov: 45, creep: 0.04 }), 989, 224);
+// S6 v2 — STEEP HIGH ANGLE over the bench (slicer + jar + thin slice).
+// highAngle(target, dist 3.4, height 4.4): lens BELOW the ceiling beams
+// (5.5-5.8), 38 deg down — v1 used height 7.0 (ABOVE the beams: a giant
+// brown band filled the frame) at 64 deg down (billboarded characters
+// squashed flat, "100% FATAL" cut off the right edge). Target between ALEX
+// (0.9,-0.6) and the slicer (1.9,-2.2) so both stay in frame.
+const S6 = toCamFn(highAngle([1.4, 1.0, -1.6], 3.4, 4.4, { azDeg: 10, lookY: 0.7, fov: 48, creep: 0.04 }), 989, 224);
 // S7 — PUSH-IN toward REP + EVERMORE board + queue.
 const S7 = toCamFn(pushIn3d([-6, 1.4, -6.5], 7.5, 6.4, 4.27, { azDeg: -12, elevDeg: 4, lookY: 1.0, fov: 46 }), 1213, 128);
 // S8 — CRANE DOWN into the upload chair (arrival).
 const S8 = toCamFn(craneDown([-4.5, 1.0, 1.0], 4.5, 1.7, 4.3, { dist: 4.5, azDeg: 10, lookY: 1.0, fov: 50 }), 1341, 129);
 // S9 — CRANE UP over the operating table + waking copy on the screen.
-const S9 = toCamFn(craneUp([4.5, 1.2, 2.0], 1.8, 4.2, 7.67, { dist: 6, azDeg: -15, lookY: 1.0, fov: 50 }), 1470, 230);
+// v2: dist 6 -> 5.2 — tighter on the table, less empty night floor.
+const S9 = toCamFn(craneUp([4.5, 1.2, 2.0], 1.8, 4.2, 7.67, { dist: 5.2, azDeg: -15, lookY: 1.0, fov: 50 }), 1470, 230);
 // S10 — WIDE punch: operating table (still body) + screen (copy) in one frame.
-const S10 = toCamFn(pushIn3d([4.5, 1.6, -2], 8.5, 8.0, 1.77, { azDeg: 0, elevDeg: 3, lookY: 1.0, fov: 46 }), 1700, 53);
+// v2: dist 8.5 -> 10.5, fov 46 -> 50, target y 1.6 -> 1.0, lookY 1.0 -> 0.6
+// (look 1.6) — v1 cut the table/sheet body at the bottom edge (look 2.6 was
+// above the table) and cut NOVA at the left edge.
+const S10 = toCamFn(pushIn3d([4.5, 1.0, -2], 10.5, 10.0, 1.77, { azDeg: 0, elevDeg: 3, lookY: 0.6, fov: 50 }), 1700, 53);
 // S11 — FINALE slow push-in to ALEX's face (eye contact, golden light).
-const S11 = toCamFn(pushIn3d([0.9, 1.2, -0.6], 4.2, 3.4, 4.57, { azDeg: 0, elevDeg: 2, lookY: 1.1, fov: 46 }), 1753, 137);
+// v2: target y 1.2 -> 0.3, lookY 1.1 -> 1.0 (look 1.3 = his chest), dist
+// 4.2 -> 3.4 to 2.8 — v1 looked at y 2.3 (ABOVE his head) so he read ~30%
+// with his legs cut; now head-to-toe ~75-85% in frame.
+const S11 = toCamFn(pushIn3d([0.9, 0.3, -0.6], 3.4, 2.8, 4.57, { azDeg: 0, elevDeg: 2, lookY: 1.0, fov: 46 }), 1753, 137);
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],
