@@ -139,7 +139,7 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 export const ROOK_HOME: [number, number] = [1.2, 3];    // CAPTAIN ROOK on the pirate deck (east side, near the cannons; x=1.2 NOT 0 — the main mast at x=0 pierced his tricorn in stills v1)
 export const MOLLY_HOME: [number, number] = [1.6, 4.2]; // MOLLY, first mate, beside ROOK
 export const BARTY_HOME: [number, number] = [-1, 6];    // BLACK BARTY (S12 only, pirate deck)
-export const TABLE_POS: [number, number] = [1.5, 4.0];  // toolbox table (S11) — east of the mast line (was (0,5.5))
+export const TABLE_POS: [number, number] = [-1.0, 4.0];  // toolbox table (S11) — WEST side (was (1.5,4.0): that put it on the S1 hook camera's axis and its shots covered ROOK's face)
 export const CANNON_EAST: [number, number][] = [[2.8, -6], [2.8, -2], [2.8, 2], [2.8, 6]]; // broadside cannons (east)
 export const CANNON_WEST: [number, number][] = [[-2.8, -4], [-2.8, 4]];
 export const PYRAMID_POS: [number, number] = [2.5, -1]; // round-shot pyramid (S3 macro)
@@ -355,10 +355,10 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 // two-shot (0,3) -> S11 behind the table (0,6.8) -> S13 CU (0,3) -> S14 at
 // the east rail facing the captured merchant (2.5,4).
 const ROOK_X: [number, number][] = [
-  [0, 1.2], [134, 1.2], [135, 1.2], [281, 1.2], [282, 1.2], [1088, 1.2], [1089, 1.2], [1420, 1.2], [1421, 1.5], [1596, 1.5], [1597, 1.2], [1761, 1.2], [1762, 1.2], [1885, 1.2], [1886, 2.5], [2010, 2.5],
+  [0, 1.2], [134, 1.2], [135, 1.2], [281, 1.2], [282, 1.2], [1088, 1.2], [1089, 1.2], [1420, 1.2], [1421, -1.0], [1596, -1.0], [1597, 1.2], [1761, 1.2], [1762, 1.2], [1885, 1.2], [1886, 2.5], [2010, 2.5],
 ];
 const ROOK_Z: [number, number][] = [
-  [0, 3], [134, 3], [135, 2.5], [281, 2.5], [282, 3], [1088, 3], [1089, 3], [1420, 3], [1421, 6.8], [1596, 6.8], [1597, 3], [1761, 3], [1762, 3], [1885, 3], [1886, 4], [2010, 4],
+  [0, 3], [134, 3], [135, 2.5], [281, 2.5], [282, 3], [1088, 3], [1089, 3], [1420, 3], [1421, 5.3], [1596, 5.3], [1597, 3], [1761, 3], [1762, 3], [1885, 3], [1886, 4], [2010, 4],
 ];
 export const rookAt = (f: number): CharState => ({
   x: lerpKeys(ROOK_X, f), y: 0, z: lerpKeys(ROOK_Z, f), mode: "stand",
@@ -367,7 +367,7 @@ export const rookVisible = (f: number): boolean =>
   (f >= 0 && f < 282) || (f >= 1089 && f < 1183) || (f >= 1290 && f < 1597) || (f >= 1762 && f < 2010);
 // MOLLY: only S2, S8, S10, S11 — always beside ROOK.
 export const mollyAt = (f: number): CharState => {
-  if (f >= 1421 && f < 1597) return { x: 2.0, y: 0, z: 5.1, mode: "stand" };
+  if (f >= 1421 && f < 1597) return { x: -0.3, y: 0, z: 5.1, mode: "stand" };
   return { x: 2.3, y: 0, z: 3.9, mode: "stand" };
 };
 export const mollyVisible = (f: number): boolean =>
@@ -558,7 +558,7 @@ const S10b = toCamFn(pushIn3d([24, 0, -11], 10, 9, 2.0, { azDeg: -90, elevDeg: 8
 // frame). Real fix: the TABLE moved east off the mast line ((0,5.5)->
 // (1.5,4.0)) and the camera shoots from the south at short dist (4.2->3.6,
 // z 7.8-8.3 — north of the stern castle wall at z=10).
-const S11 = toCamFn(pushIn3d([1.7, 0, 4.3], 5.6, 5.0, 5.9, { azDeg: -10, elevDeg: 12, lookY: 0.8, fov: 48 }), 1421, 176);
+const S11 = toCamFn(pushIn3d([-1.0, 0, 4.3], 5.6, 5.0, 5.9, { azDeg: -10, elevDeg: 12, lookY: 0.8, fov: 48 }), 1421, 176);
 // S12 — MEDIUM WARSHIP (golden): the British warship broadside fires
 // grapeshot; HARD CUT at f1680 to BARTY standing defiant on the pirate
 // deck (dist 4, az 0); the burst sweeps the deck and he is gone after f1700.
