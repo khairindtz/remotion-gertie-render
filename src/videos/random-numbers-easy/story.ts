@@ -421,22 +421,39 @@ const run = (keys: Key[], f: number) => {
 // dist 3.6 m, fov 50 -> visible height ~3.35 m at the subject, NELSON
 // (2.16 m) fills ~64% of frame height; money bags flank his legs at ±0.85 m.
 const S1 = toCamFn(lowAngle([0, 0, 1.0], 2.4, 1.5, { azDeg: 0, lookY: 1.35, fov: 48, creep: 0.08 }), 0, 116);
-// S2 — WIDE office push-in from the south-east (az -35): desk foreground,
+// S2 — WIDE office push-in from the south-west (az -18): desk foreground,
 // NELSON seated behind it facing the camera, chair back NORTH of him.
-const S2 = toCamFn(pushIn3d([0, 0, 0.6], 6.5, 5.2, 5.87, { azDeg: -35, elevDeg: 8, lookY: 0.9, fov: 46 }), 116, 176);
+// v2 (root fix 6 Des 2026): elev 8° -> 16° + dist 6.5->5.2 / 5.2->4.4 + more
+// frontal (az -35 -> -18) — the v1 camera was so low and far that the desk
+// top edge cut across NELSON's chin (only his head cleared it) and the flat
+// check on the desk was a foreshortened sliver. At 16° the desk top reads,
+// head + shoulders + chest + reaching arm all clear the desk edge.
+// v2b: fov 46 -> 50 + target x -0.2 so the typewriter (desk NW corner) stays
+// in frame at the close end of the push-in.
+const S2 = toCamFn(pushIn3d([-0.2, 0, 0.8], 5.2, 4.4, 5.87, { azDeg: -18, elevDeg: 16, lookY: 1.0, fov: 50 }), 116, 176);
 // S3 — TOP-DOWN 70° on the desk: threshold line + 5 checks, NELSON at the side.
 const S3 = toCamFn(highAngle([0, 0, 2.0], 4.5, 4.2, { azDeg: 0, lookY: 0, fov: 50, creep: 0.04 }), 292, 186);
-// S4 — EYE-LEVEL desk push-in from the south-west (az 25): AUDITOR seated,
+// S4 — EYE-LEVEL desk push-in from the south-east (az 22): AUDITOR seated,
 // 23 checks on the desk, NELSON small in the background (north).
-const S4 = toCamFn(pushIn3d([0, 0, 0.6], 5.5, 4.6, 7.97, { azDeg: 25, elevDeg: 6, lookY: 0.9, fov: 46 }), 478, 239);
+// v2 (root fix 6 Des 2026): elev 6° -> 20° + dist 5.5->5.2 / 4.6->4.4 — the
+// v1 camera was so low the desk edge cut across the AUDITOR's chin (only his
+// head showed) and the flat checks read as blank white paper. At 20° the desk
+// top reads, the checks show their print, and the magnifier can sit ON a check.
+const S4 = toCamFn(pushIn3d([0, 0, 0.8], 5.2, 4.4, 7.97, { azDeg: 22, elevDeg: 20, lookY: 1.0, fov: 46 }), 478, 239);
 // S5 — FRONTAL stage: the giant Benford chart at z=-22, AUDITOR at the left.
 // Target shifted -0.3 so the AUDITOR (x -3.5) stays in the narrow frame;
 // dist 12.5, fov 56 -> ~7.5 m visible width, chart (5.6 m) + AUDITOR fit.
 const S5 = toCamFn(pushIn3d([-0.8, 0, -21.0], 11.5, 10.5, 8.27, { azDeg: 0, elevDeg: 4, lookY: 1.5, fov: 60 }), 717, 248);
-// S6 — LOW THREE-QUARTER on the number line (az -30): long vs short arrow.
-// Number line spans 6.5 m; dist 12, fov 56 -> ~7.2 m visible width.
-// Camera at z ~-10.1 (north of the office wall/desert plane).
-const S6 = toCamFn(pushIn3d([0, 0, -20.5], 12.0, 10.5, 8.8, { azDeg: -30, elevDeg: 3, lookY: 1.0, fov: 62 }), 965, 264);
+// S6 — LOW THREE-QUARTER on the number line (az -20): long vs short arrow.
+// v2 (root fix 6 Des 2026): dist 12->11.5 / 10.5->10.5 + elev 3° -> 14° +
+// lookY 1.0 -> 1.5 + fov 62 — the v1 camera was so far and flat that the
+// floor arrows were edge-on slivers (the short arrow invisible), the
+// characters tiny, and the lower half of the frame empty grey floor. At 14°
+// the floor reads and the arrows are big; lookY 1.5 puts the number line
+// below the frame centre so the floor band shrinks to ~1/3. (v2 first try:
+// dist 8.5 / fov 56 cut digit 1 + NELSON's walk start off the left edge —
+// the 7 m line needs the wider coverage, so dist stays ~11.)
+const S6 = toCamFn(pushIn3d([0, 0, -19], 11.5, 10.5, 8.8, { azDeg: -20, elevDeg: 14, lookY: 1.5, fov: 62 }), 965, 264);
 // S7 — SPLIT-FRONTAL (az 20): REAL vs FAKE chart cards (4.9 m total) + stamp.
 // Camera at z ~-10.2 (north of the office wall/desert plane).
 const S7 = toCamFn(pushIn3d([0, 0, -20], 10.5, 9.0, 8.77, { azDeg: 20, elevDeg: 4, lookY: 1.4, fov: 52 }), 1229, 263);

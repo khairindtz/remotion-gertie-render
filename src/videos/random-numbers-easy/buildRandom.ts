@@ -58,7 +58,7 @@ export const buildRandomNumbers = (root: THREE.Object3D, kit: Kit, rays: Ray[] =
   const potM = lam("rnPot", () => ({ color: "#a8542a" }));
   const stageFloorM = lam("rnStageFloor", () => ({ color: "#8a9ab0" }));
   const backdropM = lam("rnBackdrop", () => ({ color: "#2f6fd0" }));
-  const curtainM = lam("rnCurtain", () => ({ color: "#1a3a6a" }));
+  const curtainM = lam("rnCurtain", () => ({ color: "#2a63b8" })); // v2: was #1a3a6a dark navy — read as a black monolith at the stage edge in S6; now a clear mid-blue, close to the backdrop
   const lineM = lam("rnLine", () => ({ color: "#f4f8ff" }));
   const arrowGreenM = lam("rnArrowGreen", () => ({ color: "#2e7d32" }));
   const arrowRedM = lam("rnArrowRed", () => ({ color: "#c62828" }));
@@ -131,24 +131,26 @@ export const buildRandomNumbers = (root: THREE.Object3D, kit: Kit, rays: Ray[] =
   // ---- chair at (0, 0.6), sitter facing SOUTH (+z): seat under him, back
   // NORTH of him (smaller z — north is -z). The back is BEHIND the sitter,
   // never between him and the south cameras (lesson from the S2/S10 stills).
-  // (the back is at z 3.62..3.7, behind NELSON — it can never block his face
-  // from the south cameras; lesson Video 89 v1) + 4 legs ----
+  // v2: back moved to z 0.30..0.38 (right behind the sitter's back, not 0.44 m
+  // behind him where it read as a floating brown slab) + widened to ±0.32 so
+  // it peeks out on both sides of the seated torso and the sitting contact reads.
   b.add(boxGeo(V(-0.28, 0.45, 0.35), V(0.28, 0.52, 0.85)), chairM);
-  b.add(boxGeo(V(-0.28, 0.52, 0.08), V(0.28, 1.25, 0.16)), chairM);
+  b.add(boxGeo(V(-0.32, 0.52, 0.30), V(0.32, 1.25, 0.38)), chairM);
   for (const [lx, lz] of [[-0.24, 0.4], [0.24, 0.4], [-0.24, 0.8], [0.24, 0.8]] as const) {
     b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 6), chairDarkM, M(lx, 0.225, lz));
   }
-  // ---- typewriter at (-1.35, 0.8, 1.4), desk north edge — teal body + cream keys + roller + paper
-  // (ref office-1990s.png: electric typewriter, teal/cream) ----
-  b.add(boxGeo(V(-1.65, 0.8, 1.2), V(-1.05, 0.98, 1.6)), typeM);
-  b.add(boxGeo(V(-1.6, 0.98, 1.25), V(-1.1, 1.04, 1.55)), typeCreamM);
+  // ---- typewriter at (-1.1, 0.8, 1.4), desk north edge — teal body + cream keys + roller + paper
+  // (ref office-1990s.png: electric typewriter, teal/cream)
+  // v2b: shifted +0.25 in x (was -1.35) so it stays in the S2 frame at the close end of the push-in.
+  b.add(boxGeo(V(-1.4, 0.8, 1.2), V(-0.8, 0.98, 1.6)), typeM);
+  b.add(boxGeo(V(-1.35, 0.98, 1.25), V(-0.85, 1.04, 1.55)), typeCreamM);
   b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.55, 10), chairDarkM,
-    new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(-1.35, 1.06, 1.28));
+    new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(-1.1, 1.06, 1.28));
   {
     // SMALL paper tab (0.3 x 0.22 m, just above the roller): the v1 sheet was
     // 0.4 x 0.45 m and, from the S2 camera, stood right in front of NELSON's face.
     const paper = boxGeo(V(-0.15, 0, -0.01), V(0.15, 0.22, 0.01));
-    const m = new THREE.Matrix4().makeRotationX(-0.25).setPosition(-1.35, 1.08, 1.26);
+    const m = new THREE.Matrix4().makeRotationX(-0.25).setPosition(-1.1, 1.08, 1.26);
     b.add(paper, paperM, m);
   }
   // ---- corded phone at (1.2, 0.8, 2.4) — cream base + handset + coiled cord ----
@@ -167,11 +169,15 @@ export const buildRandomNumbers = (root: THREE.Object3D, kit: Kit, rays: Ray[] =
   b.add(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 6), chairDarkM, M(1.35, 0.97, 1.6));
   b.add(new THREE.CylinderGeometry(0.05, 0.22, 0.18, 12), lampM, M(1.35, 1.2, 1.6));
   // ---- paper stacks on the desk ----
-  for (const [px, pz, n] of [[-1.35, 1.6, 5], [0.9, 2.5, 4], [1.35, 1.6, 3]] as const) {
+  for (const [px, pz, n] of [[-1.5, 2.3, 5], [0.9, 2.5, 4], [1.35, 1.6, 3]] as const) { // v2b: west stack moved to (-1.5, 2.3) — clear of the shifted typewriter
     for (let i = 0; i < n; i++) {
       b.add(boxGeo(V(px - 0.16, 0.8 + i * 0.012, pz - 0.11), V(px + 0.16, 0.81 + i * 0.012, pz + 0.11)), paperM);
     }
   }
+  // ---- red ledger under the S2 clipboard (v2): the desk check is tilted 20°
+  // toward the camera on a clipboard; its raised north edge rests on this
+  // ledger so the board never floats (no floating props — skill rule).
+  b.add(boxGeo(V(-0.5, 0.8, 1.32), V(-0.15, 0.94, 1.5)), redM);
   // ---- filing cabinets at (±8, -4) + paper spilling on top (ref filing-cabinet.jpg) ----
   for (const cx of [-8, 8] as const) {
     b.add(boxGeo(V(cx - 0.5, 0, -4.3), V(cx + 0.5, 1.8, -3.7)), cabinetM);
@@ -214,8 +220,11 @@ export const buildRandomNumbers = (root: THREE.Object3D, kit: Kit, rays: Ray[] =
       b.add(s, plantM, m);
     }
   }
-  // ---- red threshold line on the desk (S3): x -1.6..1.6, z 1.7..1.8, on the top ----
-  b.add(boxGeo(V(-1.6, 0.81, 1.7), V(1.6, 0.84, 1.8)), redM);
+  // ---- red threshold line: REMOVED from the static world (v2 root fix,
+  // 6 Des 2026) — as a 3D box it leaked into EVERY desk shot (S1/S2/S4: a red
+  // bar across the desk). It now lives as an S3-only flat Fx card
+  // (thresholdLineFx in cast.ts), so it appears ONLY in S3.
+  // (the old line was: boxGeo(V(-1.6, 0.81, 1.7), V(1.6, 0.84, 1.8)), redM)
 
   // ================= STAGE =================
   // raised platform + bright clean BLUE backdrop wall (S5-S7 are BRIGHT, not dark)
@@ -239,13 +248,17 @@ export const buildRandomNumbers = (root: THREE.Object3D, kit: Kit, rays: Ray[] =
     b.add(boxGeo(V(tx - 0.02, 0.16, -19.3), V(tx + 0.02, 0.3, -18.7)), lineM);
   }
   // long arrow 1->2 (green, x -3.5..-0.5, pointing +x) vs short arrow 9->1
-  // (red, x 2.8..3.5, pointing -x, back toward 1)
-  b.add(boxGeo(V(-3.0, 0.2, -19.08), V(-0.85, 0.3, -18.92)), arrowGreenM);
-  b.add(new THREE.ConeGeometry(0.22, 0.55, 4), arrowGreenM,
-    new THREE.Matrix4().makeRotationZ(-Math.PI / 2).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 4)).setPosition(-0.55, 0.25, -19.0));
-  b.add(boxGeo(V(3.0, 0.2, -19.08), V(3.5, 0.3, -18.92)), arrowRedM);
-  b.add(new THREE.ConeGeometry(0.18, 0.45, 4), arrowRedM,
-    new THREE.Matrix4().makeRotationZ(Math.PI / 2).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 4)).setPosition(2.8, 0.25, -19.0));
+  // (red, x 2.6..3.5, pointing -x, back toward 1)
+  // v2 (root fix 6 Des 2026): both arrows TALLER (0.20 m, not 0.10) and WIDER
+  // (0.24 m) so they read from the low S6 camera instead of being edge-on
+  // slivers; the SHORT arrow is now 0.9 m shaft + 0.65 m cone (was 0.5 + 0.45)
+  // — still clearly shorter than the long one (~2:1) but BIG and visible.
+  b.add(boxGeo(V(-3.0, 0.16, -19.12), V(-0.85, 0.36, -18.88)), arrowGreenM);
+  b.add(new THREE.ConeGeometry(0.26, 0.6, 4), arrowGreenM,
+    new THREE.Matrix4().makeRotationZ(-Math.PI / 2).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 4)).setPosition(-0.5, 0.26, -19.0));
+  b.add(boxGeo(V(2.6, 0.16, -19.12), V(3.5, 0.36, -18.88)), arrowRedM);
+  b.add(new THREE.ConeGeometry(0.3, 0.65, 4), arrowRedM,
+    new THREE.Matrix4().makeRotationZ(Math.PI / 2).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 4)).setPosition(2.3, 0.26, -19.0));
   // potted plants flanking the stage
   for (const [px, pz] of [[-8.5, -13], [8.5, -13]] as const) {
     b.add(new THREE.CylinderGeometry(0.3, 0.22, 0.5, 10), potM, M(px, 0.4, pz));

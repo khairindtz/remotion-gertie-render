@@ -137,7 +137,7 @@ export type Place = {
   key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
   scale?: number; mirror?: boolean; yaw?: number; roll?: number; sy?: number; size?: [number, number, number];
 };
-export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean };
+export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean; tilt?: number };
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun?: THREE.Vector3 };
 
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -262,25 +262,25 @@ const SWAPS_AUDITOR = [BETRAYED / FPS, SEVEN / FPS, EIGHT / FPS, NINE_W / FPS, T
 
 /** NELSON, front-facing unless side=true (S6 walk). `walk` selects the march
  *  leg cycle — standing shots use mode "stand" so his legs never walk in place. */
-const nelson = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, side = false, yOff = 0, walk = false) => {
+const nelson = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, side = false, yOff = 0, walk = false, prop: "write" | "magnifier" | null = null) => {
   const at = nelsonAt(f);
   const sitting = at.mode === "sit";
-  const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_NELSON), phase: fq(f) / 66.7 + 1.11 };
+  const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_NELSON), phase: fq(f) / 66.7 + 1.11, ...(prop ? { prop } : {}) };
   const so: SideOpts = { mode: walk ? "march" : "stand", phase: fq(f) / 33.3, stride: 0.9 };
   out.places.push(person(cam, { i, o: NELSON_O, okey: "nelson" }, x, yOff, z, { side, mirror: false }, fo, so));
   blob(out, x, 0, z);
-  tieFx(f, out, x, sitting ? 0.45 : 0.72, z, "#c0353a");
+  tieFx(f, out, x, sitting ? 0.66 : 0.72, z, "#c0353a");
 };
 /** AUDITOR, front-facing unless side=true. */
-const auditor = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2950, side = false, yOff = 0, waveArm = false) => {
+const auditor = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2950, side = false, yOff = 0, waveArm = false, prop: "write" | "magnifier" | null = null) => {
   const at = auditorAt(f);
   const sitting = at.mode === "sit";
-  const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_AUDITOR), phase: fq(f) / 66.7 + 2.22 };
+  const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_AUDITOR), phase: fq(f) / 66.7 + 2.22, ...(prop ? { prop } : {}) };
   const so: SideOpts = { mode: "stand" };
   if (waveArm) fo.wave = 1;
   out.places.push(person(cam, { i, o: AUDITOR_O, okey: "auditor" }, x, yOff, z, { side, mirror: false }, fo, so));
   blob(out, x, 0, z);
-  tieFx(f, out, x, sitting ? 0.45 : 0.72, z, "#2f5f9e");
+  tieFx(f, out, x, sitting ? 0.66 : 0.72, z, "#2f5f9e");
 };
 /** one crowd member (S8): fixed blink 0 + fixed phase so the 100-person
  *  texture pool stays stable across frames (no per-frame redraw churn). */
@@ -294,7 +294,8 @@ const crowdMember = (cam: CamInfo, f: number, out: Stage, k: number, x: number, 
 // ---------------- fx cards ----------------
 /** the red/blue tie: toon.ts has no tie field, so the tie is a small
  *  camera-facing card at the chest — ABSOLUTE y (chest ~0.72 standing,
- *  ~0.45 sitting; the v1 code added 1.28 and put the tie on the forehead). */
+ *  ~0.66 sitting with the v2 taller sit pose; the v1 code used 0.45, which
+ *  put the tie at the belly, and the ORIGINAL code added 1.28 = forehead). */
 const tieFx = (f: number, out: Stage, x: number, y: number, z: number, col: string) => {
   void f;
   out.fx.push({
@@ -332,9 +333,13 @@ const drawCheck = (p: Pen, amount: string, firstDigit: string, redCircle: number
   g.fillStyle = "#3a3a44"; g.font = "20px sans-serif";
   g.fillText("CASH", 24, 72);
   // amount box top-right with the big first digit
-  g.strokeStyle = "#241726"; g.lineWidth = 3; g.strokeRect(268, 36, 112, 44);
-  g.fillStyle = "#1a1a22"; g.font = "bold 34px sans-serif";
-  g.fillText("$" + amount, 276, 68);
+  // v2c ROOT FIX: at bold 38px "$99,847" is ~140 px wide, starting at x=276 it
+  // ran past the paper's right edge (394) — the last digit ("7" in S1, "0" in
+  // S2/S4) was cut by the canvas edge. Box widened + font 30 px so the full
+  // amount fits inside the paper (text 252..~361, box 246..390).
+  g.strokeStyle = "#241726"; g.lineWidth = 3; g.strokeRect(246, 36, 144, 44);
+  g.fillStyle = "#1a1a22"; g.font = "bold 30px sans-serif"; // v2: 34 -> 38 px, bolder print so the S4 grid checks read as written, not blank; v2c: 38 -> 30 px (see above)
+  g.fillText("$" + amount, 252, 68);
   // amount in words
   g.fillStyle = "#3a3a44"; g.font = "18px sans-serif";
   g.fillText("Ninety-nine thousand, eight hundred", 22, 118);
@@ -345,10 +350,12 @@ const drawCheck = (p: Pen, amount: string, firstDigit: string, redCircle: number
   g.bezierCurveTo(270, 150, 285, 178, 305, 160);
   g.bezierCurveTo(320, 146, 335, 172, 355, 158); g.stroke();
   // BIG red circle around the first digit (the "9" that betrays him)
+  // v2c: re-centred on the "9" at its new 30px position (text starts 252, "$"
+  // ~17 px, "9" spans ~269..286, centre ~277).
   if (redCircle > 0.03) {
     g.save(); g.globalAlpha = redCircle;
     g.strokeStyle = "#d21f26"; g.lineWidth = 9; g.lineCap = "round";
-    g.beginPath(); g.ellipse(296, 58, 26, 26, 0, 0.3, Math.PI * 2 + 0.2); g.stroke();
+    g.beginPath(); g.ellipse(277, 58, 23, 23, 0, 0.3, Math.PI * 2 + 0.2); g.stroke();
     g.restore();
   }
   void firstDigit;
@@ -356,7 +363,9 @@ const drawCheck = (p: Pen, amount: string, firstDigit: string, redCircle: number
 };
 /** the hook check in NELSON's hand (S1): held at his chest, tilted 15°.
  *  Small (0.5 x 0.28 m) and BELOW his chin (chin ~0.89 m) — the v1 check was
- *  0.72 m wide at y 1.12 and covered his face + ran off the right edge. */
+ *  0.72 m wide at y 1.12 and covered his face + ran off the right edge.
+ *  v2: shifted 0.10 m left (x +0.18 -> +0.08) — in v1 the final "7" of
+ *  $99,847 was cut by the right frame edge. */
 const checkFx = (f: number, out: Stage, x: number, y: number, z: number, rot = 0.26) => {
   const c = circleAt(f);
   out.fx.push({
@@ -365,23 +374,46 @@ const checkFx = (f: number, out: Stage, x: number, y: number, z: number, rot = 0
     x, y, z, w: 0.5, h: 0.28, rot, soft: false,
   });
 };
-/** flat check + pen lying on the desk (S2): the pen TOUCHES the paper in the
- *  drawing itself, so the writing action reads from the wide camera. */
+/** the desk check (S2): on a CLIPBOARD tilted 20° toward the camera, its
+ *  raised north edge resting on the red ledger (buildRandom.ts) — a flat check
+ *  at 16° camera elevation is a foreshortened sliver, a tilted one reads.
+ *  v2 root fix: the check sits at the desk's north edge (-0.1, 0.87, 1.55),
+ *  right in front of NELSON, and NELSON's right hand (prop "write", toon.ts)
+ *  lands on the camera ray through the check centre, so in the frame the pen
+ *  tip touches the paper. The flat pen drawn ON the check in v1 is GONE —
+ *  the hand holds the only pen now (two pens read as a mistake). */
 const deskCheckFx = (f: number, out: Stage) => {
   void f;
   out.fx.push({
     key: "check|desk", cw: 400, ch: 200,
     draw: (p) => {
-      drawCheck(p, CHECK_AMOUNTS[1], "8", 0);
-      // pen lying diagonally across the check, tip on the amount line
       const g = p.g;
       g.save();
-      g.translate(300, 150); g.rotate(-0.6);
-      g.fillStyle = "#1a1a22"; g.fillRect(-70, -5, 140, 10);
-      g.fillStyle = "#e8c45a"; g.beginPath(); g.moveTo(70, -5); g.lineTo(88, 0); g.lineTo(70, 5); g.closePath(); g.fill();
+      // clipboard board (brown, slightly larger than the paper) + top clip
+      g.fillStyle = "#7a5a34"; g.fillRect(0, 0, 400, 200);
+      g.strokeStyle = "#4a3220"; g.lineWidth = 4; g.strokeRect(2, 2, 396, 196);
+      g.fillStyle = "#8a8a92"; g.fillRect(178, 0, 44, 18);
+      // the check paper, inset so the board edge shows all round
+      g.translate(14, 12); g.scale(0.93, 0.88);
+      drawCheck(p, CHECK_AMOUNTS[1], "8", 0);
       g.restore();
     },
-    x: -0.1, y: 0.82, z: 2.1, w: 0.8, h: 0.4, flat: true, rot: 0.12, soft: false,
+    x: -0.1, y: 0.87, z: 1.55, w: 0.85, h: 0.42, flat: true, rot: 0.1, tilt: 0.35, soft: false,
+  });
+};
+/** the red threshold line (S3 ONLY): a flat red bar on the desk, x -1.6..1.6,
+ *  z 1.7..1.8 — the same strip that used to be a static 3D box in
+ *  buildRandom.ts and leaked into S1/S2/S4. As an Fx it is emitted only by
+ *  the S3 case in stage(), so no other shot can ever see it. */
+const thresholdLineFx = (f: number, out: Stage) => {
+  void f;
+  out.fx.push({
+    key: "threshold|line", cw: 320, ch: 12,
+    draw: (p) => {
+      const g = p.g;
+      g.fillStyle = "#d21f26"; g.fillRect(0, 0, 320, 12);
+    },
+    x: 0, y: 0.82, z: 1.75, w: 2.9, h: 0.12, flat: true, rot: 0, soft: false, // v2b: w 3.2 -> 2.9 (x -1.45..1.45) so the line ends fit the S3 top-down frame (v1 ends were 20 px out on both sides)
   });
 };
 /** envelope on the desk (S2): the finished check slides into it after f230. */
@@ -422,7 +454,13 @@ const thresholdLabelFx = (f: number, out: Stage) => {
       g.strokeStyle = "#d21f26"; g.lineWidth = 6;
       g.beginPath(); g.moveTo(20, 104); g.lineTo(480, 104); g.stroke();
     },
-    x: 0, y: 0.82, z: 1.42, w: 1.5, h: 0.36, flat: true, rot: 0, soft: false,
+    // v2d: z 1.42 -> 1.95. The label sat at the desk's north edge (z 1.42),
+    // exactly where the v2 red ledger (clipboard support, x -0.5..-0.15,
+    // z 1.32..1.5) stands — the ledger hid "$10", leaving only "0,000"
+    // visible (v2 regression; v1 showed the full label). At z 1.95 the label
+    // sits just south of the red line (1.75), clear of the ledger and of the
+    // clipboard's south edge (1.75), and north of the checks (2.30).
+    x: 0, y: 0.82, z: 1.95, w: 1.5, h: 0.36, flat: true, rot: 0, soft: false,
   });
 };
 /** the 5 threshold checks (S3): flat on the desk JUST BELOW the red line,
@@ -453,19 +491,20 @@ const auditChecksFx = (f: number, out: Stage) => {
   void f;
   for (let i = 0; i < 23; i++) {
     const row = Math.floor(i / 5), col = i % 5;
-    const x = -1.2 + col * 0.6, z = 1.45 + row * 0.32;
+    const x = -1.2 + col * 0.6, z = 1.40 + row * 0.28; // v2: grid z 1.40..2.52 (v1 row 4 at 2.73 hung off the desk)
     out.fx.push({
       key: `check|audit${i}`, cw: 400, ch: 200,
       draw: (p) => drawCheck(p, AUDIT_AMOUNTS[i], AUDIT_AMOUNTS[i][0], 0),
-      x, y: 0.82, z, w: 0.52, h: 0.26, flat: true, rot: ((i * 7) % 5 - 2) * 0.02, soft: false,
+      x, y: 0.82, z, w: 0.58, h: 0.29, flat: true, rot: ((i * 7) % 5 - 2) * 0.02, soft: false, // v2: checks 0.52->0.58 m so the print reads
     });
   }
 };
 /** red circles on the audited digits 7/8/9 (S4): flat rings over checks
- *  #2 ("91,205" -> 9), #7 ("74,620" -> 7), #1 ("87,320" -> 8). */
+ *  #2 ("91,205" -> 9), #7 ("74,620" -> 7), #1 ("87,320" -> 8). Grid v2:
+ *  check #2 = (col 2, row 0) x 0.0 z 1.40; #7 = (col 2, row 1) x 0.0 z 1.68;
+ *  #1 = (col 1, row 0) x -0.6 z 1.40. */
 const auditCirclesFx = (f: number, out: Stage) => {
-  // check index -> (col,row): #2 = (2,0) x 0.0 z 1.45 (digit 9); #7 = (2,1) x 0.0 z 1.77 (digit 7); #1 = (1,0) x -0.6 z 1.45 (digit 8)
-  const circ: [number, number, number][] = [[0.0, 1.45, 2], [0.0, 1.77, 0], [-0.6, 1.45, 1]];
+  const circ: [number, number, number][] = [[0.0, 1.40, 2], [0.0, 1.68, 0], [-0.6, 1.40, 1]];
   for (const [x, z, i] of circ) {
     const a = auditAt(i, f);
     if (a <= 0) continue;
@@ -483,18 +522,32 @@ const auditCirclesFx = (f: number, out: Stage) => {
   }
 };
 /** magnifier in the AUDITOR's hand (S4): round lens + handle, held over the
- *  checks at his right hand. */
+ *  checks at his right hand.
+ *  v2 root fix (6 Des 2026): the v1 card sat at (0.1, 0.85, 2.2) with the
+ *  lens at the TOP of the card — it read as a yellow ring FLOATING above the
+ *  checks, its handle dipping into the desk, nowhere near a hand. Now the
+ *  card is FLIPPED 180° (rot PI: lens at the BOTTOM, handle at the TOP) and
+ *  centred at (0.54, 1.045, 1.79) so the lens (radius 0.15 m) rests ON the
+ *  check at (0.6, 1.68) with its bottom at the desk top, and the handle rises
+ *  toward the AUDITOR's right hand (prop "magnifier", toon.ts) — the hand
+ *  lands on the camera ray through the handle, so in the frame the hand
+ *  grips the handle and the lens sits on the check. */
 const magnifierFx = (f: number, out: Stage) => {
   void f;
-  const at = auditorAt(f);
   out.fx.push({
     key: "magnifier", cw: 200, ch: 260,
     draw: (p) => {
       const g = p.g;
       g.save();
-      // handle
-      g.fillStyle = "#5a3a1a"; g.fillRect(88, 150, 24, 100);
-      g.strokeStyle = "#241726"; g.lineWidth = 3; g.strokeRect(88, 150, 24, 100);
+      // handle — v2d: WIDER (24 -> 32 px) + LIGHT wood (#c89858) + grip knob.
+      // The v2 handle was thin dark brown (#5a3a1a) and vanished against the
+      // AUDITOR's dark-brown jacket, so the ring read as floating (v1 defect
+      // 3, still half-present). Light wood + dark outline reads on both the
+      // jacket and the white checks.
+      g.fillStyle = "#c89858"; g.fillRect(84, 150, 32, 100);
+      g.strokeStyle = "#241726"; g.lineWidth = 3; g.strokeRect(84, 150, 32, 100);
+      g.fillStyle = "#8a5a22"; g.beginPath(); g.arc(100, 162, 12, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "#241726"; g.lineWidth = 2.5; g.beginPath(); g.arc(100, 162, 12, 0, Math.PI * 2); g.stroke();
       // lens ring + glass (semi-transparent so the check shows through)
       g.strokeStyle = "#c8a24a"; g.lineWidth = 10;
       g.beginPath(); g.arc(100, 85, 72, 0, Math.PI * 2); g.stroke();
@@ -505,7 +558,7 @@ const magnifierFx = (f: number, out: Stage) => {
       g.beginPath(); g.moveTo(55, 50); g.lineTo(80, 75); g.stroke();
       g.restore();
     },
-    x: at.x + 0.1, y: 0.85, z: at.z + 1.6, w: 0.42, h: 0.55, rot: -0.35, soft: false,
+    x: 0.54, y: 1.045, z: 1.79, w: 0.42, h: 0.55, rot: Math.PI, soft: false,
   });
 };
 /** Benford % labels above the stage bars (S5): "30%" over bar 1 down to "5%"
@@ -555,7 +608,9 @@ const arrowLabelsFx = (f: number, out: Stage) => {
         g.fillText("DOUBLE", 200, 82);
         g.restore();
       },
-      x: -1.75, y: 1.75, z: -19.0, w: 1.5, h: 0.45, soft: false,
+      // y 1.75 stays ABOVE NELSON's head (1.37) — he walks the long arrow
+      // under it; v2 widens it (w 1.5 -> 1.7) so it reads at the new camera.
+      x: -1.75, y: 1.75, z: -19.0, w: 1.7, h: 0.5, soft: false,
     });
   }
   if (short > 0) {
@@ -569,7 +624,10 @@ const arrowLabelsFx = (f: number, out: Stage) => {
         g.fillText("11%", 150, 82);
         g.restore();
       },
-      x: 2.6, y: 1.75, z: -19.0, w: 1.0, h: 0.4, soft: false,
+      // v2: lowered to y 1.0 (was 1.75, floating far above the arrow) + bigger
+      // (w 1.0 -> 1.3) so it sits right above the short arrow, next to it;
+      // x 2.6 clears the AUDITOR (right edge ~1.8) and NELSON (x <= -0.5).
+      x: 2.6, y: 1.0, z: -19.0, w: 1.3, h: 0.45, soft: false,
     });
   }
   for (const [d, x] of [[1, -3.0], [2, -0.5], [9, 2.8]] as const) {
@@ -643,9 +701,16 @@ const fingerprintFx = (f: number, out: Stage) => {
       g.beginPath(); g.arc(150, 150, 8, 0, Math.PI * 2); g.stroke();
       g.restore();
     },
-    x: 1.35, y: 2.55 + drop, z: -20.4, w: 1.3 * squash, h: 1.3 / squash, soft: true,
+    x: 2.0, y: 1.4 + drop, z: -20.4, w: 1.1 * squash, h: 1.1 / squash, soft: true,
   });
 };
+/** the red fingerprint stamp (S7): concentric fingerprint arcs, falls onto the
+ *  FAKE chart at FINGERPRINT_W (stampAt) with a little squash on landing.
+ *  v2: lands at the FAKE chart's lower-right (2.0, 1.4), shrunk to 1.1 —
+ *  in v1 it landed at (1.35, 2.55) right over the "FAKE" title and hid the
+ *  word from f1429 on; the first v2 try (1.8, 1.65) still grazed the title's
+ *  lower-right corner (calib: 124 px < 130 px). Now the title stays readable
+ *  and the stamp marks the bars. */
 /** "37" / "50" cards (S8): held above the crowd's heads, raised in a wave
  *  (crowdAt). The ONE "50" card (person 87, back-right corner) stays low —
  *  the lonely one who didn't pick 37. */
@@ -808,23 +873,24 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   switch (id) {
     case 1: { // HOOK: LOW CU — NELSON BIG + check + red-circled 9 + money bags behind
       nelson(cam, t, f, out, "sly", nl.x, nl.z, 2900, false, 0);
-      checkFx(f, out, nl.x + 0.18, 0.95, nl.z + 0.7, 0.3);
+      checkFx(f, out, nl.x + 0.08, 0.95, nl.z + 0.7, 0.3); // v2: +0.08 (was +0.18) — the "7" of $99,847 was cut by the right edge
       break;
     }
     case 2: { // WIDE office: NELSON SITS IN THE CHAIR, writes a check, envelope
-      nelson(cam, t, f, out, f < 230 ? "sly" : "smile", nl.x, nl.z, 2900, false, 0);
+      nelson(cam, t, f, out, f < 230 ? "sly" : "smile", nl.x, nl.z, 2900, false, 0, false, "write");
       deskCheckFx(f, out);
       envelopeFx(f, out);
       break;
     }
     case 3: { // TOP-DOWN: threshold line + 5 checks below it, NELSON points
       nelson(cam, t, f, out, "grin", nl.x, nl.z, 2900, true, 0);
+      thresholdLineFx(f, out); // the red $100,000 line — S3 ONLY (was a static 3D box leaking into S1/S2/S4)
       thresholdLabelFx(f, out);
       thresholdChecksFx(f, out);
       break;
     }
     case 4: { // EYE-LEVEL desk: AUDITOR + magnifier + 23 checks, NELSON panics behind
-      auditor(cam, t, f, out, f < SEVEN ? "neutral" : f < NINE_W ? "shock" : "stern", au.x, au.z, 2950, false, 0);
+      auditor(cam, t, f, out, f < SEVEN ? "neutral" : f < NINE_W ? "shock" : "stern", au.x, au.z, 2950, false, 0, false, "magnifier");
       auditChecksFx(f, out);
       auditCirclesFx(f, out);
       magnifierFx(f, out);

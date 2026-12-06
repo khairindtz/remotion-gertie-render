@@ -417,7 +417,7 @@ export class World {
       e.use(!!p2.soft);
       e.mesh.visible = true;
       e.mesh.position.set(p2.x, p2.y, p2.z);
-      if (p2.flat) e.mesh.rotation.set(-Math.PI / 2, 0, p2.rot ?? 0);
+      if (p2.flat) e.mesh.rotation.set(-Math.PI / 2 + (p2.tilt ?? 0), 0, p2.rot ?? 0); // tilt>0 raises the card's north (top) edge toward the camera — a sloped clipboard, not a flat sliver
       else { e.mesh.quaternion.copy(cam.quaternion); e.mesh.rotateZ(p2.rot ?? 0); }
       e.mesh.scale.set(p2.w, p2.h, 1);
       fused.push(e);

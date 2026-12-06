@@ -488,7 +488,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -530,7 +530,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // still like a sticker. (5 Des 2026 ~20:08 WIB, Kondo: HARUS HIDUP — napas
   // diperkuat 0.004 -> 0.006 tall supaya terbaca di frame berurutan.)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : mode === "stand" ? 0.006 * tall * Math.sin(two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  // SIT (Video 90 v2, root fix 6 Des 2026): a seated adult sits ON a chair —
+  // hips at seat height (~0.46 m), torso upright above it, head centre ~1.10 m,
+  // crown ~1.34 m (like a real seated adult). The v1 value (sole - 0.2*HH)
+  // squashed the figure onto the floor (head centre 0.74 m, BELOW the 0.80 m
+  // desk top), so from any desk camera only the head cleared the desk edge.
+  const torsoBot = mode === "sit" ? sole - 0.95 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -539,7 +544,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
   if (mode === "sit") {
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
+      // seated thigh: hip and knee nearly level (a real seated leg), not
+      // sloping steeply down to the floor (v1 knee was 0.2*HH below the hip).
+      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.05 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
       p.stroke(curve(h, k, f), legW, legCol);
       footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
     }
@@ -590,8 +597,39 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
-  else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
+  // SIT arms (Video 90 v2): normally both hands rest in the lap. With prop
+  // "write" (S2 NELSON) / "magnifier" (S4 AUDITOR) the RIGHT arm reaches
+  // down-forward to the desk instead — the hand lands on the camera ray
+  // through the check / magnifier handle, so in the frame the pen tip touches
+  // the check and the hand grips the magnifier handle (screen-space contact;
+  // hand design coords calibrated against the S2/S4 mid-shot cameras, see
+  // cast.ts). The reaching arm is front:true (drawn over the torso).
+  if (mode === "sit") {
+    for (const side of [-1, 1]) {
+      if (side === 1 && (prop === "write" || prop === "magnifier")) {
+        // v2d: "write" hand y 744 -> 630. The v2 hand sat on the camera ray
+        // through the check CENTRE, so in the frame it was exactly behind the
+        // opaque check card (closer to the camera) — the hand + pen were
+        // invisible, only the arm showed. The check's raised north edge is at
+        // screen y ~700 (f200); at dy=630 the hand lands ~11 px ABOVE that edge
+        // across the whole push-in (f130/f280) and the pen tip lands exactly on
+        // the edge — hand + pen visible, pen reads as touching the paper.
+        // (Probe: checks/probe-hand.cjs — hand dy=630 -> (459,688), pen tip
+        // (448,700), north edge at x=448 is y~700.)
+        // v2d: "magnifier" hand x tcx+51 -> tcx+69. The v2 hand sat exactly
+        // on the handle's centre line, so the opaque handle (on the Fx card
+        // in front of the character plane) covered the hand dot entirely —
+        // the grip was invisible. +18 design units puts the hand dot just
+        // right of the handle's edge, reading as a grip (probe: hand
+        // (427,746) vs handle centre (413,750), handle half-width ~10 px).
+        const hand: P2 = prop === "write" ? [tcx + 113, 630] : [tcx + 69, 720];
+        const S1 = sh(1);
+        arms.push({ pts: [S1, [(S1[0] + hand[0]) / 2 + 10 * u, (S1[1] + hand[1]) / 2], hand], front: true });
+      } else {
+        arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+      }
+    }
+  } else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
@@ -703,6 +741,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.dot(hx, hy, 5.5 * u);
     } else if (prop === "chest") {
       // no object: the hand just presses the shirt
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "write") {
+      // a pen gripped in the hand, tip down-left onto the check on the desk
+      // (the hand sits on the camera ray through the check centre — see cast.ts)
+      p.stroke([[hx + 6 * u, hy - 14 * u], [hx - 8 * u, hy + 10 * u]], 4 * u, "#1a1a22");
+      p.dot(hx - 8 * u, hy + 10 * u, 3 * u, "#e8c45a");
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "magnifier") {
+      // the hand grips the magnifier handle (a separate Fx card whose handle
+      // lands on this hand in screen space) — no object drawn here
       p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
