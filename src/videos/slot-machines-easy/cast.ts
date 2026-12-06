@@ -24,14 +24,17 @@
 // SKILL stickman-aksi-benda: benda tidak pernah melayang tanpa tangan —
 // titik kontak kelihatan; kursi selalu kelihatan saat ada yang duduk (JAKE
 // sits on a VISIBLE chrome stool, butt contact — the stool is 3D in
-// buildRandom.ts, the sit pose in bodyFront matches its seat height).
+// buildRandom.ts, the sit pose in bodyBack matches its seat height, same
+// geometry as bodyFront). GAYA DUDUK v2 (Kondo 6 Des 2026 ~17:54 WIB): JAKE
+// duduk MENGHADAP MESIN (punggung ke kamera), kepala menoleh 3/4 hanya di
+// shot yang butuh wajah (S1/S6b/S8) — bodyBack di toon.ts.
 // NUMBERS / LABELS IN FRAME ARE THE OBJECTS' OWN (story content, like Video
 // 91's calendar numbers): the reel symbols (7, BAR) and the credit display
 // belong to the machine itself — NOT video captions. No other text on screen.
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, townsfolk, fxShadow, fxContact, apply298,
-  Outfit, Expr, FrontOpts, SideOpts, mix,
+  Pen, bodyFront, bodySide, bodyBack, townsfolk, fxShadow, fxContact, apply298,
+  Outfit, Expr, FrontOpts, SideOpts, BackOpts, mix,
 } from "./toon";
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
@@ -212,20 +215,21 @@ const easeOutBack = (t: number, s = 1.9) => { const u = t - 1; return 1 + (s + 1
 const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
 
 type Who = { i: number; o: Outfit; okey: string };
-const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: { side: boolean; mirror: boolean }, fo: FrontOpts, so: SideOpts, scale = 1, roll = 0): Place & { tierKey: string } => {
+const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: { side: boolean; mirror: boolean; back?: boolean }, fo: FrontOpts, so: SideOpts, bo?: BackOpts, scale = 1, roll = 0): Place & { tierKey: string } => {
   const d = cam.pos.distanceTo(tmp.set(x, y + 1.2, z)) / scale;
   const [w, h, k] = tier(d);
   const mirror = view.side && view.mirror, light = light2D(cam, mirror), seed = seedOf(who.i);
   const f2: FrontOpts = { ...fo, light, seed }, s2: SideOpts = { ...so, light, seed };
+  const b2: BackOpts = { ...(bo ?? {}), light, seed };
   // 2.98D REMAKE: the pool key carries `|298` (never the old 2.8D key).
-  const key = (view.side ? `S|${who.okey}|${fkey(s2)}` : `F|${who.okey}|${fkey(f2)}`) + "|298";
-  const ph = view.side ? (so.phase ?? 0) : (fo.phase ?? 0);
-  const md = view.side ? so.mode : fo.mode;
+  const key = (view.back ? `B|${who.okey}|${fkey(b2)}` : view.side ? `S|${who.okey}|${fkey(s2)}` : `F|${who.okey}|${fkey(f2)}`) + "|298";
+  const ph = view.back ? (bo?.phase ?? 0) : view.side ? (so.phase ?? 0) : (fo.phase ?? 0);
+  const md = view.back ? bo?.mode : view.side ? so.mode : fo.mode;
   const sy = md === "march" ? 1 + 0.03 * Math.cos(4 * Math.PI * ph) : 1;
   return {
     key, x, y, z, scale, mirror, tierKey: `${w}`, sy, ...(roll ? { roll } : {}),
     // 2.98D: wrap the body draw in apply298 v2 (volumetric shading + rim + AO).
-    draw: (p) => { if (view.side) bodySide(p, who.o, s2); else bodyFront(p, who.o, f2); apply298(p); },
+    draw: (p) => { if (view.back) bodyBack(p, who.o, b2); else if (view.side) bodySide(p, who.o, s2); else bodyFront(p, who.o, f2); apply298(p); },
     size: [w, h, k],
   };
 };
@@ -270,15 +274,33 @@ const SWAPS_FEY = [IN1895_W / FPS, SEEMED_W / FPS];
 const SWAPS_CLARK = [IN2009_W / FPS, KEPT_W / FPS];
 const SWAPS_SKINNER = [TRICK_W / FPS, FOREVER_W / FPS];
 
+/** REACH HAND targets (design units, probe /tmp/probe-reach.mjs dan
+ *  /tmp/probe-reach2.mjs): titik tangan JAKE saat lengannya terulur ke
+ *  tombol SPIN — sinar kamera -> tombol (0.15, 0.95, -0.16) memotong bidang
+ *  kartu JAKE. Tangan HARUS mendarat di tengah tombol di layar, kalau tidak
+ *  press terbaca seperti melambai ke udara. S1 (az 15): f0 (410,567),
+ *  f30 (409,568), f60 (407,570), f86 (406,570) — drift ~4 unit, pakai
+ *  (408,569) konstan; tombol di layar (523,800) f30. S8 (az 20):
+ *  f1124 (451,500), f1150 (449,499), f1170 (447,498), f1182 (447,498) —
+ *  drift ~4 unit, pakai (448,498) konstan; tombol di layar (548,736) f1170.
+ *  CATATAN: az 30 DITOLAK 6 Des 2026 — di az 30 meja samping (0.9, 0.72,
+ *  1.6) memotong pinggang JAKE sebagai band gelap di S1 + tiang stool kanan
+ *  memotong wajah/dada (stills v3 hook vs hook-az0 vs hook-az15). */
+const REACH_S1: [number, number] = [408, 569];
+const REACH_S8: [number, number] = [448, 498];
+
 /** JAKE, front-facing unless side=true (S5 at the strip: profile, facing
- *  west along the strip). `talk` = quantized lip-sync amount (0 = mouth closed). */
-const jake = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, side = false, yOff = 0, mirror = false) => {
+ *  west along the strip) or bo is given (v2: BACK view — badan menghadap
+ *  mesin, kepala menoleh 3/4 bila bo.look > 0). `talk` = quantized lip-sync
+ *  amount (0 = mouth closed). */
+const jake = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, side = false, yOff = 0, mirror = false, bo?: Partial<BackOpts>) => {
   const at = jakeAt(f);
   const sitting = at.mode === "sit";
   const talk = jakeTalking(f) ? talkQ(f) : 0;
   const fo: FrontOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_JAKE), phase: fq(f) / 66.7 + 1.11, talk };
   const so: SideOpts = { mode: "stand", phase: fq(f) / 33.3, stride: 0.9, talk };
-  out.places.push(person(cam, { i, o: JAKE_O, okey: "jake" }, x, yOff, z, { side, mirror }, fo, so));
+  const bOpts: BackOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_JAKE), phase: fq(f) / 66.7 + 1.11, talk, ...bo };
+  out.places.push(person(cam, { i, o: JAKE_O, okey: "jake" }, x, yOff, z, { side, mirror, back: bo !== undefined }, fo, so, bOpts));
   blob(out, x, yOff, z);
 };
 /** LENA, front-facing. `talk` = quantized lip-sync amount (0 = mouth closed). */
@@ -317,14 +339,17 @@ const skinner = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: 
  *  stable across frames (no per-frame redraw churn). Side-row members are
  *  profile (facing their machines) and STAND at them — bodySide has no
  *  "sit" mode, and players standing at slots read fine; back-row members
- *  face the camera (FrontOpts mode "stand"). */
+ *  face their machines too (north) so their BACKS are to the camera —
+ *  bodyBack stand, look 0 (v2: pemain menghadap mesin, bukan kamera). */
 const crowdMember = (cam: CamInfo, f: number, out: Stage, k: number, x: number, z: number, expr: Expr) => {
   const i = 3000 + k;
   const side = crowdSide(k);
   // bodySide faces +x (east) by default; west-side players (x<0) need mirror.
   const mirror = side && x < 0;
-  out.places.push(person(cam, { i, o: townsfolk(k % 12), okey: `crowd${k % 12}` }, x, 0, z, { side, mirror },
-    { mode: "stand", expr, blink: 0, phase: 1.11 + (k % 7) * 0.37, talk: 0 }, { mode: "stand", talk: 0 }, 0.95 + (k % 3) * 0.03));
+  const back = !side;
+  out.places.push(person(cam, { i, o: townsfolk(k % 12), okey: `crowd${k % 12}` }, x, 0, z, { side, mirror, back },
+    { mode: "stand", expr, blink: 0, phase: 1.11 + (k % 7) * 0.37, talk: 0 }, { mode: "stand", talk: 0 },
+    { mode: "stand", expr, blink: 0, phase: 1.11 + (k % 7) * 0.37, look: 0 }, 0.95 + (k % 3) * 0.03));
   blob(out, x, 0, z, 0.95);
 };
 
@@ -907,6 +932,10 @@ const crowdPropFx = (f: number, out: Stage, k: number, x: number, z: number, che
       x, y: 1.45, z: z + 0.2, w: 0.4, h: 0.35, soft: false,
     });
   } else if (kind === "CUP") {
+    // v2: back-row players face NORTH (backs to camera) — a cup at z+0.2
+    // would float in front of their backs; move it to the player's right
+    // side, slightly toward the machine, so it reads as held at the side.
+    const backRow = !crowdSide(k);
     out.fx.push({
       key: `crowd|cup|${k % 2}`, cw: 120, ch: 140,
       draw: (p) => {
@@ -920,7 +949,7 @@ const crowdPropFx = (f: number, out: Stage, k: number, x: number, z: number, che
         g.strokeStyle = "#8a6a10"; g.lineWidth = 2; g.stroke();
         g.restore();
       },
-      x: x + 0.15, y: 0.95, z: z + 0.2, w: 0.24, h: 0.28, soft: false,
+      x: backRow ? x + 0.38 : x + 0.15, y: 0.95, z: backRow ? z - 0.05 : z + 0.2, w: 0.24, h: 0.28, soft: false,
     });
   }
 };
@@ -953,14 +982,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
   };
   switch (id) {
-    case 1: { // HOOK: LOW CU — JAKE BIG presses SPIN; reels spin behind
-      if (jakeHere) jake(cam, t, f, out, f < 40 ? "neutral" : "grin", jk.x, jk.z, 2900, false, jk.y);
+    case 1: { // HOOK: LOW CU — JAKE BIG, BACK to camera, head turned 3/4 so
+      // the face still reads (hook gate: 60-70%+); his right arm REACHES to
+      // the SPIN button (narasi "He pressed the button" — v1 tangannya
+      // menggantung, itu cacat aksi); reels spin behind-left of him.
+      if (jakeHere) jake(cam, t, f, out, f < 40 ? "neutral" : "grin", jk.x, jk.z, 2900, false, jk.y, false, { look: 0.85, reach: 1, reachHand: REACH_S1 });
       spinButtonFx(f, out);
       reelFx(f, out);
       break;
     }
-    case 2: { // MEDIUM 3/4 — JAKE on the stool, reels stop losing; crowd behind
-      if (jakeHere) jake(cam, t, f, out, f < 170 ? "neutral" : "nervous", jk.x, jk.z, 2900, false, jk.y);
+    case 2: { // MEDIUM 3/4 — JAKE on the stool, BACK to camera (full back,
+      // no dialog); reels stop losing; crowd behind faces their machines.
+      if (jakeHere) jake(cam, t, f, out, f < 170 ? "neutral" : "nervous", jk.x, jk.z, 2900, false, jk.y, false, { look: 0 });
       reelFx(f, out);
       spinButtonFx(f, out); // the red SPIN button is an Fx card (no 3D double)
       coinCupFx(f, out, 3); // thinning stack: 3 coins left
@@ -977,7 +1010,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       } else if (f < 530) {
         chipFx(f, out);
       } else {
-        if (jakeHere) jake(cam, t, f, out, "neutral", jk.x, jk.z, 2900, false, jk.y);
+        if (jakeHere) jake(cam, t, f, out, "neutral", jk.x, jk.z, 2900, false, jk.y, false, { look: 0 });
         reelFx(f, out);
         spinButtonFx(f, out);
       }
@@ -994,7 +1027,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         spinButtonFx(f, out);
       } else {
         reelFx(f, out); // the machine stays behind him in the CU
-        if (jakeHere) jake(cam, t, f, out, "shock", jk.x, jk.z, 2900, false, jk.y);
+        if (jakeHere) jake(cam, t, f, out, "shock", jk.x, jk.z, 2900, false, jk.y, false, { look: 0.85 });
       }
       break;
     }
@@ -1007,11 +1040,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       }
       break;
     }
-    case 8: { // CLOSE-UP dialog JAKE (lip-sync) — confident grin; NO lever:
-      // modern video slots have no side lever (parent brief + REFERENCES.md) —
-      // only the Liberty Bell (S3) has one. The SFX clunk at the end of S8
-      // lands on the SPIN press instead (noted minor in PROGRESS.md).
-      if (jakeHere) jake(cam, t, f, out, "grin", jk.x, jk.z, 2900, false, jk.y);
+    case 8: { // CLOSE-UP dialog JAKE (lip-sync) — head turned 3/4 so the
+      // talking mouth still reads; body stays facing the machine. At the end
+      // of the dialog (f1160-1183, leverAt) his right arm extends to press
+      // SPIN again (the clunk SFX lands on this press). NO lever — modern
+      // video slots have none (parent brief + REFERENCES.md) — only the
+      // Liberty Bell (S3) has one. The SFX clunk at the end of S8 lands on
+      // the SPIN press instead (noted minor in PROGRESS.md).
+      if (jakeHere) jake(cam, t, f, out, "grin", jk.x, jk.z, 2900, false, jk.y, false, { look: 0.85, reach: leverAt(f), reachHand: REACH_S8 });
+      spinButtonFx(f, out); // the button must exist for the press to land on
       break;
     }
     case 9: { // WIDE Skinner lab — pigeon pecks the lever, SKINNER notes it
@@ -1027,7 +1064,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 11: { // WIDE casino — machine erupts (LDW), coin rain, cup nearly empty
-      if (jakeHere) jake(cam, t, f, out, f < 1650 ? "grin" : "nervous", jk.x, jk.z, 2900, false, jk.y);
+      // JAKE, back to camera, raises his right arm half-cheering once the
+      // coins start falling (f1590); the crowd behind cheers at their machines.
+      const raiseK = f < 1590 ? 0 : 0.8 * smooth((f - 1590) / 20);
+      if (jakeHere) jake(cam, t, f, out, f < 1650 ? "grin" : "nervous", jk.x, jk.z, 2900, false, jk.y, false, { look: 0, raise: raiseK });
       reelFx(f, out);
       spinButtonFx(f, out);
       coinRainFx(f, out);
@@ -1036,18 +1076,22 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 12: { // MEDIUM TWO-SHOT — LENA dialog (lip-sync), wallet + 3 coins
-      if (jakeHere) jake(cam, t, f, out, "pained", jk.x, jk.z, 2900, false, jk.y);
+      // JAKE seated beside her, BACK to camera, head BOWED (pained — he
+      // looks down, no face needed); LENA faces the camera as in v1.
+      if (jakeHere) jake(cam, t, f, out, "pained", jk.x, jk.z, 2900, false, jk.y, false, { look: 0, bow: 1 });
       if (lenaHere) lena(cam, t, f, out, "stern", ln.x, ln.z, 2950, ln.y);
       walletFx(f, out);
       break;
     }
     case 13: { // HIGH WIDE — casino floor from above, rows + players
-      if (jakeHere) jake(cam, t, f, out, "neutral", jk.x, jk.z, 2900, false, jk.y);
+      if (jakeHere) jake(cam, t, f, out, "neutral", jk.x, jk.z, 2900, false, jk.y, false, { look: 0 });
       crowd(10, false, ["neutral", "grin", "neutral", "smile"]);
       break;
     }
-    case 14: { // FINALE golden CU — JAKE faces the camera, knowing smile + CTA VOICE (no UI)
-      if (jakeHere) jake(cam, t, f, out, f < SUBSCRIBE ? "neutral" : "smile", jk.x, jk.z, 2900, false, jk.y);
+    case 14: { // FINALE golden CU — JAKE, BACK to camera (v2: punggung penuh,
+      // tanpa dialog — senyum sadar S14 kini hanya lewat VOICE + cahaya
+      // golden; lihat PROGRESS.md, trade-off yang dicatat) + CTA VOICE (no UI)
+      if (jakeHere) jake(cam, t, f, out, f < SUBSCRIBE ? "neutral" : "smile", jk.x, jk.z, 2900, false, jk.y, false, { look: 0 });
       break;
     }
     default: break;

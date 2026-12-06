@@ -61,17 +61,23 @@
 // - DOPAMINE SCALE (S10): brass balance scale on a table at (3.5,-2.5), two
 //   equal coin stacks + a gauge with a trembling needle + a glowing blue
 //   brain; JAKE sits in the background at his machine.
-// - JAKE sits facing north (+z is south, toward the cameras) — the stool back
-//   is SOUTH of him, the machine is NORTH of him; neither blocks his face.
-//   Stool seat y 0.45-0.52, JAKE's seated crown 1.34 (bodyFront "sit").
+// - JAKE sits facing north (+z is south, toward the cameras) INTO the
+//   machine — his BACK is to the cameras (v2, Kondo 6 Des 2026 ~17:54 WIB:
+//   pemain slot duduk menghadap mesin, punggung ke penonton). The stool is
+//   round and BACKLESS; the machine is NORTH of him. Stool seat y 0.45-0.52,
+//   JAKE's seated crown 1.34 (bodyBack "sit" — geometri SAMA dengan
+//   bodyFront "sit"). In face shots (S1 hook, S6b reaction, S8 dialog) his
+//   HEAD turns 3/4 to the camera (bodyBack look 0.85) so the face + lip-sync
+//   still read; in non-dialog seated shots (S2/S11/S14) full back.
 //
 // 14 SHOT (14 narration segments = 14 shots, storyboard 1:1):
 // S1 hook f0-87: LOW ANGLE CU — JAKE BIG (60-70%+) seated at the hero machine,
-//   finger pressing the red SPIN button; reels spinning blurred behind him.
+//   BACK to camera, head turned 3/4 so the face reads; right arm reaching to
+//   press the red SPIN button; reels spinning blurred behind-right of him.
 //   First subtitle word "He" at f0 (0.5 s = f15).
 // S2 f87-238: MEDIUM 3/4 — JAKE seated on the STOOL (visible + butt contact),
-//   watching the reels stop losing; coin stack thinning beside him; crowd of
-//   players behind (MANY, whole).
+//   BACK to camera, watching the reels stop losing; coin stack thinning beside
+//   him; crowd of players behind (MANY, whole), backs to camera at their machines.
 // S3 f238-425: WIDE -> MEDIUM — 1895 saloon: CHARLES FEY (apron + moustache +
 //   bowler) assembling the Liberty Bell (brass reels + big lever + bell);
 //   he pulls the lever, the bell rings.
@@ -81,13 +87,15 @@
 // S5 f582-787: HIGH ANGLE — the giant virtual reel strip on the
 //   floor, one gold jackpot symbol at its far end; JAKE small at that end.
 // S6 f787-909: CLOSE-UP 3/4 — reel window: 7 - 7 - third reel stops one
-//   symbol short (cherry); hard cut to JAKE's tense face, eyes wide.
+//   symbol short (cherry); hard cut to JAKE's tense face, eyes wide — head
+//   turned 3/4 to the camera, body still facing the machine.
 // S7 f909-1124: MEDIUM OTS — 2009 lab: player lying in the fMRI scanner,
 //   OTS from CLARK's shoulder to the monitor (reward centre glowing orange
 //   on a near-miss); cut to the patient in the tube.
 // S8 f1124-1183: CLOSE-UP — JAKE dialog (lip-sync 4.2 Hz): "One more spin…"
-//   confident grin; his finger presses SPIN again at the end (no lever —
-//   modern video slots have none; only the Liberty Bell in S3 has a lever).
+//   confident grin on the TURNED 3/4 face; his right arm extends to press
+//   SPIN again at the end (no lever — modern video slots have none; only the
+//   Liberty Bell in S3 has a lever).
 // S9 f1183-1352: WIDE — Skinner lab 1950s: white PIGEON in the Skinner box
 //   pecking the lever; lamp lights at random; food pellets drop; SKINNER
 //   notes it in his book.
@@ -96,18 +104,20 @@
 //   trembling at centre; blue brain pulsing beside it. (JAKE is NOT in this
 //   shot's frame — the scale table fills it; he returns in S11.)
 // S11 f1564-1726: WIDE CASINO — JAKE's machine ERUPTS in celebration (strobe
-//   lights, coin rain) — IRONY: his coin cup is nearly empty (LDW); crowd
-//   behind cheers (MANY, whole).
+//   lights, coin rain) — IRONY: his coin cup is nearly empty (LDW); JAKE,
+//   back to camera, raises one arm half-cheering; crowd behind cheers at
+//   their machines (MANY, whole).
 // S12 f1726-1826: MEDIUM TWO-SHOT — LENA dialog (lip-sync 4.2 Hz) beside
 //   seated JAKE: JAKE's empty wallet open in her hand + three coins in her
-//   palm; JAKE looks down.
+//   palm; JAKE, back to camera, head BOWED down.
 // S13 f1826-1962: HIGH ANGLE WIDE — casino floor from above: rows of machines
 //   + players (MANY, whole — centre floor; the outer side rows sit just
 //   outside this 9:16 frame, accepted); house edge as OBJECTS — of 10 coins,
 //   9 slide back to the player, 1 drops into the machine vault.
-// S14 f1962-2147: SLOW PUSH-IN CU — JAKE faces the camera, knowing smile
-//   (not the confident smile of S8 — now "I get it"), warm golden casino
-//   behind; CTA VOICE over this scene (no UI); fade out f2135-2147.
+// S14 f1962-2147: SLOW PUSH-IN CU — JAKE from BEHIND (v2: punggung penuh,
+//   tanpa dialog — the knowing smile is now VOICE + golden light only, see
+//   PROGRESS.md), warm golden casino behind; CTA VOICE over this scene (no UI);
+//   fade out f2135-2147.
 //
 // ANGLE PLAN (camera3d anglePlan):
 // S1 low (lowAngle) | S2 medium 3/4 push-in | S3 wide->medium push-in |
@@ -462,20 +472,20 @@ export const BEATS: Beat[] = [
 ];
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
-  { id: 1, angle: "low", move: "lowAngle", note: "hook — JAKE BIG (60-70%+) seated, finger on SPIN, reels spinning behind" },
-  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -25)", note: "eleven spins — JAKE on the stool, coin stack thinning, crowd behind" },
+  { id: 1, angle: "low", move: "lowAngle", note: "hook — JAKE BIG (60-70%+) seated, BACK to camera, head turned 3/4, arm reaching to SPIN, reels spinning behind" },
+  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -25)", note: "eleven spins — JAKE on the stool, BACK to camera, coin stack thinning, crowd behind at their machines" },
   { id: 3, angle: "wide -> medium", move: "pushIn3d (az -25)", note: "Fey 1895 — saloon, Liberty Bell on the bar, lever pull + bell ring" },
   { id: 4, angle: "macro + cutaway", move: "pushIn3d, cut to chip, cut to reel", note: "RNG — macro SPIN button -> green chip cutaway -> slow puppet reels" },
   { id: 5, angle: "high", move: "highAngle", note: "virtual reel — giant strip running north-south on the floor, one gold jackpot at the far end, JAKE small at that end" },
-  { id: 6, angle: "CU 3/4", move: "pushIn3d, cut to CU face", note: "near-miss — reel window 7-7-cherry, cut to JAKE's tense face" },
+  { id: 6, angle: "CU 3/4", move: "pushIn3d, cut to CU face", note: "near-miss — reel window 7-7-cherry, cut to JAKE's tense face (head turned 3/4, body at the machine)" },
   { id: 7, angle: "OTS -> medium", move: "ots, cut to pushIn3d (az -20)", note: "scanner 2009 — OTS CLARK to the glowing monitor, cut to the patient in the tube" },
-  { id: 8, angle: "close-up", move: "pushIn3d (az 15)", note: "dialog JAKE (lip-sync) — confident grin, SPIN button (no lever on a modern machine)" },
+  { id: 8, angle: "close-up", move: "pushIn3d (az 20)", note: "dialog JAKE (lip-sync) — confident grin on the turned 3/4 face, arm extends to SPIN at the end (no lever on a modern machine)" },
   { id: 9, angle: "wide -> medium", move: "pushIn3d (az -20)", note: "Skinner 1950s — white pigeon pecking the lever in the Skinner box" },
   { id: 10, angle: "medium 3/4 push-in", move: "pushIn3d (az 20)", note: "dopamine 50% — brass scale, equal coin stacks, trembling gauge needle, pulsing brain" },
-  { id: 11, angle: "wide", move: "pushIn3d (az 0)", note: "LDW — machine erupts, coin rain, cup nearly empty, crowd cheers" },
-  { id: 12, angle: "medium two-shot", move: "pushIn3d (az -10)", note: "dialog LENA (lip-sync) — empty wallet + three coins in her palm, JAKE looks down" },
+  { id: 11, angle: "wide", move: "pushIn3d (az 0)", note: "LDW — machine erupts, coin rain, cup nearly empty, JAKE half-cheers (back to camera, arm raised), crowd cheers" },
+  { id: 12, angle: "medium two-shot", move: "pushIn3d (az -10)", note: "dialog LENA (lip-sync) — empty wallet + three coins in her palm, JAKE seated with his back to camera, head bowed" },
   { id: 13, angle: "high wide", move: "highAngle", note: "house edge — casino floor from above, 10 coins: 9 back, 1 into the vault" },
-  { id: 14, angle: "slow push-in CU", move: "pushIn3d (eye-level)", note: "finale — JAKE faces the camera, knowing smile, golden casino + CTA voice, no UI" },
+  { id: 14, angle: "slow push-in CU", move: "pushIn3d (eye-level)", note: "finale — JAKE from behind (full back), golden casino + CTA voice, no UI" },
 ];
 
 // ---------------- camera ----------------
@@ -498,11 +508,20 @@ const run = (keys: Key[], f: number) => {
   return cur;
 };
 
-// S1 hook — LOW ANGLE CU on seated JAKE (0,0.55).
+// S1 hook — LOW ANGLE CU on seated JAKE (0,0.55), BACK to camera.
 // dist 2.3 m, fov 48 -> visible height ~2.05 m at the subject, JAKE seated
 // (crown 1.34) fills ~65% of frame height; the hero machine + spinning reels
 // behind him, neon warm behind that.
-const S1 = toCamFn(lowAngle([0, 0, 0.55], 2.3, 0.7, { azDeg: 0, lookY: 1.15, fov: 48, creep: 0.08 }), 0, 87);
+// v2 (Kondo 6 Des 2026 ~17:54 WIB — GAYA DUDUK): JAKE menghadap mesin
+// (punggung ke kamera), kepala menoleh 3/4 ke kamera (bodyBack look 0.85)
+// supaya wajah + hook tetap terbaca; lengan kanan terulur menekan tombol
+// SPIN (REACH_S1). Kamera az 15 (was 0): az 30 TERBUKTI merusak hook —
+// meja samping (0.9, 0.72, 1.6) memotong pinggang JAKE sebagai band gelap
+// + tiang stool kanan (x+0.18, z 0.79) memotong wajah/dadanya; az 0
+// menyembunyikan tombol SPIN di balik torso. az 15: tombol di (523,800),
+// tepat di kanan torso, tangan mendarat di tengah tombol (REACH_S1);
+// tiang stool di tepi torso, meja samping keluar frame (stills v3 hook-az15).
+const S1 = toCamFn(lowAngle([0, 0, 0.55], 2.3, 0.7, { azDeg: 15, lookY: 1.15, fov: 48, creep: 0.08 }), 0, 87);
 // S2 — MEDIUM 3/4 push-in from the south-west (az -25): JAKE on the stool,
 // coin stack thinning on the side table, crowd + machine rows behind.
 // elev 6° (was 10 — the flatter angle keeps the empty foreground carpet out
@@ -526,7 +545,8 @@ const S4c = toCamFn(pushIn3d([0, 0, 0.55], 3.6, 3.0, 1.7, { azDeg: 15, elevDeg: 
 // end (-2.5,-0.3) looking down the strip toward the camera.
 const S5 = toCamFn(highAngle([-2.5, 0, 3.5], 6.5, 5.5, { azDeg: 0, lookY: 0, fov: 52, creep: 0.03 }), 582, 205);
 // S6 — CU on the reel window (dist 2.4, fov 44, lookY 1.35 = reel height),
-// then HARD CUT at f847 to a CU of JAKE's tense face.
+// then HARD CUT at f847 to a CU of JAKE's tense face (head turned 3/4,
+// body still facing the machine).
 const S6a = toCamFn(pushIn3d([0, 0, -0.28], 2.4, 2.1, 2.0, { azDeg: 0, elevDeg: 5, lookY: 1.35, fov: 44 }), 787, 60);
 const S6b = toCamFn(pushIn3d([0, 0, 0.55], 2.8, 2.4, 2.0, { azDeg: 0, elevDeg: 3, lookY: 1.2, fov: 46 }), 847, 62);
 // S7 — OTS from behind CLARK's shoulder at the monitor (-20,-5.5), then HARD
@@ -535,9 +555,14 @@ const S6b = toCamFn(pushIn3d([0, 0, 0.55], 2.8, 2.4, 2.0, { azDeg: 0, elevDeg: 3
 // camera looks north — the lab + tube behind the monitor stay out of frame.
 const S7a = toCamFn(ots([-20, 0, -5.5], "right", { shoulderPos: [-18.5, 0, -3.0], behind: 1.1, eyeH: 1.7, lookY: 1.4, fov: 46 }), 909, 120);
 const S7b = toCamFn(pushIn3d([-20, 0, 1.5], 4.5, 3.8, 3.0, { azDeg: -20, elevDeg: 10, lookY: 0.6, fov: 48 }), 1029, 95);
-// S8 — CLOSE-UP dialog: JAKE seated, dist 2.9 -> 2.4, fov 46, az 15.
-// Confident grin; NO lever — modern video slots have none (see cast.ts).
-const S8 = toCamFn(pushIn3d([0, 0, 0.55], 2.9, 2.4, 2.0, { azDeg: 15, elevDeg: 5, lookY: 1.2, fov: 46 }), 1124, 59);
+// S8 — CLOSE-UP dialog: JAKE seated, back to camera, head turned 3/4
+// (lip-sync on the turned face), dist 2.9 -> 2.4, fov 46, az 20 (was 15,
+// lalu 30): az 30 membuat tiang stool kanan memotong dada JAKE + tombol
+// terlalu ke tepi; az 15 menyembunyikan setengah tombol di balik torso.
+// az 20: tombol di (548,736) f1170, tangan mendarat di tengah tombol
+// (REACH_S8), tiang stool di sepertiga kanan torso. Confident grin; NO
+// lever — modern video slots have none (see cast.ts).
+const S8 = toCamFn(pushIn3d([0, 0, 0.55], 2.9, 2.4, 2.0, { azDeg: 20, elevDeg: 5, lookY: 1.2, fov: 46 }), 1124, 59);
 // S9 — WIDE/MEDIUM Skinner lab push-in from the south-west (az -20): the
 // table + Skinner box at (-20,18), SKINNER at (-19.5,19.0) with his notebook.
 // dist 5.5 -> 4.5 (was 7.5 -> 6.0 — stills v1 was BLANK: the camera sat
@@ -562,8 +587,9 @@ const S12 = toCamFn(pushIn3d([0.4, 0, 0.7], 4.2, 3.6, 3.3, { azDeg: -10, elevDeg
 // x ±1.8/±3.2/±4.0 + vault + scale table) reads from above; the outer side
 // rows sit just outside this 9:16 frame (accepted — see the S13 header note).
 const S13 = toCamFn(highAngle([0, 0, -1.5], 11.0, 9.0, { azDeg: 0, lookY: 0, fov: 55, creep: 0.03 }), 1826, 136);
-// S14 — FINALE slow push-in CU to JAKE's face (0,0.55), golden hour casino.
-// dist 3.4 -> 2.7, az -8, elev 3; fade out f2135-2147.
+// S14 — FINALE slow push-in CU to JAKE from BEHIND (0,0.55), golden hour
+// casino. dist 3.4 -> 2.7, az -8, elev 3; fade out f2135-2147. (v2: the
+// knowing smile is voice + golden light only — no face in frame.)
 const S14 = toCamFn(pushIn3d([0, 0, 0.55], 3.4, 2.7, 6.2, { azDeg: -8, elevDeg: 3, lookY: 1.25, fov: 46 }), 1962, 185);
 
 const CAMS: Record<number, Key[]> = {

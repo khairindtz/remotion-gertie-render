@@ -816,6 +816,215 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
 };
 
+export type BackOpts = {
+  phase?: number; expr?: Expr; mode?: "stand" | "sit";
+  /** 0 = punggung penuh ke kamera (tanpa wajah), 1 = kepala menoleh 3/4
+   *  penuh ke kamera (wajah terbaca di sisi kanan kepala). Rekonsiliasi
+   *  hook-vs-duduk (Kondo 6 Des 2026 ~17:54 WIB): badan menghadap mesin,
+   *  kepala menoleh di shot yang butuh wajah (S1/S6b/S8), punggung penuh di
+   *  shot tanpa dialog (S2/S11/S14). */
+  look?: number; blink?: boolean | number;
+  /** LIP-SYNC — sama seperti FrontOpts.talk (Video 91): mulut "O" di wajah
+   *  yang menoleh, hanya saat karakter bicara. */
+  talk?: number;
+  /** 0..1 — lengan kanan terulur ke depan (ke mesin/tombol); reachHand =
+   *  titik tangan saat reach=1, dalam design units, dari probe kamera
+   *  (sinar kamera -> tombol SPIN memotong bidang kartu JAKE) — lihat
+   *  cast.ts REACH_S1 / REACH_S8. */
+  reach?: number; reachHand?: P2;
+  /** 0..1 — lengan kanan terangkat (bersorak, S11). */
+  raise?: number;
+  /** 0..1 — kepala menunduk (S12, JAKE pained). */
+  bow?: number;
+  light?: number; seed?: number;
+};
+
+/** BACK VIEW (Video 92 v2, Kondo 6 Des 2026 ~17:54 WIB — GAYA DUDUK HARUS
+ *  BAGUS, MENGHADAP BELAKANG): karakter duduk/berdiri dengan PUNGGUNG ke
+ *  kamera, menghadap mesin — seperti manusia beneran duduk di mesin slot
+ *  (ref casino-gaming-stool.jpg + casino-floor-rows.jpg: pemain duduk
+ *  membelakangi kamera, pantat di stool, punggung tegak, lutut menekuk ~90°,
+ *  telapak menapak lantai, lengan ke arah panel tombol).
+ *  Geometri SAMA PERSIS dengan bodyFront (kepala/torso/kaki di posisi yang
+ *  sama — crown duduk 1,34 m, head centre 1,10 m) supaya kontak pantat-stool
+ *  + tinggi kepala di brute-force tidak berubah; yang dibalik hanya
+ *  gambarnya: punggung jaket (tanpa kancing, ada jahitan tengah + kerah),
+ *  belakang kepala (rambut/topi, tanpa wajah) atau wajah 3/4 saat menoleh.
+ *  Dipakai JAKE duduk (S1/S2/S4c/S6b/S8/S11/S12/S13/S14) + kerumunan baris
+ *  belakang yang berdiri di mesinnya (S2/S11/S13). */
+export const bodyBack = (p: Pen, o: Outfit, opts: BackOpts) => {
+  const { phase = 0, expr = "neutral", mode = "stand", look = 0, blink = false, talk = 0,
+    reach = 0, reachHand, raise = 0, bow = 0, light = DEF_LIGHT, seed = 1 } = opts;
+  const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
+  const H = headBlob(seed, Bd.a, 0), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
+  const bob = mode === "stand" ? 0.006 * tall * Math.sin(two * phase) : 0;
+  const torsoBot = mode === "sit" ? sole - 0.95 * HH : sole - Bd.legs * HH + bob;
+  const chin = torsoBot - Bd.torso * HH;
+  // BOW (S12): kepala menunduk — seluruh kepala turun, leher menghilang ke
+  // balik kerah; dagu tetap (kepala menumpang ke torso, bukan melayang).
+  const headDrop = bow * 0.12 * HH, hc = chin - H.b + headDrop, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
+  const thick = thickAngle(light), ow = 5 * u;
+  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legW = 5.8 * u, footW = 7.5 * u;
+  // ---- legs + feet (not rotated) — geometri SAMA dengan bodyFront "sit":
+  // paha hampir datar (lutut ~90°), betis turun ke telapak yang menapak
+  // lantai. Dari belakang telapak terbaca sebagai tumit pendek (kaki
+  // menunjuk menjauh dari kamera), bukan telapak panjang ke depan.
+  p.rot = null;
+  if (mode === "sit") {
+    for (const side of [-1, 1]) {
+      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.05 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
+      p.stroke(curve(h, k, f), legW, legCol);
+      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 5 * u, f[1] - 2 * u], footW, footCol);
+    }
+  } else {
+    for (const side of [-1, 1]) {
+      const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u;
+      const k: P2 = [(hx + fx) / 2 + side * 1.5 * u, (hipY + fy) / 2];
+      p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
+      footStroke(p, [fx - side * 3 * u, fy], [fx + side * 6 * u, fy - 2 * u], footW, footCol);
+    }
+  }
+  // ---- upper body: same sway as bodyFront stand ----
+  const sway = mode === "stand" ? 1.0 * Math.sin(two * phase + 0.5) : 0;
+  const A = sway;
+  p.rot = A ? [rad(A), 300, hipY] : null;
+  const dress = !!o.dress && mode !== "sit";
+  const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: o.build === "stout" ? 0.17 : 0.12,
+    asym: 0, rot: 0, noise: 0.006, seed: seed + 7 };
+  const tcx = 300, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
+  const sh = (side: number): P2 => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
+  const restHand = (side: number): P2 => [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH];
+  // lengan kanan: diam di pangkuan/sisi, atau terulur ke mesin (reach), atau
+  // terangkat bersorak (raise) — reach/raise digambar DI ATAS torso (front)
+  // supaya terbaca menembus tepi badan ke arah mesin.
+  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  const arms: Arm[] = [];
+  for (const side of [-1, 1]) {
+    const S = sh(side), rest = restHand(side);
+    let hand = rest, front = false;
+    if (side === 1 && (reach > 0 || raise > 0)) {
+      const raised: P2 = [tcx + 1.25 * T.a, crown + 0.1 * HH];
+      const useReach = reach > 0 && reachHand !== undefined;
+      const target = useReach ? reachHand! : raised;
+      const k = useReach ? reach : raise;
+      hand = lerp2(rest, target, k);
+      front = true;
+    }
+    const mid: P2 = [(S[0] + hand[0]) / 2 + side * 6 * u, (S[1] + hand[1]) / 2];
+    arms.push({ pts: [S, mid, hand], front });
+  }
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  for (const a of arms) if (!a.front) drawArm(a);
+  // ---- torso BACK: jaket tanpa kancing, jahitan tengah + kerah belakang ----
+  const drawTorsoBack = (pts: P2[]) => {
+    p.gradFill(pts, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.clip(pts, () => {
+      // jahitan tengah punggung (tipis, gelap) + kerah belakang (pita
+      // melengkung di bawah dagu) — penanda punggung, bukan dada.
+      p.stroke([[tcx, chin + 0.1 * HH], [tcx, torsoBot - 0.08 * HH]], 2 * u, mix(o.jacket, INK, 0.35));
+      p.stroke(curve([tcx - 0.5 * T.a, chin + 0.1 * HH], [tcx, chin + 0.02 * HH], [tcx + 0.5 * T.a, chin + 0.1 * HH]), 3 * u, mix(o.jacket, INK, 0.35));
+      if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
+      if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+    });
+    p.inkRing(pts, ow, thick);
+    p.rimLight(pts, light, 2.2 * u, 3.5 * u);
+  };
+  if (dress) {
+    const D: Blob = { a: 0.5 * W * 0.98, b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0, rot: 0, noise: 0.006, seed: seed + 9 };
+    const dp = blobPts(300, sole - 0.35 * HH - D.b, D);
+    p.gradFill(dp, o.dress!, mul(o.dress!, SH_CLOTH), light);
+    p.inkRing(dp, ow, thick);
+    p.rimLight(dp, light, 2.2 * u, 3.5 * u);
+    const Sw: Blob = { a: 0.37 * W, b: 0.3 * HH, nTop: 2.2, nBot: 2.4, egg: 0.1, asym: 0, rot: 0, noise: 0.006, seed: seed + 8 };
+    const sp = blobPts(300, chin + 0.12 * HH, Sw);
+    drawTorsoBack(sp);
+  } else {
+    drawTorsoBack(tp);
+  }
+  for (const a of arms) if (a.front) drawArm(a);
+  // ---- head (back, or turned 3/4) ----
+  p.rot = null;
+  const hairCol = o.hair ?? "#3a2a1a";
+  const hp = blobPts(300, hc, H);
+  if (o.hat === "bonnet") {
+    // bonnet dari belakang = tudung menutupi seluruh kepala (tidak ada wajah).
+    const bb = blobPts(300, hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
+    p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
+    p.inkRing(bb, ow * 0.85, thick);
+    p.rimLight(bb, light, 2.2 * u, 3.5 * u);
+    p.rot = null;
+    return;
+  }
+  const turned = look > 0.05;
+  const headSkin = skin;
+  if (turned) {
+    p.shadedFill(hp, headSkin, mul(headSkin, SH_SKIN), light, H.a);
+  } else {
+    p.shadedFill(hp, hairCol, mul(hairCol, SH_FELT), light, H.a, 0.35);
+  }
+  p.inkRing(hp, ow, thick);
+  p.rimLight(hp, light, 2.2 * u, 3.5 * u);
+  // rambut belakang: menutupi sisi kiri kepala; bila menoleh, garis rambut
+  // (hairline) bergeser ke kanan mengikuti wajah.
+  const fx = 300 + look * 26 * u;
+  const hxTop = fx - 12 * u, hxBot = fx - 20 * u;
+  if (turned) {
+    p.clip(hp, () => {
+      const g = p.g;
+      g.fillStyle = hairCol;
+      g.beginPath();
+      g.moveTo(hxTop, crown - 30); g.lineTo(hxBot, chin + 30); g.lineTo(-60, chin + 30); g.lineTo(-60, crown - 30);
+      g.closePath(); g.fill();
+    });
+    p.stroke(curve([hxTop, crown - 4], [(hxTop + hxBot) / 2 + 4 * u, hc], [hxBot, chin + 4]), 3 * u, shade(hairCol, 0.7));
+  } else {
+    // punggung penuh: dua lengkung rambut halus supaya kepala terbaca rambut,
+    // bukan bola kulit.
+    p.stroke(curve([300 - 0.55 * H.a, crown + 0.35 * HH], [300 - 0.1 * H.a, hc - 0.1 * HH], [300 + 0.35 * H.a, hc + 0.35 * HH]), 3 * u, shade(hairCol, 0.7));
+    p.stroke(curve([300 - 0.4 * H.a, crown + 0.55 * HH], [300 + 0.05 * H.a, hc + 0.1 * HH], [300 + 0.45 * H.a, hc + 0.55 * HH]), 3 * u, shade(hairCol, 0.7));
+  }
+  // ---- topi dari belakang: kubah + tali belakang (cap) ----
+  if (o.hat === "cap") {
+    const cut = crown + 0.3 * HH;
+    const col = o.cap ?? "#5a4a3a";
+    const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => y < cut && hp[(i + n - 1) % n][1] >= cut));
+    const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([, y]) => y < cut)
+      .map(([x, y]) => [300 + (x - 300) * 1.03, hc + (y - hc) * 1.03] as P2);
+    if (arc.length >= 3) p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
+    if (turned) {
+      // tali belakang hanya di sisi jauh (kiri); paruh topi mengintip di sisi
+      // wajah (kanan) — paruh menunjuk ke arah wajah menoleh.
+      p.band([[300 - 0.42 * H.a, cut + 4 * u], [300 - 0.05 * H.a, cut + 4 * u]], shade(col, 0.6), 5 * u, 1.5 * u);
+      if (look > 0.3) p.ell(300 + H.a * 0.98, cut - 2 * u, 12 * u, 3.5 * u, "#16171b", 2 * u, 0, 180, -20);
+    } else {
+      // punggung penuh: tali penyesuai di tengah belakang topi.
+      p.band([[300 - 0.42 * H.a, cut + 4 * u], [300 + 0.42 * H.a, cut + 4 * u]], shade(col, 0.6), 5 * u, 1.5 * u);
+    }
+  }
+  // ---- wajah 3/4 (hanya saat menoleh): mata + alis + mulut bergeser ke sisi
+  // kanan kepala; mata jauh (kiri) mengecil (kompresi perspektif). ----
+  if (turned) {
+    const F = FACE[expr], comp = 1 - 0.3 * look;
+    const ex = (expr === "shock" ? 12 : 13) * u, ey = hc;
+    for (const side of [-1, 1]) {
+      const x = fx + side * ex * comp;
+      const kind = eyeKind(F.eye[side > 0 ? 1 : 0], lid);
+      eye(p, kind, x, ey, u, side, look, skin);
+      const [dI, dO] = F.brow, by = ey - 20 * u;
+      if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
+      else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
+    }
+    const mx = fx + 6 * u, my = hc + 20 * u;
+    if (talk > 0) mouth(p, "O", mx, my, u, 0.5 + 0.9 * talk);
+    else mouth(p, F.mouth, mx, my, u);
+    if (o.moustache) for (const s of [-1, 1])
+      taper(p, [mx + s * 1.5 * u, hc + 12.5 * u], [mx + s * 15 * u, hc + 15 * u], 4.5 * u, 1.6 * u, o.moustache);
+  }
+  p.rot = null;
+};
+
 export type SideOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
   /** LIP-SYNC — sama seperti FrontOpts.talk (Video 91). */
