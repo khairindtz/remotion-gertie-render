@@ -139,7 +139,7 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 export const ROOK_HOME: [number, number] = [1.2, 3];    // CAPTAIN ROOK on the pirate deck (east side, near the cannons; x=1.2 NOT 0 — the main mast at x=0 pierced his tricorn in stills v1)
 export const MOLLY_HOME: [number, number] = [1.6, 4.2]; // MOLLY, first mate, beside ROOK
 export const BARTY_HOME: [number, number] = [-1, 6];    // BLACK BARTY (S12 only, pirate deck)
-export const TABLE_POS: [number, number] = [0, 5.5];    // toolbox table (S11)
+export const TABLE_POS: [number, number] = [1.5, 4.0];  // toolbox table (S11) — east of the mast line (was (0,5.5))
 export const CANNON_EAST: [number, number][] = [[2.8, -6], [2.8, -2], [2.8, 2], [2.8, 6]]; // broadside cannons (east)
 export const CANNON_WEST: [number, number][] = [[-2.8, -4], [-2.8, 4]];
 export const PYRAMID_POS: [number, number] = [2.5, -1]; // round-shot pyramid (S3 macro)
@@ -293,11 +293,12 @@ export const langrageAt = (f: number): number => {
   if (f < 960 || f >= 1040) return 0;
   return smooth((f - 960) / 20) * (1 - smooth((f - 1000) / 40));
 };
-/** warship grapeshot burst (S12, f1620-1690): from the warship broadside
- *  toward the pirate deck; Barty is hit at f1690. */
+/** warship grapeshot burst (S12, f1620-1740): from the warship broadside
+ *  toward the pirate deck; Barty is hit at f1690, the burst fades by f1740. */
 export const warshipBurstAt = (f: number): number => {
-  if (f < 1620 || f >= 1690) return 0;
-  return smooth((f - 1620) / 20);
+  if (f < 1620 || f >= 1740) return 0;
+  if (f < 1690) return smooth((f - 1620) / 20);
+  return 1 - smooth((f - 1690) / 50);
 };
 /** white flag of surrender on the merchant mast (S10 onward). */
 export const whiteFlagAt = (f: number): boolean => f >= 1290;
@@ -354,7 +355,7 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 // two-shot (0,3) -> S11 behind the table (0,6.8) -> S13 CU (0,3) -> S14 at
 // the east rail facing the captured merchant (2.5,4).
 const ROOK_X: [number, number][] = [
-  [0, 1.2], [134, 1.2], [135, 1.2], [281, 1.2], [282, 1.2], [1088, 1.2], [1089, 1.2], [1420, 1.2], [1421, 0.9], [1596, 0.9], [1597, 1.2], [1761, 1.2], [1762, 1.2], [1885, 1.2], [1886, 2.5], [2010, 2.5],
+  [0, 1.2], [134, 1.2], [135, 1.2], [281, 1.2], [282, 1.2], [1088, 1.2], [1089, 1.2], [1420, 1.2], [1421, 1.5], [1596, 1.5], [1597, 1.2], [1761, 1.2], [1762, 1.2], [1885, 1.2], [1886, 2.5], [2010, 2.5],
 ];
 const ROOK_Z: [number, number][] = [
   [0, 3], [134, 3], [135, 2.5], [281, 2.5], [282, 3], [1088, 3], [1089, 3], [1420, 3], [1421, 6.8], [1596, 6.8], [1597, 3], [1761, 3], [1762, 3], [1885, 3], [1886, 4], [2010, 4],
@@ -366,14 +367,15 @@ export const rookVisible = (f: number): boolean =>
   (f >= 0 && f < 282) || (f >= 1089 && f < 1183) || (f >= 1290 && f < 1597) || (f >= 1762 && f < 2010);
 // MOLLY: only S2, S8, S10, S11 — always beside ROOK.
 export const mollyAt = (f: number): CharState => {
-  if (f >= 1421 && f < 1597) return { x: 1.35, y: 0, z: 6.6, mode: "stand" };
+  if (f >= 1421 && f < 1597) return { x: 2.0, y: 0, z: 5.1, mode: "stand" };
   return { x: 2.3, y: 0, z: 3.9, mode: "stand" };
 };
 export const mollyVisible = (f: number): boolean =>
   (f >= 135 && f < 282) || (f >= 1089 && f < 1183) || (f >= 1290 && f < 1421) || (f >= 1421 && f < 1597);
 // BLACK BARTY: only S12b (f1680-1700) — standing defiant, then gone (hit).
 export const bartyAt = (f: number): CharState => ({ x: -1, y: 0, z: 6, mode: "stand" });
-export const bartyVisible = (f: number): boolean => f >= 1680 && f < 1700;
+export const bartyVisible = (f: number): boolean => f >= 1680 && f < 1762;
+export const bartyFallen = (f: number): boolean => f >= 1692;
 // compat (world.ts/cast.ts import some earlier-video names)
 export const jakeAt = rookAt; export const lenaAt = mollyAt; export const feyAt = rookAt; export const clarkAt = rookAt; export const skinnerAt = bartyAt;
 export const jakeVisible = rookVisible; export const lenaVisible = mollyVisible; export const feyVisible = rookVisible; export const clarkVisible = rookVisible; export const skinnerVisible = bartyVisible;
@@ -473,7 +475,7 @@ export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string
   { id: 8, angle: "medium two-shot", move: "pushIn3d (az -10)", note: "dialog MOLLY (lip-sync) — pointing at the crippled merchant, ROOK nods" },
   { id: 9, angle: "high wide", move: "highAngle", note: "snap — merchant main mast breaks and falls into the sea, big splash, ship stops dead" },
   { id: 10, angle: "medium two-shot", move: "pushIn3d (az 10), cut to flag", note: "surrender — two-shot, then HARD CUT to the white flag on the merchant fore mast" },
-  { id: 11, angle: "medium table push-in", move: "pushIn3d (az -15)", note: "toolbox — five shot types in a row on the deck table, ROOK points at each" },
+  { id: 11, angle: "medium table push-in", move: "pushIn3d (az 180)", note: "toolbox — five shot types in a row on the deck table, ROOK points at each (camera NORTH, looking south — the south camera sat inside the stern castle, v2)" },
   { id: 12, angle: "medium warship", move: "pushIn3d (az 90), cut to Barty", note: "Black Barty 1722 — warship fires grapeshot, cut to Barty defiant, then gone" },
   { id: 13, angle: "close-up", move: "pushIn3d (az 15)", note: "callback — ROOK holds round shot + chain shot, looking at the camera" },
   { id: 14, angle: "slow push-in CU", move: "pushIn3d (az -90)", note: "finale — ROOK from behind (full back) at the east rail, captured merchant flying the Jolly Roger, CTA voice, no UI" },
@@ -523,7 +525,7 @@ const S3b = toCamFn(pushIn3d([24, 0, -6], 10, 9, 3.0, { azDeg: -90, elevDeg: 3, 
 // S4 — MEDIUM TRACKING on the flying chain shot (target fn chainShotAt),
 // then HARD CUT at f500 to the torn merchant sail (camera west of the
 // merchant, looking up at the main sail).
-const S4a = toCamFn(pushIn3d((t: number) => chainShotAt(Math.round(421 + t * 79)) ?? [13, 5, -1.5], 6.0, 5.0, 2.6, { azDeg: 90, elevDeg: 5, lookY: 0, fov: 48 }), 421, 79);
+const S4a = toCamFn(pushIn3d((t: number) => chainShotAt(Math.round(421 + t * 30.4)) ?? [13, 5, -1.5], 6.0, 5.0, 2.6, { azDeg: 90, elevDeg: 5, lookY: 0, fov: 48 }), 421, 79);
 const S4b = toCamFn(pushIn3d([24, 0, -6], 8, 7, 2.7, { azDeg: -90, elevDeg: 12, lookY: 7, fov: 48 }), 500, 80);
 // S5 — MEDIUM 3/4 on the merchant main mast (camera west, looking east):
 // the bar shot spins across and ARRIVES at the mast at f640 (it flies
@@ -549,8 +551,14 @@ const S9 = toCamFn(highAngle([24, 0, -6], 40, 18, { azDeg: -90, lookY: 0, fov: 5
 const S10a = toCamFn(pushIn3d([1.75, 0, 3.45], 5.2, 4.6, 2.3, { azDeg: 10, elevDeg: 5, lookY: 1.2, fov: 46 }), 1290, 70);
 const S10b = toCamFn(pushIn3d([24, 0, -11], 10, 9, 2.0, { azDeg: -90, elevDeg: 8, lookY: 10, fov: 46 }), 1360, 61);
 // S11 — MEDIUM TABLE push-in: the five shot types in a row on the deck
-// table at (0,5.5); ROOK behind it pointing, MOLLY beside him.
-const S11 = toCamFn(pushIn3d([0.35, 0, 6.0], 6.4, 5.6, 5.9, { azDeg: -10, elevDeg: 12, lookY: 1.0, fov: 48 }), 1421, 176);
+// table at (1.5,4.0); ROOK behind it pointing, MOLLY beside him.
+// v2 FIXES (verify f1500 + stills v5): v1's camera (az -10, dist 6.4) sat
+// INSIDE the stern castle (z 10..13) — its north wall filled the frame.
+// The az-180 flip ALSO failed (the main mast, 1.45 m ahead, blocked the
+// frame). Real fix: the TABLE moved east off the mast line ((0,5.5)->
+// (1.5,4.0)) and the camera shoots from the south at short dist (4.2->3.6,
+// z 7.8-8.3 — north of the stern castle wall at z=10).
+const S11 = toCamFn(pushIn3d([1.7, 0, 4.3], 5.6, 5.0, 5.9, { azDeg: -10, elevDeg: 12, lookY: 0.8, fov: 48 }), 1421, 176);
 // S12 — MEDIUM WARSHIP (golden): the British warship broadside fires
 // grapeshot; HARD CUT at f1680 to BARTY standing defiant on the pirate
 // deck (dist 4, az 0); the burst sweeps the deck and he is gone after f1700.

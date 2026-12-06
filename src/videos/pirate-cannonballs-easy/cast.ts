@@ -39,7 +39,7 @@ import {
   ROOK_HOME, MOLLY_HOME, BARTY_HOME, PIRATE_POS, MERCHANT_POS, MERCHANT_MAST,
   WARSHIP_POS, CANNON_EAST, CANNON_WEST, PYRAMID_POS, LANGRAGE_POS,
   rookAt, mollyAt, bartyAt,
-  rookVisible, mollyVisible, bartyVisible,
+  rookVisible, mollyVisible, bartyVisible, bartyFallen,
   chainShotAt, roundShotAt, barShotAt, grapeBurstAt, langrageAt, warshipBurstAt,
   whiteFlagAt, capturedAt, fireAt, neonAt, flashAt, mastFallAt, mastTiltAt, sailTornAt,
   talkAt, mollyTalking,
@@ -284,11 +284,19 @@ const molly = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: nu
   out.places.push(person(cam, { i, o: MOLLY_O, okey: "molly" }, x, yOff, z, { side: false, mirror: false }, fo, so));
   blob(out, x, yOff, z);
 };
-/** BLACK BARTY, front-facing, defiant (S12b only). */
+/** BLACK BARTY, front-facing, defiant (S12b only). When the grapeshot hits
+ *  (f1692) he TOPPLES sideways: the card rolls 1.35 rad over 12 f (the mesh
+ *  rotates about its soles, so the head lands on the deck to the west) and
+ *  his expression turns "pained". v2 lesson: mode "fall" alone reads as
+ *  CHEERING (torso stays upright, arms up, grin) — the roll is what makes
+ *  the fall read. He stays visible lying on the deck until the shot ends
+ *  (v1: he vanished at f1700 and left 2 s of empty deck). */
 const barty = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2960, yOff = 0) => {
-  const fo: FrontOpts = { mode: "stand", expr, blink: lidAt(t, i, SWAPS_BARTY), phase: fq(f) / 66.7 + 3.33, talk: 0 };
+  const fallen = bartyFallen(f);
+  const roll = fallen ? -smooth((f - 1692) / 12) * 1.35 : 0; // NEGATIVE: the head lands EAST (centre-frame); +1.35 put it at the west edge, cut off (stills v6)
+  const fo: FrontOpts = { mode: "stand", expr: fallen ? "pained" : expr, blink: lidAt(t, i, SWAPS_BARTY), phase: fq(f) / 66.7 + 3.33, talk: 0 };
   const so: SideOpts = { mode: "stand", talk: 0 };
-  out.places.push(person(cam, { i, o: BARTY_O, okey: "barty" }, x, yOff, z, { side: false, mirror: false }, fo, so));
+  out.places.push(person(cam, { i, o: BARTY_O, okey: "barty" }, x, yOff, z, { side: false, mirror: false }, fo, so, undefined, 1, roll));
   blob(out, x, yOff, z);
 };
 /** one crew member: fixed blink 0 + fixed phase so the texture pool stays

@@ -318,35 +318,35 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     b.add(new THREE.SphereGeometry(0.09, 8, 6), ironBallM, M(2.5, 0.45, -4));
     b.add(boxGeo(V(2.3, 0.42, -4.2), V(2.7, 0.48, -3.8)), ironDarkM); // scrap plate
   }
-  // ---- toolbox table (S11, at (0,5.5)) + the FIVE shot types in a row ----
+  // ---- toolbox table (S11, at (1.5,4.0) — east of the mast line, v2) + the FIVE shot types in a row ----
   {
-    b.add(boxGeo(V(-1.1, 0.72, 4.95), V(1.1, 0.8, 6.05)), tableM);
-    for (const [lx, lz] of [[-1.0, 5.05], [1.0, 5.05], [-1.0, 5.95], [1.0, 5.95]] as const) {
+    b.add(boxGeo(V(0.4, 0.72, 3.45), V(2.6, 0.8, 4.55)), tableM);
+    for (const [lx, lz] of [[0.5, 3.55], [2.5, 3.55], [0.5, 4.45], [2.5, 4.45]] as const) {
       b.add(new THREE.CylinderGeometry(0.04, 0.04, 0.72, 6), deckDarkM, M(lx, 0.36, lz));
     }
-    // 1 round shot (solid ball) at x -0.88
-    b.add(new THREE.SphereGeometry(0.16, 14, 10), ironBallM, M(-0.88, 0.96, 5.5));
+    // 1 round shot (solid ball) at x 0.62
+    b.add(new THREE.SphereGeometry(0.16, 14, 10), ironBallM, M(0.62, 0.96, 4.0));
     // 2 chain shot (two balls + chain links) at x -0.44
-    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(-0.58, 0.91, 5.5));
-    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(-0.3, 0.91, 5.5));
+    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(0.92, 0.91, 4.0));
+    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(1.2, 0.91, 4.0));
     for (let i = 0; i < 3; i++) {
-      b.add(new THREE.TorusGeometry(0.045, 0.015, 6, 10), ironDarkM, M(-0.52 + i * 0.08, 0.91, 5.5));
+      b.add(new THREE.TorusGeometry(0.045, 0.015, 6, 10), ironDarkM, M(0.98 + i * 0.08, 0.91, 4.0));
     }
     // 3 bar shot (two balls + iron bar) at x 0
-    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(-0.14, 0.91, 5.5));
-    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(0.14, 0.91, 5.5));
+    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(1.36, 0.91, 4.0));
+    b.add(new THREE.SphereGeometry(0.11, 12, 10), ironBallM, M(1.64, 0.91, 4.0));
     b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.28, 8), ironDarkM,
-      new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(0, 0.91, 5.5));
+      new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(1.5, 0.91, 4.0));
     // 4 grape shot (canvas bag of small balls) at x 0.44
-    b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.3, 10), canvasM, M(0.44, 0.95, 5.5));
+    b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.3, 10), canvasM, M(1.94, 0.95, 4.0));
     for (let i = 0; i < 3; i++) {
-      b.add(new THREE.SphereGeometry(0.05, 8, 6), ironBallM, M(0.38 + i * 0.06, 1.12, 5.5));
+      b.add(new THREE.SphereGeometry(0.05, 8, 6), ironBallM, M(1.88 + i * 0.06, 1.12, 4.0));
     }
     // 5 langrage (canvas bag + nails sticking out) at x 0.88
-    b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.3, 10), canvasDarkM, M(0.88, 0.95, 5.5));
+    b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.3, 10), canvasDarkM, M(2.38, 0.95, 4.0));
     for (let i = 0; i < 3; i++) {
       b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.22, 5), ironDarkM,
-        new THREE.Matrix4().makeRotationZ(0.5 + i * 0.2).setPosition(0.88, 1.12, 5.5));
+        new THREE.Matrix4().makeRotationZ(0.5 + i * 0.2).setPosition(2.38, 1.12, 4.0));
     }
   }
   // ---- deck props (HARUS BANYAK, rapi): barrels + crates + rope coils ----
