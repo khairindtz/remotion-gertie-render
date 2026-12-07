@@ -1,0 +1,121 @@
+# Render Video 99 The Job Nobody Wants in Japan (Ricks Clips #132) — GitHub Actions
+# Komposisi JobNobodyWantsJapanEasy (1080x1920, 30fps, 2084 frame = 69,45 dtk), dipecah jadi
+# 22 chunk ~98 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang audio mix.wav. Output 1080p, CRF 17 (mandat Kondo 8 Des ~01:19 WIB: semua video 1080p).
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(2084/98) = 22 chunk (matrix 0-21).
+# Chunk terakhir 21: START = 21*98 = 2058, END = min(2058+97, 2084-1) = 2083.
+# ENTRY KHUSUS: workflow ini render dari src/index-job-nobody-wants-japan-only.tsx
+# (HANYA JobNobodyWantsJapanEasy), BUKAN src/index.ts/Root.tsx — Root.tsx meng-import
+# folder yang belum tentu ada di repo GitHub, sehingga bundle dari Root.tsx bisa GAGAL.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json + package-lock.json (three 0.187.0), src/index-job-nobody-wants-japan-only.tsx,
+#     src/videos/job-nobody-wants-japan-easy/ (komposisi mandiri), public/
+#   - audio-job-nobody-wants-japan/mix.wav (audio lengkap, 69,45 dtk — mono 16-bit 48kHz mix-repo.wav,
+#     didorong sebagai mix.wav di repo sesuai konvensi)
+# Cara pakai: taruh file ini di .github/workflows/job-nobody-wants-japan-easy.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render Job Nobody Wants Japan Only 1080p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render job-nobody-wants-japan chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=JobNobodyWantsJapanEasy; TOTAL=2084
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 98))
+          END=$((START + 97))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-job-nobody-wants-japan-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 17 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-nobody-wants-japan-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit job-nobody-wants-japan 1080p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: job-nobody-wants-japan-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 21); do
+            f="chunks/job-nobody-wants-japan-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "job-nobody-wants-japan-video.mp4"
+          ffmpeg -y -v error -i "job-nobody-wants-japan-video.mp4" -i "audio-job-nobody-wants-japan/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "job-nobody-wants-japan-1080p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "job-nobody-wants-japan-1080p.mp4"
+          ls -lh "job-nobody-wants-japan-1080p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-nobody-wants-japan-1080p
+          path: job-nobody-wants-japan-1080p.mp4
+          retention-days: 7
