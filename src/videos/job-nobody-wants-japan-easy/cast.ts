@@ -381,6 +381,27 @@ const tapeReelFx = (f: number, out: Stage, x: number, yOff: number, z: number) =
     x: x + 0.35, y: yOff + 0.95, z: z + 0.25, w: 0.3, h: 0.3,
   });
 };
+/** Tumpukan kerja yang DIBAWA PERGI holdout S10 (di dada, tegak — bukan
+ *  di meja): 3 lembar bertumpuk + garis teks. Spek S10: "tumpukan kerja
+ *  diangkat" — v2 tidak ada prop ini sama sekali, aksi tidak terlihat. */
+const carriedStackFx = (f: number, out: Stage, x: number, yOff: number, z: number) => {
+  void f;
+  out.fx.push({
+    key: "carriedstack", cw: 160, ch: 200,
+    draw: (p) => {
+      const g = p.g;
+      for (let k = 0; k < 3; k++) {
+        g.fillStyle = ["#f4f1ea", "#ece7db", "#e2dccc"][k];
+        g.beginPath(); g.roundRect(30 + k * 4, 40 + k * 26, 100, 110, 4); g.fill();
+        g.strokeStyle = "#241726"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(30 + k * 4, 40 + k * 26, 100, 110, 4); g.stroke();
+        g.strokeStyle = "#78909C"; g.lineWidth = 3;
+        for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(42 + k * 4, 62 + k * 26 + i * 24); g.lineTo(118 + k * 4, 62 + k * 26 + i * 24); g.stroke(); }
+      }
+    },
+    x, y: yOff + 0.95, z: z + 0.25, w: 0.3, h: 0.38,
+  });
+};
 /** Laporan harian di meja TANI (S7): lembar putih + garis teks + pena. */
 const reportFx = (f: number, out: Stage, x: number, yOff: number, z: number) => {
   void f;
@@ -568,7 +589,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 10: { // HIGH ANGLE ruangan — kursi kedua DISERET (chairDragAt,
-      // world.ts) + 1 holdout berjalan pergi (holdoutExitAt) + TANI tetap
+      // world.ts) + 1 holdout berjalan pergi MEMBAWA tumpukan kerja
+      // (holdoutExitAt + carriedStackFx — v3 F5: "tumpukan kerja diangkat"
+      // tidak terlihat di v2 karena tidak ada prop-nya) + TANI tetap
       // duduk + RAKA menunjuk dari pintu.
       if (tanHere) sitter(cam, t, f, out, "tani", tanExpr, tan.x, tan.z, tan.y, false);
       {
@@ -578,6 +601,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // (px ~790, di luar frame kanan).
         const x = -0.8 + 0.3 * u, z = 15.5 - 2.6 * u;
         walker(cam, t, f, out, WORKER_VARIANTS[1], "exithold", 3040, "neutral", x, z, 0, 0.95, 1262, false);
+        carriedStackFx(f, out, x, 0, z);
       }
       if (rakHere) raka(cam, t, f, out, rakExpr, rak.x, rak.z, rak.y, false, "point", 0.97);
       break;

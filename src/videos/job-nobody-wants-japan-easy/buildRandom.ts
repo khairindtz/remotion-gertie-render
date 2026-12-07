@@ -3,7 +3,7 @@
 // shot, kamera tidak pernah meninggalkan zonanya):
 // - OFFICE / KANTOR OPEN-PLAN (x -14..14, z -8..8): 6 meja + monitor +
 //   kursi + tanaman + papan + dinding jendela besar (z -8) + jam dinding.
-// - CORRIDOR / KORIDOR (x -8..8, z 10..13,5): lantai + pintu ganda 2,4 m
+// - CORRIDOR / KORIDOR (x -8..8, z 10..13,5): lantai + pintu ganda 4,4 m
 //   TERBUKA ke ruangan + plakat kuningan POLOS (tanpa huruf — anti cermin)
 //   + tanaman + lampu.
 // - ROOM / RUANGAN OIDASHIBEYA (x -5..5, z 13,5..21): dinding krem polos,
@@ -299,17 +299,20 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(16, 3.5), woodFloorM);
     fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.01, 11.75); fl.receiveShadow = true;
     corridorGroup.add(fl);
-    // dinding koridor utara (di kiri-kanan pintu) + kusen pintu ganda 2,4 m
-    corridorGroup.add(box(wallCreamM, 6.8, 3.0, 0.2, -4.6, 1.5, 13.5));
-    corridorGroup.add(box(wallCreamM, 6.8, 3.0, 0.2, 4.6, 1.5, 13.5));
-    corridorGroup.add(box(wallCreamM, 2.6, 0.5, 0.2, 0, 2.75, 13.5)); // lis atas pintu
-    corridorGroup.add(box(deskDarkM, 0.1, 2.5, 0.14, -1.25, 1.25, 13.5)); // kusen kiri
-    corridorGroup.add(box(deskDarkM, 0.1, 2.5, 0.14, 1.25, 1.25, 13.5)); // kusen kanan
+    // dinding koridor utara (di kiri-kanan pintu) + kusen pintu ganda 4,4 m
+    // v3 F7: bukaan dilebarkan dari 2,4 m (±1,2) ke 4,4 m (±2,2) — bukaan
+    // 2,4 m menutupi holdout S7 (sinar kamera ke holdout ±1,5 sudah
+    // menyentuh kusen ±1,25); kini kusen di luar frame S7.
+    corridorGroup.add(box(wallCreamM, 5.8, 3.0, 0.2, -5.1, 1.5, 13.5));
+    corridorGroup.add(box(wallCreamM, 5.8, 3.0, 0.2, 5.1, 1.5, 13.5));
+    corridorGroup.add(box(wallCreamM, 4.4, 0.5, 0.2, 0, 2.75, 13.5)); // lis atas pintu
+    corridorGroup.add(box(deskDarkM, 0.1, 2.5, 0.14, -2.25, 1.25, 13.5)); // kusen kiri
+    corridorGroup.add(box(deskDarkM, 0.1, 2.5, 0.14, 2.25, 1.25, 13.5)); // kusen kanan
     // daun pintu TERBUKA (menempel di dinding ruangan, tidak menutup jalan)
-    corridorGroup.add(box(deskM, 0.08, 2.4, 1.15, -1.35, 1.2, 14.1, 0));
-    corridorGroup.add(box(deskM, 0.08, 2.4, 1.15, 1.35, 1.2, 14.1, 0));
+    corridorGroup.add(box(deskM, 0.08, 2.4, 1.15, -2.35, 1.2, 14.1, 0));
+    corridorGroup.add(box(deskM, 0.08, 2.4, 1.15, 2.35, 1.2, 14.1, 0));
     // plakat kuningan POLOS di samping pintu (tanpa huruf — anti cermin)
-    corridorGroup.add(box(brassM, 0.5, 0.18, 0.03, 1.9, 1.7, 13.38));
+    corridorGroup.add(box(brassM, 0.5, 0.18, 0.03, 3.0, 1.7, 13.38));
     // tanaman koridor + lampu gantung
     plantSet(corridorGroup, -7, 12.8, potM, leafM, leafM2, 1.1);
     plantSet(corridorGroup, 7, 12.8, potM, leafM, leafM2, 1.1);
@@ -346,9 +349,9 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     roomGroup.add(box(wallCreamM, 10, 3.0, 0.2, 0, 1.5, 21));
     roomGroup.add(box(wallCreamM, 0.2, 3.0, 7.5, -5, 1.5, 17.25));
     roomGroup.add(box(wallCreamM, 0.2, 3.0, 7.5, 5, 1.5, 17.25));
-    roomGroup.add(box(wallCreamM, 3.8, 3.0, 0.2, -3.1, 1.5, 13.56));
-    roomGroup.add(box(wallCreamM, 3.8, 3.0, 0.2, 3.1, 1.5, 13.56));
-    roomGroup.add(box(wallCreamM, 2.6, 0.5, 0.2, 0, 2.75, 13.56));
+    roomGroup.add(box(wallCreamM, 2.8, 3.0, 0.2, -3.6, 1.5, 13.56));
+    roomGroup.add(box(wallCreamM, 2.8, 3.0, 0.2, 3.6, 1.5, 13.56));
+    roomGroup.add(box(wallCreamM, 4.4, 0.5, 0.2, 0, 2.75, 13.56));
     // jendela kecil di dinding utara + cahaya hangat (glow HDR sore)
     roomGroup.add(box(wallCreamM, 1.6, 0.12, 0.24, 0, 2.6, 21));
     roomGroup.add(box(wallCreamM, 0.12, 1.4, 0.24, -0.85, 1.9, 21));
@@ -363,8 +366,9 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     for (const [lx, lz] of [[-0.6, 17.15], [0.6, 17.15], [-0.6, 17.85], [0.6, 17.85]] as const)
       roomGroup.add(box(deskDarkM, 0.07, 0.74, 0.07, lx, 0.37, lz));
     chairSet(roomGroup, 0, 16.6, 0, chairM);
-    // 6 meja holdout kecil + kursi (posisi = holdouts_pos story.ts)
-    for (const [hx, hz] of [[-3.5, 15.5], [-1.5, 15.5], [1.5, 15.5], [3.5, 15.5], [-4.3, 19.5], [4.3, 19.5]] as const) {
+    // 6 meja holdout kecil + kursi (posisi = holdouts_pos story.ts v3:
+    // 3 baris ±1,5 z15,5 / ±2,0 z17,5 / ±2,8 z19,5 — utuh lewat pintu 4,4 m)
+    for (const [hx, hz] of [[-1.5, 15.5], [1.5, 15.5], [-2.0, 17.5], [2.0, 17.5], [-2.8, 19.5], [2.8, 19.5]] as const) {
       roomGroup.add(box(deskM, 1.1, 0.07, 0.7, hx, 0.72, hz));
       for (const [lx, lz] of [[-0.45, -0.28], [0.45, -0.28], [-0.45, 0.28], [0.45, 0.28]] as const)
         roomGroup.add(box(deskDarkM, 0.06, 0.72, 0.06, hx + lx, 0.36, hz + lz));
@@ -422,9 +426,14 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     const gavelHead = cyl(gavelM, 0.06, 0.06, 0.12, 0.35, 0.04, 0.3, 10);
     gavelHead.rotation.x = Math.PI / 2;
     lawGroup.add(gavelHandle, gavelHead);
-    // timbangan: tiang + palang + 2 piring
+    // timbangan: tiang + palang + 2 piring — v3 F6: piring SEBELUMNYA
+    // melayang (puncak piring y0,295, bawah palang y0,34 — celah 4,5 cm
+    // tanpa sambungan, terbaca menggantung di udara di macro S9). Kini
+    // 2 batang penghubung baja dari palang turun ke tiap piring.
     lawGroup.add(cyl(steelM, 0.02, 0.03, 0.35, -0.35, 0.18, 0.05, 8));
     lawGroup.add(box(steelM, 0.4, 0.02, 0.02, -0.35, 0.35, 0.05));
+    lawGroup.add(cyl(steelM, 0.008, 0.008, 0.06, -0.53, 0.32, 0.05, 6));
+    lawGroup.add(cyl(steelM, 0.008, 0.008, 0.06, -0.17, 0.32, 0.05, 6));
     lawGroup.add(cyl(steelM, 0.09, 0.06, 0.03, -0.53, 0.28, 0.05, 12));
     lawGroup.add(cyl(steelM, 0.09, 0.06, 0.03, -0.17, 0.28, 0.05, 12));
     roomGroup.add(lawGroup);

@@ -2,9 +2,14 @@
 // 1080x1920, 30 fps, TOTAL 2084 frame (69,452 dtk — dari voice-en-combined.mp3
 // / voice-en/segments.json, 279 kata, pace 4,02 kata/dtk). 14 shot = 14 segmen
 // naskah (storyboard 1:1). Batas shot dari segments.json (start x 30):
-//   S1 0-105 | S2 108-243 | S3 246-388 | S4 391-554 | S5 557-675 | S6 678-785
-//   S7 788-922 | S8 925-1083 | S9 1086-1259 | S10 1262-1390 | S11 1393-1583
-//   S12 1586-1745 | S13 1748-1909 | S14 1912-2084.
+//   S1 0-108 | S2 108-246 | S3 246-391 | S4 391-557 | S5 557-678 | S6 678-788
+//   S7 788-925 | S8 925-1086 | S9 1086-1262 | S10 1262-1393 | S11 1393-1586
+//   S12 1586-1748 | S13 1748-1912 | S14 1912-2084.
+//   v3 ROOT FIX F1-F4 (8 Des 2026): range shot BERSAMBUNGAN, tanpa celah
+//   2 frame — v2 punya celah (S1 berakhir f105/S2 mulai f108, dst.) dan
+//   visibility karakter putus di celah itu, sehingga 2 frame gap menampilkan
+//   dunia kosong / karakter hilang (flash f106-107, f786-787, f1084-1085,
+//   f1910-1911). Tiap shot kini berakhir tepat saat shot berikut mulai.
 // Dialog windows (segments.json): RAKA S5 f557-675, TOMMY S6 f678-785,
 // RAKA S7 f788-922. Lip-sync 4,2 Hz untuk SEMUA dialog.
 // DUO WAJIB (Kondo 7 Des ~22:22 WIB): TOMMY + RAKA berdua di setiap video.
@@ -173,7 +178,8 @@ export const castFor = (id: number): (CastMember & { pos: V3; rotY: number })[] 
 // ---------------- world layout (metres, y=0 lantai) ----------------
 // Kantor open-plan x -14..14, z -8..8 (dinding jendela z -8) |
 // koridor x -8..8, z 10..13,5 (terbuka ke kantor) |
-// ruangan oidashibeya x -5..5, z 13,5..21 (pintu ganda 2,4 m di z 13,5) |
+// ruangan oidashibeya x -5..5, z 13,5..21 (pintu ganda 4,4 m di z 13,5 —
+// v3 F7: dilebarkan dari 2,4 m supaya 6 holdout terlihat utuh lewat pintu) |
 // pabrik kaset x -34..-18, z -8..8 (shutter freestanding x -20) |
 // skyline: 3 menara x -8..8, z -45..-30.
 export const OFFICE_X: [number, number] = [-14, 14];
@@ -262,8 +268,8 @@ export const chairDragAt = (f: number): number => {
 /** S10: holdout berjalan pergi dari tengah ruangan (-0,8,15,5) ke pintu (0 -> 1). */
 export const holdoutExitAt = (f: number): number => {
   if (f < 1262) return 0;
-  if (f >= 1390) return 1;
-  return smooth((f - 1262) / 128);
+  if (f >= 1393) return 1;
+  return smooth((f - 1262) / 131);
 };
 /** Lip-sync 4,2 Hz: 0 saat tidak bicara; 0..1 mulut terbuka saat dialog.
  *  RAKA S5 + S7, TOMMY S6. */
@@ -333,33 +339,33 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 // 2,4 m) -> S14 koridor (-0,9,0,11,6).
 // POSISI BERUBAH HANYA TEPAT DI CUT (pelajaran Video 88 v1).
 const TOMMY_X: [number, number][] = [
-  [0, -0.3], [105, -0.3], [108, -0.9], [556, -0.9], [557, -0.65], [675, -0.65],
-  [678, -0.9], [785, -0.9], [788, -0.7], [922, -0.7], [925, -0.9], [2083, -0.9],
+  [0, -0.3], [107, -0.3], [108, -0.9], [556, -0.9], [557, -0.65], [677, -0.65],
+  [678, -0.9], [787, -0.9], [788, -0.7], [924, -0.7], [925, -0.9], [2083, -0.9],
 ];
 const TOMMY_Z: [number, number][] = [
-  [0, 11.6], [785, 11.6], [788, 12.9], [922, 12.9], [925, 11.6], [2083, 11.6],
+  [0, 11.6], [787, 11.6], [788, 12.9], [924, 12.9], [925, 11.6], [2083, 11.6],
 ];
 // RAKA (LEAD): S1 hook rapat (0,30,0,11,6) -> S5 debat (0,65,0,11,6) ->
 // S6 tepi frame (-0,35,0,12,3, selangkah di belakang Tommy) -> S7 mengintip
 // dari pintu (0,70,0,12,9, pas lebar pintu 2,4 m) -> S10 menunjuk dari
 // pintu (0,9,0,14,5, di dalam ambang pintu) -> S14 koridor (0,9,0,11,6).
 const RAKA_X: [number, number][] = [
-  [0, 0.3], [105, 0.3], [108, 0.9], [556, 0.9], [557, 0.65], [675, 0.65],
-  [678, -0.35], [785, -0.35], [788, 0.7], [922, 0.7], [925, 0.9], [2083, 0.9],
+  [0, 0.3], [107, 0.3], [108, 0.9], [556, 0.9], [557, 0.65], [677, 0.65],
+  [678, -0.35], [787, -0.35], [788, 0.7], [924, 0.7], [925, 0.9], [2083, 0.9],
 ];
 const RAKA_Z: [number, number][] = [
-  [0, 11.6], [675, 11.6], [678, 12.3], [785, 12.3], [788, 12.9], [922, 12.9], [925, 11.6], [1262, 14.5], [1390, 14.5], [1912, 11.6], [2083, 11.6],
+  [0, 11.6], [677, 11.6], [678, 12.3], [787, 12.3], [788, 12.9], [924, 12.9], [925, 11.6], [1262, 14.5], [1392, 14.5], [1912, 11.6], [2083, 11.6],
 ];
 // TANI: pabrik S2/S3 (-26,0,0) -> ruangan S4/S7 (0,0,17,0) -> S8 di meja
 // (-0,7,0,16,6) -> S9/S10 ruangan (0,0,17,0) -> S11 kantor (-2,0,-1) ->
 // S13 ruangan (0,0,17,0) -> S14 BERJALAN keluar (x -2 -> 0,5, z 6).
 const TANI_X: [number, number][] = [
-  [0, -26], [388, -26], [391, 0], [922, 0], [925, -0.7], [1083, -0.7], [1086, 0],
-  [1390, 0], [1393, -2], [1583, -2], [1586, 0], [1909, 0], [1912, -2], [2083, 0.5],
+  [0, -26], [390, -26], [391, 0], [924, 0], [925, -0.7], [1085, -0.7], [1086, 0],
+  [1392, 0], [1393, -2], [1585, -2], [1586, 0], [1911, 0], [1912, -2], [2083, 0.5],
 ];
 const TANI_Z: [number, number][] = [
-  [0, 0], [388, 0], [391, 17.0], [922, 17.0], [925, 16.6], [1083, 16.6], [1086, 17.0],
-  [1390, 17.0], [1393, -1], [1583, -1], [1586, 17.0], [1909, 17.0], [1912, 6], [2083, 6],
+  [0, 0], [390, 0], [391, 17.0], [924, 17.0], [925, 16.6], [1085, 16.6], [1086, 17.0],
+  [1392, 17.0], [1393, -1], [1585, -1], [1586, 17.0], [1911, 17.0], [1912, 6], [2083, 6],
 ];
 // MANAGER: S8 saja, di sisi utara meja ruangan (0,7,0,18,4).
 const MANAGER_X: [number, number][] = [[0, 0.7], [2083, 0.7]];
@@ -369,13 +375,13 @@ export const rakaAt = (f: number): CharState => ({ x: lerpKeys(RAKA_X, f), y: 0,
 export const taniAt = (f: number): CharState => ({ x: lerpKeys(TANI_X, f), y: 0, z: lerpKeys(TANI_Z, f), mode: f >= 1912 ? "walk" : "stand" });
 export const managerAt = (f: number): CharState => ({ x: lerpKeys(MANAGER_X, f), y: 0, z: lerpKeys(MANAGER_Z, f), mode: "stand" });
 export const tommyVisible = (f: number): boolean =>
-  (f < 106) || (f >= 557 && f < 786) || (f >= 788 && f < 923) || f >= 1912;
+  (f < 108) || (f >= 557 && f < 925) || f >= 1912;
 export const rakaVisible = (f: number): boolean =>
-  (f < 106) || (f >= 557 && f < 786) || (f >= 788 && f < 923) || (f >= 1262 && f < 1391) || f >= 1912;
+  (f < 108) || (f >= 557 && f < 925) || (f >= 1262 && f < 1393) || f >= 1912;
 export const taniVisible = (f: number): boolean =>
-  (f >= 108 && f < 389) || (f >= 391 && f < 555) || (f >= 788 && f < 1391) ||
-  (f >= 1393 && f < 1584) || (f >= 1748 && f < 2084);
-export const managerVisible = (f: number): boolean => f >= 925 && f < 1084;
+  (f >= 108 && f < 557) || (f >= 788 && f < 1586) ||
+  (f >= 1748 && f < 2084);
+export const managerVisible = (f: number): boolean => f >= 925 && f < 1086;
 // compat (world.ts/cast.ts pola pabrik)
 export const captainAt = tommyAt; export const welderAt = taniAt;
 export const marcusAt = tommyAt; export const amaraAt = rakaAt;
@@ -419,10 +425,16 @@ export const factoryExit_pos = (i: number): [number, number] => {
   return P[i % P.length];
 };
 /** 6 holdout S7 di ruangan (meja masing-masing, TANI di tengah (0,17,0)).
- *  Baris belakang di ±4,3 (v2: ±3,5 terpotong setengah di tepi frame S7 —
- *  half-FOV horizontal 9:16 cuma ±14,7°; ±4,3 sepenuhnya di luar frame). */
+ *  v3 F7: susunan 3 baris TERLIHAT LEWAT PINTU — v2 (depan ±3,5/±1,5,
+ *  belakang ±4,3) terpotong kusen pintu + di luar half-FOV horizontal 9:16
+ *  (±14,7° dari kamera S7, dist 11 m): di z15,5 frame hanya ±2,5 m, di
+ *  z19,5 hanya ±3,5 m, dan bukaan pintu 2,4 m menutupi sisanya. Kini:
+ *  depan z15,5 di ±1,5 (tepi luar ±1,8), tengah z17,5 di ±2,0, belakang
+ *  z19,5 di ±2,8 (tepi luar ±3,1) — keenamnya utuh di dalam frame DAN di
+ *  dalam bukaan pintu 4,4 m (lihat buildRandom.ts). Sinkron dengan meja
+ *  holdout di buildRandom.ts. */
 export const holdouts_pos = (i: number): [number, number] => {
-  const P: [number, number][] = [[-3.5, 15.5], [-1.5, 15.5], [1.5, 15.5], [3.5, 15.5], [-4.3, 19.5], [4.3, 19.5]];
+  const P: [number, number][] = [[-1.5, 15.5], [1.5, 15.5], [-2.0, 17.5], [2.0, 17.5], [-2.8, 19.5], [2.8, 19.5]];
   return P[i % P.length];
 };
 /** 7 pekerja window-seat S12 di sepanjang jendela besar (z -7,2). */
@@ -447,38 +459,38 @@ export const deckCrewAt_pos = officeWorkers_pos;
 export const pierCrewAt_pos = corridorWalkers_pos;
 // ---- ekspresi per shot (ganti di titik emosi, jangan tahan >±4 dtk) ----
 export const tommyExpr = (f: number): string => {
-  if (f < 106) return "nervous";                        // S1 skeptis mendengarkan hook
+  if (f < 108) return "nervous";                        // S1 skeptis mendengarkan hook
   if (f < 557) return "neutral";
   if (f < 675) return "stern";                          // S5 mendengarkan klaim Raka
-  if (f < 786) return "stern";                          // S6 "Rubbish!" — tidak percaya
-  if (f < 923) return "nervous";                        // S7 ditantang bukti Raka
+  if (f < 788) return "stern";                          // S6 "Rubbish!" — tidak percaya
+  if (f < 925) return "nervous";                        // S7 ditantang bukti Raka
   if (f < 1912) return "neutral";
   return "smile";                                       // S14 mengangguk setuju
 };
 export const rakaExpr = (f: number): string => {
-  if (f < 106) return "grin";                           // S1 yakin menyatakan hook
+  if (f < 108) return "grin";                           // S1 yakin menyatakan hook
   if (f < 557) return "neutral";
   if (f < 675) return "grin";                           // S5 menyatakan fakta dengan yakin
-  if (f < 786) return "smile";                          // S6 mendengarkan Tommy
-  if (f < 923) return "grin";                           // S7 bukti menang
+  if (f < 788) return "smile";                          // S6 mendengarkan Tommy
+  if (f < 925) return "grin";                           // S7 bukti menang
   if (f < 1262) return "neutral";
-  if (f < 1391) return "grin";                          // S10 menunjuk dari pintu
+  if (f < 1393) return "grin";                          // S10 menunjuk dari pintu
   if (f < 1912) return "neutral";
   return "grin";                                        // S14 menunjuk kamera (ajakan)
 };
 export const taniExpr = (f: number): string => {
   if (f < 108) return "neutral";
-  if (f < 244) return "neutral";                        // S2 bekerja 32 tahun
-  if (f < 389) return "nervous";                        // S3 pabrik tutup
-  if (f < 555) return "neutral";                        // S4 duduk tenang di ruangan
+  if (f < 246) return "neutral";                        // S2 bekerja 32 tahun
+  if (f < 391) return "nervous";                        // S3 pabrik tutup
+  if (f < 557) return "neutral";                        // S4 duduk tenang di ruangan
   if (f < 788) return "neutral";
-  if (f < 923) return "neutral";                        // S7 menulis laporan
-  if (f < 1084) return "stern";                         // S8 menolak: "I won't leave."
-  if (f < 1260) return "nervous";                       // S9 bosan menatap jam
-  if (f < 1391) return "neutral";                       // S10 tetap duduk
-  if (f < 1584) return "smile";                         // S11 gaji tetap (senyum tipis)
+  if (f < 925) return "neutral";                        // S7 menulis laporan
+  if (f < 1086) return "stern";                         // S8 menolak: "I won't leave."
+  if (f < 1262) return "nervous";                       // S9 bosan menatap jam
+  if (f < 1393) return "neutral";                       // S10 tetap duduk
+  if (f < 1586) return "smile";                         // S11 gaji tetap (senyum tipis)
   if (f < 1748) return "neutral";
-  if (f < 1910) return "smile";                         // S13 tenang membaca
+  if (f < 1912) return "smile";                         // S13 tenang membaca
   return "relief";                                      // S14 berjalan bebas
 };
 export const managerExpr = (_f: number): string => "stern";
@@ -490,27 +502,29 @@ export type Light = "day" | "golden" | "night" | "silver";
 export type Crowd = "hook" | "factory" | "shutter" | "room" | "debate" | "offer" | "law" | "empty" | "towers" | "window" | "golden" | "finale";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 106, light: "day", crowd: "hook", tau: (t) => t },
-  { id: 2, a: 108, b: 244, light: "day", crowd: "factory", tau: (t) => t },
-  { id: 3, a: 246, b: 389, light: "day", crowd: "shutter", tau: (t) => t },
-  { id: 4, a: 391, b: 555, light: "day", crowd: "room", tau: (t) => t },
-  { id: 5, a: 557, b: 676, light: "day", crowd: "debate", tau: (t) => t },
-  { id: 6, a: 678, b: 786, light: "day", crowd: "debate", tau: (t) => t },
-  { id: 7, a: 788, b: 923, light: "day", crowd: "room", tau: (t) => t },
-  { id: 8, a: 925, b: 1084, light: "day", crowd: "offer", tau: (t) => t },
-  { id: 9, a: 1086, b: 1260, light: "day", crowd: "law", tau: (t) => t },
-  { id: 10, a: 1262, b: 1391, light: "day", crowd: "empty", tau: (t) => t },
-  { id: 11, a: 1393, b: 1584, light: "day", crowd: "towers", tau: (t) => t },
-  { id: 12, a: 1586, b: 1746, light: "golden", crowd: "window", tau: (t) => t },
-  { id: 13, a: 1748, b: 1910, light: "golden", crowd: "golden", tau: (t) => t },
+  { id: 1, a: 0, b: 108, light: "day", crowd: "hook", tau: (t) => t },
+  { id: 2, a: 108, b: 246, light: "day", crowd: "factory", tau: (t) => t },
+  { id: 3, a: 246, b: 391, light: "day", crowd: "shutter", tau: (t) => t },
+  { id: 4, a: 391, b: 557, light: "day", crowd: "room", tau: (t) => t },
+  { id: 5, a: 557, b: 678, light: "day", crowd: "debate", tau: (t) => t },
+  { id: 6, a: 678, b: 788, light: "day", crowd: "debate", tau: (t) => t },
+  { id: 7, a: 788, b: 925, light: "day", crowd: "room", tau: (t) => t },
+  { id: 8, a: 925, b: 1086, light: "day", crowd: "offer", tau: (t) => t },
+  { id: 9, a: 1086, b: 1262, light: "day", crowd: "law", tau: (t) => t },
+  { id: 10, a: 1262, b: 1393, light: "day", crowd: "empty", tau: (t) => t },
+  { id: 11, a: 1393, b: 1586, light: "day", crowd: "towers", tau: (t) => t },
+  { id: 12, a: 1586, b: 1748, light: "golden", crowd: "window", tau: (t) => t },
+  { id: 13, a: 1748, b: 1912, light: "golden", crowd: "golden", tau: (t) => t },
   { id: 14, a: 1912, b: TOTAL, light: "golden", crowd: "finale", tau: (t) => t },
 ];
 /** HARD CUT semua (gaya referensi Ricks Clips): tanpa dissolve. */
 export const XFADE: Record<number, number> = {};
 
-// Celah 2-3 frame antar shot (jeda sunyi segments.json) = shot SEBELUMNYA yang
-// berlanjut (kamera terus creeping), BUKAN shot terakhir — fallback ke shot
-// terakhir menampilkan S14 sekilas di tiap cut (cacat pola Christmas).
+// TIDAK ADA celah antar shot (v3 root fix F1-F4): tiap shot berakhir tepat
+// saat shot berikut mulai, jadi shotAt(f) selalu menemukan shot-nya sendiri.
+// Fallback di bawah hanya pengaman (tidak pernah terpicu selama range
+// bersambungan); dulu fallback ke shot terakhir menampilkan S14 sekilas di
+// tiap cut (cacat pola Christmas).
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? [...SHOTS].reverse().find((s) => s.a <= f) ?? SHOTS[0];
 /** light per-FRAME (berubah hanya di cut). */
 export const lightAt = (f: number): Light => (f < 1586 ? "day" : "golden");
@@ -541,10 +555,10 @@ export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string
   { id: 4, angle: "medium wide", move: "pushIn3d (az 180)", note: "ruangan KOSONG — TANI duduk membelakangi kamera, jam berdetak, koran di meja, FOV 46" },
   { id: 5, angle: "orbit", move: "orbit3d", note: "DEBAT RAKA — two-shot koridor duo ±0,65, RAKA menunjuk pintu (lip-sync f557-675), TOMMY lengan terlipat, radius 4,4, FOV 46" },
   { id: 6, angle: "medium CU", move: "pushIn3d (az 180)", note: "DEBAT TOMMY — CU TOMMY 'Rubbish!' + koran di tangan (lip-sync f678-785), RAKA di tepi frame, FOV 40" },
-  { id: 7, angle: "medium wide", move: "pushIn3d (az 180)", note: "ruangan — TANI menulis laporan + 6 holdout membaca + RAKA/TOMMY mengintip dari pintu, push-in 11 -> 10 m, FOV 50" },
+  { id: 7, angle: "medium wide", move: "pushIn3d (az 180)", note: "ruangan — TANI menulis laporan + 6 holdout membaca (3 baris ±1,5/±2,0/±2,8, utuh lewat pintu 4,4 m — v3 F7) + RAKA/TOMMY mengintip dari pintu, push-in 11 -> 10 m, FOV 50" },
   { id: 8, angle: "medium frontal", move: "pushIn3d (az 180)", note: "tawaran 54 bulan — MANAJER menggeser AMPLOP (envelopeAt) + TANI menggeleng menolak, push-in 5,8 -> 5,0, FOV 46" },
   { id: 9, angle: "macro + medium", move: "pushIn3d + hard cut", note: "buku hukum + palu + timbangan (macro) -> cut ke TANI bosan menatap jam, FOV 40/46" },
-  { id: 10, angle: "high", move: "highAngle", note: "ruangan makin kosong — kursi DISERET (chairDragAt) + holdout berjalan pergi + TANI tetap duduk, FOV 46" },
+  { id: 10, angle: "high", move: "highAngle", note: "ruangan makin kosong — kamera dari UTARA ruangan (az 0, lensa 4,5 m, 0,5 m di utara dinding, v3 F5) melihat TANI duduk + kursi DISERET (chairDragAt) + holdout pergi membawa tumpukan kerja + RAKA menunjuk dari pintu; v2 dari koridor selatan: dinding selatan menutupi Tani (hanya puncak kepala) + Raka, FOV 46" },
   { id: 11, angle: "medium + high skyline", move: "pushIn3d + hard cut", note: "TANI terima slip gaji -> cut ke TIGA MENARA skyline Tokyo (x -8/0/8, dist 55, lookY 10), FOV 46/50" },
   { id: 12, angle: "side tracking", move: "trackingSide", note: "window-seat tribe — 7 pekerja duduk sepanjang JENDELA BESAR, slow pan, cahaya sore hangat, FOV 46" },
   { id: 13, angle: "medium golden", move: "pushIn3d (az 200)", note: "TANI bertahan — buku teknik + kalender halaman JATUH 2x (calendarAt) + tumpukan laporan, golden hour, FOV 46" },
@@ -577,29 +591,29 @@ const run = (keys: Key[], f: number) => {
 // ruangan kosong di tengah latar (plakat kuningan polos) + koridor terang.
 // (v1: duo ±0,90 di dist 2,6 — TOMMY di luar frame + pintu terpotong;
 // akar: half-width CU cuma 0,50 m, duo 1,8 m tidak mungkin masuk.)
-const S1 = toCamFn(lowAngle([0, 0, 11.6], 3.1, 0.9, { azDeg: 180, lookY: 1.05, fov: 38, creep: 0.02 }), 0, 106);
+const S1 = toCamFn(lowAngle([0, 0, 11.6], 3.1, 0.9, { azDeg: 180, lookY: 1.05, fov: 38, creep: 0.02 }), 0, 108);
 // S2 — MEDIUM 3/4 pabrik, push-in 6 -> 4,8 m, fov 46: TANI memeriksa
 // gulungan tape + 5 pekerja pabrik + mesin + rak kaset di latar.
 // (v1: push-in 8 -> 6,5 m — TANI cuma 21% frame, gulungan tidak terbaca.)
-const S2 = toCamFn(pushIn3d([-26, 0, 0], 6, 4.8, 4.5, { azDeg: -35, elevDeg: 8, lookY: 1.0, fov: 46 }), 108, 136);
+const S2 = toCamFn(pushIn3d([-26, 0, 0], 6, 4.8, 4.5, { azDeg: -35, elevDeg: 8, lookY: 1.0, fov: 46 }), 108, 138);
 // S3 — HIGH ANGLE pabrik, fov 50: shutter FREESTANDING (x -20) MENUTUP
 // (shutterAt) + pekerja berjalan keluar + TANI berdiri diam menatap.
 // (v1: target TANI (-26,0,0), dist 9 — shutter 6 m di timur target, di luar
 // frame kanan; akar: kamera mengarah ke TANI, bukan ke shutter. v2: target
 // tengah (-23,0,0), dist 16 — shutter + TANI + pekerja keluar masuk frame.)
-const S3 = toCamFn(highAngle([-23, 0, 0], 16, 9.5, { azDeg: 45, lookY: 0.8, fov: 50, creep: 0.05 }), 246, 143);
+const S3 = toCamFn(highAngle([-23, 0, 0], 16, 9.5, { azDeg: 45, lookY: 0.8, fov: 50, creep: 0.05 }), 246, 145);
 // S4 — MEDIUM WIDE ruangan kosong, dari pintu (az 180), push-in 3,8 -> 3,2 m,
 // fov 46: TANI duduk MEMBELAKANGI kamera menatap jendela kecil; jam dinding
 // + koran di meja; koridor ramai samar lewat pintu terbuka di latar.
-const S4 = toCamFn(pushIn3d([0, 0, 17.5], 3.8, 3.2, 5.4, { azDeg: 180, elevDeg: 6, lookY: 1.0, fov: 46 }), 391, 164);
+const S4 = toCamFn(pushIn3d([0, 0, 17.5], 3.8, 3.2, 5.4, { azDeg: 180, elevDeg: 6, lookY: 1.0, fov: 46 }), 391, 166);
 // S5 — ORBIT 30° mengelilingi duo debat di koridor (0,0,11,6), radius 4,4,
 // fov 46: RAKA menunjuk pintu (lip-sync) + TOMMY lengan terlipat skeptis.
 // (v1: radius 4 + duo ±0,90 — kepala duo terpotong di kedua tepi; v2:
 // radius 4,4 + duo ±0,65.)
-const S5 = toCamFn(orbit3d([0, 0, 11.6], 4.4, 1.6, 30, 3.9, { startAzDeg: 180, lookY: 1.0, fov: 46 }), 557, 119);
+const S5 = toCamFn(orbit3d([0, 0, 11.6], 4.4, 1.6, 30, 3.9, { startAzDeg: 180, lookY: 1.0, fov: 46 }), 557, 121);
 // S6 — MEDIUM CU TOMMY: push-in 2,8 -> 2,4 m, fov 40: TOMMY mengangkat koran
 // + menepis (lip-sync f678-785); RAKA di tepi frame mendengarkan.
-const S6 = toCamFn(pushIn3d([-0.9, 0, 11.6], 2.8, 2.4, 3.6, { azDeg: 180, elevDeg: 4, lookY: 1.1, fov: 40 }), 678, 108);
+const S6 = toCamFn(pushIn3d([-0.9, 0, 11.6], 2.8, 2.4, 3.6, { azDeg: 180, elevDeg: 4, lookY: 1.1, fov: 40 }), 678, 110);
 // S7 — MEDIUM WIDE ruangan dari koridor (az 180), push-in 11 -> 10 m,
 // fov 50: TANI menulis laporan + 6 holdout membaca + RAKA/TOMMY mengintip
 // dari pintu (duo ±0,70 — pas lebar pintu 2,4 m; v1: ±1,30, lebih lebar
@@ -609,25 +623,46 @@ const S6 = toCamFn(pushIn3d([-0.9, 0, 11.6], 2.8, 2.4, 3.6, { azDeg: 180, elevDe
 // di tepi frame; dari 11 m mereka masuk penuh + Tani terbaca di atas
 // sandaran kursi rendah. Holdout baris belakang pindah ke ±4,3 (di luar
 // frame penuh, bukan setengah wajah di tepi).
-const S7 = toCamFn(pushIn3d([0, 0, 17], 11, 10, 4.5, { azDeg: 180, elevDeg: 10, lookY: 1.0, fov: 50 }), 788, 135);
+// v3 F7 (8 Des 2026): v2 TETAP gagal — 2 holdout terpotong kusen pintu,
+// hanya ~3 terlihat. Akar ganda: (a) bukaan pintu 2,4 m menutupi holdout
+// luar (sinar dari kamera ke holdout ±1,5 sudah menyentuh kusen ±1,2);
+// (b) frame 9:16 sempit: di z15,5 hanya ±2,5 m masuk frame, di z19,5
+// hanya ±3,5 m — baris ±3,5/±4,3 memang di luar frame. Perbaikan: pintu
+// dilebarkan ke 4,4 m (buildRandom.ts) + holdout disusun 3 baris
+// (±1,5 z15,5 / ±2,0 z17,5 / ±2,8 z19,5, story.ts holdouts_pos) —
+// keenamnya utuh di dalam frame DAN di dalam bukaan pintu.
+const S7 = toCamFn(pushIn3d([0, 0, 17], 11, 10, 4.5, { azDeg: 180, elevDeg: 10, lookY: 1.0, fov: 50 }), 788, 137);
 // S8 — MEDIUM FRONTAL tawaran, push-in 5,8 -> 5,0 m, fov 46: MANAJER
 // menggeser AMPLOP (envelopeAt) ke arah TANI; TANI menggeleng, tangan
 // menolak. (v1: az 150 + dist 4,5 -> 3,8 — TANI terpotong kanan + MANAJER
 // terpotong kiri; akar: kamera SE terlalu dekat untuk dua orang di dua sisi
 // meja. v2: az 180 frontal + jarak lebih jauh — keduanya masuk frame.)
-const S8 = toCamFn(pushIn3d([0, 0, 17.5], 5.8, 5.0, 5.3, { azDeg: 180, elevDeg: 8, lookY: 1.0, fov: 46 }), 925, 159);
+const S8 = toCamFn(pushIn3d([0, 0, 17.5], 5.8, 5.0, 5.3, { azDeg: 180, elevDeg: 8, lookY: 1.0, fov: 46 }), 925, 161);
 // S9 — MACRO buku hukum (fov 40, elev 20) -> hard cut -> MEDIUM TANI bosan
 // (fov 46): jam berdetak, kepala tertunduk.
 const S9a = toCamFn(pushIn3d([0, 0, 17.5], 2.2, 2.0, 2.8, { azDeg: 180, elevDeg: 20, lookY: 0.9, fov: 40 }), 1086, 84);
-const S9b = toCamFn(pushIn3d([0, 0, 17.5], 4, 3.6, 3.0, { azDeg: 180, elevDeg: 6, lookY: 1.0, fov: 46 }), 1170, 90);
+const S9b = toCamFn(pushIn3d([0, 0, 17.5], 4, 3.6, 3.0, { azDeg: 180, elevDeg: 6, lookY: 1.0, fov: 46 }), 1170, 92);
 // S10 — HIGH ANGLE ruangan, fov 46: kursi kedua DISERET keluar
-// (chairDragAt) + holdout berjalan pergi (holdoutExitAt, dari meja -1,5) +
-// TANI tetap duduk. (v1: target x 0 — RAKA terpotong kiri 43 px; v2:
-// target x 0,3. v2b: RAKA pindah ke dalam pintu (z 14,5) — di z 12,9 dia
-// 2,7 m di depan kamera high, cuma sepotong kepala di tepi bawah frame.
-// Holdout keluar lewat jalur tengah (-0,8,15,5) — dari jalur barat dia di
-// luar half-width kamera high di kedalaman itu.)
-const S10 = toCamFn(highAngle([0.3, 0, 17], 7, 5, { azDeg: 180, lookY: 0.8, fov: 46, creep: 0.05 }), 1262, 129);
+// (chairDragAt) + holdout berjalan pergi membawa tumpukan kerja
+// (holdoutExitAt + carriedStackFx di cast.ts) + TANI tetap duduk.
+// v3 F5 (8 Des 2026): kamera PINDAH ke UTARA ruangan (az 0, dist 4,5,
+// tinggi 4,5 — lensa 0,5 m di utara dinding utara z21, menghadap selatan
+// ke pintu; jarak 0,5 m disengaja: puncak dinding (y3,0) terlihat 72° ke
+// bawah, di luar tepi bawah frame 62°, jadi dinding TIDAK masuk frame —
+// dari dist 5 m puncak dinding masih di tepi bawah frame). v2 dari
+// koridor selatan (az 180, dist 7, tinggi 5, lensa z10): dinding selatan
+// ruangan (z13,56, tinggi 3 m) tepat di antara lensa dan Tani — garis
+// pandang ke kepala Tani (y~1,2) melewati dinding di y~3,1, jadi hanya
+// puncak kepala + mata yang terlihat di atas "partisi putih", dan Raka di
+// pintu (z14,5, 1 m di balik dinding) ikut tertutup. Dari utara tidak ada
+// dinding antara lensa dan Tani/meja/kursi diseret/holdout pergi/Raka di
+// pintu — semuanya terbaca dalam 1 detik. (v1: target x 0 — RAKA
+// terpotong kiri 43 px; v2: target x 0,3. v2b: RAKA pindah ke dalam pintu
+// (z 14,5) — di z 12,9 dia 2,7 m di depan kamera high, cuma sepotong
+// kepala di tepi bawah frame. Holdout keluar lewat jalur tengah
+// (-0,8,15,5) — dari jalur barat dia di luar half-width kamera high di
+// kedalaman itu.)
+const S10 = toCamFn(highAngle([0.3, 0, 17], 4.5, 4.5, { azDeg: 0, lookY: 0.8, fov: 46, creep: 0.05 }), 1262, 131);
 // S11 — MEDIUM TANI terima slip gaji (fov 46) -> hard cut -> HIGH skyline
 // TIGA MENARA (fov 50): menara berdiri jelas + awan + burung.
 // (v1: dist 30, lookY 6, menara x -12/0/13 — cuma menara tengah yang
@@ -635,7 +670,7 @@ const S10 = toCamFn(highAngle([0.3, 0, 17], 7, 5, { azDeg: 180, lookY: 0.8, fov:
 // lookY 10 + menara dirapatkan ke x -8/0/8 — ketiganya + puncak menara
 // tertinggi masuk frame.)
 const S11a = toCamFn(pushIn3d([-2, 0, -1], 6, 5, 3.0, { azDeg: 30, elevDeg: 8, lookY: 1.0, fov: 46 }), 1393, 90);
-const S11b = toCamFn(highAngle([0, 0, -38], 55, 16, { azDeg: 0, lookY: 10, fov: 50, creep: 0.03 }), 1483, 101);
+const S11b = toCamFn(highAngle([0, 0, -38], 55, 16, { azDeg: 0, lookY: 10, fov: 50, creep: 0.03 }), 1483, 103);
 // S12 — SIDE TRACKING sepanjang jendela besar (target bergerak x -4 -> 4,
 // z -7,2), fov 46: 7 pekerja window-seat duduk menatap luar, koran/buku
 // di pangkuan, kota Tokyo di luar jendela.
@@ -644,11 +679,11 @@ const S11b = toCamFn(highAngle([0, 0, -38], 55, 16, { azDeg: 0, lookY: 10, fov: 
 // pekerja sekaligus (deretan terbaca) + meja kantor jadi foreground bawah.
 const S12 = toCamFn(trackingSide((t: number) => {
   return [-4 + 1.5 * t, 0, -7.2] as V3;
-}, 1.5, 5.3, { dir: "x", sideDist: 10, side: "right", eyeH: 1.6, lookY: 0.9, fov: 46 }), 1586, 160);
+}, 1.5, 5.3, { dir: "x", sideDist: 10, side: "right", eyeH: 1.6, lookY: 0.9, fov: 46 }), 1586, 162);
 // S13 — MEDIUM GOLDEN ruangan, push-in 4,5 -> 3,8 m, fov 46: TANI membaca
 // buku teknik + halaman kalender JATUH 2x (calendarAt) + tumpukan laporan
 // tumbuh + sinar sore hangat lewat jendela (bloom).
-const S13 = toCamFn(pushIn3d([0, 0, 17.5], 4.5, 3.8, 5.4, { azDeg: 200, elevDeg: 8, lookY: 1.0, fov: 46 }), 1748, 162);
+const S13 = toCamFn(pushIn3d([0, 0, 17.5], 4.5, 3.8, 5.4, { azDeg: 200, elevDeg: 8, lookY: 1.0, fov: 46 }), 1748, 164);
 // S14 — CRANE UP koridor golden: naik 1,6 -> 3,2 m membuka panorama
 // (RAKA + TOMMY two-shot + TANI BERJALAN di latar + skyline senja),
 // fov 46, fade out f2052-2084.

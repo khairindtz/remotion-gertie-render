@@ -358,8 +358,10 @@ export class World {
       this.set.draggedChair.position.x = 1.5 - u * 0.7;
       this.set.draggedChair.position.z = 16 - u * 2.8;
     }
-    // ---- tumpukan laporan: S7 (menulis) + S13 (tumbuh) ----
-    this.set.reportStack.visible = id === 7 || id === 13;
+    // ---- tumpukan laporan: S7 (menulis) + S10 (tumpukan kerja di meja
+    // Tani, terlihat dari kamera utara — bagian dari "ruangan makin kosong")
+    // + S13 (tumbuh) ----
+    this.set.reportStack.visible = id === 7 || id === 10 || id === 13;
     // ---- fireLight: lampu ruangan hangat (S4/S7/S8/S9/S10/S13) /
     // lampu koridor (S1/S5/S6/S14) — satu-satunya point light hangat.
     const ca = candleAt(f);
