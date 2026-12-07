@@ -59,16 +59,46 @@ const cone = (mat: THREE.Material, r: number, h: number, x: number, y: number, z
   return m;
 };
 
-/** Karpet kantor abu-biru + bercak (BUKAN lantai polos bersih). */
-const carpetTex = () => ctex("jvCarpet", 512, 512, (g, r) => {
-  g.fillStyle = "#8a94a8"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 900; i++) {
-    g.fillStyle = ["#7a8498", "#9aa4b8", "#6a7488"][Math.floor(r() * 3)];
+/** Lantai pabrik: beton abu hangat sedang + bercak + nat + garis kuning
+ *  jalur pejalan kaki (BUKAN lantai polos putih — v3 lantai beton terang
+ *  #9aa0a6 tanpa tekstur tercuci putih di S2/S3, mean luminance 175-177,
+ *  saturasi 0,07; perbaikan v4 8 Des 2026). */
+const factoryFloorTex = () => ctex("jvFactoryFloor", 512, 512, (g, r) => {
+  g.fillStyle = "#7d838b"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1200; i++) {
+    g.fillStyle = ["#6d737b", "#8d939b", "#5d636b"][Math.floor(r() * 3)];
     g.globalAlpha = 0.2 + r() * 0.3;
     g.beginPath(); g.arc(r() * 512, r() * 512, 1 + r() * 3, 0, Math.PI * 2); g.fill();
   }
   g.globalAlpha = 1;
-  g.strokeStyle = "#6a7488"; g.lineWidth = 2;
+  // noda oli/aus (gelap, lembut) + goresan
+  for (let i = 0; i < 24; i++) {
+    g.fillStyle = "rgba(70,74,80,0.25)";
+    g.beginPath(); g.ellipse(r() * 512, r() * 512, 12 + r() * 30, 8 + r() * 18, r() * 3, 0, Math.PI * 2); g.fill();
+  }
+  // nat ekspansi tiap 4 m (tekstur 512 px = 16 m)
+  g.strokeStyle = "#5a6068"; g.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) {
+    g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke();
+    g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke();
+  }
+  // garis kuning jalur pejalan kaki (z ±3,5 m dari tengah lantai)
+  g.fillStyle = "rgba(201,161,58,0.85)";
+  g.fillRect(0, 143, 512, 7);
+  g.fillRect(0, 362, 512, 7);
+});
+/** Karpet kantor abu-biru + bercak (BUKAN lantai polos bersih).
+ *  v4 (8 Des 2026): dasar #8a94a8 -> #6f7a8e, bercak + garis lebih gelap —
+ *  karpet lama tercuci putih di S10/S11a (mean 173, saturasi 0,15). */
+const carpetTex = () => ctex("jvCarpet", 512, 512, (g, r) => {
+  g.fillStyle = "#6f7a8e"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 900; i++) {
+    g.fillStyle = ["#5f6a7d", "#7d889c", "#525d70"][Math.floor(r() * 3)];
+    g.globalAlpha = 0.2 + r() * 0.3;
+    g.beginPath(); g.arc(r() * 512, r() * 512, 1 + r() * 3, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+  g.strokeStyle = "#525d70"; g.lineWidth = 2;
   for (let i = 0; i <= 4; i++) {
     g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke();
     g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke();
@@ -187,9 +217,14 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   // ---- materials (keys prefixed "jv" — lam() caches globally) ----
   const carpetM = lam("jvCarpet", () => ({ map: carpetTex() }));
   const woodFloorM = lam("jvWoodFloor", () => ({ map: planks() }));
-  const concreteM = lam("jvConcrete", () => ({ color: "#9aa0a6" }));
+  // v4 (8 Des 2026): beton #9aa0a6 -> #7e8791 — beton lama tanpa tekstur
+  // tercuci putih di S2/S3 + tanah luar S10/S11 (mean 175-177, sat 0,07).
+  const concreteM = lam("jvConcrete", () => ({ color: "#7e8791" }));
+  const factoryFloorM = lam("jvFactoryFloor", () => ({ map: factoryFloorTex() }));
   const wallCreamM = lam("jvWallCream", () => ({ color: "#efe8d8" }));
-  const wallOfficeM = lam("jvWallOffice", () => ({ color: "#dde3ea" }));
+  // v4 (8 Des 2026): dinding kantor #dde3ea -> #bcc8d6 — dinding lama
+  // hampir putih di S10/S11a (mean 173, saturasi 0,15).
+  const wallOfficeM = lam("jvWallOffice", () => ({ color: "#bcc8d6" }));
   const wallWhiteM = lam("jvWallWhite", () => ({ color: "#f5f2ea" }));
   const deskM = lam("jvDesk", () => ({ color: "#a08055" }));
   const deskDarkM = lam("jvDeskDark", () => ({ color: "#5d4037" }));
@@ -214,7 +249,7 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   const lawBookM = lam("jvLawBook", () => ({ color: "#5d1a1a" }));
   const lawBookM2 = lam("jvLawBook2", () => ({ color: "#FFFDE7" }));
   const gavelM = lam("jvGavel", () => ({ color: "#6D4C41" }));
-  const shutterM = lam("jvShutter", () => ({ color: "#8a94a0" }));
+  const shutterM = lam("jvShutter", () => ({ color: "#74808e" }));
   const shutterDarkM = lam("jvShutterDark", () => ({ color: "#5a6470" }));
   // HDR light sources (bloom threshold 1,0 — warna HARUS > 1,0)
   const lampM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.4, 0.7) });
@@ -451,7 +486,8 @@ export const buildJapanOffice = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   let shutterPanel: THREE.Mesh;
   const shutterGroup = new THREE.Group();
   {
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), concreteM);
+    // v4: lantai pabrik bertekstur (factoryFloorTex), bukan beton polos.
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), factoryFloorM);
     fl.rotation.x = -Math.PI / 2; fl.position.set(-26, -0.01, 0); fl.receiveShadow = true;
     factoryGroup.add(fl);
     // 4 mesin besar: badan + gulungan tape di atas + pipa
