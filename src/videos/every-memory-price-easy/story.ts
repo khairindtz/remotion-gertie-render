@@ -78,15 +78,19 @@
 //   CALENDAR "FEBRUARY 5, 1980 — TUESDAY" up to the camera (date glowing
 //   gold); TOMMY sceptical behind his shoulder. First subtitle word "She"
 //   at f0 (0.5 s = f15).
-// S2 f100-238: MEDIUM 3/4 — LIVING ROOM: Raka SITS on the sofa, diary
-//   stacks + albums + wall calendars around him; he opens a diary,
-//   tired expression (the burden of memory).
-// S3 f238-405: MEDIUM TWO-SHOT — Raka shows the calendar to Tommy,
+// S2 f100-267: MEDIUM TWO-SHOT — Raka shows the calendar to Tommy,
 //   pointing at 5 February 1980 (prop "write"), confident grin; Tommy
-//   frowns. Dialog RAKA (lip-sync).
-// S4 f405-549: MEDIUM TWO-SHOT REVERSE — Tommy challenges back, pointing
+//   frowns. Dialog RAKA (lip-sync). RETENSI v2 (9 Des 2026): shot ini MAJU
+//   dari S3 lama — bukti konkret "February fifth, nineteen eighty —
+//   a Tuesday" mendarat ~5-7 dtk; kalender "FEBRUARY 5, 1980 — TUESDAY"
+//   HARUS TERLIHAT saat Raka menyebut tanggal.
+// S3 f267-411: MEDIUM TWO-SHOT REVERSE — Tommy challenges back, pointing
 //   at the calendar (prop "write"), stern; Raka listens, thin smile.
-//   Dialog TOMMY (lip-sync).
+//   Dialog TOMMY (lip-sync). RETENSI v2: shot ini MAJU dari S4 lama.
+// S4 f411-549: MEDIUM 3/4 — LIVING ROOM: Raka SITS on the sofa, diary
+//   stacks + albums + wall calendars around him; he opens a diary,
+//   tired expression (the burden of memory). RETENSI v2: shot ini MUNDUR
+//   dari S2 lama.
 // S5 f549-684: MACRO — CALENDAR + DIARY on the coffee table: the open
 //   diary (handwriting + date), the calendar with glowing dates; slow
 //   push-in; the date reads clearly.
@@ -123,12 +127,13 @@
 //   parked cars; CTA voice; fade f2058-2070.
 //
 // ANGLE PLAN (camera3d anglePlan):
-// S1 low (lowAngle) | S2 medium 3/4 | S3 medium two-shot |
-// S4 medium two-shot reverse | S5 macro | S6 medium 3/4 | S7 medium office |
-// S8 medium two-shot | S9 medium table (REST) | S10 medium two-shot |
-// S11 medium (brain) | S12 macro | S13 medium two-shot |
-// S14 medium pull-back | S15 wide tracking.
+// S1 low (lowAngle) | S2 profile two-shot (east) | S3 profile two-shot
+// reverse (west) | S4 medium 3/4 (sofa) | S5 macro | S6 medium 3/4 |
+// S7 medium office | S8 medium two-shot | S9 medium table (REST) |
+// S10 medium two-shot | S11 medium (brain) | S12 macro |
+// S13 medium two-shot | S14 medium pull-back | S15 wide tracking.
 // 10 distinct angles, no two consecutive the same.
+// [v2: S2/S3/S4 swapped — S2 two-shot, S3 reverse, S4 sofa]
 //
 // RIG CHECK: giant calendar + glowing dates — BISA (3D card + canvas
 // texture, diegetic prop content); dates lighting up in sequence — BISA
@@ -202,12 +207,12 @@ export const HOOK_END = 97;     // seg 0 ends ("forget." ends f96)
 export const ONE_W = 0;          // "She" — first word, f0 (subtitle < 0.5 s = f15)
 export const SHE_W = 0;          // alias
 export const FORGET_W = 96;      // "forget." ends f96 (seg 0)
-export const LOS_W = 100;        // "Los" — seg 1 starts (S2)
-export const BUTTON_W = 235;     // "button." ends f231 (seg 1)
-export const RAKA_W = 238;       // "Tommy," — RAKA dialog starts (seg 2, Absorbed Paintbox)
-export const FOURTEEN_W = 402;   // "fourteen." ends f402 (seg 2)
-export const TOMMY_W = 405;      // "Raka," — TOMMY dialog starts (seg 3, Weary Suitcase)
-export const AGO_W = 546;        // "ago." ends f546 (seg 3)
+export const LOS_W = 411;        // "Los" — seg 3 starts (S4) [v2: dulu 100]
+export const BUTTON_W = 546;     // "button." ends f546 (seg 3) [v2: dulu 235]
+export const RAKA_W = 100;       // "Tommy," — RAKA dialog starts (seg 1, Absorbed Paintbox) [v2: dulu 238]
+export const FOURTEEN_W = 264;   // "fourteen." ends f264 (seg 1) [v2: dulu 402]
+export const TOMMY_W = 267;      // "Raka," — TOMMY dialog starts (seg 2, Weary Suitcase) [v2: dulu 405]
+export const AGO_W = 408;        // "ago." ends f408 (seg 2) [v2: dulu 546]
 export const BUT_W = 549;        // "But" — seg 4 starts (S5)
 export const WEATHER_W = 681;    // "weather." ends f681 (seg 4)
 export const COUNT_W = 684;      // "Count" — RAKA dialog starts (seg 5, Absorbed Paintbox)
@@ -358,15 +363,16 @@ export const flagDropAt = (_f: number): number => 0;
 export const emberAt = (_f: number): number => 0;
 export const islandAt = (_i: number, _f: number): number => 0;
 /** gold glow per date (5, 12, 19), 0..1.
- *  S1: date 5 ramps in f30-60 (the hook reveal). S3: date 5 stays lit while
- *  Raka points at it. S5: gentle gold (0.8) on the table calendar. S6: one
- *  by one as Raka counts (5 at f700, 12 at f740, 19 at f780). S14: all three
- *  dim gold (0.35) on the calendar wall. S15: gentle gold (0.3) in the
- *  golden hour. */
+ *  S1: date 5 ramps in f30-60 (the hook reveal). S2/S3: date 5 stays lit
+ *  while Raka points at it (v2: S2/S3 = two-shot debat f100-411). S4:
+ *  wall calendar stays lit behind the sofa (v2: S4 = sofa f411-549).
+ *  S5: gentle gold (0.8) on the table calendar. S6: one by one as Raka
+ *  counts (5 at f700, 12 at f740, 19 at f780). S14: all three dim gold
+ *  (0.35) on the calendar wall. S15: gentle gold (0.3) in the golden hour. */
 export const calendarGlowAt = (f: number): [number, number, number] => {
   const ramp = (a: number, b: number) => smooth((f - a) / Math.max(1, b - a));
   if (f < 100) return [ramp(30, 60), 0, 0];
-  if (f >= 238 && f < 549) return [1, 0, 0];
+  if (f >= 100 && f < 549) return [1, 0, 0];
   if (f >= 549 && f < 684) return [0.8, 0, 0];
   if (f >= 684 && f < 851) return [ramp(700, 715), ramp(740, 755), ramp(780, 795)];
   if (f >= 1753 && f < 1859) return [0.35, 0.35, 0.35];
@@ -401,8 +407,8 @@ export const envelopeAt = (f: number): number => {
 export const fireAt = (f: number): number => 0.85 + 0.15 * Math.sin(f * 0.05);
 export const neonAt = fireAt;
 /** lip-sync 4.2 Hz: 0 when nobody talks; 0..1 mouth-open amount while the
- *  speaker talks. RAKA S3 f238-402 + S6 f684-848 + S14 f1753-1856;
- *  TOMMY S4 f405-546 + S8 f1017-1144 + S13 f1653-1750. */
+ *  speaker talks. RAKA S2 f100-264 + S6 f684-848 + S14 f1753-1856;
+ *  TOMMY S3 f267-408 + S8 f1017-1144 + S13 f1653-1750. (v2: S2/S3 swapped) */
 export const talkAt = (f: number): number => {
   const talking = (f >= RAKA_W && f < FOURTEEN_W) || (f >= TOMMY_W && f < AGO_W) ||
     (f >= COUNT_W && f < ORDER_W) || (f >= SO_W && f < CHEATING_W) ||
@@ -455,30 +461,31 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
   return x;
 };
 export type CharState = { x: number; y: number; z: number; mode: string };
-// RAKA: hook (0.5,-1.5) holding the giant calendar; SITTING on the sofa
-// (-1.0,-4.1, seat y=0.45) in S2; profile debate (0.5,-2.7) in S3/S4;
+// RAKA: hook (0.5,-1.5) holding the giant calendar; profile debate
+// (0.5,-2.7) in S2/S3; SITTING on the sofa (-1.0,-4.1, seat y=0.45) in S4;
 // counting at the coffee table (0.5,-2.3) in S6; behind the lab bench
 // (30,-2.6) in S7/S11; (30.5,-2.3) in S8/S13; stepping closer to the book
 // (30,-2.0) in S9; (30,-2.3) holding the letter in S10; before the
 // calendar wall (0,-2.3) in S14; WALKING the LA sidewalk in S15 —
 // x = 52 + 1.2 m/s, z=3.0 (translate + walk cycle, NOT a treadmill).
 // POSITION CHANGES ONLY EXACTLY AT SHOT CUTS (except the S15 walk).
+// RETENSI v2: sofa block pindah dari f100-238 ke f411-549.
 const WALK_X0 = 52; const WALK_SPEED = 1.2; const WALK_START = 1859;
 export const walkXAt = (f: number): number => WALK_X0 + WALK_SPEED * Math.max(0, (f - WALK_START) / FPS);
 const RAKA_X: [number, number][] = [
-  [0, 0.5], [99, 0.5], [100, -1.0], [237, -1.0], [238, 0.5], [683, 0.5], [684, 0.5], [850, 0.5],
+  [0, 0.5], [99, 0.5], [100, 0.5], [410, 0.5], [411, -1.0], [548, -1.0], [549, 0.5], [683, 0.5], [684, 0.5], [850, 0.5],
   [851, 30], [1016, 30], [1017, 30.5], [1146, 30.5], [1147, 30], [1259, 30], [1260, 30], [1368, 30],
   [1369, 30], [1517, 30], [1518, 30], [1652, 30], [1653, 30.5], [1752, 30.5], [1753, 0], [1858, 0],
   [1859, 52], [2070, 52 + 1.2 * 211 / 30],
 ];
 const RAKA_Z: [number, number][] = [
-  [0, -1.5], [99, -1.5], [100, -4.1], [237, -4.1], [238, -2.7], [548, -2.7], [549, -2.7], [683, -2.7],
+  [0, -1.5], [99, -1.5], [100, -2.7], [410, -2.7], [411, -4.1], [548, -4.1], [549, -2.7], [683, -2.7],
   [684, -2.3], [850, -2.3], [851, -2.6], [1016, -2.6], [1017, -2.3], [1146, -2.3], [1147, -2.0], [1259, -2.0],
   [1260, -2.3], [1517, -2.3], [1518, -2.3], [1652, -2.3], [1653, -2.3], [1752, -2.3], [1753, -2.3], [1858, -2.3],
   [1859, 3.0], [2070, 3.0],
 ];
 const RAKA_Y: [number, number][] = [
-  [0, 0], [99, 0], [100, 0.45], [237, 0.45], [238, 0], [2070, 0],
+  [0, 0], [99, 0], [100, 0], [410, 0], [411, 0.45], [548, 0.45], [549, 0], [2070, 0],
 ];
 // S15 x is LINEAR (walkXAt), NOT lerpKeys: lerpKeys eases with smootherstep,
 // so at f1900 the duo would still be at x~52.5 while the linearly tracking
@@ -487,25 +494,26 @@ const RAKA_Y: [number, number][] = [
 // keeps camera and characters locked together for the whole walk.
 export const rakaAt = (f: number): CharState => ({
   x: f >= 1859 ? walkXAt(f) : lerpKeys(RAKA_X, f), y: lerpKeys(RAKA_Y, f), z: lerpKeys(RAKA_Z, f),
-  mode: f >= 1859 ? "stroll" : f >= 100 && f < 238 ? "sit" : "stand",
+  mode: f >= 1859 ? "stroll" : f >= 411 && f < 549 ? "sit" : "stand",
 });
 export const rakaVisible = (f: number): boolean =>
   (f >= 0 && f < 549) || (f >= 684 && f < 851) || (f >= 851 && f < 2070);
 // TOMMY: peeking over Raka's shoulder in S1 (-0.3,-2.4, close beside Raka
 // so he is fully in frame, NOT hidden behind him); profile debate partner
-// in S3/S4 (0.5,-1.9, 0.8 m south of Raka); leaning in from the east in S6
+// in S2/S3 (0.5,-1.9, 0.8 m south of Raka); NOT visible in the S4 sofa
+// shot (411-549, v2 — same as old S2); leaning in from the east in S6
 // (1.3,-1.8); beside Raka behind the bench in S8/S10/S13 (29.4,-2.3);
 // shocked in S9 (30.7,-2.1, peeking over Raka's shoulder so his shocked
 // eyes are inside the narrow 9:16 frame — at (29.0,-2.0) he was out of frame);
 // hand on Raka's shoulder in S14 (1.0,-2.3); WALKING beside Raka in S15
 // (same x, z=3.9 — side by side on the south sidewalk).
 const TOMMY_X: [number, number][] = [
-  [0, -0.3], [99, -0.3], [100, -0.3], [237, -0.3], [238, 0.5], [683, 0.5], [684, 1.3], [850, 1.3],
+  [0, -0.3], [99, -0.3], [100, 0.5], [410, 0.5], [411, -0.3], [548, -0.3], [549, 0.5], [683, 0.5], [684, 1.3], [850, 1.3],
   [851, 1.3], [1016, 1.3], [1017, 29.4], [1146, 29.4], [1147, 30.7], [1259, 30.7], [1260, 29.4], [1752, 29.4],
   [1753, 1.0], [1858, 1.0], [1859, 52], [2070, 52 + 1.2 * 211 / 30],
 ];
 const TOMMY_Z: [number, number][] = [
-  [0, -2.4], [99, -2.4], [100, -2.4], [237, -2.4], [238, -1.9], [683, -1.9], [684, -1.8], [850, -1.8],
+  [0, -2.4], [99, -2.4], [100, -1.9], [410, -1.9], [411, -2.4], [548, -2.4], [549, -1.9], [683, -1.9], [684, -1.8], [850, -1.8],
   [851, -1.8], [1016, -1.8], [1017, -2.3], [1146, -2.3], [1147, -2.1], [1259, -2.1], [1260, -2.3], [1752, -2.3],
   [1753, -2.3], [1858, -2.3], [1859, 3.9], [2070, 3.9],
 ];
@@ -514,7 +522,7 @@ export const tommyAt = (f: number): CharState => ({
   mode: f >= 1859 ? "stroll" : "stand",
 });
 export const tommyVisible = (f: number): boolean =>
-  (f >= 0 && f < 100) || (f >= 238 && f < 549) || (f >= 684 && f < 851) ||
+  (f >= 0 && f < 411) || (f >= 684 && f < 851) ||
   (f >= 1017 && f < 1147) || (f >= 1147 && f < 1260) || (f >= 1260 && f < 1369) ||
   (f >= 1653 && f < 1859) || (f >= 1859 && f < 2070);
 // compat (world.ts/cast.ts import some earlier-video names)
@@ -581,9 +589,9 @@ export type Crowd = "hook" | "sofa" | "dialog" | "macro" | "count" | "email" | "
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number };
 export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 100, light: "day", crowd: "hook", tau: (t) => t },
-  { id: 2, a: 100, b: 238, light: "day", crowd: "sofa", tau: (t) => t },
-  { id: 3, a: 238, b: 405, light: "day", crowd: "dialog", tau: (t) => t },
-  { id: 4, a: 405, b: 549, light: "day", crowd: "dialog", tau: (t) => t },
+  { id: 2, a: 100, b: 267, light: "day", crowd: "dialog", tau: (t) => t },
+  { id: 3, a: 267, b: 411, light: "day", crowd: "dialog", tau: (t) => t },
+  { id: 4, a: 411, b: 549, light: "day", crowd: "sofa", tau: (t) => t },
   { id: 5, a: 549, b: 684, light: "day", crowd: "macro", tau: (t) => t },
   { id: 6, a: 684, b: 851, light: "day", crowd: "count", tau: (t) => t },
   { id: 7, a: 851, b: 1017, light: "day", crowd: "email", tau: (t) => t },
@@ -608,9 +616,9 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => [{ id: s
 // ---------------- angle plan (camera3d — GAYA KAMERA BARU full aktif) ----------------
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" },
-  { id: 2, kind: "establishing" },
+  { id: 2, kind: "emosi" },
   { id: 3, kind: "emosi" },
-  { id: 4, kind: "emosi" },
+  { id: 4, kind: "establishing" },
   { id: 5, kind: "aksi" },
   { id: 6, kind: "emosi" },
   { id: 7, kind: "emosi" },
@@ -626,9 +634,9 @@ export const BEATS: Beat[] = [
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
   { id: 1, angle: "low", move: "lowAngle", note: "hook — RAKA BIG holding the GIANT CALENDAR up, date 5 glowing gold, TOMMY sceptical peeking over his shoulder" },
-  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -20)", note: "sofa — Raka SITS on the sofa, diary stacks + albums + wall calendars around him; opens a diary, tired" },
-  { id: 3, angle: "profile two-shot (east)", move: "pushIn3d (az 90)", note: "dialog RAKA (lip-sync) — PROFILE debate face-to-face: Raka (0.5/-2.7) faces south/screen-left, Tommy (0.5/-1.9) faces north/screen-right; calendar between them" },
-  { id: 4, angle: "profile two-shot reverse (west)", move: "pushIn3d (az -90)", note: "dialog TOMMY (lip-sync) — reverse profile: mirrors swap; Tommy challenges back, stern; Raka listens" },
+  { id: 2, angle: "profile two-shot (east)", move: "pushIn3d (az 90)", note: "dialog RAKA (lip-sync) — PROFILE debate face-to-face: Raka (0.5/-2.7) faces south/screen-left, Tommy (0.5/-1.9) faces north/screen-right; calendar between them [v2: dulu S3]" },
+  { id: 3, angle: "profile two-shot reverse (west)", move: "pushIn3d (az -90)", note: "dialog TOMMY (lip-sync) — reverse profile: mirrors swap; Tommy challenges back, stern; Raka listens [v2: dulu S4]" },
+  { id: 4, angle: "medium 3/4", move: "pushIn3d (az -20)", note: "sofa — Raka SITS on the sofa, diary stacks + albums + wall calendars around him; opens a diary, tired [v2: dulu S2]" },
   { id: 5, angle: "macro", move: "pushIn3d (elev 55)", note: "macro calendar + diary on the coffee table — open diary (handwriting + date), glowing dates; slow push-in; date readable" },
   { id: 6, angle: "medium 3/4", move: "pushIn3d (az -30, elev 26)", note: "count — Raka counts on the table calendar, pointing one by one; dates 5/12/19 LIGHT UP gold in sequence; Tommy leans in; HIGH angle so Raka's upper body + the table calendar show" },
   { id: 7, angle: "medium office", move: "pushIn3d (az -15)", note: "email — LAB: Raka at the bench, CRT glowing with the EMAIL window, paper stacks + book; he presses send (SENT stamp f950+)" },
@@ -669,19 +677,21 @@ const run = (keys: Key[], f: number) => {
 // diary stacks + albums + wall calendars behind him, TOMMY sceptical
 // peeking over his shoulder (-0.3,-2.4).
 const S1 = toCamFn(lowAngle([0.5, 0, -1.5], 2.5, 0.75, { azDeg: 10, lookY: 1.25, fov: 50, creep: 0.08 }), 0, 100);
-// S2 — MEDIUM 3/4 (az -20): RAKA SITS on the sofa (-1.0,-4.1), diary in
-// his lap (prop "notebook"), diary stacks + albums around him; camera
-// south-west, the coffee table crosses the lower foreground.
-const S2 = toCamFn(pushIn3d([-1.0, 0, -4.1], 5.2, 4.6, 6.5, { azDeg: -20, elevDeg: 6, lookY: 1.0, fov: 48 }), 100, 138);
-// S3 — PROFILE TWO-SHOT from the EAST (az 90, camera x +4.75, clear of
+// S2 — PROFILE TWO-SHOT from the EAST (az 90, camera x +4.75, clear of
 // the east window at z 0.5..3.5): RAKA (0.5,-2.7) faces south/screen-left,
 // TOMMY (0.5,-1.9) faces north/screen-right — face-to-face debate, 0.8 m
-// apart, the calendar between them. Raka dialog.
-const S3 = toCamFn(pushIn3d([0.5, 0, -2.3], 4.4, 4.1, 3.9, { azDeg: 90, elevDeg: 4, lookY: 1.2, fov: 48 }), 238, 167);
-// S4 — PROFILE TWO-SHOT REVERSE from the WEST (az -90, camera x -3.75,
+// apart, the calendar between them. Raka dialog. [v2: dulu S3, f100-267]
+const S2 = toCamFn(pushIn3d([0.5, 0, -2.3], 4.4, 4.1, 3.9, { azDeg: 90, elevDeg: 4, lookY: 1.2, fov: 48 }), 100, 167);
+// S3 — PROFILE TWO-SHOT REVERSE from the WEST (az -90, camera x -3.75,
 // clear of the west bookshelf): same pair, mirrors swap — RAKA faces
 // south/screen-right, TOMMY faces north/screen-left. Tommy dialog.
-const S4 = toCamFn(pushIn3d([0.5, 0, -2.3], 4.4, 4.1, 3.9, { azDeg: -90, elevDeg: 4, lookY: 1.2, fov: 48 }), 405, 144);
+// [v2: dulu S4, f267-411]
+const S3 = toCamFn(pushIn3d([0.5, 0, -2.3], 4.4, 4.1, 3.9, { azDeg: -90, elevDeg: 4, lookY: 1.2, fov: 48 }), 267, 144);
+// S4 — MEDIUM 3/4 (az -20): RAKA SITS on the sofa (-1.0,-4.1), diary in
+// his lap (prop "notebook"), diary stacks + albums around him; camera
+// south-west, the coffee table crosses the lower foreground.
+// [v2: dulu S2, f411-549]
+const S4 = toCamFn(pushIn3d([-1.0, 0, -4.1], 5.2, 4.6, 6.5, { azDeg: -20, elevDeg: 6, lookY: 1.0, fov: 48 }), 411, 138);
 // S5 — MACRO on the calendar + diary lying on the coffee table (target
 // y=0.55, the table top; elev 55, looking down at the glowing date + the
 // open diary's handwriting).
@@ -744,8 +754,8 @@ const S15 = toCamFn(trackingSide((t: number): V3 => [WALK_X0 + WALK_SPEED * t - 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],
   2: [{ f: 100, s: S2 }],
-  3: [{ f: 238, s: S3 }],
-  4: [{ f: 405, s: S4 }],
+  3: [{ f: 267, s: S3 }],
+  4: [{ f: 411, s: S4 }],
   5: [{ f: 549, s: S5 }],
   6: [{ f: 684, s: S6 }],
   7: [{ f: 851, s: S7 }],

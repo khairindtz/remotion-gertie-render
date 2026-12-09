@@ -543,27 +543,32 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (tommyHere) tommy(cam, t, f, out, "stern", tm.x, tm.z, 2950, tm.y, {}, { look: 0.6 });
       break;
     }
-    case 2: { // MEDIUM 3/4 — LIVING ROOM: Raka SITS on the sofa (mode
-      // "sit", seat y=0.45), diary in his lap (prop "notebook"), tired
-      // expression (the burden of memory); diary stacks + albums around him.
-      if (rakaHere) raka(cam, t, f, out, "pained", rk.x, rk.z, 2900, rk.y, { mode: "sit", prop: "notebook" });
-      break;
-    }
-    case 3: { // PROFILE TWO-SHOT (east camera) — RAKA dialog (lip-sync),
+    case 2: { // PROFILE TWO-SHOT (east camera) — RAKA dialog (lip-sync),
       // face-to-face debate: Raka (0.5,-2.7) faces south/screen-left
       // (mirror=true), Tommy (0.5,-1.9) faces north/screen-right. The
       // calendar hangs between them, facing the east camera.
+      // RETENSI v2 (9 Des 2026): shot ini dulu case 3 — MAJU ke S2 supaya
+      // bukti konkret "February fifth, nineteen eighty — a Tuesday"
+      // mendarat ~5-7 dtk; kalender HARUS TERLIHAT di frame ini.
       if (rakaHere) rakaSide(cam, t, f, out, "grin", rk.x, rk.z, true, 2900, rk.y);
       calendarHeldFx(f, out, 0.5, 0.95, -2.3, 0.9);
       if (tommyHere) tommySide(cam, t, f, out, "stern", tm.x, tm.z, false, 2950, tm.y);
       break;
     }
-    case 4: { // PROFILE TWO-SHOT REVERSE (west camera) — TOMMY dialog
+    case 3: { // PROFILE TWO-SHOT REVERSE (west camera) — TOMMY dialog
       // (lip-sync): mirrors swap — Tommy faces north/screen-left
       // (mirror=true), Raka faces south/screen-right (mirror=false).
+      // RETENSI v2: shot ini dulu case 4 — MAJU ke S3.
       if (tommyHere) tommySide(cam, t, f, out, "stern", tm.x, tm.z, true, 2950, tm.y);
       calendarHeldFx(f, out, 0.5, 0.95, -2.3, 0.9);
       if (rakaHere) rakaSide(cam, t, f, out, "smile", rk.x, rk.z, false, 2900, rk.y);
+      break;
+    }
+    case 4: { // MEDIUM 3/4 — LIVING ROOM: Raka SITS on the sofa (mode
+      // "sit", seat y=0.45), diary in his lap (prop "notebook"), tired
+      // expression (the burden of memory); diary stacks + albums around him.
+      // RETENSI v2: shot ini dulu case 2 — MUNDUR ke S4.
+      if (rakaHere) raka(cam, t, f, out, "pained", rk.x, rk.z, 2900, rk.y, { mode: "sit", prop: "notebook" });
       break;
     }
     case 5: { // MACRO — the calendar + diary on the coffee table (3D +
