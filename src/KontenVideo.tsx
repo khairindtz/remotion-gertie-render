@@ -277,7 +277,8 @@ export const KontenVideo: React.FC = () => {
     );
   }
 
-  // Scene 2 — Narasi wajib 1 (3-9 dtk)
+  // Scene 2 — Apa itu Konten.com? (3-9 dtk) — gaya referensi: tone santai
+  // "Jadi gini...", kata kunci di-highlight biru (pill biru, teks putih)
   if (frame < 270) {
     const f = frame - 90;
     return (
@@ -285,24 +286,265 @@ export const KontenVideo: React.FC = () => {
         <Stack
           frame={f}
           fps={fps}
-          top={430}
+          top={330}
           lines={[
-            {text: "CLIPPING", color: INK, size: 165, delay: 2},
-            {text: "BISA", color: GREEN, size: 210, delay: 14},
-            {text: "JADI", color: MAGENTA, size: 185, delay: 28},
-            {text: "PENGHASILAN", color: BLUE, size: 115, delay: 42},
-            {text: "DARI RUMAH", color: INK, size: 130, delay: 56, bg: YELLOW},
+            {text: "Jadi gini...", color: "#6B6257", size: 46, delay: 2},
+            {text: "APA ITU", color: INK, size: 120, delay: 12},
+            {text: "KONTEN.COM?", color: "#fff", size: 110, delay: 24, bg: BLUE},
           ]}
         />
-        <Caption text="Bukan janji manis — ini review jujur." frame={f} fps={fps} delay={80} top={1330} />
+        <div
+          style={{
+            position: "absolute",
+            top: 790,
+            left: 60,
+            right: 60,
+            textAlign: "center",
+            fontFamily: FONT,
+            fontWeight: 700,
+            fontSize: 54,
+            color: INK,
+            lineHeight: 1.15,
+            opacity: interpolate(f, [50, 62], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}),
+          }}
+        >
+          Platform yang menghubungkan
+          <br />
+          brand sama clipper
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            top: 1120,
+            left: 0,
+            right: 0,
+            display: "flex",
+            justifyContent: "center",
+            opacity: interpolate(f, [90, 102], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}),
+          }}
+        >
+          <div
+            style={{
+              background: YELLOW,
+              color: INK,
+              fontFamily: FONT,
+              fontWeight: 800,
+              fontSize: 40,
+              padding: "14px 28px",
+              borderRadius: 999,
+            }}
+          >
+            Clipping bisa jadi penghasilan dari rumah
+          </div>
+        </div>
         <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
       </Scene>
     );
   }
 
-  // Scene 3 — Tampilan app (9-16 dtk)
+  // Scene 3 — Diagram digambar tangan (9-16 dtk) — gaya referensi: papan putih,
+  // kotak BRAND → CLIPPER, garis merah "Konten.com" di tengah sebagai penghubung
   if (frame < 480) {
     const f = frame - 270;
+    const nodePop = (delay: number) => pop(f, delay, fps);
+    return (
+      <Scene frame={f} dur={210} bg="#EAF6F1">
+        <Stack
+          frame={f}
+          fps={fps}
+          top={240}
+          lines={[{text: "CARA KERJANYA", color: INK, size: 84, delay: 2}]}
+        />
+        {/* Papan tulis putih */}
+        <div
+          style={{
+            position: "absolute",
+            top: 370,
+            left: 90,
+            right: 90,
+            height: 580,
+            background: "#FFFFFF",
+            borderRadius: 36,
+            border: "4px solid #16130E",
+            boxShadow: "0 18px 0 rgba(22,19,14,0.10)",
+            opacity: interpolate(f, [8, 20], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}),
+          }}
+        >
+          {/* Garis merah vertikal = Konten.com penghubung */}
+          <div
+            style={{
+              position: "absolute",
+              left: 447,
+              top: 50,
+              width: 6,
+              height: 480,
+              background: "#E53935",
+              borderRadius: 3,
+              transformOrigin: "top",
+              transform: `scaleY(${interpolate(f, [70, 95], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})})`,
+              opacity: f >= 70 ? 1 : 0,
+            }}
+          />
+          {/* Label Konten.com merah di atas garis */}
+          <div
+            style={{
+              position: "absolute",
+              left: 330,
+              top: 18,
+              width: 240,
+              textAlign: "center",
+              fontFamily: FONT,
+              fontWeight: 800,
+              fontSize: 36,
+              color: "#E53935",
+              transform: `rotate(-4deg) scale(${interpolate(nodePop(80), [0, 1], [0.6, 1])})`,
+              opacity: f >= 80 ? interpolate(nodePop(80), [0, 1], [0, 1]) : 0,
+            }}
+          >
+            Konten.com
+          </div>
+          {/* Kotak BRAND */}
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 215,
+              width: 280,
+              height: 150,
+              background: "#FFF6E9",
+              border: "4px solid #16130E",
+              borderRadius: "255px 18px 225px 18px/18px 225px 18px 255px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `rotate(-1.5deg) scale(${interpolate(nodePop(20), [0, 1], [0.6, 1])})`,
+              opacity: f >= 20 ? interpolate(nodePop(20), [0, 1], [0, 1]) : 0,
+              boxShadow: "4px 6px 0 rgba(22,19,14,0.12)",
+            }}
+          >
+            <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK}}>BRAND</div>
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#555"}}>video panjang</div>
+          </div>
+          {/* Panah BRAND -> CLIPPER */}
+          <svg
+            width="140"
+            height="40"
+            viewBox="0 0 140 40"
+            style={{
+              position: "absolute",
+              left: 380,
+              top: 270,
+              opacity: interpolate(f, [45, 60], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}),
+            }}
+          >
+            <path d="M 4 20 Q 70 12 118 20" stroke="#16130E" strokeWidth="6" fill="none" strokeLinecap="round" />
+            <path d="M 112 8 L 134 20 L 112 32 Z" fill="#16130E" />
+          </svg>
+          {/* Kotak CLIPPER */}
+          <div
+            style={{
+              position: "absolute",
+              right: 40,
+              top: 215,
+              width: 300,
+              height: 150,
+              background: "#FFF6E9",
+              border: "4px solid #16130E",
+              borderRadius: "18px 225px 18px 255px/255px 18px 225px 18px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `rotate(1.5deg) scale(${interpolate(nodePop(55), [0, 1], [0.6, 1])})`,
+              opacity: f >= 55 ? interpolate(nodePop(55), [0, 1], [0, 1]) : 0,
+              boxShadow: "4px 6px 0 rgba(22,19,14,0.12)",
+            }}
+          >
+            <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 54, color: GREEN}}>CLIPPER</div>
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#555"}}>konten pendek</div>
+          </div>
+        </div>
+        {/* Keterangan di bawah papan */}
+        <div
+          style={{
+            position: "absolute",
+            top: 1010,
+            left: 60,
+            right: 60,
+            textAlign: "center",
+            fontFamily: FONT,
+            fontWeight: 700,
+            fontSize: 44,
+            color: INK,
+            lineHeight: 1.2,
+            opacity: interpolate(f, [100, 115], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}),
+          }}
+        >
+          Brand butuh clipper,
+          <br />
+          clipper potong konten jadi pendek
+        </div>
+        <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
+      </Scene>
+    );
+  }
+
+  // Scene 4 — Narasi wajib 2: view ditrack, payout auto-claim (16-23 dtk)
+  if (frame < 690) {
+    const f = frame - 480;
+    const bars = [0.5, 0.8, 0.62, 0.95, 0.75, 1.0, 0.85];
+    return (
+      <Scene frame={f} dur={210} bg={CREAM}>
+        <Stack
+          frame={f}
+          fps={fps}
+          top={280}
+          lines={[
+            {text: "VIEW DITRACK", color: INK, size: 120, delay: 2},
+            {text: "OTOMATIS", color: BLUE, size: 150, delay: 14},
+            {text: "PAYOUT", color: INK, size: 120, delay: 30},
+            {text: "AUTO-CLAIM", color: GREEN, size: 135, delay: 44},
+          ]}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 960,
+            left: 140,
+            right: 140,
+            height: 300,
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "center",
+            gap: 22,
+          }}
+        >
+          {bars.map((h, i) => {
+            const p = pop(f, 60 + i * 7, fps);
+            return (
+              <div
+                key={i}
+                style={{
+                  width: 84,
+                  height: 280 * h * interpolate(p, [0, 1], [0.15, 1]),
+                  background: i % 2 ? BLUE : MAGENTA,
+                  borderRadius: 18,
+                  opacity: f >= 60 + i * 7 ? 1 : 0,
+                }}
+              />
+            );
+          })}
+        </div>
+        <Caption text="Nggak perlu hitung manual lagi." frame={f} fps={fps} delay={110} top={1330} />
+        <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
+      </Scene>
+    );
+  }
+
+  // Scene 5 — Demo app (23-30 dtk) — dipindah dari scene 3 lama (struktur referensi)
+  if (frame < 900) {
+    const f = frame - 690;
     return (
       <Scene frame={f} dur={210} bg="#EAF6F1">
         <Stack
@@ -362,145 +604,6 @@ export const KontenVideo: React.FC = () => {
           </div>
         </Phone>
         <Caption text="Pilih campaign, buat video, submit." frame={f} fps={fps} delay={70} top={1440} />
-        <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
-      </Scene>
-    );
-  }
-
-  // Scene 4 — Narasi wajib 2: view ditrack, payout auto-claim (16-23 dtk)
-  if (frame < 690) {
-    const f = frame - 480;
-    const bars = [0.5, 0.8, 0.62, 0.95, 0.75, 1.0, 0.85];
-    return (
-      <Scene frame={f} dur={210} bg={CREAM}>
-        <Stack
-          frame={f}
-          fps={fps}
-          top={280}
-          lines={[
-            {text: "VIEW DITRACK", color: INK, size: 120, delay: 2},
-            {text: "OTOMATIS", color: BLUE, size: 150, delay: 14},
-            {text: "PAYOUT", color: INK, size: 120, delay: 30},
-            {text: "AUTO-CLAIM", color: GREEN, size: 135, delay: 44},
-          ]}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 960,
-            left: 140,
-            right: 140,
-            height: 300,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            gap: 22,
-          }}
-        >
-          {bars.map((h, i) => {
-            const p = pop(f, 60 + i * 7, fps);
-            return (
-              <div
-                key={i}
-                style={{
-                  width: 84,
-                  height: 280 * h * interpolate(p, [0, 1], [0.15, 1]),
-                  background: i % 2 ? BLUE : MAGENTA,
-                  borderRadius: 18,
-                  opacity: f >= 60 + i * 7 ? 1 : 0,
-                }}
-              />
-            );
-          })}
-        </div>
-        <Caption text="Nggak perlu hitung manual lagi." frame={f} fps={fps} delay={110} top={1330} />
-        <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
-      </Scene>
-    );
-  }
-
-  // Scene 5 — 3 langkah (23-30 dtk)
-  if (frame < 900) {
-    const f = frame - 690;
-    const steps = [
-      {n: "1", t: "DAFTAR JADI CLIPPER", c: BLUE},
-      {n: "2", t: "BUAT VIDEO 60 DETIK", c: MAGENTA},
-      {n: "3", t: "PAYOUT KE DANA", c: GREEN},
-    ];
-    return (
-      <Scene frame={f} dur={210} bg="#FFF1D6">
-        <Stack
-          frame={f}
-          fps={fps}
-          top={240}
-          lines={[
-            {text: "CARANYA", color: INK, size: 120, delay: 2},
-            {text: "GAMPANG", color: INK, size: 140, delay: 12},
-          ]}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 520,
-            left: 90,
-            right: 90,
-            display: "flex",
-            flexDirection: "column",
-            gap: 28,
-          }}
-        >
-          {steps.map((s, i) => {
-            const p = pop(f, 18 + i * 22, fps);
-            return (
-              <div
-                key={i}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  background: "#fff",
-                  borderRadius: 30,
-                  border: "4px solid #16130E",
-                  padding: "30px 32px",
-                  boxShadow: "0 14px 0 rgba(22,19,14,0.12)",
-                  opacity: f >= 18 + i * 22 ? interpolate(p, [0, 1], [0, 1]) : 0,
-                  transform: `translateX(${interpolate(p, [0, 1], [60, 0])}px)`,
-                }}
-              >
-                <div
-                  style={{
-                    width: 96,
-                    height: 96,
-                    borderRadius: 999,
-                    background: s.c,
-                    color: "#fff",
-                    fontFamily: FONT,
-                    fontWeight: 900,
-                    fontSize: 56,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  {s.n}
-                </div>
-                <div
-                  style={{
-                    marginLeft: 28,
-                    fontFamily: FONT,
-                    fontWeight: 900,
-                    fontSize: 52,
-                    color: INK,
-                    lineHeight: 1.05,
-                  }}
-                >
-                  {s.t}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <Caption text="Semua dari HP, semua dari rumah." frame={f} fps={fps} delay={110} top={1330} />
         <Audio src={staticFile("audio/bgm.mp3")} volume={0.12} />
       </Scene>
     );
