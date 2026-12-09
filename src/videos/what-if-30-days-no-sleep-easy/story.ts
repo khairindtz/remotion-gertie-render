@@ -186,7 +186,7 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 
 // ---------------- shared world constants ----------------
 export const RAKA_HOME: [number, number] = [-1.7, -2.3]; // RAKA on the bed edge (S1 hook)
-export const TOMMY_HOME: [number, number] = [-2.35, -2.75]; // TOMMY peeking over Raka's shoulder (S1) — inside the narrow 9:16 frame
+export const TOMMY_HOME: [number, number] = [-2.15, -2.7]; // TOMMY peeking over Raka's shoulder (S1) — v3: was (-2.35,-2.75), his hat was cut at the left frame edge in the v1 render f30
 export const BED_POS: [number, number] = [-1.7, -3.55]; // bed centre
 export const CLOCK_POS: [number, number] = [-2.6, -4.88]; // wall clock, back wall — west of Raka so it reads whole in the hook (f30 v2: at -0.6 only a cut arc showed at the frame edge)
 export const CALENDAR_POS: [number, number] = [2.7, -4.88]; // sleep calendar, back wall
@@ -399,7 +399,9 @@ export const fogAt = (f: number) => (f < LUCKILY_W ? 0.05 : 0.02);
 // ---------------- character positions ----------------
 // RAKA positions per shot (x, z). Mode is chosen in cast.ts.
 export const rakaAt = (f: number): [number, number] => {
-  if (f < BUT_W) return RAKA_HOME; // S1–S4: bed edge / standing by the bed
+  if (f < 118) return RAKA_HOME; // S1: bed edge / standing by the bed
+  if (f < 205) return [1.9, -3.9]; // S2 HYBRID: standing by the calendar, pointing at it (twist shot — camera frames calendar + Raka)
+  if (f < BUT_W) return RAKA_HOME; // S3–S4: bed edge / standing by the bed
   if (f < 514) return rakaWalkAt(f); // S5: walking to the desk
   if (f < 740) return [3.6, -3.0]; // S6–S7: seated at the desk
   if (f < HERE_W) return [3.6, -2.9]; // S8–S9: standing at the desk
@@ -412,7 +414,7 @@ export const rakaAt = (f: number): [number, number] => {
 };
 export const tommyAt = (f: number): [number, number] => {
   if (f < LOS_W) return TOMMY_HOME; // S1: behind Raka's shoulder
-  if (f < BUT_W) return [1.6, -2.0]; // S2–S4: leaning in by the calendar
+  if (f < BUT_W) return [1.2, -1.7]; // S2–S4: leaning in by the calendar — v3: was (1.6,-2.0); Tommy was half-cut at the right edge and his hat covered "RECORD: 11 DAYS" / "DAY 30?" in the v1 render f186
   if (f < 740) return [0, 3.8]; // S5–S7: at the bedroom door (off-frame mostly)
   if (f < 866) return [0.5, 3.5]; // S8: entering through the door
   if (f < HERE_W) return [2.6, -2.4]; // S9: hand on Raka's shoulder
@@ -420,7 +422,7 @@ export const tommyAt = (f: number): [number, number] => {
   if (f < 1185) return [carXAt(f) - 0.6, -0.35]; // S11: passenger seat (car-relative)
   if (f < 1349) return [66.75 - 0.6, -0.35]; // S12–S13: passenger seat, stopped
   if (f < 1550) return [88.5, -1.2]; // S14–S15: laundry, off to the side
-  if (f < 1637) return [91.2, -1.6]; // S16: beside the pile, lifting the shirt (close enough to reach it)
+  if (f < 1637) return [91.8, -1.5]; // S16 HYBRID: EAST of the pile, beside the 3D shirt (91.5,-0.8) so he can lift it — v1 (91.2,-1.6) overlapped Raka from the frontal hybrid camera
   if (f < LUCKILY_W) return [90.8, -2.6]; // S17: sitting on the laundry floor
   if (f < 2070) return [1.2, -2.6]; // S18–S19: standing beside the bed, watching Raka sleep
   return [1.2, -2.6];
@@ -548,7 +550,7 @@ export const BEATS: Beat[] = [
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
   { id: 1, angle: "low", move: "lowAngle", note: "hook — RAKA BIG (60-70%+) sitting on the bed edge, red eyes, messy hair, warm lamp left, wall clock 3 AM behind him; TOMMY peeking over his shoulder" },
-  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -20)", note: "sleep calendar — Raka points at the calendar (11 days crossed out red, day 30 circled gold); Tommy leans in; twist kedua 'The record is eleven.' f186-196" },
+  { id: 2, angle: "medium 3/4", move: "pushIn3d (az +20, from the east)", note: "sleep calendar — Raka points at the calendar (11 days crossed out red, day 30 circled gold); Tommy leans in; twist kedua 'The record is eleven.' f186-196" },
   { id: 3, angle: "OTS Tommy", move: "ots (shoulder Tommy)", note: "dialog RAKA (lip-sync) — Raka stands tall, smug, 'I can do thirty. Easy. Watch me.'" },
   { id: 4, angle: "reverse two-shot", move: "ots (shoulder Raka)", note: "dialog TOMMY (lip-sync) — Tommy challenges: the record-holder hallucinated by day nine" },
   { id: 5, angle: "high + Dutch 6°", move: "pushIn3d (elev 38, roll 6°)", note: "Raka walks, swaying, bedroom → desk (translate + walk cycle, 1.5 m/s); 4 beer glasses on the desk (the 'four beers' analogy)" },
@@ -557,14 +559,14 @@ export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string
   { id: 8, angle: "medium", move: "pushIn3d (az 20)", note: "the SPOON slides off the desk and falls (real gravity + 2 bounces); number board '2'; Tommy enters at the door" },
   { id: 9, angle: "low", move: "lowAngle", note: "dialog TOMMY (lip-sync) — Tommy's hand on Raka's shoulder, 'Breathe.'; Raka breathes (chest 0.45 Hz)" },
   { id: 10, angle: "low kitchen", move: "lowAngle", note: "gas stove, stainless pot, BLUE volumetric flame, water boiling over + steam; number board '3'; Raka's hand reaches SLOWLY, lagging the boil" },
-  { id: 11, angle: "side tracking", move: "custom track (car speed 1.5 m/s)", note: "the car drives down the night street (wheels turn = distance/radius); Raka at the wheel, eyes drooping; number board '4' on the dashboard" },
-  { id: 12, angle: "OTS steering", move: "ots (shoulder Tommy, passenger)", note: "dialog RAKA (lip-sync) — car stopped on the sidewalk; Raka panics, 'Why is the car on the sidewalk?'" },
-  { id: 13, angle: "macro eyes", move: "pushIn3d (0.9 m)", note: "dialog TOMMY (lip-sync, off-frame) — Raka's eyes close 0.8 s (microsleep, NOT a blink) then snap open; rack focus eyes → Tommy" },
+  { id: 11, angle: "3/4 front tracking", move: "custom track (car speed 1.5 m/s, southeast)", note: "the car drives down the night street (wheels turn = distance/radius); Raka at the wheel, eyes drooping, wheel in his hands; number board '4' on the far door" },
+  { id: 12, angle: "two-shot car", move: "pushIn3d (az 30, southeast)", note: "dialog RAKA (lip-sync) — car stopped on the sidewalk; Raka panics, 'Why is the car on the sidewalk?'; Tommy in the passenger seat beside him" },
+  { id: 13, angle: "macro eyes", move: "pushIn3d (1.5→1.25 m, eyes y 1.7)", note: "dialog TOMMY (lip-sync, off-frame) — Raka's eyes close 0.8 s (microsleep, NOT a blink) then snap open; rack focus eyes → Tommy" },
   { id: 14, angle: "crane down", move: "custom crane", note: "washer (round glass door) → the LAUNDRY PILE; number board '5'; a shirt on top shifts slightly, like it moved; Raka points, shock" },
   { id: 15, angle: "low (REST)", move: "REST 36f + snap", note: "the pile looms like a figure (folds = shoulders + shadow head); Raka stares. CAMERA DEAD STILL f1467-1503 (true rest, 1.2 s) then a snap to the pile. Dialog RAKA (lip-sync)" },
   { id: 16, angle: "reverse", move: "pushIn3d (az 150)", note: "dialog TOMMY (lip-sync) — Tommy lifts one shirt (cloth falls naturally, the 'figure' collapses into an ordinary pile). 'It is laundry.'" },
   { id: 17, angle: "wide", move: "pushIn3d (dist 6.5→6.0)", note: "Raka + Tommy sit on the laundry floor leaning on the washer; the street-sign poster (Gardner thought a sign was a person); Raka points at it" },
-  { id: 18, angle: "slow push-in face", move: "pushIn3d (3.4→2.2 m)", note: "BEDROOM AT DAWN (callback S1): golden light, clock 5 AM, Raka LYING DOWN asleep (blanket + sleeping-head card, eyes closed — NEVER sitting up); Tommy closes the book. Twist: FFI" },
+  { id: 18, angle: "slow push-in face", move: "pushIn3d (3.0→1.6 m, az 32)", note: "BEDROOM AT DAWN (callback S1): golden light, clock 5 AM, Raka LYING DOWN asleep (blanket + sleeping-head card, eyes closed — NEVER sitting up); Tommy closes the book. Twist: FFI" },
   { id: 19, angle: "crane up + pull-back", move: "custom crane", note: "wide dawn bedroom: Raka sleeps, Tommy switches the lamp off; 'Day thirty?' + CTA voice; fade out f2124-2136" },
 ];
 
@@ -594,73 +596,115 @@ const run = (keys: Key[], f: number) => {
 // Camera height 0.95 / lookY 1.05: the frame shows bed + floor, not the
 // dark ceiling (f30 v1 showed 40% near-black ceiling).
 const S1 = toCamFn(lowAngle([-1.7, 0, -2.3], 2.5, 0.95, { azDeg: 10, lookY: 1.05, fov: 50, creep: 0.08 }), 0, 118);
-// S2 — MEDIUM 3/4 (az -20): RAKA points at the SLEEP CALENDAR on the back
-// wall (2.7,-4.88); TOMMY leans in from the east side (1.6,-2.0).
-const S2 = toCamFn(pushIn3d([1.5, 0, -3.5], 5.2, 4.6, 87 / FPS, { azDeg: -20, elevDeg: 6, lookY: 1.1, fov: 48 }), 118, 87);
-// S3 — OTS TOMMY: camera behind TOMMY's shoulder (1.6,-2.0) looking at
-// RAKA (0.5,-2.7). Raka dialog.
-const S3 = toCamFn(ots([0.5, 0, -2.7], "right", { shoulderPos: [1.6, 0, -2.0], behind: 1.2, eyeH: 1.7, lookY: 1.2, fov: 48 }), 205, 93);
-// S4 — REVERSE OTS: camera behind RAKA's shoulder (0.5,-2.7) looking at
-// TOMMY (1.6,-2.0). Tommy dialog.
-const S4 = toCamFn(ots([1.6, 0, -2.0], "left", { shoulderPos: [0.5, 0, -2.7], behind: 1.2, eyeH: 1.7, lookY: 1.2, fov: 48 }), 298, 109);
-// S5 — HIGH + DUTCH 6°: RAKA walks bedroom → desk; the camera follows from
-// high above (elev 38) at his position, roll 6° (tired, off-balance).
-const walkTarget = (t: number): V3 => { const [x, z] = rakaWalkAt(t * FPS); return [x, 0, z]; };
-const S5base = toCamFn(pushIn3d(walkTarget, 6.0, 5.2, 110 / FPS, { azDeg: -30, elevDeg: 38, lookY: 0.6, fov: 50 }), 407, 110);
-const S5cam = (f: number): Cam => ({ ...S5base(f), roll: 0.105 });
-// S6 — MACRO on the OPEN BOOK on the desk (3.4,0.8,-4.2), elev 55 looking
-// down at the real pages + printed text; mug + number board "1" beside it.
-const S6 = toCamFn(pushIn3d([3.4, 0.8, -4.2], 1.9, 1.6, 138 / FPS, { azDeg: 10, elevDeg: 55, lookY: 0, fov: 44 }), 517, 138);
-// S7 — CLOSE-UP FACE: RAKA seated at the desk (3.6,-3.0), punch-in
-// 2.2 → 1.7 m. Raka dialog.
-const S7 = toCamFn(pushIn3d([3.6, 0, -3.0], 2.2, 1.7, 85 / FPS, { azDeg: -15, elevDeg: 2, lookY: 1.25, fov: 46 }), 655, 85);
-// S8 — MEDIUM: the desk (3.8,-3.2), the SPOON falls off the desk edge;
-// TOMMY enters at the door (0,3.8).
-const S8 = toCamFn(pushIn3d([3.8, 0, -3.2], 4.6, 4.2, 126 / FPS, { azDeg: 20, elevDeg: 8, lookY: 1.0, fov: 48 }), 740, 126);
-// S9 — LOW ANGLE: TOMMY's hand on RAKA's shoulder (3.2,-2.7). Tommy dialog.
-const S9 = toCamFn(lowAngle([3.2, 0, -2.7], 3.2, 0.9, { azDeg: -25, lookY: 1.2, fov: 50, creep: 0.06 }), 866, 63);
-// S10 — LOW ANGLE KITCHEN: the gas stove (29.7,-3.3), stainless pot, blue
-// flame; RAKA reaches slowly (29.8,-2.2).
-const S10 = toCamFn(lowAngle([29.9, 0, -2.75], 3.2, 1.35, { azDeg: 15, lookY: 0.85, fov: 50, creep: 0.04 }), 929, 118); // f1000 v2: the old low camera (h 0.8) hid the pot + flame + boil behind the cooktop edge — the camera must look DOWN at the cooktop
-// S11 — SIDE TRACKING: the camera tracks the car at EXACTLY its speed
-// (1.5 m/s) from the south side (z +4.2), driver side open to the camera.
+// S2 — MEDIUM 3/4 (az +20, from the EAST side): RAKA points at the SLEEP
+// CALENDAR on the back wall (2.7,-4.88); TOMMY leans in (1.2,-1.7).
+// v3: target (1.35,-3.4), az -20 — Tommy's hat STILL covered "RECORD: 11
+// DAYS" / "DAY 30?" (v3f186) and Raka was out of frame. v4: camera from
+// the east (az +20) puts Tommy LEFT and the calendar RIGHT, separated —
+// his hat can no longer cover the calendar text. Target (2.0,-3.7) keeps
+// the 1.8 m calendar inside the 9:16 frame.
+const S2 = toCamFn(pushIn3d([2.2, 0, -4.2], 6.5, 6.5, 87 / FPS, { azDeg: 10, elevDeg: 4, lookY: 1.3, fov: 48 }), 118, 87);
+// S3 — OTS TOMMY: camera behind TOMMY's shoulder (1.2,-1.7) looking at
+// RAKA at his REAL position (-1.7,-2.3, bed edge). Raka dialog.
+// v4: the target was (0.5,-2.7) — empty space 2.2 m east of Raka — so v3f250
+// showed only Tommy's back + the bed, Raka nowhere in frame.
+const S3 = toCamFn(ots([-1.7, 0, -2.3], "right", { shoulderPos: [1.2, 0, -1.7], behind: 1.2, eyeH: 1.7, lookY: 1.2, fov: 48 }), 205, 93);
+// S4 — REVERSE OTS: camera behind RAKA's shoulder (-1.7,-2.3, his real
+// position) looking at TOMMY (1.2,-1.7). Tommy dialog.
+// v4: the shoulderPos was (0.5,-2.7) — empty space — so v3f350 had no OTS
+// foreground shoulder at all (just Tommy alone).
+const S4 = toCamFn(ots([1.2, 0, -1.7], "left", { shoulderPos: [-1.7, 0, -2.3], behind: 1.2, eyeH: 1.7, lookY: 1.2, fov: 48 }), 298, 109);
+// S5 HYBRID — WALK, frontal medium tracking: RAKA walks bedroom →
+// desk; the camera follows at 0.8x so he DRIFTS left→right across the
+// frame (screen x ~0.35→0.65) instead of a treadmill against the static
+// AI backdrop. No Dutch roll (a roll would rotate the photo backdrop),
+// low elev 8°. The old high+Dutch shot is gone — its ceiling (y 3.2-3.3)
+// no longer exists, but a high camera would foreshorten the billboard
+// cards and show the backdrop from above.
+const walkTargetH = (t: number): V3 => {
+  const [x, z] = rakaWalkAt(407 + t * FPS);
+  const u = clamp01((x + 1.7) / 5.3);
+  return [x + 0.30 - 0.60 * u, 0, z];
+};
+const S5 = toCamFn(pushIn3d(walkTargetH, 4.5, 4.0, 110 / FPS, { azDeg: 0, elevDeg: 8, lookY: 1.4, fov: 48 }), 407, 110);
+// S6 HYBRID — DESK MACRO: the desk AI image IS the macro (book huge in
+// frame), so the camera is a low frontal medium on RAKA seated at the
+// desk (3.6,-3.0) — his head/shoulders upper-centre, his "write" hand
+// reaching down onto the image book (screen ~55%, ~58%). No high-angle
+// look-down (it would foreshorten the card). Board "1" at (3.4,1.05,-4.0)
+// lands screen-left on the desk surface.
+const S6 = toCamFn(pushIn3d([3.6, 0, -3.0], 2.6, 2.3, 138 / FPS, { azDeg: 0, elevDeg: 5, lookY: 0.9, fov: 44 }), 517, 138);
+// S7 HYBRID — CLOSE-UP FACE: RAKA seated at the desk (3.6,-3.0), punch-in
+// 1.5 → 1.3 m. Head centre is y 1.10 with the corrected sit yOff=0
+// (v1's lookY 1.25 assumed the old too-high yOff 0.45, eyes at 1.7).
+const S7 = toCamFn(pushIn3d([3.6, 0, -3.0], 1.5, 1.3, 85 / FPS, { azDeg: 0, elevDeg: 2, lookY: 1.1, fov: 44 }), 655, 85);
+// S8 HYBRID — MEDIUM: the desk (3.6,-2.9), the SPOON falls off the desk
+// edge; TOMMY is behind the camera at the door (off-frame, as in v1).
+// Board "2" at (4.3,1.4,-2.5) lands screen-right, clear of the mug.
+const S8 = toCamFn(pushIn3d([3.6, 0, -2.9], 4.0, 3.6, 126 / FPS, { azDeg: 0, elevDeg: 6, lookY: 1.0, fov: 48 }), 740, 126);
+// S9 HYBRID — LOW ANGLE: TOMMY's hand on RAKA's shoulder (3.2,-2.7).
+// Frontal (az 0): Raka screen-right, Tommy screen-left, side by side.
+const S9 = toCamFn(lowAngle([3.2, 0, -2.7], 3.0, 0.9, { azDeg: 0, lookY: 1.2, fov: 50, creep: 0.05 }), 866, 63);
+// S10 HYBRID — LOW ANGLE KITCHEN: RAKA (30.3,-2.2) centre, TOMMY
+// (29.7,-1.9) left; the image pot sits screen-right (x 55-88%) and
+// Raka's hand reaches right toward it; steam puffs rise over the pot.
+// Board "3" at (29.7,1.15,-3.6) lands left of Raka, clear of the pot.
+const S10 = toCamFn(lowAngle([30.0, 0, -2.4], 3.4, 1.2, { azDeg: 0, lookY: 1.0, fov: 50, creep: 0.04 }), 929, 118);
+// S11 HYBRID — 3/4 FRONT TRACKING (fixed 3/4 angle, NOT an orbit): the
+// camera tracks the car at exactly its speed from the southeast
+// (az 40°), so RAKA (driver, z +0.35, nearer) lands screen-left ~35%
+// and larger, TOMMY (passenger, z -0.35) screen-right ~65% — matching
+// the car AI image (big driver seat foreground-left, passenger seat
+// smaller background-right). Seated geometry corrected (yOff 0):
+// hips 0.46 m land on the image seat cushion (~60% height), crown
+// 1.34 m at ~25% — dist 3.0, lookY 0.71, elev 6°, fov 48.
 const S11cam = (f: number): Cam => {
   const cx = carXAt(f) - 0.6;
-  return { pos: [cx, 1.6, 4.2], look: [cx, 1.1, 0], fov: 50, roll: 0 };
+  const fn = pushIn3d([cx, 0, 0], 3.0, 3.0, 138 / FPS, { azDeg: 40, elevDeg: 6, lookY: 0.71, fov: 48 });
+  return full(fn((f - 1047) / FPS));
 };
-// S12 — OTS STEERING: camera behind TOMMY (passenger, 66.15,-0.35) looking
-// at RAKA the driver (66.15,+0.35). Raka dialog.
-const S12 = toCamFn(ots([66.15, 0, 0.35], "left", { shoulderPos: [66.15, 0, -0.35], behind: 0.9, eyeH: 1.5, lookY: 1.2, fov: 48 }), 1185, 73);
-// S13 — MACRO EYES: RAKA's eyes (66.15,1.35,+0.35), 1.2 → 0.9 m. Tommy
-// dialog (off-frame). Rack focus eyes → Tommy (dofAt below).
-const S13 = toCamFn(pushIn3d([66.15, 1.35, 0.35], 1.2, 0.9, 91 / FPS, { azDeg: 30, elevDeg: 0, lookY: 0, fov: 44 }), 1258, 91);
-// S14 — CRANE DOWN: from high above the washer (91.5,3.4,2.8) down to the
-// laundry pile (91.5,1.8,1.6).
+// S12 HYBRID — TWO-SHOT CAR (stopped): same 3/4 family, closer
+// (2.4→2.2 m, az 30°) — Raka ~36%, Tommy ~61% of frame width.
+const S12 = toCamFn(pushIn3d([66.15, 0, 0], 2.4, 2.2, 73 / FPS, { azDeg: 30, elevDeg: 6, lookY: 0.95, fov: 46 }), 1185, 73);
+// S13 HYBRID — MACRO EYES: RAKA's eyes at y 1.10 (seated, yOff 0 —
+// v1's 1.7 was the old too-high sit), 1.5 → 1.25 m, az 20° so Tommy
+// peeks at the right edge (~77%). Microsleep lid via microAt.
+const S13 = toCamFn(pushIn3d([66.15, 1.10, 0.35], 1.9, 1.6, 91 / FPS, { azDeg: 20, elevDeg: 0, lookY: 0, fov: 44 }), 1258, 91);
+// S14 HYBRID — VERTICAL TILT (was "crane down"): the camera height +
+// look height drop 0.5 m over the shot (washer area → pile), dist
+// ~3.5 m, target (91.4,-1.2) so RAKA (91.0,-1.8) sits screen-left ~27%
+// and the image pile (centre) stays clear to his right; the 3D shirt
+// (91.5,1.05,-0.8) lands on the pile's upper-middle (~52%, ~45%).
 const S14 = toCamFn((u: number) => ({
-  pos: [91.3, 3.4 - 1.6 * smootherstep(u), 2.8 - 1.2 * smootherstep(u)] as V3,
-  look: [91.2, 0.9, -0.8] as V3, fov: 48,
+  pos: [91.4, 1.8 - 0.5 * smootherstep(u), 2.3] as V3,
+  look: [91.4, 1.4 - 0.5 * smootherstep(u), -1.2] as V3, fov: 48,
 }), 1349, 118);
 const smootherstep = (u: number) => { const x = clamp01(u); return x * x * x * (x * (x * 6 - 15) + 10); };
-// S15 — LOW ANGLE + TRUE REST: CAMERA DEAD STILL f1467-1503 (36 f, 1.2 s)
-// while Raka stares at the pile; then a 12-frame snap closer, then a slow
-// creep to the end. (world.ts zeroes the micro-vibration during the rest.)
-const S15_REST: Cam = { pos: [91.3, 0.9, 2.2], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
-const S15_CLOSE: Cam = { pos: [91.3, 1.0, 1.4], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
-const S15_END: Cam = { pos: [91.3, 1.05, 1.2], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
+// S15 HYBRID — LOW ANGLE + TRUE REST: CAMERA DEAD STILL f1467-1503
+// (36 f, 1.2 s) while Raka stares at the pile; then a 12-frame snap
+// closer, then a slow creep to the end. Same framing as S14's end.
+const S15_REST: Cam = { pos: [91.4, 1.3, 2.3], look: [91.4, 0.9, -1.2], fov: 50, roll: 0 };
+const S15_CLOSE: Cam = { pos: [91.4, 1.2, 1.6], look: [91.4, 0.9, -1.2], fov: 50, roll: 0 };
+const S15_END: Cam = { pos: [91.4, 1.25, 1.4], look: [91.4, 0.9, -1.2], fov: 50, roll: 0 };
 const S15cam = (f: number): Cam => {
   if (f < 1504) return S15_REST;
   if (f < 1516) return mix(S15_REST, S15_CLOSE, glide((f - 1504) / 12));
   return mix(S15_CLOSE, S15_END, glide((f - 1516) / (1550 - 1516)));
 };
-// S16 — REVERSE (az 150): TOMMY lifts the shirt from the pile (90.8,-1.5).
-// Tommy dialog.
-const S16 = toCamFn(pushIn3d([90.8, 0, -1.5], 3.6, 3.2, 87 / FPS, { azDeg: 150, elevDeg: 6, lookY: 1.1, fov: 48 }), 1550, 87);
+// S16 HYBRID — FRONTAL MEDIUM: TOMMY (91.8,-1.5, east, by the shirt)
+// lifts the 3D shirt; RAKA (91.0,-1.8) watches in relief. The old
+// az-150 reverse is gone — from the north the shirt (91.5,-0.8) would
+// land at the left frame edge; frontal keeps it on the pile (~64%).
+const S16 = toCamFn(pushIn3d([91.4, 0, -1.6], 3.0, 2.7, 87 / FPS, { azDeg: 0, elevDeg: 5, lookY: 1.0, fov: 48 }), 1550, 87);
 // S17 — WIDE LAUNDRY: RAKA + TOMMY sit on the floor (90.2,-1.9) leaning on
 // the washer; street-sign poster behind them.
 const S17 = toCamFn(pushIn3d([90.2, 0, -1.9], 6.5, 6.0, 109 / FPS, { azDeg: 0, elevDeg: 8, lookY: 1.0, fov: 50 }), 1637, 109);
-// S18 — SLOW PUSH-IN FACE: RAKA LYING DOWN asleep on the bed, head on the
-// pillow (-1.7,0.75,-4.2); golden dawn light; TOMMY closes the book.
-const S18 = toCamFn(pushIn3d([-1.7, 0.75, -4.2], 3.4, 2.2, 203 / FPS, { azDeg: 25, elevDeg: 4, lookY: 0, fov: 46 }), 1746, 203);
+// S18 HYBRID — SLOW PUSH-IN FACE: RAKA LYING DOWN asleep on the bed,
+// head on the pillow (-1.7,0.75,-4.2); golden dawn light; TOMMY closes
+// the book. lookY 0.1 (was 0.45): the sleeping-head Fx (y 0.72) lands
+// on the image PILLOW (screen y ~55%) instead of the blanket; the 5 AM
+// clock lands on the plain wall (~24% height). Dist 3.0→1.6.
+const S18 = toCamFn(pushIn3d([-1.7, 0.75, -4.2], 3.2, 2.2, 203 / FPS, { azDeg: 25, elevDeg: 12, lookY: 0.1, fov: 46 }), 1746, 203);
 // S19 — CRANE UP + PULL-BACK: from close on the sleeping Raka up to a wide
 // dawn bedroom; TOMMY switches the lamp off at f2070.
 const S19 = toCamFn((u: number) => ({
@@ -673,7 +717,7 @@ const CAMS: Record<number, Key[]> = {
   2: [{ f: 118, s: S2 }],
   3: [{ f: 205, s: S3 }],
   4: [{ f: 298, s: S4 }],
-  5: [{ f: 407, s: S5cam }],
+  5: [{ f: 407, s: S5 }],
   6: [{ f: 517, s: S6 }],
   7: [{ f: 655, s: S7 }],
   8: [{ f: 740, s: S8 }],

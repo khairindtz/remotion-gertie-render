@@ -457,12 +457,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // printed text); Raka SITS at the desk (mode "sit", seat y=0.45)
       // and traces the same line again (prop "write"); number board "1"
       // is 3D beside the book.
-      if (rakaHere) raka(cam, t, f, out, "dazed", rkx, rkz, 2900, 0.45, { mode: "sit", prop: "write" });
+      if (rakaHere) raka(cam, t, f, out, "dazed", rkx, rkz, 2900, 0, { mode: "sit", prop: "write" });
       break;
     }
     case 7: { // CLOSE-UP FACE — Raka's red-rimmed dazed eyes, "Why won't
       // the words stay still?" Dialog RAKA (lip-sync). Punch-in.
-      if (rakaHere) raka(cam, t, f, out, "pained", rkx, rkz, 2900, 0.45, { mode: "sit" });
+      if (rakaHere) raka(cam, t, f, out, "pained", rkx, rkz, 2900, 0, { mode: "sit" });
       break;
     }
     case 8: { // MEDIUM — the SPOON falls off the desk (3D, spoonAt);
@@ -491,21 +491,21 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // the wheel (prop "write" reaches forward to the wheel); eyes
       // drooping (dazed). Tommy rides shotgun, nervous. Number board "4"
       // is 3D on the dashboard.
-      if (rakaHere) raka(cam, t, f, out, "dazed", rkx, rkz, 2900, 0.55, { mode: "sit", prop: "write" });
-      if (tommyHere) tommy(cam, t, f, out, "nervous", tmx, tmz, 2950, 0.55, { mode: "sit" });
+      if (rakaHere) raka(cam, t, f, out, "dazed", rkx, rkz, 2900, 0, { mode: "sit", prop: "write" });
+      if (tommyHere) tommy(cam, t, f, out, "nervous", tmx, tmz, 2950, 0, { mode: "sit" });
       break;
     }
     case 12: { // OTS STEERING — car stopped on the sidewalk; Raka panics,
       // "Why is the car on the sidewalk?" Dialog RAKA (lip-sync).
-      if (rakaHere) raka(cam, t, f, out, "shock", rkx, rkz, 2900, 0.55, { mode: "sit", prop: "write" });
-      if (tommyHere) tommy(cam, t, f, out, "stern", tmx, tmz, 2950, 0.55, { mode: "sit" }, { look: 0.6 });
+      if (rakaHere) raka(cam, t, f, out, "shock", rkx, rkz, 2900, 0, { mode: "sit", prop: "write" });
+      if (tommyHere) tommy(cam, t, f, out, "stern", tmx, tmz, 2950, 0, { mode: "sit" }, { look: 0.6 });
       break;
     }
     case 13: { // MACRO EYES — Raka's eyes close 0.8 s (microsleep, lid
       // override via microAt — NOT a normal blink) then snap open.
       // Dialog TOMMY (lip-sync, off-frame).
-      if (rakaHere) raka(cam, t, f, out, "shock", rkx, rkz, 2900, 0.55, { mode: "sit" }, undefined, microAt(f));
-      if (tommyHere) tommy(cam, t, f, out, "stern", tmx, tmz, 2950, 0.55, { mode: "sit" });
+      if (rakaHere) raka(cam, t, f, out, "shock", rkx, rkz, 2900, 0, { mode: "sit" }, undefined, microAt(f));
+      if (tommyHere) tommy(cam, t, f, out, "stern", tmx, tmz, 2950, 0, { mode: "sit" });
       break;
     }
     case 14: { // CRANE DOWN LAUNDRY — washer (round glass door) → the

@@ -20,7 +20,7 @@
 // zeroed during those frames (true rest: no creep, no float, no drift).
 import * as THREE from "three";
 import { Batch, V, lam } from "./build";
-import { buildWhatIf30Days } from "./build";
+import { buildWhatIf30DaysHybrid } from "./build";
 import type { WhatIf30DaysSet } from "./build";
 import { ctex } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
@@ -46,6 +46,17 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   }
   g.putImageData(im, 0, 0);
 });
+
+/** AI background per shot (HYBRID v2): bedroom S1-5 + S18-19, desk S6-9,
+ *  kitchen S10, car S11-13, laundry S14-17. */
+const BACKDROP_FOR_SHOT: Record<number, string> = {
+  1: "bedroom", 2: "bedroom", 3: "bedroom", 4: "bedroom", 5: "bedroom",
+  6: "desk", 7: "desk", 8: "desk", 9: "desk",
+  10: "kitchen",
+  11: "car", 12: "car", 13: "car",
+  14: "laundry", 15: "laundry", 16: "laundry", 17: "laundry",
+  18: "bedroom", 19: "bedroom",
+};
 
 /** deterministic hash in [0, 1) */
 const hh = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -88,6 +99,13 @@ export class World {
   private rain: THREE.Mesh[] = [];
   private rainMat: THREE.MeshBasicMaterial;
   private dummy = new THREE.Object3D();
+  // HYBRID v2 — AI background plane (camera-parented, D = 10 m behind the
+  // farthest prop; scaled per frame to exactly fill the frustum). The
+  // texture swaps per shot's location only (hard cuts), never mid-shot.
+  private backdrop: THREE.Mesh;
+  private backdropMat: THREE.MeshBasicMaterial;
+  private backgrounds: Record<string, THREE.Texture> | null = null;
+  private backdropDir = new THREE.Vector3();
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -149,15 +167,27 @@ export class World {
       this.clouds.push(m); R.add(m);
     }
 
-    // ---- static world: bedroom + kitchen + street/car + laundry (buildWhatIf30Days) ----
+    // ---- HYBRID v2: AI background plane (camera-parented, fills the
+    // frame exactly) — replaces all 5 3D rooms. Textures are loaded by
+    // the tsx (delayRender) and handed in via setBackgrounds().
     {
       const rays = CAM_SAMPLES.map((c) => {
         const d = new THREE.Vector3(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]);
         const len = d.length() + 5;
         return { o: new THREE.Vector3(...c.pos), d: d.normalize(), len, core: true };
       });
-      this.set = buildWhatIf30Days(R, {}, rays);
+      this.set = buildWhatIf30DaysHybrid(R, {}, rays);
     }
+    // ---- HYBRID v2 backdrop plane: 1x1 unit, scaled per frame to fill
+    // the frustum at D = 10 m; MeshBasicMaterial (unlit photo), NOINK
+    // layer so the ink pass never outlines it, fog:false so it never
+    // hazes, depthWrite true so it occludes the sky/clouds behind it.
+    this.backdropMat = new THREE.MeshBasicMaterial({ fog: false, depthWrite: true });
+    this.backdrop = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.backdropMat);
+    this.backdrop.layers.set(NOINK);
+    this.backdrop.frustumCulled = false;
+    this.backdrop.visible = false;
+    R.add(this.backdrop);
     // ---- rain: 60 thin streaks (unused in this video — rainAt is always 0) ----
     this.rainMat = new THREE.MeshBasicMaterial({ color: "#cfd8e8", transparent: true, opacity: 0, depthWrite: false });
     for (let i = 0; i < 60; i++) {
@@ -225,6 +255,12 @@ export class World {
     }
   }
 
+  /** HYBRID v2: hand the loaded AI background textures to the world
+   *  (called by the tsx once, after delayRender resolves). Idempotent. */
+  public setBackgrounds(textures: Record<string, THREE.Texture>): void {
+    this.backgrounds = textures;
+  }
+
   /** camera-relative sun, frozen per shot */
   private shotSun(id: number, s: ShotDef, L: LightPreset) {
     const key = id + ":" + L.az + ":" + L.el;
@@ -275,17 +311,40 @@ export class World {
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
     cam.fov = c.fov; cam.near = 0.2; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
-    // MICRO-VIBRATION (kit stickman 2.5D): ±1.8 px deterministic handheld drift.
-    // S15 REST (f1467-1503): ZERO — the camera is dead still, no creep/float/drift.
+    // MICRO-VIBRATION DISABLED (HYBRID v2): with a camera-parented
+    // backdrop the characters would jitter against a static photo.
+    // S15 REST (f1467-1503) was already zero — now the whole video is.
     {
       const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1280;
-      const amp = (id === 15 && f >= 1467 && f < 1504) ? 0 : 1.8 * pxW;
+      const amp = 0 * pxW;
       const nx = Math.sin(f * 0.11) * 0.6 + Math.sin(f * 0.023 + 1.7) * 0.4;
       const ny = Math.sin(f * 0.09 + 2.1) * 0.6 + Math.sin(f * 0.031 + 0.4) * 0.4;
       const rgt = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
       const upv = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 1);
       cam.position.addScaledVector(rgt, nx * amp).addScaledVector(upv, ny * amp);
       cam.updateMatrixWorld();
+    }
+    // ---- HYBRID v2 backdrop: camera-parented plane at D = 10 m, scaled
+    // to exactly fill the frustum; texture per shot location; warm tint
+    // at dawn (S18-19) + dim when Tommy switches the lamp off (f2070).
+    {
+      const tex = this.backgrounds?.[BACKDROP_FOR_SHOT[id] ?? "bedroom"];
+      if (tex) {
+        if (this.backdropMat.map !== tex) { this.backdropMat.map = tex; this.backdropMat.needsUpdate = true; }
+        const fa = lampAt(f);
+        const dim = 0.55 + 0.45 * fa;
+        if (light === "golden") this.backdropMat.color.setRGB(1.15 * dim, 0.92 * dim, 0.68 * dim);
+        else this.backdropMat.color.setRGB(dim, dim, dim);
+        cam.getWorldDirection(this.backdropDir);
+        const D = 10;
+        this.backdrop.position.copy(cam.position).addScaledVector(this.backdropDir, D);
+        this.backdrop.quaternion.copy(cam.quaternion);
+        const h = 2 * D * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+        this.backdrop.scale.set(h * (9 / 16), h, 1);
+        this.backdrop.visible = true;
+      } else {
+        this.backdrop.visible = false;
+      }
     }
     cam.layers.enable(NOINK);
     // ---- light rig ----
@@ -424,8 +483,10 @@ export class World {
       const flap = Math.sin(f * 0.25 + i * 1.3) * 0.5;
       bd.wl.rotation.z = flap; bd.wr.rotation.z = -flap;
     });
-    // ---- god rays + dust motes (golden dawn only — night has no beams) ----
-    const showBeam = golden;
+    // ---- god rays + dust motes: HIDDEN in HYBRID v2 — the AI image
+    // already has its own lighting; beams/dust floating in front of the
+    // photo would read as dirt on the lens. ----
+    const showBeam = false;
     for (let i = 0; i < this.shafts.length; i++) {
       const cone = this.shafts[i];
       cone.visible = showBeam;
@@ -466,14 +527,31 @@ export class World {
         const sc = 1 + st * 0.6;
         puff.scale.set(sc, sc, sc);
       });
-      // blanket mound: only at dawn (S18-S19), Raka LYING DOWN asleep
-      this.set.blanketMound.visible = id >= 18;
-      // wall clock: 3 AM at night, 5 AM at dawn
+      // blanket mound: HIDDEN always in hybrid — the AI bed already has a
+      // blanket; the 3D mound is a dark dome that fills the foreground (S18)
+      // and covers the pillows (S19). The sleeping-head Fx card + the image
+      // bed/blanket carry the sleeping read.
+      this.set.blanketMound.visible = false;
+      // sleep calendar: bedroom wall only (S1–S5 + S18–S19). Hidden in the
+      // desk/kitchen/car/laundry shots so it never looms over the desk (S6).
+      if (this.set.calendar) this.set.calendar.visible = id <= 5 || id >= 18;
+      // sign poster: S17 only (Gardner thought a sign was a person).
+      if (this.set.signPoster) this.set.signPoster.visible = id === 17;
+      // wall clock: 3 AM at night, 5 AM at dawn. Hidden in S18 (the
+      // push-in puts it at the frame edge as a cut-off sliver). It reads
+      // in S1 (background) and S19 (5 AM, fully in frame).
+      const clockVis = id !== 18;
+      if (this.set.clockFace) this.set.clockFace.visible = clockVis;
+      if (this.set.clockRim) this.set.clockRim.visible = clockVis;
+      this.set.clockHour.visible = clockVis;
+      this.set.clockMinute.visible = clockVis;
       this.set.clockHour.rotation.z = clockAt(f) === 5 ? -Math.PI / 3 : 0;
       // laundry pile: the top shirt shifts in S14 (like it moved), Tommy
       // lifts it in S16, and the "figure" collapses into an ordinary pile
-      this.set.shirtMesh.position.y = 0.52 + 0.5 * shirtLiftAt(f);
-      this.set.shirtMesh.position.x = 91.5 + shadowAt(f);
+      // HYBRID v2: shirt base y 1.05 (lands on the image pile top) — v1's
+      // 0.52 was the 3D pile's top; the image pile is taller.
+      this.set.shirtMesh.position.y = 1.05 + 0.5 * shirtLiftAt(f);
+      this.set.shirtMesh.position.x = 91.6 + shadowAt(f);
       this.set.shirtMesh.rotation.z = shadowAt(f) * 2;
       this.set.pileGroup.scale.y = 1 - 0.45 * pileFlatAt(f);
     }
