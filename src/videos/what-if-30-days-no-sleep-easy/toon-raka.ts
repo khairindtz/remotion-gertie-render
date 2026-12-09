@@ -657,7 +657,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "trace" | "magnifier" | "wheel" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -771,7 +771,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; dot?: number };
   const arms: Arm[] = [];
   // SIT arms (Video 90 v2): normally both hands rest in the lap. With prop
   // "write" (S2 NELSON) / "magnifier" (S4 AUDITOR) the RIGHT arm reaches
@@ -780,7 +780,39 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // the check and the hand grips the magnifier handle (screen-space contact;
   // hand design coords calibrated against the S2/S4 mid-shot cameras, see
   // cast.ts). The reaching arm is front:true (drawn over the torso).
-  if (mode === "sit") {
+  // "wheel" (Video 109 v3, car S11–S13): BOTH hands grip the steering
+  // wheel at 10-and-2. The wheel centre projects to (tcx+97, 605) on this
+  // card (midpoint of the S11/S12 camera yaws, 59°/33°); the rim's top
+  // grips sit ~50u either side, ~60u up. Hands are big dots (fists) so
+  // they read as gripping the rim even with the ±22u yaw spread between
+  // the two car cameras. The far (right) arm crosses the torso, front:true.
+  // v3c: the card-drawn fists sit on the character plane, 0.33 m BEHIND
+  // the wheel, so they can never touch the rim — the visible gripping
+  // hands are now 3D spheres on the rim (build.ts, wiFist). The card arms
+  // only reach toward them: endpoints nudged to the S11/S12 compromise
+  // projection (tcx+38/141, 528). v3d: dots shrunk to near-invisible
+  // (3u read as a second pair of red balls floating beside the spheres) —
+  // the arms end as thin lines reaching for the wheel, the spheres are
+  // the only fists.
+  if (mode === "sit" && prop === "wheel") {
+    const hL: P2 = [tcx + 38, 528], hR: P2 = [tcx + 141, 528];
+    const S1 = sh(1), Sm1 = sh(-1);
+    arms.push({ pts: [S1, [(S1[0] + hR[0]) / 2 + 8 * u, (S1[1] + hR[1]) / 2], hR], front: true, dot: 0.6 * u });
+    arms.push({ pts: [Sm1, [(Sm1[0] + hL[0]) / 2, (Sm1[1] + hL[1]) / 2], hL], front: true, dot: 0.6 * u });
+  } else if (mode === "sit" && prop === "trace") {
+    // Video 109 S6 (v3e): hand ON the book page. The card plane passes
+    // ~7 mm from the right page, so the design point (tcx+256, 832)
+    // projects onto the finger base (4.07, 0.805, -4.22) from the S6 macro
+    // at f600 (probe calc: S6 cam pos (4.13, 2.32, -3.14), ray through the
+    // finger base hits the card plane at design (559, 832)). The visible
+    // hand is the 3D wiFinger on the page (build.ts); the card dot is
+    // shrunk to 0.6u (wiFist pattern) so no floating blob remains.
+    // Left arm rests in the lap (same as the plain sit pose).
+    const hand: P2 = [tcx + 256, 832];
+    const S1 = sh(1);
+    arms.push({ pts: [S1, [(S1[0] + hand[0]) / 2 + 10 * u, (S1[1] + hand[1]) / 2], hand], front: true, dot: 0.6 * u });
+    arms.push({ pts: [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  } else if (mode === "sit") {
     for (const side of [-1, 1]) {
       if (side === 1 && (prop === "write" || prop === "magnifier")) {
         // v2d: "write" hand y 744 -> 630. The v2 hand sat on the camera ray
@@ -855,7 +887,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
     } else arms.push({ pts: hang(1, sw), front: false });
   }
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.dot ?? 5.5 * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");

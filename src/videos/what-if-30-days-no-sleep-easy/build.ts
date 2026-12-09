@@ -2369,12 +2369,11 @@ const wiRugTex = () => ctex("wiRug", 512, 512, (g, r) => {
 
 export type WhatIf30DaysSet = EveryMemorySet & {
   blanketMound: THREE.Mesh; spoonMesh: THREE.Mesh; shirtMesh: THREE.Mesh;
+  fingerGroup: THREE.Group;
   pileGroup: THREE.Group; carGroup: THREE.Group; carWheels: THREE.Group[];
   potWater: THREE.Mesh; steamMeshes: THREE.Mesh[]; numberBoards: THREE.Mesh[];
   numberGlows: THREE.Mesh[]; clockHour: THREE.Mesh; clockMinute: THREE.Mesh;
   lampGlow: THREE.Mesh; washerDoor: THREE.Mesh;
-  calendar?: THREE.Mesh; signPoster?: THREE.Mesh; // HYBRID only (world.ts toggles visibility per shot)
-  clockFace?: THREE.Mesh; clockRim?: THREE.Mesh; // HYBRID only (hidden in S18)
 };
 
 export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): WhatIf30DaysSet => {
@@ -2401,6 +2400,7 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   const rugM = lam("wiRug", () => ({ map: wiRugTex() }));
   const carBodyM = lam("wiCarBody", () => ({ color: "#2a6a8a" }));
   const carDarkM = lam("wiCarDark", () => ({ color: "#1a2a3a" }));
+  const carpetM = lam("wiCarpet", () => ({ color: "#23232a" })); // dark cabin carpet — the interior floor must read as a car floor, not the teal street
   // lighter woven fabric (ref car-interior.jpg: light grey fabric seats)
   // so the seats read at night instead of disappearing into dark boxes
   const seatM = lam("wiSeat", () => ({ map: wiFabricTex("wiSeatTex", "#7a8a9a", "#5a6a7a") }));
@@ -2485,13 +2485,13 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   b.add(boxGeo(V(2.6, 0.72, -4.7), V(4.6, 0.78, -3.7)), woodM); // top
   b.add(boxGeo(V(2.65, 0, -4.65), V(2.8, 0.72, -3.75)), woodDarkM); // legs
   b.add(boxGeo(V(4.4, 0, -4.65), V(4.55, 0.72, -3.75)), woodDarkM);
-  b.add(boxGeo(V(3.35, 0.05, -3.15), V(3.85, 0.45, -2.85)), woodM); // chair seat
-  b.add(boxGeo(V(3.35, 0.45, -2.9), V(3.85, 1.05, -2.8)), woodM); // chair back
-  b.add(boxGeo(V(3.4, 0, -3.1), V(3.5, 0.05, -2.9)), woodDarkM);
-  b.add(boxGeo(V(3.7, 0, -3.1), V(3.8, 0.05, -2.9)), woodDarkM);
+  b.add(boxGeo(V(3.35, 0.05, -4.10), V(3.85, 0.45, -3.80)), woodM); // chair seat — v3: moved north 0.95 m to the desk so Raka's "write" hand lands ON the desk (was 1.2 m south of the book; his hand reaches east at chest height and could never project onto the book — v3f600 diagnostic)
+  b.add(boxGeo(V(3.35, 0.45, -3.85), V(3.85, 1.05, -3.75)), woodM); // chair back
+  b.add(boxGeo(V(3.4, 0, -4.05), V(3.5, 0.05, -3.85)), woodDarkM);
+  b.add(boxGeo(V(3.7, 0, -4.05), V(3.8, 0.05, -3.85)), woodDarkM);
   // OPEN BOOK with real pages (ref desk-book-mug.jpg): two page slabs
   // angled open + printed text texture — NOT a block.
-  const bookGroup = new THREE.Group(); bookGroup.position.set(3.4, 0.79, -4.2);
+  const bookGroup = new THREE.Group(); bookGroup.position.set(3.95, 0.79, -4.2); // v3: moved east 0.55 m toward Raka's hand — but v3f600 proved the card hand still floats 0.44 m above the page (it can never touch it); the visible hand is the 3D wiFinger on the page (below), prop "trace"
   const pageM = lam("wiPage", () => ({ map: wiPageTex() }));
   const pageL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.24), pageM);
   pageL.rotation.z = 0.14; pageL.position.x = -0.08; bookGroup.add(pageL);
@@ -2501,14 +2501,64 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     lam("wiBookCover", () => ({ color: "#7a2a22" })));
   bookCover.position.y = -0.012; bookGroup.add(bookCover);
   root.add(bookGroup);
-  // ceramic mug (ref desk-book-mug.jpg: patterned mug) — v4: moved west
-  // (4.2→3.95) next to the book so the S6 macro holds book + mug together
+  // 3D tracing finger ON the right page (S6, v3f) — the visible hand.
+  // Root: the card-drawn "write" hand sits on the character plane, 0.44 m
+  // above the page, and can never touch the book (v3f600: hand floats
+  // up-left of the book — the v3 "projects onto the page" claim was
+  // disproven by the still). Same fix family as the steering wheel
+  // (wiFist): the tracing hand is a 3D mesh on the prop.
+  // v3e REJECTED by parent (9 Des 12:57 WIB): the dark-red uniform
+  // capsule (#7a2a20) read as a RED PILL on the page, not a finger —
+  // same radius both ends, no taper, no nail, dark against cream paper.
+  // v3f rebuilds it at the root: skin color #ffe2c2 (same as the
+  // character skin, lighter than the shaded card arm) + tapered lathe
+  // profile (base r 0.0125 -> rounded tip r 0.006) + pale nail on top
+  // near the tip; the ink pass outlines the depth jump against the page
+  // like every world mesh. Finger tip (4.00, 0.80, -4.22), base east,
+  // pointing west along a text line; the card arm (prop "trace") is
+  // re-aimed at the finger base (design 559, 832 from the S6 macro at
+  // f600) with the dot shrunk to 0.6u. Visible only in S6 (world.ts
+  // toggles by shot id).
+  const fingerGroup = new THREE.Group();
+  fingerGroup.position.set(4.035, 0.802, -4.22);
+  fingerGroup.rotation.z = Math.PI / 2 - 0.14; // lie flat, axis along X (the text lines), tilted to match the page slope
+  // Tapered finger: lathe profile (radius, height), base y=-0.036 ->
+  // rounded tip y=+0.036; +Y maps to west after the group rotation.
+  const fingerProfile: THREE.Vector2[] = [
+    new THREE.Vector2(0.0, -0.036),
+    new THREE.Vector2(0.0125, -0.036),
+    new THREE.Vector2(0.0125, -0.020),
+    new THREE.Vector2(0.0115, -0.002),
+    new THREE.Vector2(0.0098, 0.014),
+    new THREE.Vector2(0.0082, 0.024),
+    new THREE.Vector2(0.0062, 0.031),
+    new THREE.Vector2(0.0032, 0.035),
+    new THREE.Vector2(0.0, 0.036),
+  ];
+  const finger = new THREE.Mesh(
+    new THREE.LatheGeometry(fingerProfile, 16),
+    lam("wiFinger", () => ({ color: "#ffe2c2" })),
+  );
+  fingerGroup.add(finger);
+  // Fingernail: pale flattened dome on top of the fingertip (local +X is
+  // world-up after the group rotation), ~0.022 from the tip, slightly
+  // embedded so it reads as part of the finger, not a sticker.
+  const nail = new THREE.Mesh(
+    new THREE.SphereGeometry(0.0055, 12, 10),
+    lam("wiFingernail", () => ({ color: "#f6d9c8" })),
+  );
+  nail.scale.set(0.45, 1.5, 0.85);
+  nail.position.set(0.008, 0.022, 0);
+  fingerGroup.add(nail);
+  fingerGroup.visible = false; root.add(fingerGroup);
+  // ceramic mug (ref desk-book-mug.jpg: patterned mug) — v3: moved east
+  // (3.95→4.25) so it sits beside the book's new spot, inside the S6 macro
   const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.09, 16),
     lam("wiMug", () => ({ color: "#e8e2d2" })));
-  mug.position.set(3.95, 0.825, -4.0); root.add(mug);
+  mug.position.set(4.25, 0.825, -4.0); root.add(mug);
   const mugHandle = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.008, 8, 16, Math.PI),
     lam("wiMug", () => ({ color: "#e8e2d2" })));
-  mugHandle.position.set(4.0, 0.825, -4.0); mugHandle.rotation.z = -Math.PI / 2; root.add(mugHandle);
+  mugHandle.position.set(4.30, 0.825, -4.0); mugHandle.rotation.z = -Math.PI / 2; root.add(mugHandle);
   const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.04, 16),
     lam("wiCoffee", () => ({ color: "#3a2418" })));
   coffee.rotation.x = -Math.PI / 2; coffee.position.set(4.2, 0.868, -4.3); root.add(coffee);
@@ -2645,7 +2695,7 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     litWin.position.set(hx, 1.4, -6.48); root.add(litWin);
   }
   // street lamps (poles + warm heads)
-  for (const lx of [50, 58, 66, 74]) {
+  for (const lx of [51.5, 59.5, 67.5, 75.5]) { // v3: shifted +1.5 m — the x=58 pole stood exactly behind Raka's head in v3f1100
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.4, 8), steelM);
     pole.position.set(lx, 1.7, -2.6); root.add(pole);
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), lampGlowM);
@@ -2666,11 +2716,34 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   // ---- HERO CAR (ref car-interior.jpg): cutaway — roof + north side
   // present, south (camera) side OPEN so the interior reads. Driver seat
   // south (+z) with the round steering wheel in his hands; passenger north.
+  // CAR-FIX (Video 109 v3, parent verdict — the v3 car FAILED the
+  // "menyatu" gate): the old body was ONE SOLID BOX (y 0.275–0.625) under
+  // the whole cabin, so its TEAL TOP read as the floor, the sitters' feet
+  // (yOff 0.55) were buried INSIDE it, their hips floated 0.38 m above
+  // the cushion, and the legs read as standing. Rebuilt as a real
+  // interior: dark carpet floor at y 0.18 (feet rest ON it, visible over
+  // the low door sills), seats with the cushion top exactly at hip
+  // height (0.625), backrest + headrest behind the torso/head, dashboard
+  // lowered below eye level, wheel at chest height with a column that
+  // actually reaches the dashboard. The south side is open above the
+  // sills (y 0.45) — a true cutaway — so the SE cameras see the legs,
+  // feet and floor instead of a teal wall.
   const carGroup = new THREE.Group(); carGroup.position.set(60, 0, 0); root.add(carGroup);
   const carAdd = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, ry = 0) => {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; carGroup.add(m); return m;
   };
-  carAdd(new THREE.BoxGeometry(4.4, 0.35, 1.8), carBodyM, 0, 0.45, 0); // body (lowered: top y 0.625 so the seats + wheel read over the door line)
+  // exterior clips (solid, outside the cabin): hood + trunk keep the car's
+  // silhouette from the tracking camera; the cabin between them is open.
+  carAdd(new THREE.BoxGeometry(1.2, 0.35, 1.8), carBodyM, 1.6, 0.45, 0); // front clip (hood), x 1.0..2.2
+  carAdd(new THREE.BoxGeometry(0.9, 0.35, 1.8), carBodyM, -1.75, 0.45, 0); // rear clip (trunk), x -2.2..-1.3
+  // cabin floor: DARK carpet — the feet rest on it, y 0.18
+  carAdd(new THREE.BoxGeometry(2.3, 0.08, 1.7), carpetM, -0.15, 0.14, 0); // x -1.3..1.0, y 0.10..0.18
+  // underbody closes the gap under the cabin so no daylight shows through
+  carAdd(new THREE.BoxGeometry(2.3, 0.05, 1.8), carDarkM, -0.15, 0.075, 0); // y 0.05..0.10
+  // door sills (low — top y 0.45 — so the SE cameras see OVER them into
+  // the cabin: legs, feet, floor). South + north, teal outside.
+  carAdd(new THREE.BoxGeometry(2.3, 0.35, 0.05), carBodyM, -0.15, 0.275, 0.875); // south sill, y 0.10..0.45
+  carAdd(new THREE.BoxGeometry(2.3, 0.35, 0.05), carBodyM, -0.15, 0.275, -0.875); // north sill
   // NO solid cabin box — its south face hid Raka's torso from the camera
   // (v1 render: only his head showed). NO roof panel either — its south
   // edge (y 1.39–1.45) sliced Raka across the neck in S11–S13 (v2 stills
@@ -2679,39 +2752,62 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   // face. The cabin is a true cutaway: north wall only, open to the
   // camera, night sky above. The car still reads via body + seats +
   // wheel + dashboard + north panel.
-  carAdd(new THREE.BoxGeometry(2.2, 0.5, 0.06), carBodyM, -0.3, 1.15, -0.8); // north side panel
-  carAdd(new THREE.BoxGeometry(0.9, 0.4, 1.7), carDarkM, 0.9, 1.05, 0); // dashboard
-  carAdd(new THREE.BoxGeometry(0.5, 0.25, 1.6), carDarkM, -0.3, 0.5, 0); // floor pan
-  // seats with fabric upholstery (woven texture, not flat colour)
+  carAdd(new THREE.BoxGeometry(2.2, 0.95, 0.06), carBodyM, -0.3, 0.925, -0.8); // north side panel (full door, y 0.45..1.40)
+  carAdd(new THREE.BoxGeometry(0.9, 0.55, 1.7), carDarkM, 0.9, 0.875, 0); // dashboard, lowered: y 0.60..1.15 (below the eyes at 1.33)
+  // centre console + gear stick on the new floor (the old floor pan at
+  // y 0.5 is gone — the stick floated on it).
+  carAdd(new THREE.BoxGeometry(0.5, 0.22, 0.3), carDarkM, 0.15, 0.29, 0); // console, y 0.18..0.40
+  carAdd(new THREE.CylinderGeometry(0.02, 0.02, 0.25, 8), blackM, 0.3, 0.52, 0); // gear stick
+  carAdd(new THREE.SphereGeometry(0.035, 8, 8), steelLightM, 0.3, 0.67, 0); // gear knob
+  // seats with fabric upholstery (woven texture, not flat colour).
+  // Cushion top y 0.625 = the sitters' hip height (yOff 0.18 + 0.445) —
+  // the butt sits ON it. Backrest right behind the torso, headrest
+  // behind the head (was at chest height, reading as floating ovals).
   for (const sz of [0.35, -0.35]) {
-    carAdd(new THREE.BoxGeometry(0.5, 0.12, 0.5), seatM, -0.6, 0.56, sz); // seat base
-    const back = carAdd(new THREE.BoxGeometry(0.12, 0.55, 0.5), seatM, -0.85, 0.85, sz); // backrest
+    carAdd(new THREE.BoxGeometry(0.5, 0.12, 0.5), seatM, -0.6, 0.565, sz); // seat base, y 0.505..0.625
+    const back = carAdd(new THREE.BoxGeometry(0.12, 0.60, 0.5), seatM, -0.75, 0.925, sz); // backrest, y 0.625..1.225
     back.rotation.z = -0.15;
-    carAdd(new THREE.BoxGeometry(0.14, 0.12, 0.3), seatM, -0.82, 1.16, sz); // headrest
+    // v3c: was (-0.72, 1.30), 0.30 deep — its south-east corner poked
+    // 0.10 m IN FRONT of the character card's plane, so in every car
+    // still it read as a grey box crossing the sitter's face at eye
+    // level (v3f1100b/f1250b/f1300b). Now further west (-0.85), narrower
+    // in z (0.20) and lower (top 1.31, just below the eyes at 1.33):
+    // the whole box sits behind the card plane, hidden behind the head,
+    // with only a sliver peeking beside it as a real headrest.
+    carAdd(new THREE.BoxGeometry(0.14, 0.14, 0.2), seatM, -0.85, 1.24, sz); // headrest, y 1.17..1.31
   }
   // ROUND steering wheel (torus) in the driver's hands + column. Wheel at
-  // local x -0.25 (0.35 m in front of the driver seat at -0.6) so that
-  // from the southeast cameras it overlaps Raka's torso — in his hands,
-  // not detached at the frame edge (v2 f1100, v3f1100: still a hand short
-  // of the wheel, so v4 moves it 0.15 m closer to him).
-  const wheel = carAdd(new THREE.TorusGeometry(0.185, 0.025, 10, 24), blackM, -0.25, 1.05, 0.42);
+  // chest height (y 0.98 — the "wheel"-prop fists sit at canvas y 545,
+  // world y ~0.98) so the rim passes through both fists; r 0.20.
+  const wheel = carAdd(new THREE.TorusGeometry(0.20, 0.028, 10, 24), blackM, -0.25, 0.98, 0.42);
   wheel.rotation.set(0.5, 0, 0);
-  const column = carAdd(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 8), blackM, 0.1, 1.0, 0.42);
-  column.rotation.z = 1.48; // nearly horizontal: dashboard (x 0.45) → wheel hub (x -0.25)
-  // door handle + side trim on the body's south face — breaks up the big
-  // flat teal door slab the S11 camera sees (v3f1100: bottom-left teal field)
-  carAdd(new THREE.BoxGeometry(0.25, 0.05, 0.03), steelLightM, 0.3, 0.55, 0.91); // handle
-  carAdd(new THREE.BoxGeometry(3.6, 0.04, 0.02), steelLightM, 0, 0.35, 0.91); // trim strip
-  // dashboard dials (round, like the reference) + vents + gear stick.
-  // Dials face SOUTH (rotation.x 90°) — the old rotation.z 90° faced them
-  // ±x (edge-on to every southeast car camera, invisible in v3f1100/f1250).
-  for (const dz of [0.2, 0.5]) {
-    const dial = carAdd(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 16), whiteM, 0.95, 1.28, dz);
-    dial.rotation.x = Math.PI / 2;
+  const column = carAdd(new THREE.CylinderGeometry(0.03, 0.03, 0.75, 8), blackM, 0.10, 0.94, 0.42);
+  column.rotation.z = -1.684; // shallow down-slope hub (-0.25,0.98) → dash (0.45,0.90) — the old 1.99 read as a random diagonal bar crossing the wheel
+  // 3D fists ON the wheel rim (10-and-2) — v3c. The card-drawn fists sit
+  // on the character plane, 0.33 m behind the wheel, so they can never
+  // touch the rim (v3f1100b: one fist on the rim's edge, the other inside
+  // the ring). These spheres ARE the visible gripping hands: they sit on
+  // the rim in every shot, camera-independent. Wheel centre (-0.25,0.98,
+  // 0.42), r 0.20, tilt 0.5 → 10-and-2 at (±0.10, +0.152, +0.083) local.
+  const fistM = lam("wiFist", () => ({ color: "#7a2a20" }));
+  for (const fx of [-0.35, -0.15]) {
+    const fist = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), fistM);
+    fist.position.set(fx, 1.13, 0.5); carGroup.add(fist);
   }
-  carAdd(new THREE.BoxGeometry(0.02, 0.08, 0.3), blackM, 0.95, 1.28, -0.2); // vent
-  carAdd(new THREE.CylinderGeometry(0.02, 0.02, 0.25, 8), blackM, 0.3, 0.75, 0); // gear stick
-  carAdd(new THREE.SphereGeometry(0.035, 8, 8), steelLightM, 0.3, 0.88, 0); // gear knob
+  // door handle + side trim on the sills' south face — breaks up the big
+  // flat teal door slab the S11 camera sees (v3f1100: bottom-left teal field)
+  carAdd(new THREE.BoxGeometry(0.25, 0.05, 0.03), steelLightM, 0.3, 0.32, 0.91); // handle
+  carAdd(new THREE.BoxGeometry(3.6, 0.04, 0.02), steelLightM, 0, 0.28, 0.91); // trim strip
+  // dashboard dials (round, like the reference) + vent.
+  // Dials sit ON the dashboard top (y 1.18, just above the 1.15 top),
+  // facing SOUTH — visible from the SE cameras as pale circles.
+  for (const dz of [0.2, 0.5]) {
+    const dial = carAdd(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 16), new THREE.MeshBasicMaterial({ color: "#fff3c4" }), 0.5, 1.18, dz); // v3: x 0.95→0.4→0.5 — at 0.95 the dials were 25° off the S11 camera axis (half-FOV 14°), out of frame right; at 0.5 (in front of the driver, on the dashboard's west end — the real position) they sit ~7–12° off-axis, in frame
+    dial.rotation.x = Math.PI / 2;
+    carAdd(new THREE.TorusGeometry(0.098, 0.012, 8, 20), blackM, 0.5, 1.18, dz + 0.012); // bezel (torus faces +z by default, no rotation) — v3: dials were small + lambert-white, invisible in the dark in v3f1100; now bigger + unlit + bezelled
+  }
+  carAdd(new THREE.BoxGeometry(0.86, 0.03, 0.02), steelLightM, 0.9, 1.05, 0.86); // trim strip across the dashboard face — breaks up the flat dark slab (v3f1100: bottom-right dark field)
+  carAdd(new THREE.BoxGeometry(0.02, 0.08, 0.3), blackM, 0.95, 1.18, -0.2); // vent
   // rear-view mirror + headlights + taillights + bumpers
   carAdd(new THREE.BoxGeometry(0.06, 0.12, 0.3), blackM, 0.6, 1.35, 0);
   const hlM = new THREE.MeshBasicMaterial({ color: "#fff2c0" });
@@ -2838,10 +2934,10 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   // toward the cameras — v3 had it on the dashboard at local x 0.95, which
   // is 1.55 m east of Raka and out of frame right in every car shot. On
   // the far door it reads behind Raka's shoulder in S11–S12.
-  board4.position.set(-0.3, 1.15, -0.74); board4.rotation.y = 0; carGroup.add(board4);
+  board4.position.set(-0.5, 1.15, -0.74); board4.rotation.y = 0; carGroup.add(board4); // v3: was -0.3 — just out of frame right in S11 (v3f1100)
   numberBoards.push(board4);
   const glow4 = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), goldGlowM.clone());
-  glow4.position.set(-0.3, 1.15, -0.76); glow4.rotation.y = 0; carGroup.add(glow4);
+  glow4.position.set(-0.5, 1.15, -0.76); glow4.rotation.y = 0; carGroup.add(glow4);
   numberGlows.push(glow4);
 
   // ---- set-level compat fields ----
@@ -2857,132 +2953,9 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     tableCalendarGlow, wallCalendarGlow,
     brainGlow, reelFrames,
     windowBackdrop, crtScreen, phoneScreen,
-    blanketMound, spoonMesh, shirtMesh, pileGroup, carGroup, carWheels,
+    blanketMound, spoonMesh, shirtMesh, fingerGroup, pileGroup, carGroup, carWheels,
     potWater, steamMeshes, numberBoards, numberGlows,
     clockHour, clockMinute, lampGlow, washerDoor,
-  };
-};
-
-// HYBRID v2 (Kondo 9 Des 2026, "Ubah 109 ke AI background sekarang"):
-// the 5 AI backgrounds (public/backgrounds/*.webp) are camera-parented
-// planes in world.ts — they replace ALL 3D rooms/furniture/car/washer.
-// This builder keeps ONLY the code-rendered props the story still needs
-// (wall clock 3/5 AM, sleep calendar + glow, number boards 1-5, spoon,
-// steam puffs over the image pot, blanket mound, top shirt, sign poster)
-// plus invisible dummies for every field world.ts touches, so world.ts
-// runs unchanged. The v1 builder above is kept intact as the rollback.
-export const buildWhatIf30DaysHybrid = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): WhatIf30DaysSet => {
-  void kit; void rays;
-  const blackM = lam("wiHBlack", () => ({ color: "#1a1a20" }));
-  const woodDarkM = lam("wiHWoodDark", () => ({ color: "#5a4632" }));
-  const blanketM = lam("wiHBlanket", () => ({ color: "#3a6a9a" }));
-  const steelLightM = lam("wiHSteelLight", () => ({ color: "#c8ccd2" }));
-  const goldGlowM = new THREE.MeshBasicMaterial({ color: "#ffd75e", transparent: true, opacity: 0 });
-  const lampGlowM = new THREE.MeshBasicMaterial({ color: "#ffd27a" });
-  const steamM = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.0 });
-  const dummy = () => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01),
-      new THREE.MeshBasicMaterial({ color: "#ffffff" }));
-    m.visible = false; m.position.set(0, -10, 0); root.add(m); return m;
-  };
-  // ---- wall clock 3 AM (face + rim + hands; world.ts moves the hour hand to 5 AM at dawn) ----
-  // HYBRID still-gate round 1: face shrunk 0.28 -> 0.20 and moved west+up
-  // (-2.9, 1.85) so it no longer fills the frame in the S18 push-in.
-  const clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.20, 28),
-    lam("wiHClockFace", () => ({ map: wiClockTex() })));
-  clockFace.position.set(-2.9, 1.85, -4.87); root.add(clockFace);
-  const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.025, 8, 28), woodDarkM);
-  clockRim.position.set(-2.9, 1.85, -4.87); root.add(clockRim);
-  // hands pivot at the clock centre (geometry translated so each hand
-  // extends from the pivot: hour along +x = 3 o'clock, minute along +y = 12).
-  // Before this the hands rotated around their own centres, so 5 AM read as ~1:00.
-  const hourGeo = new THREE.BoxGeometry(0.16, 0.03, 0.01); hourGeo.translate(0.08, 0, 0);
-  const clockHour = new THREE.Mesh(hourGeo, blackM);
-  clockHour.position.set(-2.9, 1.85, -4.86); root.add(clockHour);
-  const minGeo = new THREE.BoxGeometry(0.03, 0.2, 0.01); minGeo.translate(0, 0.1, 0);
-  const clockMinute = new THREE.Mesh(minGeo, blackM);
-  clockMinute.position.set(-2.9, 1.85, -4.86); root.add(clockMinute);
-  // ---- sleep calendar on the back wall + gold glow behind it ----
-  const calendar = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.2),
-    lam("wiHCalendar", () => ({ map: wiCalendarTex() })));
-  calendar.position.set(2.7, 1.8, -4.87); root.add(calendar);
-  const tableCalendarGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.3), goldGlowM.clone());
-  tableCalendarGlow.position.set(2.7, 1.8, -4.89); root.add(tableCalendarGlow);
-  // ---- blanket mound (S18-S19 only; world.ts toggles visibility) ----
-  const blanketMound = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 14), blanketM);
-  blanketMound.scale.set(1.0, 0.3, 0.9); blanketMound.position.set(-1.7, 0.56, -4.1); // HYBRID: under the head (-4.35), on the image bed — v1's -3.2 lands bottom-left off the bed from the az-32° S18 camera
-  blanketMound.visible = false; root.add(blanketMound);
-  // ---- spoon (S8, animated by world.ts via spoonAt) ----
-  const spoonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), steelLightM);
-  spoonMesh.scale.set(1, 0.4, 2.2); spoonMesh.position.set(4.3, 0.8, -3.55); root.add(spoonMesh);
-  // ---- steam puffs over the image pot (S10, world.ts animates y/opacity) ----
-  const steamMeshes: THREE.Mesh[] = [];
-  for (let i = 0; i < 3; i++) {
-    const puff = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), steamM.clone());
-    puff.position.set(30.6 + (i - 1) * 0.12, 1.15 + i * 0.06, -3.3); root.add(puff);
-    steamMeshes.push(puff);
-  }
-  // ---- top shirt over the image pile (S14-S16; world.ts sets y = 1.05 + lift, x = 91.5 + shadow) ----
-  const shirtMesh = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12),
-    lam("wiHShirtTop", () => ({ map: wiFabricTex("wiHShirtTex", "#2a5a9a", "#1a3a6a") })));
-  shirtMesh.scale.set(0.9, 0.25, 0.7); shirtMesh.position.set(91.6, 1.05, -1.8); root.add(shirtMesh);
-  const pileGroup = new THREE.Group(); pileGroup.position.set(91.5, 0, -0.8); root.add(pileGroup);
-  // ---- street-sign poster (S17, Gardner thought a sign was a person) ----
-  const signPoster = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75),
-    lam("wiHSignPoster", () => ({ map: wiSignTex() })));
-  signPoster.position.set(90.8, 1.8, -3.88); root.add(signPoster);
-  // ---- number boards 1-5 (diegetic 3D props, gold numbers; board 4 is a
-  // root mesh now — the car is gone, so it no longer rides carGroup) ----
-  const numberBoards: THREE.Mesh[] = [];
-  const numberGlows: THREE.Mesh[] = [];
-  const boardDefs: [number, number, number, number][] = [
-    [1, 3.4, 1.05, -4.0], [2, 4.3, 1.4, -2.5], [3, 28.0, 1.35, -3.8],
-    [4, 66.2, 1.25, -0.6], [5, 91.6, 1.35, -0.8],
-  ];
-  for (const [n, bx, by, bz] of boardDefs) {
-    // board 4 (car): MeshBasicMaterial so the number reads from any angle
-    // (Lambert went dark at the S12 3/4 angle) + smaller (0.3) + NO stand
-    // (a pole reads as a random stick inside the car). Other boards keep
-    // the Lambert material + stand.
-    const sz = n === 4 ? 0.3 : 0.5;
-    const board = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz),
-      n === 4
-        ? new THREE.MeshBasicMaterial({ map: wiNumberTex(4) })
-        : lam("wiHNumBoard" + n, () => ({ map: wiNumberTex(n) })));
-    board.position.set(bx, by, bz); root.add(board); numberBoards.push(board);
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), goldGlowM.clone());
-    glow.position.set(bx, by, bz - 0.02); root.add(glow); numberGlows.push(glow);
-    if (n === 4) continue;
-    const standH = by; // stand reaches the board's centre (hidden behind it)
-    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, standH, 8), blackM);
-    stand.position.set(bx, standH / 2, bz); root.add(stand);
-  }
-  // ---- compat dummies (world.ts touches every one of these) ----
-  const fire = new THREE.Group(); root.add(fire); // EMPTY: no floating lamp glows in hybrid
-  const flames: THREE.Mesh[] = [];
-  const embers = dummy();
-  const grassMats = [lam("wiHGrass", () => ({ color: "#4c8a37" }))];
-  const wallCalendarGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), goldGlowM.clone());
-  wallCalendarGlow.position.set(3.4, 1.05, -4.02); root.add(wallCalendarGlow); // HYBRID still-gate round 1: directly behind board 1 (3.4) — was 3.0, 0.4 m west of it
-  const brainGlow = dummy();
-  const reelFrames: THREE.Mesh[] = [];
-  const windowBackdrop = dummy();
-  const crtScreen = dummy();
-  const phoneScreen = dummy();
-  const carGroup = new THREE.Group(); root.add(carGroup); // EMPTY: world.ts sets its x (no-op)
-  const carWheels: THREE.Group[] = [];
-  const potWater = dummy(); // invisible: the kitchen image already has the pot + blue flame
-  const lampGlow = dummy();
-  const washerDoor = dummy();
-  return {
-    fire, flames, embers, grassMats,
-    tableCalendarGlow, wallCalendarGlow,
-    brainGlow, reelFrames,
-    windowBackdrop, crtScreen, phoneScreen,
-    blanketMound, spoonMesh, shirtMesh, pileGroup, carGroup, carWheels,
-    potWater, steamMeshes, numberBoards, numberGlows,
-    clockHour, clockMinute, lampGlow, washerDoor,
-    calendar, signPoster, clockFace, clockRim,
   };
 };
 export const buildWhatIf30DaysEasy = buildWhatIf30Days;
