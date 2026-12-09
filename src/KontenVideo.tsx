@@ -255,7 +255,7 @@ export const KontenVideo: React.FC = () => {
             {text: "SCROLL!", color: MAGENTA, size: 205, delay: 10},
           ]}
         />
-        <Caption text="Cuan dari rumah? Ini caranya." frame={f} fps={fps} delay={22} top={1080} />
+        <Caption text="Clipping dari rumah? Ini caranya." frame={f} fps={fps} delay={22} top={1080} />
         <div
           style={{
             position: "absolute",
@@ -289,8 +289,8 @@ export const KontenVideo: React.FC = () => {
           lines={[
             {text: "CLIPPING", color: INK, size: 165, delay: 2},
             {text: "BISA", color: GREEN, size: 210, delay: 14},
-            {text: "INCOME", color: MAGENTA, size: 185, delay: 28},
-            {text: "DUA DIGIT", color: BLUE, size: 160, delay: 42},
+            {text: "JADI", color: MAGENTA, size: 185, delay: 28},
+            {text: "PENGHASILAN", color: BLUE, size: 115, delay: 42},
             {text: "DARI RUMAH", color: INK, size: 130, delay: 56, bg: YELLOW},
           ]}
         />
@@ -333,7 +333,10 @@ export const KontenVideo: React.FC = () => {
               <Chip text="Quantity" bg={BLUE} />
               <Chip text="TikTok + IG" bg={ORANGE} />
             </div>
-            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 52, color: GREEN, marginTop: 18}}>
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: "#555", marginTop: 18}}>
+              Hadiah campaign
+            </div>
+            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 52, color: GREEN, marginTop: 4}}>
               Rp10.000 / video
             </div>
             <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: "#555", marginTop: 8}}>
@@ -422,7 +425,7 @@ export const KontenVideo: React.FC = () => {
     const steps = [
       {n: "1", t: "DAFTAR JADI CLIPPER", c: BLUE},
       {n: "2", t: "BUAT VIDEO 60 DETIK", c: MAGENTA},
-      {n: "3", t: "PAYOUT CAIR KE DANA", c: GREEN},
+      {n: "3", t: "PAYOUT KE DANA", c: GREEN},
     ];
     return (
       <Scene frame={f} dur={210} bg="#FFF1D6">
