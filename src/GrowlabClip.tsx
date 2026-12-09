@@ -87,6 +87,273 @@ const OneWordCaption: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+// GRAFIK ANALOGI (Kondo, 10 Des 05:21 WIB — "harus ada remotion grafik,
+// sesuai obrolan dan bagus"): ilustrasi GAMBAR yang menggambarkan apa yang
+// dibicarakan pada momen itu. BUKAN UI subtitle: tanpa teks/chip, tidak di
+// atas kepala, tidak menutupi wajah — kartu stiker kecil di pojok kanan atas
+// (area dinding kosong, jauh dari wajah), muncul/hilang dengan fade halus.
+type GraphicKind = "bubbles" | "donut" | "chart" | "crown";
+type Graphic = {start: number; end: number; kind: GraphicKind};
+const GRAPHICS: Graphic[] = [
+  // "aku DIHUJAT banyak orang" (2.44-5.0) -> gelembung obrolan
+  {start: 2.44, end: 5.0, kind: "bubbles"},
+  // "Lu kan kayak BOCORIN RESEPNYA" (24.88-28.7) -> donat (resep 93 Donat)
+  {start: 24.88, end: 28.7, kind: "donut"},
+  // "Dia gak bisa melakukan MARKETING yang sama" (39.28-42.0) -> grafik naik
+  {start: 39.28, end: 42.0, kind: "chart"},
+  // "JOE cuma ada satu" (44.76-47.0) -> donat bermahkota (satu-satunya)
+  {start: 44.76, end: 47.0, kind: "crown"},
+];
+
+// Donat gambar: adonan + frosting pink + meses + lubang tengah.
+const DonutArt: React.FC<{crown?: boolean}> = ({crown = false}) => {
+  const sprinkles = [
+    {top: 52, left: 62, r: 30, c: "#FFFFFF"},
+    {top: 44, left: 108, r: -25, c: "#FFE066"},
+    {top: 78, left: 42, r: 65, c: "#7EC8F2"},
+    {top: 96, left: 138, r: 15, c: "#FFFFFF"},
+    {top: 62, left: 140, r: 80, c: "#FFE066"},
+    {top: 108, left: 76, r: -50, c: "#7EC8F2"},
+  ];
+  return (
+    <div style={{position: "relative", width: 200, height: 200}}>
+      {crown && (
+        <div
+          style={{
+            position: "absolute",
+            left: 45,
+            top: -38,
+            width: 110,
+            height: 62,
+            backgroundColor: "#F2C230",
+            clipPath: "polygon(0 100%, 0 35%, 25% 62%, 50% 8%, 75% 62%, 100% 35%, 100% 100%)",
+          }}
+        />
+      )}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: 200,
+          height: 200,
+          borderRadius: "50%",
+          backgroundColor: "#E9B872",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 14,
+          top: 8,
+          width: 172,
+          height: 172,
+          borderRadius: "50% 50% 48% 52% / 56% 54% 46% 44%",
+          backgroundColor: "#F27EA9",
+        }}
+      />
+      {sprinkles.map((s, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            top: s.top,
+            left: s.left,
+            width: 22,
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: s.c,
+            transform: `rotate(${s.r}deg)`,
+          }}
+        />
+      ))}
+      <div
+        style={{
+          position: "absolute",
+          left: 72,
+          top: 72,
+          width: 56,
+          height: 56,
+          borderRadius: "50%",
+          backgroundColor: "#FFFFFF",
+          boxShadow: "inset 0 0 0 6px #E9B872",
+        }}
+      />
+    </div>
+  );
+};
+
+// Dua gelembung obrolan (dihujat = ramai dikomentari orang).
+const BubblesArt: React.FC = () => (
+  <div style={{position: "relative", width: 210, height: 170}}>
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: 140,
+        height: 92,
+        borderRadius: 24,
+        backgroundColor: "#2B3FE0",
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 18,
+        top: 78,
+        width: 0,
+        height: 0,
+        borderLeft: "14px solid transparent",
+        borderRight: "14px solid transparent",
+        borderTop: "22px solid #2B3FE0",
+        transform: "rotate(24deg)",
+      }}
+    />
+    {[0, 1, 2].map((i) => (
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          left: 30 + i * 34,
+          top: 36,
+          width: 18,
+          height: 18,
+          borderRadius: "50%",
+          backgroundColor: "#FFFFFF",
+        }}
+      />
+    ))}
+    <div
+      style={{
+        position: "absolute",
+        right: 0,
+        top: 78,
+        width: 116,
+        height: 78,
+        borderRadius: 20,
+        backgroundColor: "#E8EEF7",
+        border: "4px solid #B9C6DE",
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        right: 16,
+        top: 142,
+        width: 0,
+        height: 0,
+        borderLeft: "12px solid transparent",
+        borderRight: "12px solid transparent",
+        borderTop: "20px solid #B9C6DE",
+        transform: "rotate(-24deg)",
+      }}
+    />
+    {[0, 1, 2].map((i) => (
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          right: 26 + i * 30,
+          top: 108,
+          width: 14,
+          height: 14,
+          borderRadius: "50%",
+          backgroundColor: "#7A8AA8",
+        }}
+      />
+    ))}
+  </div>
+);
+
+// Grafik batang naik (marketing yang tidak bisa dicopy).
+const ChartArt: React.FC = () => {
+  const bars = [
+    {h: 62, c: "#AEBDF5"},
+    {h: 108, c: "#6E86EE"},
+    {h: 158, c: "#2B3FE0"},
+  ];
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: 210,
+        height: 180,
+        display: "flex",
+        alignItems: "flex-end",
+        gap: 22,
+        padding: "0 10px",
+        borderBottom: "8px solid #16130E",
+      }}
+    >
+      {bars.map((b, i) => (
+        <div
+          key={i}
+          style={{
+            width: 48,
+            height: b.h,
+            borderRadius: "12px 12px 0 0",
+            backgroundColor: b.c,
+          }}
+        />
+      ))}
+      <div
+        style={{
+          position: "absolute",
+          right: 6,
+          top: -6,
+          width: 0,
+          height: 0,
+          borderLeft: "18px solid transparent",
+          borderRight: "18px solid transparent",
+          borderBottom: "30px solid #2B9E4B",
+        }}
+      />
+    </div>
+  );
+};
+
+const AnalogyGraphic: React.FC<{t: number}> = ({t}) => {
+  const g = GRAPHICS.find((x) => t >= x.start && t <= x.end);
+  if (!g) return null;
+  const fadeIn = interpolate(t, [g.start, g.start + 0.4], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const fadeOut = interpolate(t, [g.end - 0.3, g.end], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = interpolate(t, [g.start, g.start + 0.4], [0.96, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 44,
+        top: 200,
+        width: 280,
+        height: 280,
+        backgroundColor: "#FFFFFF",
+        borderRadius: 30,
+        boxShadow: "0 12px 34px rgba(0,0,0,0.35)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: Math.min(fadeIn, fadeOut),
+        transform: `scale(${scale})`,
+      }}
+    >
+      {g.kind === "bubbles" && <BubblesArt />}
+      {g.kind === "donut" && <DonutArt />}
+      {g.kind === "chart" && <ChartArt />}
+      {g.kind === "crown" && <DonutArt crown />}
+    </div>
+  );
+};
+
 const Branding: React.FC = () => (
   <div
     style={{
@@ -190,6 +457,7 @@ export const GrowlabClip: React.FC<{showCta?: boolean}> = ({showCta = true}) => 
         />
       )}
       {!inCta && <Branding />}
+      {!inCta && <AnalogyGraphic t={t} />}
       {!inCta && <OneWordCaption t={t} />}
       {inCta && <CtaCard />}
     </AbsoluteFill>
