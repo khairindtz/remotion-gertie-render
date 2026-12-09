@@ -657,9 +657,16 @@ export const buildMine = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Min
   }
   root.add(officeTable);
   // chart boards (two faces: rising for S8/S9, falling for S14/S15)
+  // FIX 10 Des 06:36 WIB (cacat render v1): muka grafik HARUS menghadap
+  // kantor (utara, -z) — semua kamera kantor (S8 wide, S9 tracking, S15)
+  // berdiri di utara papan (z < 12,5) dan melihat ke selatan. Sebelumnya
+  // face di z +0,06 (menghadap selatan) sehingga yang terlihat hanya
+  // punggung kotak cokelat polos: S9 4 detik penuh dinding cokelat, S8/S15
+  // "pita tanah" = punggung papan. Putar grup 180° supaya face ke utara.
   const mkChart = (rising: boolean) => {
     const g = new THREE.Group();
     g.position.set(-8, 0, 12.5);
+    g.rotation.y = Math.PI;
     const frame = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.9, 0.1), woodDarkM);
     frame.position.y = 1.6; g.add(frame);
     const face = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 2.6),
