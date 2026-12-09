@@ -699,7 +699,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | ["hammer", number] | ["knife", number] | ["crank", number] | ["lift", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -812,8 +812,41 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; dot?: number };
   const arms: Arm[] = [];
+  // "lift" (Video 109 S16, v4-lift): the LEFT arm (pile side, screen-left)
+  // reaches for the shirt. Design points from the camera-ray probe (same
+  // method as Raka's "trace" in S6): ray from the S16 camera (az 120)
+  // through the 3D fist to the card plane — GRAB = fist on the shirt while
+  // it is still on the pile (f1567), REACH = fist at mid-lift (f1585),
+  // GRIP = fist at the hold (f1610); spread <1u across the shot, so one
+  // set of constants serves all frames.
+  // prop[1] = LINEAR v = (f-1560)/50 — the SAME clock as story.ts shirtAt,
+  // so arm and shirt stay in sync frame by frame: the hand reaches the
+  // shirt FIRST (v 0→0.15, f1560–1567, shirt still on the pile), then hand
+  // + shirt travel TOGETHER (v 0.15→1) with the same split/easing as the
+  // shirt — never a floating shirt, never a hand chasing it.
+  // The card dot shrinks as the 3D fist scales in (wiFist pattern) — full
+  // dot while hanging (v=0), near-invisible once the fist takes over.
+  if (Array.isArray(prop) && prop[0] === "lift") {
+    const v = clamp(prop[1], 0, 1);
+    const s5 = (x: number) => { const c = clamp(x, 0, 1); return c * c * c * (c * (c * 6 - 15) + 10); };
+    const sm = (x: number) => { const c = clamp(x, 0, 1); return c * c * (3 - 2 * c); };
+    const u5 = s5(v); // smooth5 master (story.ts shirtLiftAt)
+    const S = sh(-1);
+    const H0 = hang(-1, -sw)[2];
+    const GRAB: P2 = [78, 747];
+    const REACH: P2 = [144, 622];
+    const GRIP: P2 = [223, 558];
+    let hand: P2;
+    if (v < 0.15) hand = lerp2(H0, GRAB, s5(v / 0.15));
+    else {
+      const w = (v - 0.15) / 0.85;
+      hand = w < 0.5 ? lerp2(GRAB, REACH, sm(w / 0.5)) : lerp2(REACH, GRIP, sm((w - 0.5) / 0.5));
+    }
+    arms.push({ pts: [S, lerp2(S, hand, 0.55), hand], front: true, dot: (5.5 - 4.9 * Math.min(1, u5 / 0.2)) * u });
+    arms.push({ pts: hang(1, sw), front: false });
+  } else if (mode === "sit") {
   // SIT arms (Video 90 v2): normally both hands rest in the lap. With prop
   // "write" (S2 NELSON) / "magnifier" (S4 AUDITOR) the RIGHT arm reaches
   // down-forward to the desk instead — the hand lands on the camera ray
@@ -821,7 +854,6 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // the check and the hand grips the magnifier handle (screen-space contact;
   // hand design coords calibrated against the S2/S4 mid-shot cameras, see
   // cast.ts). The reaching arm is front:true (drawn over the torso).
-  if (mode === "sit") {
     for (const side of [-1, 1]) {
       if (side === 1 && (prop === "write" || prop === "magnifier")) {
         // v2d: "write" hand y 744 -> 630. The v2 hand sat on the camera ray
@@ -896,7 +928,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
     } else arms.push({ pts: hang(1, sw), front: false });
   }
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.dot ?? 5.5 * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
@@ -1040,6 +1072,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 16 * u]]), "#5a3a22", 5 * u, 1.5 * u, "round");
         p.poly(Rh([[hx - 7 * u, hy - 16 * u], [hx + 7 * u, hy - 16 * u], [hx + 3 * u, hy - 52 * u], [hx - 1 * u, hy - 58 * u]]), "#c9ccd2", 2 * u);
         p.dot(hx, hy, 5.5 * u);
+      } else if (prop[0] === "lift") {
+        // NO object drawn: the held shirt is a real 3D mesh (build.ts
+        // shirtMesh) and the gripping hand is a real 3D sphere (liftFist)
+        // — the default hammer below would put a hammer in Tommy's hand
+        // (seen in stills r2 f1595). The hand dot was already drawn by
+        // drawArm (0.6u, wiFist pattern).
       } else {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
         p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);

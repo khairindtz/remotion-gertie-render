@@ -30,7 +30,7 @@ import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
   fogAt, rainAt, gateOpenAt, flagDropAt, flashAt,
   calendarGlowAt, brainGlowAt, reelAt, lampAt, flameAt, boilAt, steamAt,
-  carXAt, wheelAt, spoonAt, shadowAt, shirtLiftAt, pileFlatAt, clockAt,
+  carXAt, wheelAt, spoonAt, shadowAt, shirtLiftAt, shirtAt, shirtFistAt, pileFlatAt, clockAt,
   numberGlowAt } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
@@ -275,13 +275,17 @@ export class World {
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
     cam.fov = c.fov; cam.near = 0.2; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
-    // MICRO-VIBRATION (kit stickman 2.5D): ±1.8 px deterministic handheld drift.
+    // MICRO-VIBRATION (kit stickman 2.5D) — v4 "SMOOTH PARAH": ±0.4 px max,
+    // dua sinus LAMBAT (periode ~115-140 frame) supaya drift tidak pernah
+    // menyaingi creep shot yang lambat (v3: ±1.8 px, periode ~57-70 frame —
+    // wobble ±0,15-0,25 px/frame SAMA BESAR dengan creep 0,1-0,2 px/frame,
+    // frame goyang bukan meluncur — diagnosis v4 W1).
     // S15 REST (f1467-1503): ZERO — the camera is dead still, no creep/float/drift.
     {
       const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1280;
-      const amp = (id === 15 && f >= 1467 && f < 1504) ? 0 : 1.8 * pxW;
-      const nx = Math.sin(f * 0.11) * 0.6 + Math.sin(f * 0.023 + 1.7) * 0.4;
-      const ny = Math.sin(f * 0.09 + 2.1) * 0.6 + Math.sin(f * 0.031 + 0.4) * 0.4;
+      const amp = (id === 15 && f >= 1467 && f < 1504) ? 0 : 0.4 * pxW;
+      const nx = Math.sin(f * 0.05) * 0.6 + Math.sin(f * 0.045 + 1.7) * 0.4;
+      const ny = Math.sin(f * 0.055 + 2.1) * 0.6 + Math.sin(f * 0.048 + 0.4) * 0.4;
       const rgt = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
       const upv = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 1);
       cam.position.addScaledVector(rgt, nx * amp).addScaledVector(upv, ny * amp);
@@ -474,10 +478,32 @@ export class World {
       // wall clock: 3 AM at night, 5 AM at dawn
       this.set.clockHour.rotation.z = clockAt(f) === 5 ? -Math.PI / 3 : 0;
       // laundry pile: the top shirt shifts in S14 (like it moved), Tommy
-      // lifts it in S16, and the "figure" collapses into an ordinary pile
-      this.set.shirtMesh.position.y = 0.52 + 0.5 * shirtLiftAt(f);
-      this.set.shirtMesh.position.x = 91.5 + shadowAt(f);
-      this.set.shirtMesh.rotation.z = shadowAt(f) * 2;
+      // lifts it in S16 (v4-lift: rises from the pile and swings in to his
+      // left side — shirtAt path, NOT a vertical-only lift), and the
+      // "figure" collapses into an ordinary pile (pileFlatAt, unchanged)
+      const lift = shirtLiftAt(f);
+      const shp = shirtAt(f);
+      this.set.shirtMesh.position.set(shp[0] + shadowAt(f), shp[1], shp[2]);
+      if (id === 16 && lift > 0) {
+        // face the camera as it is lifted — but only 65% of the way: the
+        // broad blue face must read AND the lit top must still catch the
+        // laundry lamp (a full face-on turn left the visible face in
+        // shadow, dark grey-blue instead of shirt blue — stills r1)
+        const toCam = new THREE.Vector3().subVectors(cam.position, this.set.shirtMesh.position).normalize();
+        const n = new THREE.Vector3(0, 1, 0).lerp(toCam, lift * 0.65).normalize();
+        this.set.shirtMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+      } else {
+        this.set.shirtMesh.rotation.set(0, 0, shadowAt(f) * 2);
+      }
+      // 3D gripping fist (wiFist pattern): rides the shirt's Tommy-side
+      // edge, visible only in S16 once the lift starts; scales in over the
+      // grab phase (linear v 0→0.15) so it is full-size the moment the hand
+      // takes the shirt — never a speck on the pile, never a pop
+      const fp = shirtFistAt(f);
+      const vLift = clamp01((f - 1560) / 50);
+      this.set.liftFist.position.set(fp[0], fp[1], fp[2]);
+      this.set.liftFist.visible = id === 16 && lift > 0;
+      this.set.liftFist.scale.setScalar(vLift <= 0 ? 0.001 : 0.2 + 0.8 * Math.min(1, vLift / 0.15));
       this.set.pileGroup.scale.y = 1 - 0.45 * pileFlatAt(f);
     }
     // ---- cast + effects ----

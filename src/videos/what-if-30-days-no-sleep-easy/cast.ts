@@ -526,11 +526,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (rakaHere) raka(cam, t, f, out, "shock", rkx, rkz, 2900, 0);
       break;
     }
-    case 16: { // REVERSE — Tommy lifts one shirt (3D shirtMesh rises, the
-      // pile flattens — the "figure" collapses into an ordinary pile).
-      // "It is laundry." Dialog TOMMY (lip-sync). Raka's relief lands
-      // after f1600.
-      if (tommyHere) tommy(cam, t, f, out, "smile", tmx, tmz, 2950, 0, { prop: "write" });
+    case 16: { // REVERSE — Tommy lifts one shirt (3D shirtMesh rises from
+      // the pile and swings in to his left side — story.ts shirtAt; his
+      // LEFT arm reaches for it (prop "lift", same u as the shirt, so arm +
+      // 3D fist + shirt meet) and the pile flattens — the "figure"
+      // collapses into an ordinary pile). "It is laundry." Dialog TOMMY
+      // (lip-sync). Raka's relief lands after f1600.
+      if (tommyHere) tommy(cam, t, f, out, "smile", tmx, tmz, 2950, 0, { prop: ["lift", clamp01((f - 1560) / 50)] });
       if (rakaHere) raka(cam, t, f, out, f < 1600 ? "shock" : "relief", rkx, rkz, 2900, 0);
       break;
     }

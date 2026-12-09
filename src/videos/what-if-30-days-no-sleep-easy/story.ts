@@ -129,7 +129,8 @@
 //   slightly, like it moved; Raka points, shock.
 // S15 f1467-1550: LOW ANGLE + TRUE REST 1.2 s — the pile looms like a
 //   figure (folds = shoulders + shadow head); Raka stares. CAMERA DEAD
-//   STILL f1467-1503, then a snap to the pile. Dialog RAKA (lip-sync).
+//   STILL f1467-1503, then ONE smootherstep glide to the pile f1504-1550
+//   (v4: snap 12f DIBATALKAN). Dialog RAKA (lip-sync).
 // S16 f1550-1637: REVERSE — Tommy lifts one shirt (cloth falls naturally,
 //   the "figure" collapses into an ordinary pile). "It is laundry."
 //   Dialog TOMMY (lip-sync).
@@ -182,6 +183,14 @@ export type V3 = [number, number, number];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
+// smootherstep orde-5 — v4 "SMOOTH PARAH": turunan NOL di kedua ujung
+// (akselerasi mulai/berhenti bertahap, tanpa lompatan percepatan seperti
+// smooth orde-3). Dipakai di carXAt + rakaWalkAt (gerakan tracking yang
+// kameranya mewarisi start/stop-nya) + shirtLiftAt (u-nya juga menggerakkan
+// lengan kartu "lift", jadi start/stop harus lembut); fungsi lain (boilAt,
+// flameAt, microAt, pileFlatAt, lampAt, calendarGlowAt, numberGlowAt)
+// TETAP pakai smooth — itu animasi prop, bukan gerakan kamera.
+export const smooth5 = (x: number) => { const u = clamp01(x); return u * u * u * (u * (u * 6 - 15) + 10); };
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 
 // ---------------- shared world constants ----------------
@@ -295,7 +304,7 @@ export const TOMMY_TALK: [number, number][] = [[298, 403], [866, 926], [1258, 13
 export const carXAt = (f: number) => {
   if (f < IT_W) return 60; // parked before S11
   if (f >= 1185) return 66.75; // stopped on the sidewalk (S12–S13)
-  return 60 + (66.75 - 60) * smooth((f - IT_W) / (1185 - IT_W)); // S11 drive, 1.5 m/s
+  return 60 + (66.75 - 60) * smooth5((f - IT_W) / (1185 - IT_W)); // S11 drive, 1.5 m/s — v4: smooth5 (orde-5), start/stop tanpa sentakan
 };
 export const wheelAt = (f: number) => {
   if (f < IT_W) return 0;
@@ -340,9 +349,60 @@ export const shadowAt = (f: number) => {
   if (f < 1400 || f >= 1420) return 0;
   return Math.sin((f - 1400) / 20 * Math.PI) * 0.05;
 };
-// Tommy lifts a shirt in S16 (f1560–1600): the shirt rises 0.5 m, the
-// "figure" collapses — the pile visibly flattens (pileFlatAt 0→1).
-export const shirtLiftAt = (f: number) => (f < 1560 ? 0 : f >= 1600 ? 1 : smooth((f - 1560) / 40));
+// Tommy lifts a shirt in S16 (f1560–1610, u = smooth5 over 50 f): the shirt
+// rises from the pile top, swings in to Tommy's left side and is HELD at
+// his side — the "figure" collapses (pileFlatAt 0→1, unchanged).
+// v4-lift (9 Des 2026): the v1/v3/v4 lift only raised the shirt 0.5 m
+// VERTICALLY in place, 0.85 m from Tommy — it never reached his hand and
+// read as a pile disc at the frame edge (main-agent verdict 17:03 WIB).
+// v4-lift r2: the FIRST lift geometry (Tommy (91.3,-1.25), hold y 1.15)
+// ALSO failed its own stills — Tommy's hat was cut at the left frame edge,
+// the shirt hid behind his head, his foot sank into the pile. The hold is
+// therefore at WAIST height (y 0.95, below the head, left of the torso)
+// and Tommy stands 0.72 m from the pile centre at (91.2,-1.45), so his
+// feet clear the pile in frame (probe: feet x 369 vs pile max x 300).
+// Path anchors (probe-verified against the S16 camera, az 120):
+//   S (91.5,0.52,-0.8) pile top → M (91.43,0.835,-0.95) → E (91.36,0.95,-1.105)
+// hold at E f1610–1637 with a small sway. TIMING (no floating shirt):
+// the hand reaches the shirt FIRST (linear v 0→0.15, f1560–1567, shirt
+// still on the pile), then hand + shirt travel TOGETHER (v 0.15→1) on the
+// same clock — the card arm (prop "lift", toon-tommy.ts) takes the same
+// linear v and applies the same split/easing, so arm + 3D fist + shirt
+// meet exactly, never floating. The 3D fist (shirtFistAt) rides the
+// shirt's Tommy-side edge (0.12 m toward Tommy).
+export const shirtLiftAt = (f: number) => (f < 1560 ? 0 : f >= 1610 ? 1 : smooth5((f - 1560) / 50));
+const SHIRT_S: V3 = [91.5, 0.52, -0.8];
+const SHIRT_M: V3 = [91.43, 0.835, -0.95];
+const SHIRT_E: V3 = [91.36, 0.95, -1.105];
+const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+export const shirtAt = (f: number): V3 => {
+  const v = clamp01((f - 1560) / 50);
+  if (f >= 1610) {
+    // hold: tiny sway so the held shirt stays alive, no drift
+    return [SHIRT_E[0] + 0.008 * Math.sin((f - 1610) * 0.13), SHIRT_E[1] + 0.015 * Math.sin((f - 1610) * 0.18), SHIRT_E[2] + 0.008 * Math.cos((f - 1610) * 0.11)];
+  }
+  if (v < 0.15) return SHIRT_S; // hand is still reaching for it (f1560–1567)
+  const w = (v - 0.15) / 0.85;
+  if (w < 0.5) {
+    const k = smooth(w / 0.5);
+    const p = lerp3(SHIRT_S, SHIRT_M, k);
+    // bow 0.08 m toward the camera mid-swing so the path reads as a lift, not a levitation
+    const bow = 0.08 * Math.sin(Math.PI * k);
+    return [p[0] + 0.677 * bow, p[1], p[2] - 0.736 * bow];
+  }
+  return lerp3(SHIRT_M, SHIRT_E, smooth((w - 0.5) / 0.5));
+};
+// 3D fist: rides the shirt's Tommy-side edge (0.21 m toward Tommy) so the
+// hand is always ON the shirt, never floating beside it. 0.21 m (not
+// 0.12): at 0.12 the fist was swallowed by the fat shirt ellipsoid and
+// invisible in stills r2; at 0.32 it floated 112 px past the shirt's
+// visible edge. 0.21 puts its screen centre (241,1091) just at the shirt's
+// right edge (~230) at f1610 — a skin ball gripping the edge.
+export const shirtFistAt = (f: number): V3 => {
+  const p = shirtAt(f);
+  const dx = 91.2 - p[0], dz = -1.45 - p[2], l = Math.hypot(dx, dz) || 1; // Tommy's S16 position
+  return [p[0] + (dx / l) * 0.21, p[1], p[2] + (dz / l) * 0.21];
+};
 export const pileFlatAt = (f: number) => (f < 1580 ? 0 : f >= 1637 ? 1 : smooth((f - 1580) / 57));
 // Clock: 3 AM through S1–S17; 5 AM at dawn (S18–S19).
 export const clockAt = (f: number) => (f >= LUCKILY_W ? 5 : 3);
@@ -350,7 +410,7 @@ export const clockAt = (f: number) => (f >= LUCKILY_W ? 5 : 3);
 // swaying (tired). Path: (-1.7,-2.3) → (0.5,-2.6) → (3.6,-3.0).
 export const rakaWalkAt = (f: number): [number, number] => {
   const u = clamp01((f - BUT_W) / (514 - BUT_W));
-  const e = smooth(u);
+  const e = smooth5(u); // v4: smooth5 (orde-5) — kamera S5 mewarisi start/stop jalan Raka
   const x = -1.7 + (3.6 - -1.7) * e;
   const z = -2.3 + (3.6 - -1.7) * 0 + (-3.0 - -2.3) * e + Math.sin(e * Math.PI) * -0.3;
   return [x, z];
@@ -423,7 +483,7 @@ export const tommyAt = (f: number): [number, number] => {
   if (f < 1185) return [carXAt(f) - 0.6, -0.35]; // S11: passenger seat (car-relative)
   if (f < 1349) return [66.75 - 0.6, -0.35]; // S12–S13: passenger seat, stopped
   if (f < 1550) return [88.5, -1.2]; // S14–S15: laundry, off to the side
-  if (f < 1637) return [91.2, -1.6]; // S16: beside the pile, lifting the shirt (close enough to reach it)
+  if (f < 1637) return [91.2, -1.45]; // S16: beside the pile, lifting the shirt — v4-lift r2: (91.3,-1.25) put his hat half out of frame, the shirt behind his head and his foot in the pile (stills v4-s16-lift r1). Now 0.72 m from the pile centre, feet clear of the pile in frame (probe: feet x 369 vs pile max x 300), hat whole, shirt at his left side below the head
   if (f < LUCKILY_W) return [90.8, -2.6]; // S17: sitting on the laundry floor
   if (f < 2070) return [1.2, -2.6]; // S18–S19: standing beside the bed, watching Raka sleep
   return [1.2, -2.6];
@@ -564,8 +624,8 @@ export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string
   { id: 12, angle: "two-shot car", move: "pushIn3d (az 30, southeast)", note: "dialog RAKA (lip-sync) — car stopped on the sidewalk; Raka panics, 'Why is the car on the sidewalk?'; Tommy in the passenger seat beside him" },
   { id: 13, angle: "macro eyes", move: "pushIn3d (1.5→1.25 m, eyes y 1.7)", note: "dialog TOMMY (lip-sync, off-frame) — Raka's eyes close 0.8 s (microsleep, NOT a blink) then snap open; rack focus eyes → Tommy" },
   { id: 14, angle: "crane down", move: "custom crane", note: "washer (round glass door) → the LAUNDRY PILE; number board '5'; a shirt on top shifts slightly, like it moved; Raka points, shock" },
-  { id: 15, angle: "low (REST)", move: "REST 36f + snap", note: "the pile looms like a figure (folds = shoulders + shadow head); Raka stares. CAMERA DEAD STILL f1467-1503 (true rest, 1.2 s) then a snap to the pile. Dialog RAKA (lip-sync)" },
-  { id: 16, angle: "reverse", move: "pushIn3d (az 150)", note: "dialog TOMMY (lip-sync) — Tommy lifts one shirt (cloth falls naturally, the 'figure' collapses into an ordinary pile). 'It is laundry.'" },
+  { id: 15, angle: "low (REST)", move: "REST 36f + glide 46f", note: "the pile looms like a figure (folds = shoulders + shadow head); Raka stares. CAMERA DEAD STILL f1467-1503 (true rest, 1.2 s) then ONE smootherstep glide to the pile f1504-1550 (v4: snap 12f DIBATALKAN — sentakan 30,68 px/frame). Dialog RAKA (lip-sync)" },
+  { id: 16, angle: "reverse", move: "pushIn3d (az 120)", note: "dialog TOMMY (lip-sync) — Tommy lifts one shirt (cloth falls naturally, the 'figure' collapses into an ordinary pile). 'It is laundry.'" },
   { id: 17, angle: "wide", move: "pushIn3d (dist 6.5→6.0)", note: "Raka + Tommy sit on the laundry floor leaning on the washer; the street-sign poster (Gardner thought a sign was a person); Raka points at it" },
   { id: 18, angle: "slow push-in face", move: "pushIn3d (3.0→1.6 m, az 32)", note: "BEDROOM AT DAWN (callback S1): golden light, clock 5 AM, Raka LYING DOWN asleep (blanket + sleeping-head card, eyes closed — NEVER sitting up); Tommy closes the book. Twist: FFI" },
   { id: 19, angle: "crane up + pull-back", move: "custom crane", note: "wide dawn bedroom: Raka sleeps, Tommy switches the lamp off; 'Day thirty?' + CTA voice; fade out f2124-2136" },
@@ -695,19 +755,34 @@ const S14 = toCamFn((u: number) => ({
 }), 1349, 118);
 const smootherstep = (u: number) => { const x = clamp01(u); return x * x * x * (x * (x * 6 - 15) + 10); };
 // S15 — LOW ANGLE + TRUE REST: CAMERA DEAD STILL f1467-1503 (36 f, 1.2 s)
-// while Raka stares at the pile; then a 12-frame snap closer, then a slow
-// creep to the end. (world.ts zeroes the micro-vibration during the rest.)
+// while Raka stares at the pile; then SATU glide smootherstep REST→END
+// f1504-1550 (46 f, v4 "SMOOTH PARAH"). v3: snap 12 frame REST→CLOSE
+// (0,8 m dalam 0,4 dtk → latar 30,68 px/frame, max|dv| 20,44 px — sentakan,
+// diagnosis v4 W4). Glide tunggal melewati posisi CLOSE sebagai via-point
+// (z 1,4 di u≈0,74 / f≈1538, y 1,02 vs CLOSE 1,0 — selisih 2 cm, framing tak berubah)
+// dengan kecepatan puncak ~3,1x lebih rendah dari snap v3.
 const S15_REST: Cam = { pos: [91.3, 0.9, 2.2], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
-const S15_CLOSE: Cam = { pos: [91.3, 1.0, 1.4], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
+// Via-point lama v3 (tidak lagi key terpisah): S15_CLOSE pos [91.3, 1.0, 1.4].
 const S15_END: Cam = { pos: [91.3, 1.05, 1.2], look: [91.3, 1.0, -0.8], fov: 50, roll: 0 };
 const S15cam = (f: number): Cam => {
   if (f < 1504) return S15_REST;
-  if (f < 1516) return mix(S15_REST, S15_CLOSE, glide((f - 1504) / 12));
-  return mix(S15_CLOSE, S15_END, glide((f - 1516) / (1550 - 1516)));
+  return mix(S15_REST, S15_END, glide((f - 1504) / 46));
 };
-// S16 — REVERSE (az 150): TOMMY lifts the shirt from the pile (90.8,-1.5).
+// S16 — REVERSE (az 120): TOMMY lifts the shirt from the pile (90.8,-1.5).
 // Tommy dialog.
-const S16 = toCamFn(pushIn3d([90.8, 0, -1.5], 3.6, 3.2, 87 / FPS, { azDeg: 150, elevDeg: 6, lookY: 1.1, fov: 48 }), 1550, 87);
+// FIX v4-S16 (9 Des 15:59 WIB, diagnosis koordinator — BUKAN tebak):
+// az 150 MENARUH KAMERA DI LUAR RUANGAN, di utara dinding utara laundry
+// (x 85-95, y 0-3,2, z -4,2..-4,0): kamera f1550 (92,59, 1,48, -4,60)
+// = 0,40 m di utara dinding, merapat ke 0,06 m di f1637 — dinding menutupi
+// seluruh frame f1550-1596 (1,57 dtk cokelat polos), lalu "menghilang" dari
+// tengah karena near plane 0,2 m (world.ts:276) memotong dinding saat kamera
+// merapat <0,2 m (ambang terlewati f1597→f1600 — cocok persis dengan frame
+// v3: f1597 serpihan, f1600 dinding 60%, f1620 hanya serpihan kanan).
+// az 120 menaruh kamera DI DALAM ruangan sepanjang shot (0,71→0,91 m dari
+// dinding utara, 1,10→1,44 m dari dinding timur; sightline bersih: keranjang
+// 0,90 m, dryer 2,30 m, rak 2,82 m, poster 1,79 m). Target/jarak/elevasi/
+// lookY/fov/durasi TIDAK berubah — framing sama, hanya posisi kompas kamera.
+const S16 = toCamFn(pushIn3d([90.8, 0, -1.5], 3.6, 3.2, 87 / FPS, { azDeg: 120, elevDeg: 6, lookY: 1.1, fov: 48 }), 1550, 87);
 // S17 — WIDE LAUNDRY: RAKA + TOMMY sit on the floor (90.2,-1.9) leaning on
 // the washer; street-sign poster behind them.
 const S17 = toCamFn(pushIn3d([90.2, 0, -1.9], 6.5, 6.0, 109 / FPS, { azDeg: 0, elevDeg: 8, lookY: 1.0, fov: 50 }), 1637, 109);

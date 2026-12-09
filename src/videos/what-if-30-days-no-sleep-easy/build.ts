@@ -2369,6 +2369,7 @@ const wiRugTex = () => ctex("wiRug", 512, 512, (g, r) => {
 
 export type WhatIf30DaysSet = EveryMemorySet & {
   blanketMound: THREE.Mesh; spoonMesh: THREE.Mesh; shirtMesh: THREE.Mesh;
+  liftFist: THREE.Mesh; // 3D fist gripping the lifted shirt (S16, v4-lift)
   fingerGroup: THREE.Group;
   pileGroup: THREE.Group; carGroup: THREE.Group; carWheels: THREE.Group[];
   potWater: THREE.Mesh; steamMeshes: THREE.Mesh[]; numberBoards: THREE.Mesh[];
@@ -2889,6 +2890,14 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   const shirtMesh = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12),
     lam("wiShirtTop", () => ({ map: wiFabricTex("wiShirtTex", "#2a5a9a", "#1a3a6a") })));
   shirtMesh.scale.set(1.2, 0.3, 0.95); shirtMesh.position.set(91.5, 0.52, -0.8); root.add(shirtMesh);
+  // 3D fist gripping the lifted shirt (S16, v4-lift — wiFist pattern from
+  // the car: the card-drawn hand can never leave the card plane, so the
+  // visible gripping hand is a 3D mesh on the shirt's edge). Skin #ffe2c2,
+  // NOT the car's dark #7a2a20 — that read as a pill on the book in S6 v3e.
+  // Positioned per-frame in world.ts (shirtFistAt), visible only in S16.
+  const liftFist = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8),
+    lam("wiLiftFist", () => ({ color: "#ffe2c2" })));
+  liftFist.position.set(91.5, 0.52, -0.8); liftFist.visible = false; root.add(liftFist);
   // laundry basket with clothes
   const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.4, 14, 1, true),
     lam("wiBasket", () => ({ color: "#c9a227", side: THREE.DoubleSide })));
@@ -2953,7 +2962,7 @@ export const buildWhatIf30Days = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     tableCalendarGlow, wallCalendarGlow,
     brainGlow, reelFrames,
     windowBackdrop, crtScreen, phoneScreen,
-    blanketMound, spoonMesh, shirtMesh, fingerGroup, pileGroup, carGroup, carWheels,
+    blanketMound, spoonMesh, shirtMesh, liftFist, fingerGroup, pileGroup, carGroup, carWheels,
     potWater, steamMeshes, numberBoards, numberGlows,
     clockHour, clockMinute, lampGlow, washerDoor,
   };
