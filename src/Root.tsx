@@ -8,6 +8,7 @@ import {GrowlabClip05} from "./GrowlabClip05";
 import {GrowlabClip06} from "./GrowlabClip06";
 import {GrowlabClip07} from "./GrowlabClip07";
 import {GrowlabClip08} from "./GrowlabClip08";
+import {GrowlabClip09} from "./GrowlabClip09";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -151,6 +152,24 @@ export const RemotionRoot: React.FC = () => {
         id="GrowlabClip08"
         component={GrowlabClip08}
         durationInFrames={1714}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{showCta: true}}
+      />
+      <Composition
+        id="GrowlabClip09Test"
+        component={GrowlabClip09}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{showCta: false}}
+      />
+      <Composition
+        id="GrowlabClip09"
+        component={GrowlabClip09}
+        durationInFrames={1784}
         fps={30}
         width={1080}
         height={1920}
