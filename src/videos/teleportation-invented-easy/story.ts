@@ -99,8 +99,10 @@ export const CAST: Record<number, CastMember[]> = {
     { who: "raka", action: "idle", pos: [-7.2, 0, 0.2], rotY: 0.3 },
   ],
   3: [
-    { who: "raka", action: "point", pos: [0.45, 0, -0.7], rotY: -0.3 },
-    { who: "tommy", action: "cross", pos: [-0.65, 0, -0.7], rotY: 0.3 },
+    // FIX v3: duo digeser ke kiri 0,25 m (Raka 0,45->0,2, Tommy -0,65->-0,85)
+    // supaya bola foton di tangan Raka tidak terpotong tepi kanan frame S3.
+    { who: "raka", action: "point", pos: [0.2, 0, -0.7], rotY: -0.3 },
+    { who: "tommy", action: "cross", pos: [-0.85, 0, -0.7], rotY: 0.3 },
   ],
   4: [
     // Raka BERJALAN di depan meja optik (z -1,0; meja di z -1,7) menunjuk
@@ -111,27 +113,34 @@ export const CAST: Record<number, CastMember[]> = {
   5: [
     { who: "schauss", action: "idle", pos: [-8.4, 0, -0.8], rotY: 0 },
     { who: "raka", action: "point", pos: [-7.4, 0, 0.2], rotY: 0.3 },
-    { who: "tommy", action: "shock", pos: [-7.9, 0, -0.9], rotY: -0.3 },
+    // FIX v3: Tommy (-7,9,-0,9) -> (-7,7,-0,4) — v2 Tommy menumpuk Schauss
+    // (satu di belakang yang lain dari sudut kamera S5).
+    { who: "tommy", action: "shock", pos: [-7.7, 0, -0.4], rotY: -0.3 },
   ],
   6: [
     { who: "raka", action: "idle", pos: [5.6, 0, -0.5], rotY: 0 },
     { who: "tommy", action: "idle", pos: [6.4, 0, -0.5], rotY: 0 },
   ],
   7: [
-    { who: "raka", action: "idle", pos: [0.55, 0, -0.7], rotY: 0 },
-    { who: "tommy", action: "idle", pos: [-0.55, 0, -0.7], rotY: 0 },
+    // FIX v3: duo digeser ke kiri (Raka 0,55->0,3, Tommy -0,55->-0,8),
+    // sama seperti S3/S7c (bola foton tetap di frame).
+    { who: "raka", action: "idle", pos: [0.3, 0, -0.7], rotY: 0 },
+    { who: "tommy", action: "idle", pos: [-0.8, 0, -0.7], rotY: 0 },
   ],
   8: [
     // S7b orbit: TIDAK ada orang — hanya satelit Micius + Bumi.
     // Duo "di dalam lab" (keys menahan posisi S7a) dan kembali di S7c.
   ],
   9: [
-    { who: "raka", action: "grin", pos: [0.6, 0, -0.7], rotY: 0 },
-    { who: "tommy", action: "grin", pos: [-0.6, 0, -0.7], rotY: 0 },
+    // FIX v3: duo digeser ke kiri (Raka 0,6->0,35, Tommy -0,6->-0,85).
+    { who: "raka", action: "grin", pos: [0.35, 0, -0.7], rotY: 0 },
+    { who: "tommy", action: "grin", pos: [-0.85, 0, -0.7], rotY: 0 },
   ],
   10: [
-    { who: "raka", action: "idle", pos: [1.0, 0, 3.6], rotY: 0 },
-    { who: "tommy", action: "idle", pos: [0.0, 0, 3.6], rotY: 0 },
+    // FIX v3: duo mulai DI PINTU LAB (z 2,0, dari 3,6) — v2 terlalu dekat
+    // kamera (1,6 m, kepala terpotong tepi frame).
+    { who: "raka", action: "idle", pos: [1.0, 0, 2.0], rotY: 0 },
+    { who: "tommy", action: "idle", pos: [0.0, 0, 2.0], rotY: 0 },
   ],
 };
 /** cast shot ini, sudah divalidasi ke registri (throw bila id tidak dikenal). */
@@ -309,13 +318,13 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
 const RAKA_KEYS: Key[] = [
   { f: 0, p: [0, 0, -1.0] }, { f: 143, p: [0, 0, -1.0] },
   { f: 151, p: [-7.2, 0, 0.2] }, { f: 355, p: [-7.2, 0, 0.2] },
-  { f: 362, p: [0.45, 0, -0.7] }, { f: 787, p: [0.45, 0, -0.7] },
+  { f: 362, p: [0.2, 0, -0.7] }, { f: 787, p: [0.2, 0, -0.7] },
   { f: 795, p: [-1.2, 0, -1.0] }, { f: 991, p: [1.2, 0, -1.0] },
   { f: 998, p: [-7.4, 0, 0.2] }, { f: 1336, p: [-7.4, 0, 0.2] },
   { f: 1343, p: [5.6, 0, -0.5] }, { f: 1544, p: [5.6, 0, -0.5] },
-  { f: 1551, p: [0.55, 0, -0.7] }, { f: 1731, p: [0.55, 0, -0.7] },
-  { f: 1735, p: [0.6, 0, -0.7] }, { f: 1904, p: [0.6, 0, -0.7] },
-  { f: 1908, p: [1.0, 0, 3.6] }, { f: 2000, p: [1.0, 0, 2.6] },
+  { f: 1551, p: [0.3, 0, -0.7] }, { f: 1731, p: [0.3, 0, -0.7] },
+  { f: 1735, p: [0.35, 0, -0.7] }, { f: 1904, p: [0.35, 0, -0.7] },
+  { f: 1908, p: [1.0, 0, 2.0] }, { f: 2000, p: [1.0, 0, 0.5] },
 ];
 export const rakaAt = (f: number): V3 => {
   // Jalan S4 LINEAR: kecepatan konstan 2,4 m / 196 f (tanpa ease-in/out).
@@ -328,13 +337,13 @@ export const rakaAt = (f: number): V3 => {
 const TOMMY_KEYS: Key[] = [
   { f: 0, p: [1.6, 0, 1.0] },
   { f: 151, p: [-8.2, 0, 0.6] }, { f: 355, p: [-8.2, 0, 0.6] },
-  { f: 362, p: [-0.65, 0, -0.7] }, { f: 787, p: [-0.65, 0, -0.7] },
+  { f: 362, p: [-0.85, 0, -0.7] }, { f: 787, p: [-0.85, 0, -0.7] },
   { f: 795, p: [1.6, 0, 1.0] }, { f: 991, p: [1.6, 0, 1.0] },
-  { f: 998, p: [-7.9, 0, -0.9] }, { f: 1336, p: [-7.9, 0, -0.9] },
+  { f: 998, p: [-7.7, 0, -0.4] }, { f: 1336, p: [-7.7, 0, -0.4] },
   { f: 1343, p: [6.4, 0, -0.5] }, { f: 1544, p: [6.4, 0, -0.5] },
-  { f: 1551, p: [-0.55, 0, -0.7] }, { f: 1731, p: [-0.55, 0, -0.7] },
-  { f: 1735, p: [-0.6, 0, -0.7] }, { f: 1904, p: [-0.6, 0, -0.7] },
-  { f: 1908, p: [0.0, 0, 3.6] }, { f: 2000, p: [0.0, 0, 2.6] },
+  { f: 1551, p: [-0.8, 0, -0.7] }, { f: 1731, p: [-0.8, 0, -0.7] },
+  { f: 1735, p: [-0.85, 0, -0.7] }, { f: 1904, p: [-0.85, 0, -0.7] },
+  { f: 1908, p: [0.0, 0, 2.0] }, { f: 2000, p: [0.0, 0, 0.5] },
 ];
 export const tommyAt = (f: number): V3 => lerpKeys(TOMMY_KEYS)(f);
 const SCHAUSS_KEYS: Key[] = [
@@ -409,9 +418,11 @@ export const PIER_CREW: [number, number][] = [
   [-6, 3.4], [-4, 4.6], [4, 4.6], [6.5, 3.2], [8, 4.4],
 ];
 export const CROWD: [number, number][] = DECK_CREW;
-/** Ilmuwan di meja lab + teknisi di ruang server (di dalam ruangan). */
+/** Ilmuwan di meja lab + teknisi di ruang server (di dalam ruangan).
+ *  FIX v3: (4,6,-1,2) -> (3,8,0,5) — v2 anggota kru itu muncul setengah
+ *  badan di tepi kiri frame S6. */
 export const CELL_CREW: [number, number][] = [
-  [-1.8, -1.5], [1.9, 0.8], [4.6, -1.2], [7.6, 0.5],
+  [-1.8, -1.5], [1.9, 0.8], [3.8, 0.5], [7.6, 0.5],
 ];
 
 // ---------------- camera shake / rest ----------------
@@ -530,19 +541,26 @@ export const S2_HIGH = { pos: [-6.1, 3.0, 2.4] as V3, look: [-7.9, 1.1, -0.3] as
 export const S2_LOW = { pos: [-6.1, 2.0, 1.9] as V3, look: [-7.85, 1.1, -0.3] as V3, fov: 52 };
 // S3: orbit two-shot debat, radius 2,9, busur 14° (az -7 -> +7) — kamera
 // tetap di depan bukaan lab (x ±0,6 di z 2,4), dinding tidak melintasi wajah.
-export const S3_CAM = orbit3d([-0.1, 0, -0.7], 2.9, 1.9, 14, 10.6, { startAzDeg: -7, lookY: 1.1, fov: 55 });
+// FIX v3: target (-0,1 -> -0,3) mengikuti duo yang digeser ke kiri.
+export const S3_CAM = orbit3d([-0.3, 0, -0.7], 2.9, 1.9, 14, 10.6, { startAzDeg: -7, lookY: 1.1, fov: 55 });
 // S4: tracking mengikuti Raka berjalan di depan meja optik
 // (x -1,2 -> 1,2, z -1,0, 0,37 m/s; kamera di z ~1,7, di selatan Raka).
 // FIX v2: target = posisi Raka PERSIS (tanpa +0,35 look-ahead) supaya kedua
 // bola kembar (rak.x ± 0,3) tetap di frame selama jalan.
+// FIX v3 (still gate run 48546112141): dur 8,1 -> 6,53 — dur adalah DETIK
+// target (196 frame / 30 fps); 8,1 membuat target berjalan 1,24x lebih
+// cepat dari Raka: kamera meninggalkan Raka di f959 dan menatap ruang
+// optik kosong sampai akhir S4 (freezedetect beku 0,8 dtk f972-996).
 export const S4_TRACK = pushIn3d(
   (t: number) => { const p = rakaAt(795 + t * FPS); return [p[0], 0, p[2]] as V3; },
-  2.8, 2.5, 8.1, { azDeg: 0, elevDeg: 12, lookY: 1.45, fov: 52 },
+  2.8, 2.5, 6.53, { azDeg: 0, elevDeg: 12, lookY: 1.45, fov: 52 },
 );
 // S5: push-in + tilt down ke pedestal A/B + foton hilang-muncul.
 // FIX v2: pedestal di z -1,0 (dari -0,5) — tatap titik tengah pedestal.
-export const S5_HIGH = { pos: [-6.0, 2.8, 3.0] as V3, look: [-7.8, 1.1, -0.9] as V3, fov: 48 };
-export const S5_LOW = { pos: [-6.0, 2.0, 2.7] as V3, look: [-7.8, 1.1, -0.9] as V3, fov: 48 };
+// FIX v3: kamera direndahkan (y 2,8->2,2 / 2,0->1,7) + tatap y 1,1->0,9 —
+// v2 framing berat-bawah (subjek di 40% bawah, 60% atas dinding kosong).
+export const S5_HIGH = { pos: [-6.0, 2.2, 3.0] as V3, look: [-7.8, 0.9, -1.0] as V3, fov: 48 };
+export const S5_LOW = { pos: [-6.0, 1.7, 2.7] as V3, look: [-7.8, 0.9, -1.0] as V3, fov: 48 };
 // S6: crane naik di ruang server (low → high, duo kecil → rak menjulang).
 // FIX v2 (still gate run 48540251342): kamera ditarik ke koridor (z 3,4,
 // dari 2,6) + crane lebih rendah (y maks 2,8, dari 3,6) + tatap duo di
@@ -552,12 +570,14 @@ export const S6_LOW = { pos: [6.0, 1.6, 3.4] as V3, look: [6.0, 1.2, -0.5] as V3
 export const S6_HIGH = { pos: [6.0, 2.8, 3.4] as V3, look: [6.0, 1.2, -0.5] as V3, fov: 46 };
 // S7a: pull-back pelan medium -> wide lab.
 // dist maks 6,0 m supaya kamera tetap di koridor (z <= 5,08 < dinding 5,5).
-export const S7A_CAM = pushIn3d([0, 0, -0.7], 4.2, 6.0, 5.23, { azDeg: 4, elevDeg: 12, lookY: 1.0, fov: 45 });
+// FIX v3: target (-0,25, 0, -0,7) mengikuti duo yang digeser ke kiri.
+export const S7A_CAM = pushIn3d([-0.25, 0, -0.7], 4.2, 6.0, 5.23, { azDeg: 4, elevDeg: 12, lookY: 1.0, fov: 45 });
 // S7b: dolly orbit — mendekat ke Micius, Bumi melengkung di bawah.
 export const S7B_START = { pos: [40, 6.5, -38] as V3, look: [40, 6, -55] as V3, fov: 44 };
 export const S7B_END = { pos: [40, 8, -44] as V3, look: [40, 5, -60] as V3, fov: 44 };
 // S7c: push-in lambat medium -> CU dua wajah.
-export const S7C_CAM = pushIn3d([0, 0, -0.7], 4.6, 2.9, 3.83, { azDeg: 0, elevDeg: 6, lookY: 1.0, fov: 52 });
+// FIX v3: target (-0,25, 0, -0,7) mengikuti duo yang digeser ke kiri.
+export const S7C_CAM = pushIn3d([-0.25, 0, -0.7], 4.6, 2.9, 3.83, { azDeg: 0, elevDeg: 6, lookY: 1.0, fov: 52 });
 // S7d: crane naik pelan di koridor menatap duo + pintu lab + REST
 // DIAM f1968-2000. Bukan craneUp(dist) — koridor hanya sedalam 3,1 m.
 // FIX v2 (still gate run 48540251342): v1 kamera naik vertikal di (2,5, z 4,9)
@@ -565,8 +585,12 @@ export const S7C_CAM = pushIn3d([0, 0, -0.7], 4.6, 2.9, 3.83, { azDeg: 0, elevDe
 // jadi oval raksasa). v2: kamera di ujung selatan koridor (0,5, y 2,2->3,4,
 // z 5,2) menatap pintu lab (0,5, 1,0, 2,6) — duo berjalan MENJAUH dari
 // kamera masuk ke lab (z 3,6 -> 2,6), terlihat utuh dari belakang.
+// FIX v3 (still gate run 48546112141): v2 duo masih terlalu dekat (1,6 m)
+// dan terlalu besar (kepala terpotong tepi frame). v3: duo mulai DI PINTU
+// LAB (z 2,0) dan berjalan masuk ke lab (z 0,5); crane direndahkan
+// (y maks 3,4 -> 3,0), tatap pintu lab (0,5, 1,0, 2,2).
 export const S7D_TOP = { pos: [0.5, 2.2, 5.2] as V3, look: [0.5, 1.0, 2.6] as V3, fov: 44 };
-export const S7D_HIGH = { pos: [0.5, 3.4, 5.2] as V3, look: [0.5, 1.0, 2.6] as V3, fov: 44 };
+export const S7D_HIGH = { pos: [0.5, 3.0, 5.2] as V3, look: [0.5, 1.0, 2.2] as V3, fov: 44 };
 
 export const S1_CAM = toCamFn((u: number) => {
   return S1_CU(u);
@@ -640,14 +664,14 @@ export const SHAKES: Record<number, number> = { 7: UNLUCKILY_F };
 export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: string; target: V3; start: V3; end: V3; fov: number; inFrame: string; carry: string; concept: string }[] = [
   { shot: 1, angle: "low", move: "close-up ditahan (slow push-in, tanpa reveal)", curve: "sineInOut, creep 10% sepanjang shot", target: [0, 1.05, -1.0], start: [-1.78, 1.6, 2.81], end: [-1.60, 1.6, 2.43], fov: 38, inFrame: "Raka close-up 65-70% sepanjang hook, wajah + jas lab putih terbaca dalam 1 dtk, bola foton + laser merah di belakang", carry: "Raka + bola foton — hook besar jadi jangkar tiap shot berikut", concept: "Wajah dulu, foton kemudian: teleportasi itu nyata" },
   { shot: 2, angle: "high", move: "crane-down (atas ruang optik → medium ilmuwan + foton)", curve: "ease dipercepat 1-(1-u)^1,6", target: [-7.85, 1.1, -0.3], start: [-6.1, 3.0, 2.4], end: [-6.1, 2.0, 1.9], fov: 52, inFrame: "Ilmuwan di meja optik + sinar laser merah + kristal + bola foton", carry: "Bola foton (memenuhi frame → jadi cahaya S3)", concept: "Dari satu foton 1997: cahaya kecil yang dipindahkan" },
-  { shot: 3, angle: "eye", move: "orbit 14° di dalam lab", curve: "sineInOut", target: [-0.1, 1.1, -0.7], start: [-0.45, 1.9, 2.18], end: [0.25, 1.9, 2.18], fov: 55, inFrame: "Raka + Tommy two-shot medium (duo 75% lebar frame), meja optik di belakang", carry: "Raka + Tommy (duo) + bola foton", concept: "Dua kepala beradu di lab: 1.400 km lawan makan siang?" },
+  { shot: 3, angle: "eye", move: "orbit 14° di dalam lab", curve: "sineInOut", target: [-0.3, 1.1, -0.7], start: [-0.65, 1.9, 2.18], end: [0.05, 1.9, 2.18], fov: 55, inFrame: "Raka + Tommy two-shot medium (duo 75% lebar frame), meja optik di belakang", carry: "Raka + Tommy (duo) + bola foton", concept: "Dua kepala beradu di lab: 1.400 km lawan makan siang?" },
   { shot: 4, angle: "eye", move: "tracking mengikuti Raka berjalan di depan meja optik", curve: "sineInOut", target: [0, 1.3, -1.0], start: [-0.85, 2.03, 1.74], end: [1.55, 1.97, 1.45], fov: 52, inFrame: "Raka besar di frame, dua bola foton + benang cahaya melayang di sampingnya + meja optik di belakang", carry: "Benang cahaya + dua bola foton kembar", concept: "Kembar terjalin: ukur satu di sini, kembarannya berubah di sana" },
   { shot: 5, angle: "eye", move: "push-in + tilt down (medium → CU pedestal A/B)", curve: "sineInOut", target: [-7.8, 1.1, -0.9], start: [-6.0, 2.8, 3.0], end: [-6.0, 2.0, 2.7], fov: 48, inFrame: "Pedestal A + B + foton hilang-muncul + wajah Tommy kaget", carry: "Bola foton (pedestal A → pedestal B)", concept: "Asli dihancurkan, salinan dibangun: cut-and-paste, bukan copy" },
   { shot: 6, angle: "high", move: "crane-up di ruang server dari koridor (low → high)", curve: "sineInOut", target: [6.0, 1.2, -0.5], start: [6.0, 1.6, 3.4], end: [6.0, 2.8, 3.4], fov: 46, inFrame: "Duo utuh menatap ke atas + dinding rak server + layar 10^28", carry: "Duo (kecil di bawah) + rak server", concept: "Crane naik: data manusia setinggi gedung server" },
-  { shot: 7, angle: "eye", move: "pull-back pelan (medium → wide lab)", curve: "sineInOut", target: [0, 1.0, -0.7], start: [0.71, 1.87, 3.35], end: [1.02, 2.25, 5.08], fov: 45, inFrame: "Duo di lab + meja optik + laser, cahaya hangat → dingin saat Unluckily", carry: "Duo + lab", concept: "Luckily / Unluckily: foton tak keberatan dihancurkan — kamu?" },
+  { shot: 7, angle: "eye", move: "pull-back pelan (medium → wide lab)", curve: "sineInOut", target: [-0.25, 1.0, -0.7], start: [0.46, 1.87, 3.35], end: [0.77, 2.25, 5.08], fov: 45, inFrame: "Duo di lab + meja optik + laser, cahaya hangat → dingin saat Unluckily", carry: "Duo + lab", concept: "Luckily / Unluckily: foton tak keberatan dihancurkan — kamu?" },
   { shot: 8, angle: "high", move: "dolly orbit mendekat ke Micius", curve: "sineInOut", target: [40, 6, -55], start: [40, 6.5, -38], end: [40, 8, -44], fov: 44, inFrame: "Micius utuh + Bumi melengkung + sinar laser naik dari Tibet", carry: "Satelit Micius + sinar laser dari Tibet", concept: "1.400 km ke orbit: foton naik, manusia tinggal" },
-  { shot: 9, angle: "eye", move: "push-in lambat di dalam lab (medium → CU dua wajah)", curve: "sineInOut", target: [0, 1.0, -0.7], start: [0, 1.48, 3.88], end: [0, 1.30, 2.18], fov: 52, inFrame: "Kedua wajah + senyum Raka", carry: "Duo (wajah) — debat penutup cahaya vs jalan kaki", concept: "Nyata untuk cahaya, jalan kaki tetap menang untukmu" },
-  { shot: 10, angle: "high", move: "crane-up pelan dari ujung koridor menatap duo berjalan menjauh ke pintu lab + REST DIAM f1968-2000", curve: "sineInOut, lalu NOL (rest)", target: [0.5, 1.0, 2.6], start: [0.5, 2.2, 5.2], end: [0.5, 3.4, 5.2], fov: 44, inFrame: "Koridor utuh + pintu lab + duo utuh berjalan menjauh masuk lab", carry: "Koridor lab + duo berjalan menjauh, lalu diam", concept: "Duo berjalan menjauh di koridor — lalu kamera diam, cerita selesai" },
+  { shot: 9, angle: "eye", move: "push-in lambat di dalam lab (medium → CU dua wajah)", curve: "sineInOut", target: [-0.25, 1.0, -0.7], start: [-0.25, 1.48, 3.88], end: [-0.25, 1.30, 2.18], fov: 52, inFrame: "Kedua wajah + senyum Raka", carry: "Duo (wajah) — debat penutup cahaya vs jalan kaki", concept: "Nyata untuk cahaya, jalan kaki tetap menang untukmu" },
+  { shot: 10, angle: "high", move: "crane-up pelan dari ujung koridor menatap duo berjalan menjauh ke pintu lab + REST DIAM f1968-2000", curve: "sineInOut, lalu NOL (rest)", target: [0.5, 1.0, 2.2], start: [0.5, 2.2, 5.2], end: [0.5, 3.0, 5.2], fov: 44, inFrame: "Koridor utuh + pintu lab + duo utuh berjalan menjauh masuk lab", carry: "Koridor lab + duo berjalan menjauh, lalu diam", concept: "Duo berjalan menjauh di koridor — lalu kamera diam, cerita selesai" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },

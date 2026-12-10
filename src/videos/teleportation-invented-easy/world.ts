@@ -252,10 +252,12 @@ export class World {
       }
     }
     // ---- DUA BOLA FOTON KEMBAR + BENANG CAHAYA (S4) ----
-    // FIX v2: bola TIDAK lagi diam di atas meja — keduanya melayang di
-    // samping Raka (rak.x ± 0,3, y 1,15, z rak.z + 0,5) dan ikut berjalan
-    // bersamanya, selalu di frame. Benang (kotak sepanjang X) diposisikan
-    // di titik tengah keduanya tiap frame.
+    // FIX v2: bola TIDAK lagi diam di atas meja — keduanya melayang mengikuti
+    // Raka dan ikut berjalan bersamanya, selalu di frame.
+    // FIX v3 (still gate run 48546112141): v2 bola di DEPAN Raka (z +0,5)
+    // + glow besar — menutupi wajahnya dan benang menembus matanya. v3:
+    // bola DI BELAKANG Raka (z -0,6, di atas meja optik), mengapit badannya
+    // (kiri-kanan), benang lewat di belakang torso; radius 0,08 -> 0,06.
     {
       const twin = twinOrbAt(f);
       this.set.twinA.visible = twin.visible;
@@ -265,11 +267,11 @@ export class World {
         const rak = rakaAt(f);
         const pulseA = 1 + 0.08 * Math.sin(f * 0.2 + 1.3);
         const pulseB = 1 + 0.08 * Math.sin(f * 0.2 + 2.6);
-        this.set.twinA.position.set(rak[0] - 0.3, 1.15, rak[2] + 0.5);
-        this.set.twinB.position.set(rak[0] + 0.3, 1.15, rak[2] + 0.5);
+        this.set.twinA.position.set(rak[0] - 0.3, 1.15, rak[2] - 0.6);
+        this.set.twinB.position.set(rak[0] + 0.3, 1.15, rak[2] - 0.6);
         this.set.twinA.scale.set(pulseA, pulseA, pulseA);
         this.set.twinB.scale.set(pulseB, pulseB, pulseB);
-        this.set.twinBeam.position.set(rak[0], 1.15, rak[2] + 0.5);
+        this.set.twinBeam.position.set(rak[0], 1.15, rak[2] - 0.6);
       }
     }
     // ---- FOTON PEDESTAL (S5): A menyusut saat "destroyed" (f1024-1036),

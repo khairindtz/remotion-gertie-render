@@ -448,10 +448,11 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
       new THREE.MeshLambertMaterial({ map: labScreenTex() }));
     screen.position.set(1.3, 1.8, -2.36); labGroup.add(screen);
     labGroup.add(box(steelMat, 1.0, 0.55, 0.05, 1.3, 1.8, -2.38));
-    // whiteboard rumus keterikatan (tengah, di atas meja, y 1,45..2,35)
-    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8),
+    // whiteboard rumus keterikatan (v3: 1,4x0,7 di x 0,3 — v2 1,6x0,8 di x 0
+    // terpotong tepi kiri frame S1).
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7),
       new THREE.MeshLambertMaterial({ map: whiteboardTex() }));
-    board.position.set(0, 1.95, -2.36); labGroup.add(board);
+    board.position.set(0.3, 1.9, -2.36); labGroup.add(board);
     // lampu langit-langit lab (emissive hangat, di dalam lab)
     const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.2), lampMat);
@@ -471,11 +472,12 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   const pedestalA = buildPedestal(-8.6, -1.0);
   const pedestalB = buildPedestal(-7.0, -1.0);
   opticsGroup.add(pedestalA, pedestalB);
-  // papan nama lab di dinding belakang optik
+  // papan nama lab di dinding belakang optik (v3: 1,2x0,3 di x -8,5 — v2
+  // 1,6x0,4 di x -8 terpotong tepi kanan frame S2).
   {
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4),
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.3),
       new THREE.MeshLambertMaterial({ map: labSignTex() }));
-    sign.position.set(-8, 2.2, -2.36); opticsGroup.add(sign);
+    sign.position.set(-8.5, 2.2, -2.36); opticsGroup.add(sign);
     const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.9, 1.4) });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.2), lampMat);
     lamp.position.set(-8, 2.94, 0); lamp.layers.set(3); opticsGroup.add(lamp);
@@ -503,11 +505,11 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
         }
       }
     }
-    // layar diegetik "10^28" di dinding belakang (v2: y 2,55, 2,0x0,5 —
-    // v1 di y 3,4 jatuh DI ATAS frame S6, still gate run 48540251342)
+    // layar diegetik "10^28" di dinding belakang (v3: y 2,65 — v2 di y 2,55
+    // baris "ATOMS IN ONE HUMAN" tertutup puncak rak server).
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.5),
       new THREE.MeshLambertMaterial({ map: serverScreenTex() }));
-    screen.position.set(6, 2.55, -2.36); serverGroup.add(screen);
+    screen.position.set(6, 2.65, -2.36); serverGroup.add(screen);
     // lampu langit-langit server
     const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.2), lampMat);
@@ -577,16 +579,16 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   const photonGlow = hand.glow;
   photonHand.visible = false;
   labGroup.add(photonHand);
-  const twinABuilt = buildPhotonOrb(0.08);
-  const twinBBuilt = buildPhotonOrb(0.08);
+  const twinABuilt = buildPhotonOrb(0.06);
+  const twinBBuilt = buildPhotonOrb(0.06);
   const twinA = twinABuilt.group;
   const twinB = twinBBuilt.group;
   twinA.visible = false; twinB.visible = false;
   // DUA BOLA KEMBAR (S4): posisi AWAL di sini; world.ts memosisikan ulang
-  // tiap frame mengikuti Raka (rak.x ± 0,3, y 1,15, z rak.z + 0,5) — foton
-  // ikut berjalan bersama Raka, selalu di frame (v2, still gate).
-  twinA.position.set(-0.3, 1.15, -0.5);
-  twinB.position.set(0.3, 1.15, -0.5);
+  // tiap frame mengikuti Raka (rak.x ± 0,3, y 1,15, z rak.z - 0,6 — DI
+  // BELAKANG Raka, di atas meja optik, mengapit badannya; v3).
+  twinA.position.set(-0.3, 1.15, -1.6);
+  twinB.position.set(0.3, 1.15, -1.6);
   labGroup.add(twinA, twinB);
   // benang cahaya di antara dua bola kembar (S4): KOTAK tipis sepanjang X
   // (v2: bukan silinder antar titik tetap — posisi + panjang diatur per frame
@@ -597,7 +599,7 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   );
   twinBeam.layers.set(3);
   twinBeam.visible = false;
-  twinBeam.position.set(0, 1.15, -0.5);
+  twinBeam.position.set(0, 1.15, -1.6);
   labGroup.add(twinBeam);
   // bola foton pedestal A/B (S5): melayang 0,2 m di atas piringan (y 1,35),
   // v2: z -1,0 mengikuti pedestal yang dipindah
