@@ -505,11 +505,20 @@ export const S4_HIGH = { pos: [-4, 5, 5] as V3, look: [7, 0.8, 1.2] as V3, fov: 
 export const S4_LOW = { pos: [0, 2.8, 5] as V3, look: [7, 0.8, 0.3] as V3, fov: 48 };
 // S5: push-in Raka menunjuk -> CU dashcam (layar + REC). Kamera masuk ke DALAM
 // kabin (kabin Lada TERBUKA sejak remodel 10 Des 2026 — bukan kotak biru padat;
-// jalur masuk lewat kaca depan transparan, bukan menembus dinding).
-// Tatapan converge TERPISAH dari posisi: tahan di Raka [2,6,1,7,2,0] sampai
-// u=0,45, baru ke layar dashcam (u=0,85) — kalau tatapan di-lerp bareng posisi,
-// residu smooth 3,5% = 7 cm = ~10° pada jarak 0,4 m dan layar jatuh keluar
-// frame di f1050 (pelajaran f1050 v2: kotak biru raksasa).
+// jalur masuk LEWAT KACA DEPAN transparan, bukan menembus dinding/atap).
+// PELAJARAN render v1 (frame @33 dtk / f1005): lerp LURUS dari [4,2.2,5]
+// menembus ATAP (y 1,39-1,45) — frame penuh permukaan atap/kap, dashcam
+// tidak terlihat, Raka kecil. Karena itu jalur posisi BEZIER KUBIK lewat
+// C1 (3,2,2.5) di selatan Raka (jarak min 0,80 m, fly-by) lalu C2 (1,1.3,0)
+// di atas kap, masuk kabin lewat kaca depan (x 0,88, z ~0,2 — jauh dari
+// dashcam z -0,1 + pilar A z ±0,68). Dihitung NDC 10 Des 2026 (smoothstep!):
+// tanpa clip atap, layar tengah dari f963, terbaca penuh dari f1010
+// (kamera di barat layar).
+// Tatapan converge CEPAT u 0,50-0,58 (bukan 0,45-0,85): kamera sudah 0,4 m
+// dari layar di f1000 — lg 0,95 saja = layar 18° di luar FOV (kamera dekat,
+// FOV efektif sempit). Layar baru tengah kalau lg = 1,0 SEBELUM masuk kabin.
+// Converge cepat juga supaya tatapan tidak lama menatap ATAP saat pan
+// (lerp Raka->layar melewati atap; f950 render v1 penuh atap).
 export const S5_START = { pos: [4.0, 2.2, 5.0] as V3, look: [2.6, 1.7, 2.0] as V3, fov: 44 };
 export const S5_END = { pos: [0.25, 1.28, 0.15] as V3, look: [0.74, 1.25, -0.1] as V3, fov: 35 };
 // S6: zoom-through CU layar dashcam -> pull-back wide jalan. Makro sampai u=0,25,
@@ -531,7 +540,17 @@ export const S7B_SHIP = { pos: [2, 12, 6] as V3, look: [18, 0.5, 0] as V3, fov: 
 // S7c: push-in lambat medium -> CU dua wajah.
 export const S7C_CAM = pushIn3d([2.35, 0, 2.3], 5, 3.6, 3.83, { azDeg: 30, elevDeg: 15, lookY: 1.0, fov: 40 }); // az 30 (bukan 0): az 0 = tepat di selatan target = segaris dengan birch (2,4,5,6) — kamera akhir [2,35,1,99,5,98] cuma 0,38 m dari batang birch (f1900 v3: frame penuh batang krem). az 30 → jarak terdekat ke birch 1,67 m, kedua kepala tetap IN (Raka -0,53/+0,67, Tommy +0,65/+0,66, dihitung NDC 10 Des 2026).
 // S7d: crane naik pelan + REST DIAM f1981-2011.
-export const S7D_CRANE = craneUp([1, 0, 0], 3.0, 7.0, 1.47, { dist: 30, azDeg: 25, lookY: 1.0, fov: 44 });
+// PELAJARAN render v1 (frame @65 dtk / f1950): crane lama dist 30 az 25
+// = kamera (13,7,3-7,27,2) di SELATAN gedung (z 7..14, tinggi 8-15 m) —
+// pandangan ke mobil TERHALANG fasad gedung, frame cuma gedung + salju.
+// Kamera HARUS di koridor jalan (z -7..7) atau di atas gedung. Baru:
+// dist 6 az 280 = kamera (-4,91,2,5-4,1,04) di jalan, barat mobil,
+// menatap ke timur — mobil utuh di tengah-bawah + maroon di latar
+// (dihitung NDC 10 Des 2026). Matahari (el 10°, NNW) TIDAK masuk frame:
+// ngarai jalan memblokir matahari rendah dari level jalan, dan kamera
+// tinggi melihat ke bawah melewatinya — akhir bersih mobil + jalan.
+// (Tidak ada mobil latar di x -8..0, bg terdekat (-6,-1,2) di belakang kamera.)
+export const S7D_CRANE = craneUp([1, 0, 0], 2.5, 4.0, 1.47, { dist: 6, azDeg: 280, lookY: 1.0, fov: 44 });
 
 const lerpCam = (a: { pos: V3; look: V3; fov: number }, b: { pos: V3; look: V3; fov: number }, g: number) => ({
   pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
@@ -548,20 +567,23 @@ export const S2_CAM = toCamFn((u: number) => {
 }, 119, 175);
 export const S4_CAM = toCamFn((u: number) => lerpCam(S4_HIGH, S4_LOW, smooth(u)), 561, 216);
 export const S5_CAM = toCamFn((u: number) => {
-  const g = smooth(u);
-  const lg = smooth(clamp01((u - 0.45) / 0.4));
+  const t = smooth(u);
+  // Bezier kubik START -> C1 -> C2 -> END (lihat komentar S5 di atas).
+  const mt = 1 - t;
+  const pos: V3 = [
+    mt * mt * mt * S5_START.pos[0] + 3 * mt * mt * t * 3.0 + 3 * mt * t * t * 1.0 + t * t * t * S5_END.pos[0],
+    mt * mt * mt * S5_START.pos[1] + 3 * mt * mt * t * 2.0 + 3 * mt * t * t * 1.30 + t * t * t * S5_END.pos[1],
+    mt * mt * mt * S5_START.pos[2] + 3 * mt * mt * t * 2.5 + 3 * mt * t * t * 0.0 + t * t * t * S5_END.pos[2],
+  ];
+  const lg = smooth(clamp01((u - 0.50) / 0.08));
   return {
-    pos: [
-      S5_START.pos[0] + (S5_END.pos[0] - S5_START.pos[0]) * g,
-      S5_START.pos[1] + (S5_END.pos[1] - S5_START.pos[1]) * g,
-      S5_START.pos[2] + (S5_END.pos[2] - S5_START.pos[2]) * g,
-    ] as V3,
+    pos,
     look: [
       S5_START.look[0] + (S5_END.look[0] - S5_START.look[0]) * lg,
       S5_START.look[1] + (S5_END.look[1] - S5_START.look[1]) * lg,
       S5_START.look[2] + (S5_END.look[2] - S5_START.look[2]) * lg,
     ] as V3,
-    fov: S5_START.fov + (S5_END.fov - S5_START.fov) * g,
+    fov: S5_START.fov + (S5_END.fov - S5_START.fov) * t,
   };
 }, 784, 299);
 export const S6_CAM = toCamFn((u: number) => {
@@ -599,12 +621,12 @@ export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: str
   { shot: 2, angle: "high", move: "crane-down (langit meteorit ~9 m → medium mobil)", curve: "ease dipercepat 1-(1-u)^1,6", target: [1.8, 1.2, 2.2], start: [2, 9, -7], end: [-2, 2.5, -4], fov: 50, inFrame: "Bola api + jejak asap ganda di langit, lalu mobil + duo menengadah", carry: "Mobil + jalan bersalju (lokasi sama) — kamera naik ke langit meteorit", concept: "Dari jalan naik ke langit: kamera lawan penipu malah merekam batu angkasa" },
   { shot: 3, angle: "eye", move: "orbit 30°", curve: "sineInOut + lookAhead 0,1 dtk (chase)", target: [1.7, 1.1, 1.0], start: [0.5, 2.4, 5.5], end: [2.2, 2.4, 5.9], fov: 48, inFrame: "Raka + Tommy two-shot medium (duo 75% lebar frame), dashcam di kaca depan", carry: "Raka + Tommy (duo) dari S2 berdebat di depan mobil", concept: "Dua kepala beradu di jalan bersalju: kamera melawan meteor atau kecelakaan?" },
   { shot: 4, angle: "eye", move: "tracking penipu + tilt down (wide persimpangan → medium penipu jatuh)", curve: "sineInOut", target: [7, 0.8, 0.3], start: [-4, 5, 5], end: [0, 2.8, 5], fov: 50, inFrame: "Penipu melompat + jatuh berbaring + mobil maroon + polisi (dari BARAT — semua muat, NDC ALL IN f561–f777)", carry: "Mobil + jalan (lokasi sama) — cutaway persimpangan penipuan", concept: "Satu lompatan pura-pura: penipu jatuh, pengemudi disalahkan" },
-  { shot: 5, angle: "eye", move: "push-in (medium Raka → CU dashcam + layar REC)", curve: "sineInOut (posisi) + converge tatapan u 0,45–0,85", target: [0.74, 1.25, -0.1], start: [4.0, 2.2, 5.0], end: [0.25, 1.28, 0.15], fov: 35, inFrame: "Layar dashcam + lampu REC merah (CU dalam kabin f1050); jari Raka menunjuk di awal S5 (f784–900, Raka di [2,6,0,2,0])", carry: "Dashcam (prop sama) — Raka menunjuk kotak hitam di kaca depan", concept: "Satu kotak hitam kecil: saksi yang tidak pernah berkedip" },
+  { shot: 5, angle: "eye", move: "push-in Bezier kubik (medium Raka → CU dashcam + layar REC, masuk kabin lewat kaca depan)", curve: "sineInOut (posisi Bezier) + converge tatapan CEPAT u 0,50–0,60", target: [0.74, 1.25, -0.1], start: [4.0, 2.2, 5.0], end: [0.25, 1.28, 0.15], fov: 35, inFrame: "Layar dashcam + lampu REC merah (CU dalam kabin f1050, layar tengah dari f963); jari Raka menunjuk di awal S5 (f784–900, Raka di [2,6,0,2,0])", carry: "Dashcam (prop sama) — Raka menunjuk kotak hitam di kaca depan", concept: "Satu kotak hitam kecil: saksi yang tidak pernah berkedip" },
   { shot: 6, angle: "high", move: "zoom-through CU layar → pull-back wide jalan (makro u<0,25, lalu cepat ke barat)", curve: "sineInOut (makro) + 1-(1-v)^2 (pull-back)", target: [7, 0.8, 0.5], start: [0.3, 1.25, 0.15], end: [-6, 4, 5], fov: 48, inFrame: "Timestamp + rekaman (makro f1150) + polisi menonton + penipu berbaring + mobil maroon (wide barat f1250–1359)", carry: "Layar dashcam (subjek sama) — dari CU layar ke wide jalan", concept: "Sedekat layar: rekaman + timestamp membongkar kebohongan" },
   { shot: 7, angle: "eye", move: "pull-back pelan (medium → wide duo + jalan tenang)", curve: "sineInOut", target: [1.7, 1.0, 1.0], start: [3.0, 2.3, 5.2], end: [4.1, 3.2, 8.4], fov: 45, inFrame: "Duo + jalan tenang bersalju + salju reda", carry: "Duo + mobil — jalan tenang, salju reda", concept: "Luckily / Unluckily: satu kamera mengubah satu negara jadi saksi" },
   { shot: 8, angle: "high", move: "fly-over drone RENDAH di atas jalan (z 5..6, menatap ke timur)", curve: "cubicInOut", target: [18, 0.5, 0], start: [-16, 10, 5], end: [2, 12, 6], fov: 52, inFrame: "≥5 mobil + titik REC merah di kaca depan + gedung senja (5-6 mobil per frame, dihitung NDC)", carry: "Jalan + mobil-mobil — kota modern senja", concept: "Dari satu mobil ke seluruh kota: kotak hitam kecil naik ke mana-mana" },
   { shot: 9, angle: "eye", move: "push-in lambat (medium → CU dua wajah, dari tenggara az 30)", curve: "sineInOut", target: [2.35, 1.0, 2.3], start: [4.77, 2.29, 6.48], end: [4.19, 1.99, 5.49], fov: 40, inFrame: "Kedua wajah + senyum Raka", carry: "Duo (wajah) — debat penutup jalan yang berperilaku", concept: "Kamera mengawasi, jalan berperilaku: dua wajah, satu jawaban" },
-  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f1981-2011", curve: "sineInOut, lalu NOL (rest)", target: [1, 1.0, 0], start: [13.7, 3.0, 27.2], end: [13.7, 7.0, 27.2], fov: 44, inFrame: "Mobil utuh (dist 30 m) + matahari kecil (sunDiscAz -11, el 10) + salju", carry: "Mobil + jalan bersalju — melaju ke matahari musim dingin, lalu diam", concept: "Mobil melaju tenang ke matahari — lalu kamera diam, cerita selesai" },
+  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f1981-2011", curve: "sineInOut, lalu NOL (rest)", target: [1, 1.0, 0], start: [-4.91, 2.5, 1.04], end: [-4.91, 4.0, 1.04], fov: 44, inFrame: "Mobil utuh (dist 6 m, barat mobil di koridor jalan) + maroon di latar + salju — matahari tidak masuk frame (ngarai jalan memblokir matahari rendah)", carry: "Mobil + jalan bersalju — melaju ke matahari musim dingin, lalu diam", concept: "Mobil melaju tenang ke matahari — lalu kamera diam, cerita selesai" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },
