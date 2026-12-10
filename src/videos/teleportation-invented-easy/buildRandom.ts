@@ -118,14 +118,16 @@ const labFloorTex = () => ctex("tlLabFloor", 512, 512, (g, r) => {
   g.strokeStyle = "rgba(20,20,22,0.35)"; g.lineWidth = 3;
   g.strokeRect(0, 0, 512, 512);
 });
-/** Lantai koridor (beton abu terang). */
+/** Lantai koridor (beton abu — v2 dipergelap #8a8a86 -> #6a6a66 supaya
+ *  sambungan lantai lab/koridor tidak terbaca sebagai segitiga terang
+ *  di shot S1/S7a/S7c/S7d, still gate run 48540251342). */
 const corrFloorTex = () => ctex("tlCorrFloor", 512, 512, (g, r) => {
-  g.fillStyle = "#8a8a86"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#6a6a66"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 1600; i++) {
-    g.fillStyle = r() > 0.5 ? "rgba(60,60,58,0.14)" : "rgba(200,200,195,0.10)";
+    g.fillStyle = r() > 0.5 ? "rgba(40,40,38,0.14)" : "rgba(170,170,165,0.10)";
     g.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2 + r() * 3);
   }
-  g.strokeStyle = "rgba(50,50,48,0.35)"; g.lineWidth = 3;
+  g.strokeStyle = "rgba(40,40,38,0.35)"; g.lineWidth = 3;
   g.strokeRect(0, 0, 512, 512);
 });
 /** Dinding koridor abu-abu bertekstur. */
@@ -189,8 +191,38 @@ const earthTex = () => ctex("tlEarth", 1024, 512, (g, r) => {
   // es kutub
   g.fillStyle = "#e8eef4"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 486, 1024, 26);
 });
-/** Layar diegetik "10^28" (ruang server, S6): teks HARUS muat di kanvas
- *  1024x256 (pelajaran Drain: spanduk "HEAD" terpotong). */
+/** Papan tulis lab (whiteboard + rumus keterikatan, dinding belakang lab).
+ *  Teks HARUS muat di kanvas 1024x512 (pelajaran Drain). */
+const whiteboardTex = () => ctex("tlWhiteboard", 1024, 512, (g) => {
+  g.fillStyle = "#f4f6f8"; g.fillRect(0, 0, 1024, 512);
+  g.strokeStyle = "#8a8f96"; g.lineWidth = 10; g.strokeRect(6, 6, 1012, 500);
+  g.fillStyle = "#1a3a8a"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = "900 72px Arial, sans-serif";
+  g.fillText("ENTANGLEMENT", 512, 84);
+  g.font = "700 64px Arial, sans-serif";
+  g.fillStyle = "#22303f";
+  g.fillText("|Φ+⟩ = (|00⟩ + |11⟩) / √2", 512, 210);
+  g.font = "700 56px Arial, sans-serif";
+  g.fillStyle = "#7a1f2b";
+  g.fillText("measure here → changes there", 512, 330);
+  g.font = "700 48px Arial, sans-serif";
+  g.fillStyle = "#2a5fc9";
+  g.fillText("E = hf   ·   1997   ·   1400 km", 512, 436);
+});
+/** Layar kecil lab (grafik gelombang + "COINCIDENCE COUNT"). */
+const labScreenTex = () => ctex("tlLabScreen", 512, 256, (g) => {
+  g.fillStyle = "#0a1210"; g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = "#1fae5f"; g.lineWidth = 4; g.strokeRect(4, 4, 504, 248);
+  g.strokeStyle = "#39ff88"; g.lineWidth = 5; g.beginPath();
+  for (let x = 0; x <= 512; x += 8) {
+    const y = 128 + Math.sin(x * 0.03) * 60 * Math.exp(-Math.pow((x - 256) / 180, 2));
+    if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.stroke();
+  g.fillStyle = "#9fe8c0"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = "700 34px Arial, sans-serif";
+  g.fillText("COINCIDENCE COUNT", 256, 224);
+});
 const serverScreenTex = () => ctex("tlServerScreen", 1024, 256, (g) => {
   g.fillStyle = "#0a1210"; g.fillRect(0, 0, 1024, 256);
   g.strokeStyle = "#1fae5f"; g.lineWidth = 8; g.strokeRect(8, 8, 1008, 240);
@@ -258,20 +290,15 @@ const buildOpticTable = (g: THREE.Group, cx: number, cz: number): void => {
     new THREE.MeshBasicMaterial({ color: new THREE.Color(4.0, 0.4, 0.3) }));
   laserDot.position.set(cx - 0.54, 1.03, cz - 0.35); laserDot.layers.set(3); g.add(laserDot);
   // SINAR LASER MERAH (HDR — bloom): dari kotak laser → cermin → lensa →
-  // kristal, lurus, setinggi ~1,03-1,18 m di atas meja
+  // kristal, lurus, setinggi ~1,03-1,18 m di atas meja.
+  // FIX v2 (still gate run 48540251342): meja DIPINDAH ke belakang (z -1,7,
+  // dari -0,6) supaya karakter yang berdiri di depan meja tidak terpotong
+  // meja + sinar laser tidak menembus wajah mereka.
   g.add(beam([cx - 0.54, 1.03, cz - 0.35], [cx - 0.6, 1.1, cz - 0.2], 0.012, [4.0, 0.3, 0.2]));
   g.add(beam([cx - 0.6, 1.1, cz - 0.2], [cx - 0.1, 1.15, cz + 0.05], 0.012, [4.0, 0.3, 0.2]));
   g.add(beam([cx - 0.1, 1.15, cz + 0.05], [cx + 0.45, 1.16, cz - 0.25], 0.012, [4.0, 0.3, 0.2]));
-  // kabel warna di lantai samping meja (merah/kuning/biru, melengkung =
-  // torus parsial tipis di lantai)
-  const cableCols = ["#c83232", "#c9a227", "#2a5fc9"];
-  cableCols.forEach((c, i) => {
-    const cable = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.015, 6, 24, Math.PI * 0.9),
-      lam(`tlCable${cx}_${i}`, () => ({ color: c, roughness: 0.8 })));
-    cable.rotation.x = -Math.PI / 2; cable.rotation.z = 0.4 + i * 0.35;
-    cable.position.set(cx + 0.3, 0.02, cz + 0.75 + i * 0.08);
-    cable.castShadow = true; g.add(cable);
-  });
+  // Kabel warna DIHAPUS v2: torus di lantai terbaca sebagai pelangi mainan
+  // di tiap shot lab (still gate run 48540251342) — bukan kabel.
 };
 
 /** Satu pedestal teleportasi: silinder logam + cincin glow + piringan atas.
@@ -401,23 +428,30 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   labGroup.add(box(labWallMat, 0.3, 3.0, 0.08, -2.45, 1.5, 2.4));
   labGroup.add(box(labWallMat, 0.3, 3.0, 0.08, 2.45, 1.5, 2.4));
   labGroup.add(box(labWallMat, 4.6, 0.4, 0.08, 0, 2.8, 2.4));
-  // meja optik 1 + rak instrumen + layar dinding belakang
-  buildOpticTable(labGroup, 0, -0.6);
+  // meja optik 1 (v2: z -1,7 — menempel dinding belakang, BUKAN di tengah
+  // ruangan; v1 di z -0,6 memotong badan karakter yang berdiri di z -0,7)
+  // + rak instrumen + layar + whiteboard di dinding belakang
+  buildOpticTable(labGroup, 0, -1.7);
   {
-    // rak instrumen di dinding belakang (kiri): 2 papan + kotak alat + layar kecil
+    // rak instrumen di dinding belakang (v2: x -1,3 — masuk frame S3/S7,
+    // v1 di x -1,8 jatuh di luar frame) + layar kecil + whiteboard tengah
     const rackMat = lam("tlRackWood", () => ({ color: "#4a3a2a", roughness: 0.8 }));
-    labGroup.add(box(rackMat, 1.4, 0.05, 0.3, -1.8, 1.5, -2.3));
-    labGroup.add(box(rackMat, 1.4, 0.05, 0.3, -1.8, 1.9, -2.3));
+    labGroup.add(box(rackMat, 1.1, 0.05, 0.3, -1.3, 1.5, -2.3));
+    labGroup.add(box(rackMat, 1.1, 0.05, 0.3, -1.3, 1.9, -2.3));
     const boxCols = ["#2a5fc9", "#c83232", "#3a6a4a", "#c9a227"];
     for (let i = 0; i < 4; i++) {
       labGroup.add(box(lam(`tlInst${i}`, () => ({ color: boxCols[i], roughness: 0.6 })),
-        0.28, 0.22, 0.24, -2.3 + i * 0.34, 1.64, -2.28));
+        0.24, 0.22, 0.24, -1.72 + i * 0.28, 1.64, -2.28));
     }
-    // layar kecil menyala (grafik gelombang, emissive lembut)
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.55),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.9, 1.4) }));
-    screen.position.set(1.8, 1.8, -2.36); labGroup.add(screen);
-    labGroup.add(box(steelMat, 1.0, 0.65, 0.05, 1.8, 1.8, -2.38));
+    // layar kecil menyala (grafik gelombang + teks diegetik, v2: x 1,3)
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45),
+      new THREE.MeshLambertMaterial({ map: labScreenTex() }));
+    screen.position.set(1.3, 1.8, -2.36); labGroup.add(screen);
+    labGroup.add(box(steelMat, 1.0, 0.55, 0.05, 1.3, 1.8, -2.38));
+    // whiteboard rumus keterikatan (tengah, di atas meja, y 1,45..2,35)
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8),
+      new THREE.MeshLambertMaterial({ map: whiteboardTex() }));
+    board.position.set(0, 1.95, -2.36); labGroup.add(board);
     // lampu langit-langit lab (emissive hangat, di dalam lab)
     const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.2), lampMat);
@@ -430,10 +464,12 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   opticsGroup.add(box(opticWallMat, 0.15, 3.0, 0.08, -9.925, 1.5, 2.4));
   opticsGroup.add(box(opticWallMat, 0.08, 3.0, 0.08, -6.04, 1.5, 2.4));
   opticsGroup.add(box(opticWallMat, 3.77, 0.4, 0.08, -7.965, 2.8, 2.4));
-  // meja optik 2 + pedestal A/B
-  buildOpticTable(opticsGroup, -8, -0.6);
-  const pedestalA = buildPedestal(-8.6, -0.5);
-  const pedestalB = buildPedestal(-7.0, -0.5);
+  // meja optik 2 (v2: z -1,7, sama seperti lab) + pedestal A/B (v2: z -1,0 —
+  // lebih jauh dari kamera S5, tidak lagi mendominasi frame; disembunyikan
+  // di luar S5 di world.ts supaya tidak mengotori S2)
+  buildOpticTable(opticsGroup, -8, -1.7);
+  const pedestalA = buildPedestal(-8.6, -1.0);
+  const pedestalB = buildPedestal(-7.0, -1.0);
   opticsGroup.add(pedestalA, pedestalB);
   // papan nama lab di dinding belakang optik
   {
@@ -467,10 +503,11 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
         }
       }
     }
-    // layar diegetik "10^28" di dinding belakang (kanan atas)
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55),
+    // layar diegetik "10^28" di dinding belakang (v2: y 2,55, 2,0x0,5 —
+    // v1 di y 3,4 jatuh DI ATAS frame S6, still gate run 48540251342)
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.5),
       new THREE.MeshLambertMaterial({ map: serverScreenTex() }));
-    screen.position.set(6, 3.4, -2.36); serverGroup.add(screen);
+    screen.position.set(6, 2.55, -2.36); serverGroup.add(screen);
     // lampu langit-langit server
     const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.2), lampMat);
@@ -545,21 +582,31 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   const twinA = twinABuilt.group;
   const twinB = twinBBuilt.group;
   twinA.visible = false; twinB.visible = false;
-  // dua bola kembar di atas meja optik lab (S4): (-0,35, 1,08, -0,5) + (0,35, 1,08, -0,5)
-  twinA.position.set(-0.35, 1.08, -0.5);
-  twinB.position.set(0.35, 1.08, -0.5);
+  // DUA BOLA KEMBAR (S4): posisi AWAL di sini; world.ts memosisikan ulang
+  // tiap frame mengikuti Raka (rak.x ± 0,3, y 1,15, z rak.z + 0,5) — foton
+  // ikut berjalan bersama Raka, selalu di frame (v2, still gate).
+  twinA.position.set(-0.3, 1.15, -0.5);
+  twinB.position.set(0.3, 1.15, -0.5);
   labGroup.add(twinA, twinB);
-  // benang cahaya di antara dua bola kembar (S4)
-  const twinBeam = beam([-0.35, 1.08, -0.5], [0.35, 1.08, -0.5], 0.015, [1.2, 2.2, 3.4]);
+  // benang cahaya di antara dua bola kembar (S4): KOTAK tipis sepanjang X
+  // (v2: bukan silinder antar titik tetap — posisi + panjang diatur per frame
+  // di world.ts mengikuti Raka; kedua bola selalu berbagi y/z).
+  const twinBeam = new THREE.Mesh(
+    new THREE.BoxGeometry(0.6, 0.03, 0.03),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(1.2, 2.2, 3.4) }),
+  );
+  twinBeam.layers.set(3);
   twinBeam.visible = false;
+  twinBeam.position.set(0, 1.15, -0.5);
   labGroup.add(twinBeam);
-  // bola foton pedestal A/B (S5): melayang 0,2 m di atas piringan (y 1,35)
+  // bola foton pedestal A/B (S5): melayang 0,2 m di atas piringan (y 1,35),
+  // v2: z -1,0 mengikuti pedestal yang dipindah
   const pedABuilt = buildPhotonOrb(0.09);
   const pedBBuilt = buildPhotonOrb(0.09);
   const pedOrbA = pedABuilt.group;
   const pedOrbB = pedBBuilt.group;
-  pedOrbA.position.set(-8.6, 1.35, -0.5);
-  pedOrbB.position.set(-7.0, 1.35, -0.5);
+  pedOrbA.position.set(-8.6, 1.35, -1.0);
+  pedOrbB.position.set(-7.0, 1.35, -1.0);
   pedOrbA.visible = false; pedOrbB.visible = false;
   opticsGroup.add(pedOrbA, pedOrbB);
 
@@ -574,8 +621,10 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
   const micius = buildMicius();
   micius.position.set(40, 6, -55);
   orbitGroup.add(micius);
-  // sinar laser uplink dari permukaan Bumi (40,-11,8,-76) ke Micius
-  const uplinkBeam = beam([40, -11.8, -76], [40, 6, -55], 0.12, [3.0, 0.6, 0.4]);
+  // sinar laser uplink dari permukaan Bumi (40,-11,8,-76) ke bawah badan
+  // Micius (40,4,9,-55) — v2: radius 0,12 -> 0,05 (v1 setebal pilar dan
+  // menembus badan satelit, still gate run 48540251342)
+  const uplinkBeam = beam([40, -11.8, -76], [40, 4.9, -55], 0.05, [3.0, 0.6, 0.4]);
   orbitGroup.add(uplinkBeam);
   // starfield: 700 bintang di bola r 300-800 sekitar zona orbit
   const starGeo = new THREE.BufferGeometry();

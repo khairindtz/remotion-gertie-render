@@ -251,24 +251,36 @@ export class World {
         hand.scale.set(pulse, pulse, pulse);
       }
     }
-    // ---- DUA BOLA FOTON KEMBAR + BENANG CAHAYA (S4, di atas meja optik) ----
+    // ---- DUA BOLA FOTON KEMBAR + BENANG CAHAYA (S4) ----
+    // FIX v2: bola TIDAK lagi diam di atas meja — keduanya melayang di
+    // samping Raka (rak.x ± 0,3, y 1,15, z rak.z + 0,5) dan ikut berjalan
+    // bersamanya, selalu di frame. Benang (kotak sepanjang X) diposisikan
+    // di titik tengah keduanya tiap frame.
     {
       const twin = twinOrbAt(f);
       this.set.twinA.visible = twin.visible;
       this.set.twinB.visible = twin.visible;
       this.set.twinBeam.visible = twin.visible;
       if (twin.visible) {
-        const pulse = 1 + 0.08 * Math.sin(f * 0.2 + 1.3);
-        this.set.twinA.scale.set(pulse, pulse, pulse);
-        this.set.twinB.scale.set(1 + 0.08 * Math.sin(f * 0.2 + 2.6), 1 + 0.08 * Math.sin(f * 0.2 + 2.6), 1 + 0.08 * Math.sin(f * 0.2 + 2.6));
+        const rak = rakaAt(f);
+        const pulseA = 1 + 0.08 * Math.sin(f * 0.2 + 1.3);
+        const pulseB = 1 + 0.08 * Math.sin(f * 0.2 + 2.6);
+        this.set.twinA.position.set(rak[0] - 0.3, 1.15, rak[2] + 0.5);
+        this.set.twinB.position.set(rak[0] + 0.3, 1.15, rak[2] + 0.5);
+        this.set.twinA.scale.set(pulseA, pulseA, pulseA);
+        this.set.twinB.scale.set(pulseB, pulseB, pulseB);
+        this.set.twinBeam.position.set(rak[0], 1.15, rak[2] + 0.5);
       }
     }
     // ---- FOTON PEDESTAL (S5): A menyusut saat "destroyed" (f1024-1036),
-    // B membesar saat "move" (f1099-1111). Di luar S5 kedua orb disembunyikan
-    // (foton ada di tangan Raka, bukan di pedestal).
+    // B membesar saat "move" (f1099-1111). Di luar S5 kedua orb + PEDESTAL
+    // disembunyikan (foton ada di tangan Raka, bukan di pedestal; pedestal
+    // v1 mengotori S2 sebagai kolom raksasa di tepi frame).
     {
       const ped = pedestalOrbAt(f);
       const inS5 = f >= 998 && f < 1336;
+      this.set.pedestalA.visible = inS5;
+      this.set.pedestalB.visible = inS5;
       this.set.pedOrbA.visible = inS5 && ped.a > 0.001;
       this.set.pedOrbB.visible = inS5 && ped.b > 0.001;
       if (this.set.pedOrbA.visible) this.set.pedOrbA.scale.set(ped.a, ped.a, ped.a);
