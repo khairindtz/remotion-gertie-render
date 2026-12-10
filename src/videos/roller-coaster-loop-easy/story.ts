@@ -547,11 +547,16 @@ const S2 = toCamFn(trackingSide(trackFn(79), 0, 112 / FPS, { dir: "x", sideDist:
 // (stills v2c/v2d: dist 4.5->4.0 cut both; 5.5->5.0 STILL cut Raka — the
 // az asymmetry stretches the duo's angular width (Raka 16 deg off-axis at
 // az 18). dist 7.0 + az 12 keeps both inside 13.4 deg half-fov.)
-const S3 = toCamFn(pushIn3d([-11.7, 0, -3.3], 7.0, 6.5, 142 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 191, 142);
+// RENDER v2 LESSON (ronde 8): push-in 7.0->6.5 STILL cut a character at the
+// SHOT END (S3 Tommy ~50% f330, S4 Raka ~15% f445, S9 Raka ~15% f950+,
+// S13 Tommy ~60% f1565) — the still gate sampled MID-shot only and missed
+// it. dist 8.0->7.5 keeps both whole at the tightest frame. For push-in
+// shots the END frame must be still-checked, not just mid-shot.
+const S3 = toCamFn(pushIn3d([-11.7, 0, -3.3], 8.0, 7.5, 142 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 191, 142);
 // S4 — MEDIUM TWO-SHOT (az 12, the mirror of S3): RAKA dialog (lip-sync)
-// points at the loop; TOMMY arms crossed, sceptical. (dist 7.0->6.5, az 12:
+// points at the loop; TOMMY arms crossed, sceptical. (dist 8.0->7.5, az 12:
 // see S3 — the duo must fit inside 13.4 deg half-fov from both sides.)
-const S4 = toCamFn(pushIn3d([-11.7, 0, -3.0], 7.0, 6.5, 116 / FPS, { azDeg: 12, elevDeg: 5, lookY: 1.4, fov: 46 }), 333, 116);
+const S4 = toCamFn(pushIn3d([-11.7, 0, -3.0], 8.0, 7.5, 116 / FPS, { azDeg: 12, elevDeg: 5, lookY: 1.4, fov: 46 }), 333, 116);
 // S5 — MEDIUM WIDE (dist 9->8, fov 52, lookY 2.5): TOMMY dialog (lip-sync)
 // points at the train crawling over the loop top; Tommy + train both in frame.
 const S5 = toCamFn(pushIn3d([-11.5, 0, -5], 9, 8, 134 / FPS, { azDeg: -12, elevDeg: 5, lookY: 2.5, fov: 52 }), 449, 134);
@@ -564,12 +569,12 @@ const S6 = toCamFn(trackingSide(trackFn(583), 0, 139 / FPS, { dir: "x", sideDist
 // CLOSED sign on the loop, crowd walks away, dust lingers.
 const S7 = toCamFn(pushIn3d([-12, 0, -6], 14, 16, 102 / FPS, { azDeg: 0, elevDeg: 5, lookY: 3, fov: 46 }), 722, 102);
 // S8 — MEDIUM (az -12): TOMMY dialog (lip-sync) laughs + dismissive wave.
-// (dist 7.0->6.5, az 12: see S3 — the duo must fit.)
-const S8 = toCamFn(pushIn3d([-11.7, 0, -3.0], 7.0, 6.5, 121 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 824, 121);
+// (dist 8.0->7.5, az 12: see S3 — the duo must fit.)
+const S8 = toCamFn(pushIn3d([-11.7, 0, -3.0], 8.0, 7.5, 121 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 824, 121);
 // S9 — MEDIUM (az 12, the mirror of S8): RAKA dialog (lip-sync) points
-// toward the workshop (warm light in the shed door). (dist 7.0->6.5, az 12:
+// toward the workshop (warm light in the shed door). (dist 8.0->7.5, az 12:
 // see S3 — the duo must fit.)
-const S9 = toCamFn(pushIn3d([-11.7, 0, -3.0], 7.0, 6.5, 114 / FPS, { azDeg: 12, elevDeg: 5, lookY: 1.4, fov: 46 }), 945, 114);
+const S9 = toCamFn(pushIn3d([-11.7, 0, -3.0], 8.0, 7.5, 114 / FPS, { azDeg: 12, elevDeg: 5, lookY: 1.4, fov: 46 }), 945, 114);
 // S10 — MEDIUM WORKSHOP (az 0, dist 3.6->3.2, fov 46): STENGEL at the table
 // — blueprint + wire loop model + old computer; duo peeks from the shed door.
 const S10 = toCamFn(pushIn3d([26, 0, 2.2], 3.6, 3.2, 143 / FPS, { azDeg: 0, elevDeg: 5, lookY: 1.2, fov: 46 }), 1059, 143);
@@ -584,8 +589,8 @@ const S11 = toCamFn(orbit3d([26, 0, 2.2], 4.5, 2.0, 40, 140 / FPS, { startAzDeg:
 // (stills v2: sideDist 14 / fov 40 cut the 9.6 m teardrop at the left edge.)
 const S12 = toCamFn(trackingSide(trackFn(1342), 0, 120 / FPS, { dir: "x", sideDist: 20, side: "right", eyeH: 4.5, lookY: 2.0, fov: 46 }), 1342, 120);
 // S13 — MEDIUM TWO-SHOT (az -12): TOMMY dialog (lip-sync) doubt turns to
-// wonder; the train passes behind the duo. (dist 7.0->6.5, az 12: see S3.)
-const S13 = toCamFn(pushIn3d([14.1, 0, -3.0], 7.0, 6.5, 107 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 1462, 107);
+// wonder; the train passes behind the duo. (dist 8.0->7.5, az 12: see S3.)
+const S13 = toCamFn(pushIn3d([14.1, 0, -3.0], 8.0, 7.5, 107 / FPS, { azDeg: -12, elevDeg: 5, lookY: 1.4, fov: 46 }), 1462, 107);
 // S14 — WIDE PULL-BACK (dist 12->13, fov 46, lookY 1.2): crowd 8+ watches +
 // points at the clothoid loop; Tommy shrugs. (stills v2f: dist 9->10 / lookY 3
 // cut the duo at the bottom edge and put the whole crowd outside the fov.
