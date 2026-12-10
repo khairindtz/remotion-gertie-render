@@ -443,11 +443,13 @@ export const buildLab = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): LabS
       labGroup.add(box(lam(`tlInst${i}`, () => ({ color: boxCols[i], roughness: 0.6 })),
         0.24, 0.22, 0.24, -1.72 + i * 0.28, 1.64, -2.28));
     }
-    // layar kecil menyala (grafik gelombang + teks diegetik, v2: x 1,3)
+    // layar kecil menyala (grafik gelombang + teks diegetik, v4: x 1,6 — v3
+    // di x 1,3 menumpuk tepi kanan whiteboard di shot S1, menutupi kata
+    // "there" + terbaca sebagai kotak gelap di atas papan).
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45),
       new THREE.MeshLambertMaterial({ map: labScreenTex() }));
-    screen.position.set(1.3, 1.8, -2.36); labGroup.add(screen);
-    labGroup.add(box(steelMat, 1.0, 0.55, 0.05, 1.3, 1.8, -2.38));
+    screen.position.set(1.6, 1.8, -2.36); labGroup.add(screen);
+    labGroup.add(box(steelMat, 1.0, 0.55, 0.05, 1.6, 1.8, -2.38));
     // whiteboard rumus keterikatan (v3: 1,4x0,7 di x 0,3 — v2 1,6x0,8 di x 0
     // terpotong tepi kiri frame S1).
     const board = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7),
