@@ -121,12 +121,12 @@ const buildLada = (bodyColor: string, withSnow = true): { group: THREE.Group; wh
   }
   // interior: dasbor + setir + jok (terlihat lewat kaca — jok dinaikkan
   // y 0,75 -> 0,98 supaya puncak jok muncul lewat jendela terbuka)
-  g.add(box(std("#3a3630", 0.9, 0), 0.3, 0.22, 1.3, 0.75, 0.95, 0)); // dasbor
-  const steer = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 8, 20), std("#2a2018", 0.7, 0.1));
+  g.add(box(std("#7a6a58", 0.9, 0), 0.3, 0.22, 1.3, 0.75, 0.95, 0)); // dasbor (diterangkan 10 Des 2026: interior gelap, luminance S5)
+  const steer = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 8, 20), std("#6a5844", 0.7, 0.1));
   steer.position.set(0.55, 1.0, -0.4); steer.rotation.set(0.5, 0, 0.3); g.add(steer);
-  g.add(box(std("#5a3a2a", 0.9, 0), 0.45, 0.5, 0.45, 0.1, 0.98, -0.4)); // jok pengemudi
-  g.add(box(std("#5a3a2a", 0.9, 0), 0.45, 0.5, 0.45, 0.1, 0.98, 0.4)); // jok penumpang
-  g.add(box(std("#5a3a2a", 0.9, 0), 0.4, 0.45, 1.2, -0.7, 0.98, 0)); // jok belakang
+  g.add(box(std("#9a7a58", 0.9, 0), 0.45, 0.5, 0.45, 0.1, 0.98, -0.4)); // jok pengemudi
+  g.add(box(std("#9a7a58", 0.9, 0), 0.45, 0.5, 0.45, 0.1, 0.98, 0.4)); // jok penumpang
+  g.add(box(std("#9a7a58", 0.9, 0), 0.4, 0.45, 1.2, -0.7, 0.98, 0)); // jok belakang
   if (withSnow) {
     const snow = std("#eef2f8", 0.95, 0);
     g.add(box(snow, 0.85, 0.05, 1.5, 1.275, 1.12, 0)); // salju di kap depan
@@ -317,6 +317,15 @@ export const buildRoad = (root: THREE.Object3D, kit: Record<string, THREE.Object
   // ---- mobil hero Lada biru gelap di [0,0,0] ----
   const { group: carGroup, wheels } = buildLada("#1f3a5f", true);
   carGroup.position.set(0, 0, 0);
+  // Lampu kabin (10 Des 2026, perbaikan luminance render v2): interior Lada
+  // terlalu gelap (mean ~95 saat kamera masuk kabin S5, lonjakan luminance
+  // -85/dtk, gagal gerbang >40). PointLight hangat di tengah kabin
+  // (y 1,32, di bawah atap) + jarak pendek 1,8 m supaya tidak bocor jauh
+  // ke salju di bawah mobil; hanya menerangi dasbor/jok/setir (permukaan
+  // menghadap ke atas). Bodi luar tidak terpengaruh (normal menghadap keluar).
+  const cabinLight = new THREE.PointLight("#ffe8c8", 8, 1.8, 2);
+  cabinLight.position.set(0, 1.32, 0);
+  carGroup.add(cabinLight);
   roadGroup.add(carGroup);
   // ---- mobil latar maroon di [9,5,0,-0,5] ----
   const { group: car2Group } = buildLada("#7a2a2a", true);
