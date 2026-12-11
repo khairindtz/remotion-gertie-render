@@ -54,7 +54,7 @@ export const tommyAt = (f: number): CharState => ({ x: lerpKeys(TOMMY_X, f), y: 
 export const rakaAt = (f: number): CharState => ({ x: lerpKeys(RAKA_X, f), y: 0, z: 1.65, mode: "stand" });
 export const carAt = (f: number): { x: number; z: number; moving: number } => {
   const b = baseAtFrame(f);
-  if (b === 1) return { x: 1.15, z: -0.35, moving: 0 };
+  if (b === 1) return { x: 1.6, z: -0.55, moving: 0 };
   if (b === 4) { const u = clamp01((f - 560) / 190); return { x: -5 + 9.0 * glide(u), z: -0.35, moving: u > 0 && u < 1 ? 1 : 0 }; }
   if (b === 8) return { x: -2.6, z: -0.5, moving: 0 };
   return { x: 4.0, z: -0.35, moving: 0 };
@@ -76,7 +76,7 @@ export const carvajalAt = (f: number): CharState => {
   const b = baseAtFrame(f);
   if (b === 7) {
     if (f < 1291) return { x: 0.7, y: 0, z: -0.3, mode: "eat" };
-    if (f < 1380) return { x: 0.7, y: 0, z: 0.15, mode: "nap" };
+    if (f < 1380) return { x: 1.35, y: 0, z: 0.15, mode: "nap" };
     const u = clamp01((f - 1380) / 40); return { x: 0.7 + 1.6 * glide(u), y: 0, z: -0.1, mode: "run" };
   }
   if (b === 8) return { x: 2.3, y: 0, z: 0.1, mode: "nap" };

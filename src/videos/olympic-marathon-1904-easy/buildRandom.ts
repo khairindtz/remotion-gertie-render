@@ -92,8 +92,8 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // ---- tanah + jalan ----
   { const g = new THREE.Mesh(new THREE.PlaneGeometry(140, 80), grassM);
     g.rotation.x = -Math.PI / 2; g.position.set(0, -0.02, -6); g.receiveShadow = true; groundGroup.add(g); }
-  { const road = new THREE.Mesh(new THREE.PlaneGeometry(90, 4.6), dirtM);
-    road.rotation.x = -Math.PI / 2; road.position.set(0, 0.0, -0.35); road.receiveShadow = true; roadGroup.add(road); }
+  { const road = new THREE.Mesh(new THREE.PlaneGeometry(90, 6.6), dirtM);
+    road.rotation.x = -Math.PI / 2; road.position.set(0, 0.0, 0.25); road.receiveShadow = true; roadGroup.add(road); }
   for (const rz of [-1.55, 0.85]) box(rutM, 90, 0.015, 0.34, 0, 0.012, rz);
   // rumput berbilah (kerucut kecil rapat di tepi jalan)
   for (let i = 0; i < 700; i++) {
@@ -173,7 +173,7 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   for (const z of [-2.5]) { scyl(woodDarkM, 0.11, 0.13, 3.6, 1.0, 1.8, z); sb.add(new THREE.SphereGeometry(0.17, 14, 10), goldM, M4(1.0, 3.72, z)); }
   { const ban = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.72, 4.7), bannerM);
     ban.position.set(1.9, 3.25, -0.35); ban.castShadow = true; stadiumGroup.add(ban); }
-  sbox(whiteM, 0.14, 0.02, 4.6, 1.9, 0.02, -0.35);
+  sbox(whiteM, 0.12, 0.02, 3.2, 1.9, 0.02, -0.9);
   // bendera segitiga di tali arch
   for (let i = 0; i < 9; i++) {
     const z = -2.3 + i * 0.5;
@@ -190,7 +190,7 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // keranjang apel jatuh
   cyl(woodM, 0.3, 0.23, 0.36, 2.7, 0.18, -1.5, 14);
   for (let i = 0; i < 9; i++) sph(i % 3 ? appleM : appleRedM, 0.08, 2.7 + (r() - 0.5) * 0.36, 0.4, -1.5 + (r() - 0.5) * 0.36);
-  for (let i = 0; i < 12; i++) sph(appleM, 0.08, -0.5 + r() * 3.4, 0.08, -1.6 + r() * 2.6);
+  for (let i = 0; i < 12; i++) sph(appleM, 0.08, -3.5 + r() * 7, 0.08, -4.6 + r() * 1.2);
   b.build(roadGroup);
   // orchardGroup kosong sebagai penanda zona (pohon apel di roadGroup, selalu terlihat = latar sah)
   orchardGroup.visible = true;
