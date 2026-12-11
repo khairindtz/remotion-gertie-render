@@ -33,7 +33,7 @@ export type CastMember = { who: string; action: string; pos?: V3; rotY?: number;
 const R = (action: string, x = -0.68, z = -0.4): CastMember => ({ who: "raka", action, pos: [x, 0, z], rotY: 0 });
 const T = (action: string, x = 0.78, z = -0.4): CastMember => ({ who: "tommy", action, pos: [x, 0, z], rotY: 0 });
 export const CAST: Record<number, CastMember[]> = {
-  1: [R("point", -0.40, 1.95), T("cross", 0.66, -0.25)],
+  1: [R("point", -0.40, 1.55), T("cross", 0.66, -0.25)],
   2: [R("point", -1.6, 0.6), T("idle", 1.8, 0.6)],
   3: [R("idle", -1.2, 0.2), T("idle", 1.4, 0.2)],
   4: [R("point", -0.7, -0.2), T("idle", 1.1, -0.6)],
@@ -158,7 +158,7 @@ export const CAMERA_CONCEPT = "Satu kamera terus di permukaan Bulan: hook duo+ta
 type CamKey = { pos: V3; look: V3; fov: number };
 const K = (p: V3, l: V3, fov = 46): CamKey => ({ pos: p, look: l, fov });
 const CAMKEYS: [CamKey, CamKey][] = [
-  [K([-0.15,1.45,4.3],[0.05,1.08,-0.9],50), K([0.2,1.5,4.0],[0.05,1.06,-0.9],50)],
+  [K([-0.15,1.35,4.3],[0.05,0.95,-0.9],50), K([0.2,1.4,4.05],[0.05,0.95,-0.9],50)],
   [K([-4.2,2.5,4.6],[1.6,1.1,-4.8],50), K([-3.2,2.2,4.0],[1.9,1.15,-5.2],50)],
   [K([4.6,1.9,3.4],[0.2,1.0,-1.8],48), K([3.9,1.8,2.7],[0.1,1.0,-1.9],48)],
   [K([-0.6,1.6,3.8],[-0.25,1.02,-0.6],46), K([-0.35,1.52,3.3],[-0.3,1.0,-0.6],46)],
