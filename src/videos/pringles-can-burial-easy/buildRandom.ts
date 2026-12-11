@@ -130,9 +130,9 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     g.strokeRect(0, 0, 128, 128); g.strokeRect(128, 0, 128, 128);
     g.strokeRect(0, 128, 128, 128); g.strokeRect(128, 128, 128, 128);
   }), 10, 10) }));
-  const grassM = lam("pbGrass", () => ({ map: rep(grass(), 14, 14) }));
+  const grassM = lam("pbGrass", () => ({ map: rep(grass(), 14, 14), color: "#A9BE96" }));
   const woodM = lam("pbWood", () => ({ map: planks() }));
-  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#F2E4C8" }));
+  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#E4D2AE" }));
   const brickM = lam("pbBrick", () => ({ map: rep(brick(), 6, 3) }));
 
   // ---------- STORE: lorong snack dua sisi penuh ----------
@@ -183,8 +183,8 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
       can.position.set(-0.9 + i * 0.45, 0.9, -6.8); g.add(can);
     }
     // pedestal hero di tengah lorong
-    g.add(cyl(std("#8A5A3C", 0.7), 0.52, 0.6, 0.72, 0, 0.36, 0.55, 24));
-    g.add(cyl(std("#A8724A", 0.6), 0.62, 0.62, 0.08, 0, 0.76, 0.55, 24));
+    g.add(cyl(std("#8A5A3C", 0.7), 0.46, 0.54, 0.48, 0, 0.24, 0.4, 24));
+    g.add(cyl(std("#A8724A", 0.6), 0.55, 0.55, 0.08, 0, 0.52, 0.4, 24));
     // keranjang belanja
     const basket = new THREE.Group();
     basket.add(box(std("#D92323", 0.5), 0.55, 0.34, 0.4, 0, 0.2, 0));

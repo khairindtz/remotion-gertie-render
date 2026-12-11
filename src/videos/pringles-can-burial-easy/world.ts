@@ -340,19 +340,21 @@ export class World {
     this.set.cemGroup.visible = seg >= 6 && seg !== 7 && seg !== 8 && seg !== 9 && seg !== 10;
     this.set.groundGroup.visible = true;
     const heroPos: Record<number, [number, number, number]> = {
-      1: [0, 0.42, 0.38], 2: [-30, 1.02, -1.15], 3: [0, 0.42, 0.38],
-      4: [-30, 1.02, -1.15], 5: [-28.9, 1.02, -1.15], 6: [30, 0.14, 0.45],
-      7: [-30, 0.5, 24.1], 8: [0, 0.02, 24.4], 9: [0, 0.42, 0.38],
-      10: [0, 0.92, -0.55], 11: [30, 0.14, 0.45], 12: [30, 0.14, 0.45],
-      13: [30, 0.14, 0.45], 14: [30, 0.14, 0.45],
+      1: [0, 0.56, 0.4], 2: [-29.05, 1.1, -1.15], 3: [0, 0.56, 0.4],
+      4: [-29.05, 1.1, -1.15], 5: [-28.95, 1.1, -1.15], 6: [30, 0.14, 0.55],
+      7: [-29.9, 0.6, 24.1], 8: [1.25, 0.02, 24.6], 9: [0, 0.56, 0.4],
+      10: [0, 0.92, 0.6], 11: [30, 0.14, 0.55], 12: [30, 0.14, 0.55],
+      13: [30, 0.14, 0.55], 14: [30, 0.14, 0.55],
     };
     const hp = heroPos[seg] ?? [0, 0.8, 0.55];
     this.set.heroCan.visible = seg !== 10;
     this.set.heroCan.position.set(hp[0], hp[1], hp[2]); this.set.heroCan.scale.setScalar(0.62);
     this.set.heroCan.rotation.y = Math.sin(f * 0.01) * 0.12;
+    this.set.heroCan.scale.setScalar(0.82);
     this.set.flavorGroup.visible = seg === 10;
+    this.set.flavorGroup.position.set(0, 0, 1.15);
     this.set.chipStack.visible = seg === 4 || seg === 5;
-    this.set.chipStack.position.set(-31.6, 1.1, -1.3);
+    this.set.chipStack.position.set(-32.3, 1.1, -1.3);
     this.set.bagGroup.visible = seg === 5;
     this.set.bagGroup.position.set(-30.2, 1.1, -2.05);
     this.set.urnGroup.visible = seg >= 11;
