@@ -319,7 +319,7 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 // -> S4 memanjat + berjalan (-8,0,-3,5) -> (-1,0,-1) -> S5 jabat tangan
 // (-0,7,0,0) -> S6 kickabout (-1,5,0,0) -> S8 duduk debat (-0,9,0,-0,9).
 // POSISI BERUBAH HANYA TEPAT DI CUT (pelajaran Video 88 v1) — kecuali jalan S4.
-const TOMMY_X: [number, number][] = [[0, -0.55], [149, -0.55], [150, -2], [318, -2], [319, -0.55], [446, -0.55], [447, -1], [796, -1], [797, -8], [830, -8], [877, -1], [878, -0.28], [958, -0.28], [959, -1.5], [1487, -1.5], [1488, -0.6], [1819, -0.6]];
+const TOMMY_X: [number, number][] = [[0, -0.34], [149, -0.34], [150, -2], [318, -2], [319, -0.34], [446, -0.34], [447, -1], [796, -1], [797, -8], [830, -8], [877, -1], [878, -0.28], [958, -0.28], [959, -1.5], [1487, -1.5], [1488, -0.6], [1819, -0.6]];
 const TOMMY_Z: [number, number][] = [[0, -2.6], [149, -2.6], [150, -3.5], [318, -3.5], [319, -2.6], [446, -2.6], [447, -3.3], [796, -3.3], [797, -3.5], [830, -1.5], [877, -1], [878, 0], [958, 0], [959, 0], [1487, 0], [1488, -0.6], [1819, -0.6]];
 // RAKA (LEAD): S1 (1,3,0,-5) di samping Tommy -> S2 parapet (1,0,-3,3) ->
 // S3 di parit di belakang Tommy (-2,0,-4,5 — DI LUAR frame OTS v2: kamera
@@ -327,7 +327,7 @@ const TOMMY_Z: [number, number][] = [[0, -2.6], [149, -2.6], [150, -3.5], [318, 
 // -> S4 KELUAR DULUAN (-6,0,-3,5) -> (1,0,-0,5)
 // (paling jauh ke tengah = lead) -> S5 tukar hadiah (1,8,0,0,8) ->
 // S6 kickabout (0,0,1) -> S8 duduk debat (0,9,0,-0,9).
-const RAKA_X: [number, number][] = [[0, 0.55], [149, 0.55], [150, -2], [318, -2], [319, 0.55], [446, 0.55], [447, 1], [796, 1], [797, -6], [830, -6], [877, 1], [878, 1.8], [958, 1.8], [959, 0], [1487, 0], [1488, 0.6], [1819, 0.6]];
+const RAKA_X: [number, number][] = [[0, 0.34], [149, 0.34], [150, -2], [318, -2], [319, 0.34], [446, 0.34], [447, 1], [796, 1], [797, -6], [830, -6], [877, 1], [878, 1.8], [958, 1.8], [959, 0], [1487, 0], [1488, 0.6], [1819, 0.6]];
 const RAKA_Z: [number, number][] = [[0, -2.6], [149, -2.6], [150, -4.5], [318, -4.5], [319, -2.6], [446, -2.6], [447, -3.3], [796, -3.3], [797, -3.5], [830, -1.5], [877, -0.5], [878, 0.8], [958, 0.8], [959, 1], [1487, 1], [1488, -0.6], [1819, -0.6]];
 // FRITZ: S2 parapet (1,0,3,3) memanggil -> S3 menyanyi DI DEPAN parapet
 // (0,0,2,0 — badan penuh kelihatan, bukan kepala saja; salib (0,3) 1 m di
@@ -575,25 +575,25 @@ const run = (keys: Key[], f: number) => {
 const SHOT_A = [0, 79, 150, 234, 319, 383, 447, 531, 615, 706, 797, 877, 959, 1020, 1082, 1188, 1293, 1370, 1488, 1529, 1575, 1650, 1730, 1775];
 
 // Video 125 cameras: 24 shot, carry tiap batas, smooth parah (smootherstep/sine).
-const C1 = toCamFn(lowAngle([0,0,-2.6],3.5,1.0,{azDeg:0,lookY:1.0,fov:42,creep:0.12}),0,79);
-const C2 = toCamFn(lowAngle([0,0,-2.6],3.1,1.05,{azDeg:-12,lookY:1.02,fov:40,creep:0.1}),79,71);
-const C3 = toCamFn(ots([0,0,3.0],"right",{shoulderPos:[-2,0,-3.5],behind:4.4,perp:2.0,eyeH:2.2,lookY:1.0,fov:46,creep:0.12}),150,84);
-const C4 = toCamFn(pushIn3d([0,0,2.6],5.2,4.2,2.6,{azDeg:185,elevDeg:9,lookY:1.05,fov:44}),234,85);
-const C5 = toCamFn(lowAngle([-0.55,0,-2.6],2.6,0.95,{azDeg:8,lookY:1.1,fov:38,creep:0.14}),319,64);
-const C6 = toCamFn(orbit3d([0,0,-2.6],3.6,1.5,28,2.1,{startAzDeg:-14,lookY:1.05,fov:42}),383,64);
-const C7 = toCamFn(pushIn3d([0,0,-1],12,9.5,6.9,{azDeg:-135,elevDeg:10,lookY:1.2,fov:50}),447,84);
-const C8 = toCamFn(pushIn3d([0,0,0],9.5,7.5,5.4,{azDeg:-120,elevDeg:12,lookY:1.15,fov:48}),531,84);
-const C9 = toCamFn(pushIn3d([0,0,-1],13,10.5,7.4,{azDeg:-150,elevDeg:14,lookY:1.25,fov:50}),615,91);
-const C10 = toCamFn(orbit3d([0,0,0],10.5,3.4,24,3.0,{startAzDeg:-140,lookY:1.1,fov:50}),706,91);
-const C11 = toCamFn(trackingSide((t:number)=>{const p=rakaAt(797+t*FPS);return[p.x,0,p.z] as V3;},1.4,2.67,{dir:"x",sideDist:6.0,side:"left",eyeH:3.2,lookY:0.9,fov:50,lookAhead:0.1}),797,80);
-const C12 = toCamFn(pushIn3d([0,0,0],7.5,5.2,5.13,{azDeg:165,elevDeg:10,lookY:0.9,fov:46}),877,82);
-const kickCam=(a:number,d:number,dist:number,eye:number)=>toCamFn(trackingSide((t:number)=>{const b=ballAt(a+t*FPS);return[b.x,0,b.z] as V3;},1.45,d/30,{dir:"x",sideDist:dist,side:"left",eyeH:eye,lookY:0.6,fov:50,lookAhead:0.1}),a,d);
-const C13=kickCam(959,61,6,2.6), C14=kickCam(1020,62,5.2,2.2), C15=kickCam(1082,106,6,2.8), C16=kickCam(1188,105,5.0,2.0), C17=kickCam(1293,77,6.4,3.0);
-const C18 = toCamFn(pushIn3d([0,0,1],12,9.5,4.9,{azDeg:0,elevDeg:7,lookY:1.3,fov:50}),1370,118);
-const C19 = toCamFn(orbit3d([0,0,-0.9],3.8,2.0,34,1.37,{startAzDeg:-24,lookY:1.0,fov:46}),1488,41);
-const C20 = toCamFn(orbit3d([0,0,-0.9],3.6,1.9,36,1.53,{startAzDeg:10,lookY:1.0,fov:46}),1529,46);
-const C21 = toCamFn(pushIn3d([0,0,-0.7],3.6,2.9,2.5,{azDeg:-8,elevDeg:8,lookY:1.0,fov:44}),1575,75);
-const crane = craneUp([0,0,0],1.7,5.2,5.6,{dist:9,azDeg:180,lookY:0.8,fov:50});
+const C1 = toCamFn(lowAngle([0,0,-2.6],2.35,0.9,{azDeg:0,lookY:0.88,fov:50,creep:0.08}),0,79);
+const C2 = toCamFn(lowAngle([0,0,-2.6],2.2,0.92,{azDeg:-10,lookY:0.88,fov:50,creep:0.07}),79,71);
+const C3 = toCamFn(ots([0,0,3.0],"right",{shoulderPos:[-2,0,-3.5],behind:2.4,perp:1.1,eyeH:1.5,lookY:0.9,fov:50,creep:0.12}),150,84);
+const C4 = toCamFn(pushIn3d([0,0,2.6],2.8,2.3,2.6,{azDeg:185,elevDeg:7,lookY:0.9,fov:50}),234,85);
+const C5 = toCamFn(lowAngle([-0.2,0,-2.6],2.1,0.88,{azDeg:8,lookY:0.9,fov:50,creep:0.08}),319,64);
+const C6 = toCamFn(orbit3d([0,0,-2.6],2.5,1.25,24,2.1,{startAzDeg:-12,lookY:0.9,fov:50}),383,64);
+const C7 = toCamFn(pushIn3d([0,0,-1],8,6.4,6.9,{azDeg:-135,elevDeg:8,lookY:0.95,fov:50}),447,84);
+const C8 = toCamFn(pushIn3d([0,0,0],6.6,5.2,5.4,{azDeg:-120,elevDeg:9,lookY:0.95,fov:50}),531,84);
+const C9 = toCamFn(pushIn3d([0,0,-1],8.6,7,7.4,{azDeg:-150,elevDeg:10,lookY:0.95,fov:50}),615,91);
+const C10 = toCamFn(orbit3d([0,0,0],7.2,2.6,22,3.0,{startAzDeg:-140,lookY:0.95,fov:50}),706,91);
+const C11 = toCamFn(trackingSide((t:number)=>{const p=rakaAt(797+t*FPS);return[p.x,0,p.z] as V3;},1.4,2.67,{dir:"x",sideDist:2.8,side:"left",eyeH:1.7,lookY:0.85,fov:50,lookAhead:0.1}),797,80);
+const C12 = toCamFn(pushIn3d([0,0,0],3.4,2.6,5.13,{azDeg:165,elevDeg:8,lookY:0.85,fov:50}),877,82);
+const kickCam=(a:number,d:number,dist:number,eye:number)=>toCamFn(trackingSide((t:number)=>{const b=ballAt(a+t*FPS);return[b.x,0,b.z] as V3;},1.45,d/30,{dir:"x",sideDist:dist,side:"left",eyeH:eye,lookY:0.85,fov:50,lookAhead:0.1}),a,d);
+const C13=kickCam(959,61,2.8,1.6), C14=kickCam(1020,62,2.5,1.45), C15=kickCam(1082,106,2.8,1.7), C16=kickCam(1188,105,2.45,1.4), C17=kickCam(1293,77,3.0,1.8);
+const C18 = toCamFn(pushIn3d([0,0,1],8,6.4,4.9,{azDeg:0,elevDeg:6,lookY:1.0,fov:50}),1370,118);
+const C19 = toCamFn(orbit3d([0,0,-0.9],2.7,1.6,30,1.37,{startAzDeg:-22,lookY:0.9,fov:50}),1488,41);
+const C20 = toCamFn(orbit3d([0,0,-0.9],2.6,1.55,32,1.53,{startAzDeg:10,lookY:0.9,fov:50}),1529,46);
+const C21 = toCamFn(pushIn3d([0,0,-0.7],2.7,2.25,2.5,{azDeg:-8,elevDeg:6,lookY:0.9,fov:50}),1575,75);
+const crane = craneUp([0,0,0],1.5,4.0,5.6,{dist:6.4,azDeg:180,lookY:0.8,fov:50});
 const C22 = toCamFn((u:number)=>crane(u*0.45),1650,80);
 const C23 = toCamFn((u:number)=>crane(0.45+u*0.4),1730,45);
 const C24 = toCamFn((u:number)=>crane(0.85+u*0.15),1775,45);
