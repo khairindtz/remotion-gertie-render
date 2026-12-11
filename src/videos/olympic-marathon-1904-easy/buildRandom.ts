@@ -117,19 +117,19 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
       sph(r() > 0.35 ? appleM : appleRedM, 0.075 * s, x + Math.cos(a) * rad, 2.5 * s + Math.sin(e) * 0.75 * s, z + Math.sin(a) * rad * 0.8);
     }
   };
-  for (let i = 0; i < 16; i++) { const x = -24 + i * 3.3 + (r() - 0.5); tree(x, -6.5 - r() * 3, 0.9 + r() * 0.7); }
+  for (let i = 0; i < 16; i++) { const x = -24 + i * 3.3 + (r() - 0.5); tree(x, -7.6 - r() * 3, 0.72 + r() * 0.42); }
   for (let i = 0; i < 10; i++) { const x = -22 + i * 4.6 + (r() - 0.5); if (Math.abs(x) > 4) tree(x, 6.8 + r() * 3, 0.85 + r() * 0.6); }
   // pagar kayu tepi jalan
-  for (const z of [-3.1, 2.45]) {
+  for (const z of [-3.1]) {
     for (let x = -24; x <= 24; x += 2.4) box(woodDarkM, 0.11, 0.95, 0.11, x, 0.47, z);
     box(woodM, 49, 0.09, 0.05, 0, 0.82, z); box(woodM, 49, 0.09, 0.05, 0, 0.45, z);
   }
   // tiang telegraf + kabel
-  for (let x = -21; x <= 21; x += 7) {
-    cyl(woodDarkM, 0.07, 0.09, 5.2, x, 2.6, -4.6, 8);
-    box(woodDarkM, 1.5, 0.09, 0.09, x, 4.85, -4.6);
+  for (let x = -24; x <= 24; x += 8) {
+    cyl(woodDarkM, 0.07, 0.09, 5.2, x, 2.6, -5.4, 8);
+    box(woodDarkM, 1.5, 0.09, 0.09, x, 4.85, -5.4);
   }
-  box(blackM, 49, 0.02, 0.02, 0, 4.9, -4.6);
+  box(blackM, 49, 0.02, 0.02, 0, 4.9, -5.4);
   // rumah + lumbung latar
   const house = (x: number, z: number, ry: number, wall: THREE.Material, w = 4.4) => {
     box(wall, w, 2.6, 3.4, x, 1.3, z, ry);
@@ -170,7 +170,7 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   sbox(roofM, 17.6, 0.14, 3.4, 0, 4.55, -9.2, 0, 0.28);
   for (const x of [-8.2, -2.8, 2.8, 8.2]) scyl(woodDarkM, 0.09, 0.09, 4.4, x, 2.2, -10.2);
   // arch finis di x=1.0 (garis finis), banner MARATHON 1904
-  for (const z of [-2.5, 1.9]) { scyl(woodDarkM, 0.11, 0.13, 3.6, 1.0, 1.8, z); sb.add(new THREE.SphereGeometry(0.17, 14, 10), goldM, M4(1.0, 3.72, z)); }
+  for (const z of [-2.5]) { scyl(woodDarkM, 0.11, 0.13, 3.6, 1.0, 1.8, z); sb.add(new THREE.SphereGeometry(0.17, 14, 10), goldM, M4(1.0, 3.72, z)); }
   { const ban = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.72, 4.7), bannerM);
     ban.position.set(1.0, 3.25, -0.3); ban.castShadow = true; stadiumGroup.add(ban); }
   sbox(whiteM, 0.14, 0.02, 4.6, 1.0, 0.02, -0.35);
@@ -185,11 +185,11 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // ---- kebun apel ----
   const ob = new Batch();
   void ob;
-  tree(1.9, -3.4, 1.25, true); tree(-1.8, -3.8, 1.1, true); tree(4.6, -4.2, 1.0, true);
-  tree(-4.4, -3.2, 0.95, true); tree(0.2, -6.2, 1.3, true);
+  tree(2.4, -6.0, 1.05, true); tree(-2.4, -6.4, 0.95, true); tree(5.2, -6.8, 0.9, true);
+  tree(-5.0, -5.8, 0.85, true); tree(0.2, -7.8, 1.1, true);
   // keranjang apel jatuh
-  cyl(woodM, 0.34, 0.26, 0.4, 1.15, 0.2, 0.55, 14);
-  for (let i = 0; i < 9; i++) sph(i % 3 ? appleM : appleRedM, 0.085, 1.15 + (r() - 0.5) * 0.4, 0.44, 0.55 + (r() - 0.5) * 0.4);
+  cyl(woodM, 0.3, 0.23, 0.36, 2.7, 0.18, -1.5, 14);
+  for (let i = 0; i < 9; i++) sph(i % 3 ? appleM : appleRedM, 0.08, 2.7 + (r() - 0.5) * 0.36, 0.4, -1.5 + (r() - 0.5) * 0.36);
   for (let i = 0; i < 12; i++) sph(appleM, 0.08, -0.5 + r() * 3.4, 0.08, -1.6 + r() * 2.6);
   b.build(roadGroup);
   // orchardGroup kosong sebagai penanda zona (pohon apel di roadGroup, selalu terlihat = latar sah)

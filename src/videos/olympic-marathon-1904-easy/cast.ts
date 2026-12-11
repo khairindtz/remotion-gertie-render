@@ -283,9 +283,9 @@ const crowdRow = (cam: CamInfo, t: number, f: number, out: Stage, n: number, y: 
 };
 const spectators = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr) => {
   for (let k = 0; k < 6; k++) {
-    const x = -5.5 + k * 2.2, fem = k % 3 === 2;
+    const x = (k % 2 ? 1 : -1) * (3.4 + Math.floor(k / 2) * 1.1), fem = k % 3 === 2;
     put(cam, t, f, out, { o: fem ? CROWD_F[k % 2] : CROWD_M[k % 4], okey: `spec${k % 6}`, i: 3100 + k,
-      x, z: 3.1, expr, scale: 0.94, back: true });
+      x, z: 2.9, expr, scale: 0.86, back: true });
   }
 };
 const runners = (cam: CamInfo, t: number, f: number, out: Stage, n: number, x0: number, z: number, expr: Expr, moving = true) => {
