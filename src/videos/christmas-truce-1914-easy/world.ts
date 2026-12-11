@@ -237,7 +237,7 @@ export class World {
     const tau = s.tau(t);
     // Blend cahaya fajar/senja 4 dtk (gerbang luminance: tanpa lonjakan >40)
     const blendWin = (a:number,b:number,from:string,to:string)=> f>=a&&f<b?{u:smooth((f-a)/(b-a)),from,to}:null;
-    const bw = blendWin(555,675,"night","silver") ?? blendWin(1590,1710,"silver","golden");
+    const bw = blendWin(450,750,"night","silver") ?? blendWin(1590,1710,"silver","golden");
     const lerpHex=(a:string,b:string,u:number)=>{const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));const pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return "#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*u).toString(16).padStart(2,"0")).join("");};
     const lv=(a:any,b:any,u:number):any=> typeof a==="number"&&typeof b==="number"?a+(b-a)*u
       : typeof a==="string"&&typeof b==="string"&&a.startsWith("#")&&b.startsWith("#")?lerpHex(a,b,u)
