@@ -153,7 +153,7 @@ function cellRow(sign: string): THREE.Group {
   for (let i = 0; i < 40; i++) grp.add(cyl(0.022, 0.022, 1.0, barM, -11 + i * 0.56, 4.2, -3.15, 6));
   grp.add(box(26, 0.07, 0.07, barM, 0, 4.72, -3.15), box(26, 0.06, 0.06, barM, 0, 4.25, -3.15));
   for (let c = -3; c <= 3; c++) { const x = c * 2.6; for (let i = 0; i < 7; i++) grp.add(cyl(0.026, 0.026, 2.4, barM, x - 0.8 + i * 0.27, 4.95, -4.3, 8)); grp.add(box(2.0, 0.08, 0.07, barM, x, 6.12, -4.3)); }
-  const s = board(sign, 3.4, 0.72, "#22304f", "#ffffff", "FEDERAL PENITENTIARY", "#c8a832"); s.position.set(0, 5.35, -4.3); grp.add(s);
+  const s = board(sign, 3.4, 0.72, "#22304f", "#ffffff", "FEDERAL PENITENTIARY", "#c8a832"); s.position.set(0, 3.55, -4.3); grp.add(s);
   for (const x of [-5.2, 0, 5.2]) {
     grp.add(cyl(0.02, 0.02, 1.1, lam("#3a3a3a"), x, 6.9, -1.6, 8));
     grp.add(mesh(new THREE.ConeGeometry(0.34, 0.3, 20, 1, true), std("#2e4a3e", 0.5, 0.3), x, 6.3, -1.6));
@@ -195,7 +195,7 @@ function workshopSet(): THREE.Group {
     coat.rotation.z = 0.04 * Math.sin(i * 2.2); grp.add(coat);
   }
   const sign = board("UTILITY CORRIDOR", 3.2, 0.66, "#22304f", "#ffffff", "NO GUARDS POSTED", "#c8a832");
-  sign.position.set(-1.15, 4.6, -4.5); sign.scale.setScalar(0.85); grp.add(sign);
+  sign.position.set(-0.42, 3.3, -4.5); sign.scale.setScalar(0.72); grp.add(sign);
   for (const x of [-4.5, 0.5]) { grp.add(cyl(0.02, 0.02, 1.0, lam("#3a3a3a"), x, 6.4, -1.8, 8)); grp.add(sph(0.12, basic("#ffe2a8"), x, 5.85, -1.8)); }
   return grp;
 }

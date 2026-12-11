@@ -158,7 +158,7 @@ export class World {
     };
     switch (id) {
       case 1: // HOOK kepala palsu besar foreground di bantal sel
-        show(S.pillow, 0.18, 0.02, 1.42, 1.25); show(S.heroHead, 0.18, 0.30 + 0.015 * Math.sin(f * 0.07), 1.42, 1.18, -0.18); beds(); break;
+        show(S.pillow, 0.15, 0.02, 1.05, 0.92); show(S.heroHead, 0.15, 0.24 + 0.015 * Math.sin(f * 0.07), 1.05, 0.92, -0.18); beds(); break;
       case 2:
         show(S.heroHead, 0.1, 0.58, -1.15, 1.0, 0.15); beds();
         popAt(S.question, 34, 0.95, 2.15, -0.6, 0.9); break;
@@ -183,14 +183,14 @@ export class World {
       case 8:
         show(S.rainPile, -1.35, 0.98, -2.55, 1.25);
         S.vests.forEach((v, i) => show(v, 0.55 + i * 0.85, 0.98, -2.55, 0.95, 0.2 * i));
-        popAt(S.fiftyBoard, 70, 0.4, 3.0, -3.6, 1.0); break;
+        popAt(S.fiftyBoard, 70, 0.25, 2.72, -3.6, 0.8); break;
       case 9:
         show(S.raft, 0.25, 0.02, -1.35, 0.92, 0.55);
         popAt(S.question, 30, 1.15, 2.25, -0.7, 0.9); break;
       case 10:
-        show(S.raft, 0, 0.38, -1.55, 1.05, 0.35); S.raft.rotation.x = -0.32;
+        show(S.raft, 0, 0.52, -2.35, 0.62, 0.15); S.raft.rotation.x = -0.48;
         show(S.rainPile, -2.2, 0.98, -2.55, 1.0);
-        popAt(S.fiftyBoard, 18, -0.85, 3.05, -3.6, 0.85); break;
+        popAt(S.fiftyBoard, 18, -0.5, 2.72, -3.6, 0.72); break;
       case 11:
         show(S.raft, -0.4, 0.02, -2.0, 0.95, 0.4);
         show(S.paddleA, 1.05, 0.05, -0.7, 1.15, 0); S.paddleA.rotation.z = -0.35;
@@ -227,7 +227,7 @@ export class World {
         S.heroHead.rotation.z = -2.4 * k;
         beds(); popAt(S.clockBoard, 14, -1.55, 2.95, -3.2, 0.95); break; }
       case 17:
-        show(S.pillow, 0.15, 0.02, 0.9, 1.2); show(S.heroHead, 0.15, 0.30, 0.9, 1.15, -0.15); beds();
+        show(S.pillow, 0.12, 0.02, 0.85, 0.9); show(S.heroHead, 0.12, 0.24, 0.85, 0.9, -0.15); beds();
         popAt(S.clockBoard, 20, 1.5, 2.9, -3.0, 0.9); break;
       case 18:
         show(S.raft, 1.1, -0.14 + 0.07 * Math.sin(f * 0.13), -3.4, 0.72, 0.65);
@@ -236,8 +236,8 @@ export class World {
         popAt(S.fbiBoard, 22, 0.2, 2.95, -3.3, 1.0);
         show(S.heroHead, 2.75, 0.92, 1.0, 0.8, -0.3); beds(); break;
       case 20: // PAYOFF kepala palsu kembali foreground fajar
-        show(S.pillow, -0.15, 0.02, 1.35, 1.3); show(S.heroHead, -0.15, 0.32 + 0.015 * Math.sin(f * 0.07), 1.35, 1.22, -0.15); beds();
-        popAt(S.question, 58, 1.15, 2.3, -0.8, 0.85); break;
+        show(S.pillow, -0.12, 0.02, 1.0, 0.95); show(S.heroHead, -0.12, 0.25 + 0.015 * Math.sin(f * 0.07), 1.0, 0.95, -0.15); beds();
+        popAt(S.question, 58, 0.72, 2.3, -0.8, 0.8); break;
       default: break;
     }
   }

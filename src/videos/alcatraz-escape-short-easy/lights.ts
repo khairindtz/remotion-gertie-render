@@ -15,7 +15,7 @@ export type LightPreset = {
 export const LIGHTS: Record<"day" | "golden" | "night" | "silver" | "rain" | "storm" | "calm", LightPreset> = {
   day: {
     az: 75, el: 48,
-    lit: [1.58, 1.5, 1.33], shade: [0.36, 0.31, 0.28], lift: [0.07, 0.06, 0.05], lambert: 0.35, sideK: 0.84, term: 0.2,
+    lit: [1.68, 1.6, 1.42], shade: [0.36, 0.31, 0.28], lift: [0.07, 0.06, 0.05], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
     blob: [0.62, 0.58, 0.58], actorShadow: false,
     top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 420, sunDisc: "#ffcf9e",
@@ -28,11 +28,11 @@ export const LIGHTS: Record<"day" | "golden" | "night" | "silver" | "rain" | "st
     // puts the warm sun behind-left of the camera, lighting the fronts; hemiI up so the
     // shadow side is never black; shade/lift warmed (was blue [0.15,0.15,0.3]).
     az: 135, el: 28, // FIX still review 10 Des: el 12 -> pita ungu raksasa; el 20 kurang; el 28 + hemiI 1.05 supaya sisi bayangan tetap hangat terbaca
-    lit: [1.5, 0.68, 0.24], shade: [0.30, 0.21, 0.13], lift: [0.07, 0.05, 0.03], lambert: 0.35, sideK: 0.82, term: 0.07,
+    lit: [1.28, 0.58, 0.21], shade: [0.30, 0.21, 0.13], lift: [0.07, 0.05, 0.03], lambert: 0.35, sideK: 0.82, term: 0.07,
     charTint: [1.0, 0.78, 0.56], charShade: 0.88, charGrad: 0.1, bodyGrad: 0.25, sideTint: [0.98, 0.86, 0.72], // FIX still review 10 Des: shade/sideTint ungu -> cokelat hangat (bayangan golden hour Australia)
     blob: [0.7, 0.58, 0.5], actorShadow: true, // FIX: blob ungu -> cokelat hangat
     top: "#6a4f8c", hor: "#ffd08a", skyCurve: [0.05, 0.6, 1.0], fog: "#efb489", fogNear: 50, fogFar: 380, sunDisc: "#ffcf9e",
-    sunCol: "#ffab5e", sunI: 4.5, sky: "#e8b890", ground: "#9a7a60", hemiI: 1.05,
+    sunCol: "#ffab5e", sunI: 3.5, sky: "#e8b890", ground: "#9a7a60", hemiI: 1.05,
     bias: -0.0006, normalBias: 0.03,
   },
   night: {
@@ -54,11 +54,11 @@ export const LIGHTS: Record<"day" | "golden" | "night" | "silver" | "rain" | "st
     // bright enough to read a newspaper outside. NOT a dark night: pale sky, high
     // hemisphere so faces stay readable, cool moon-like key.
     az: 75, el: 35,
-    lit: [1.05, 1.1, 1.28], shade: [0.34, 0.37, 0.5], lift: [0.09, 0.1, 0.16], lambert: 0.35, sideK: 0.84, term: 0.2,
+    lit: [0.86, 0.9, 1.05], shade: [0.28, 0.3, 0.42], lift: [0.09, 0.1, 0.16], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [0.95, 0.97, 1.05], charShade: 0.85, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.9, 0.92, 1.0],
     blob: [0.5, 0.5, 0.6], actorShadow: false,
-    top: "#8a9ac0", hor: "#dfe6f2", skyCurve: [0.0, 0.5, 0.6], fog: "#dfe6f2", fogNear: 25, fogFar: 380, sunDisc: "#e8ecff",
-    sunCol: "#c8d4ff", sunI: 1.2, sky: "#a8b8d8", ground: "#5a6070", hemiI: 1.3,
+    top: "#7284ac", hor: "#c4cfe2", skyCurve: [0.0, 0.5, 0.6], fog: "#dfe6f2", fogNear: 25, fogFar: 380, sunDisc: "#e8ecff",
+    sunCol: "#c8d4ff", sunI: 1.0, sky: "#a8b8d8", ground: "#5a6070", hemiI: 1.05,
     bias: -0.00025, normalBias: 0.015,
   },
   storm: {
@@ -137,7 +137,7 @@ export const LOOK: Record<"day" | "golden" | "night" | "silver" | "rain" | "stor
   silver: {
     // Tunguska light nights: a bright silvery sky at midnight — pale horizon, cool
     // blue-grey above, almost no darkness anywhere (people read newspapers outside)
-    sky: { c: ["#dfe6f2", "#c8d4e8", "#a8bcd8", "#8a9ac0", "#6a7aa8"], e: [0, 3, 8, 16, 40] },
+    sky: { c: ["#c4cfe2", "#aebdd6", "#8fa2c2", "#7284ac", "#54648e"], e: [0, 3, 8, 16, 40] },
     water: { near: "#8aa8c8", mid: "#6a8ab0", far: "#4a6a98", crest: "#dfe8f8", trough: "#3a5a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
     cloud: { lit: "#f4f6fb", mid: "#d8deee", shade: "#b8c2dd" },
     bounce: [0, 0, 0],

@@ -227,7 +227,7 @@ const CREW: Outfit[] = [
   { jacket: "#4a6a9a", shirt: "#4a6a9a", pants: "#2a3a5c", boots: "#2e2418", skin: "#c99067", hat: "hair", hair: "#14100c", scarf: "#4a6a9a" },
   { jacket: "#22304f", shirt: "#a8c0d8", pants: "#1a2438", boots: "#14100f", skin: "#FFE0BD", hat: "cap", cap: "#22304f", scarf: "#22304f" },
 ];
-const CREW_POS: [number, number][] = [[-6.4, -2.8], [-5.0, -3.1], [5.2, -2.9], [6.6, -3.1], [-7.6, -0.6], [7.7, -0.7]];
+const CREW_POS: [number, number][] = [[-5.2, -4.4], [-3.9, -4.7], [4.1, -4.5], [5.4, -4.7], [-6.4, -2.2], [6.5, -2.3]];
 
 const actorFor = (cam: CamInfo, t: number, f: number, out: Stage, who: string,
   action: string, x: number, y: number, z: number) => {
