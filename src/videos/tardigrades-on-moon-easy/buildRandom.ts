@@ -70,8 +70,8 @@ function tardigrade(scale = 1, tint = "#e8c9a8") {
   const legZ = [0.38, 0.12, -0.16, -0.44];
   for (const z of legZ) for (const sx of [-1, 1]) {
     const leg = new THREE.Group(); leg.position.set(sx * 0.34, -0.18, z);
-    const upper = strut(skin, [0, 0, 0], [sx * 0.22, -0.24, 0.02], 0.085); leg.add(upper);
-    const foot = mesh(new THREE.SphereGeometry(0.095, 18, 14), skin2, sx * 0.25, -0.27, 0.03);
+    const upper = strut(skin, [0, 0, 0], [sx * 0.20, -0.25, 0.02], 0.062); leg.add(upper);
+    const foot = mesh(new THREE.SphereGeometry(0.075, 18, 14), skin2, sx * 0.23, -0.28, 0.03);
     foot.scale.set(1, 0.75, 1.15); leg.add(foot);
     for (let c = -1; c <= 1; c++) {
       const claw = mesh(new THREE.ConeGeometry(0.022, 0.10, 8), std("#4a3426", 0.5),
@@ -109,7 +109,7 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
     new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.96, metalness: 0 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; plazaGroup.add(ground);
   // dataran terang dekat hero (kontras, tidak tercuci)
-  const pad = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lam("regolithPad", () => ({ color: "#b0aa9e" })));
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lam("regolithPad", () => ({ color: "#9d978b" })));
   pad.rotation.x = -Math.PI / 2; pad.position.y = 0.015; pad.receiveShadow = true; plazaGroup.add(pad);
 
   // kawah: rim torus pipih + lantai gelap
@@ -290,11 +290,12 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
   // library disc di tangan Raka (newspaperGroup repurpose)
   const newspaperGroup = new THREE.Group();
   for (let i = 0; i < 5; i++) {
-    const d = mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 40), i % 2 ? epoxy : nickel, 0, 0, i * 0.035);
+    const d = mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.025, 40), i % 2 ? epoxy : nickel, 0, 0, i * 0.028);
     d.rotation.x = Math.PI / 2; newspaperGroup.add(d);
   }
-  const libFace = new THREE.Mesh(new THREE.CircleGeometry(0.30, 40), std("#8f97a3", 0.3, 0.9));
-  libFace.position.z = 0.16; newspaperGroup.add(libFace);
+  const libFace = new THREE.Mesh(new THREE.CircleGeometry(0.18, 40), std("#d7dce3", 0.3, 0.9));
+  libFace.position.z = 0.13; newspaperGroup.add(libFace);
+  const libBack = libFace.clone(); libBack.position.z = -0.02; libBack.rotation.y = Math.PI; newspaperGroup.add(libBack);
   root.add(newspaperGroup);
 
   const uenoBagGroup = new THREE.Group(); uenoBagGroup.visible = false; root.add(uenoBagGroup);

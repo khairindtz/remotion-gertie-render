@@ -258,7 +258,7 @@ export class World {
       const sd = this.tmpA.copy(sunDir);
       this.sunDisc.visible = true;
       this.sunDisc.position.copy(cam.position).addScaledVector(sd, 800);
-      this.sunDisc.scale.set(55, 55, 1);
+      this.sunDisc.scale.set(26, 26, 1);
       this.sunHalo.visible = true;
       this.sunHalo.position.copy(cam.position).addScaledVector(sd, 790);
       this.sunHalo.scale.set(320, 320, 1);
@@ -267,7 +267,7 @@ export class World {
       const m2 = this.clouds[i];
       m2.lookAt(cam.position.x, m2.position.y, cam.position.z);
       (m2.material as THREE.MeshBasicMaterial).color.set(light === "silver" || light === "rain" ? "#c8ccd4" : "#fff2d8");
-      (m2.material as THREE.MeshBasicMaterial).opacity = 0.9;
+      m2.visible = false; (m2.material as THREE.MeshBasicMaterial).opacity = 0;
     }
     // ---- lampu lapangan: mati di golden hour (intensitas 0) ----
     this.lantern.intensity = 0;
@@ -323,7 +323,7 @@ export class World {
       if (np.visible) {
         const rak = rakaAt(f);
         const right = this.tmpA.setFromMatrixColumn(cam.matrixWorld, 0);
-        ng.position.set(rak[0] + right.x * 0.30, rak[1] + 0.72, rak[2] + right.z * 0.30);
+        ng.position.set(rak[0] + right.x * 0.44, rak[1] + 0.62, rak[2] + right.z * 0.44);
         ng.rotation.set(0.10, Math.atan2(cam.position.x - rak[0], cam.position.z - rak[2]), -0.08);
       }
     }
