@@ -340,15 +340,15 @@ export class World {
     this.set.cemGroup.visible = seg >= 6 && seg !== 7 && seg !== 8 && seg !== 9 && seg !== 10;
     this.set.groundGroup.visible = true;
     const heroPos: Record<number, [number, number, number]> = {
-      1: [0, 0.8, 0.55], 2: [-30, 1.1, -1.15], 3: [0, 0.8, 0.55],
-      4: [-30, 1.1, -1.15], 5: [-28.9, 1.1, -1.15], 6: [30, 0.14, 0.55],
-      7: [-30, 0.6, 24.1], 8: [0, 0.02, 24.4], 9: [0, 0.8, 0.55],
-      10: [0, 0.92, -0.55], 11: [30, 0.14, 0.55], 12: [30, 0.14, 0.55],
-      13: [30, 0.14, 0.55], 14: [30, 0.14, 0.55],
+      1: [0, 0.42, 0.38], 2: [-30, 1.02, -1.15], 3: [0, 0.42, 0.38],
+      4: [-30, 1.02, -1.15], 5: [-28.9, 1.02, -1.15], 6: [30, 0.14, 0.45],
+      7: [-30, 0.5, 24.1], 8: [0, 0.02, 24.4], 9: [0, 0.42, 0.38],
+      10: [0, 0.92, -0.55], 11: [30, 0.14, 0.45], 12: [30, 0.14, 0.45],
+      13: [30, 0.14, 0.45], 14: [30, 0.14, 0.45],
     };
     const hp = heroPos[seg] ?? [0, 0.8, 0.55];
     this.set.heroCan.visible = seg !== 10;
-    this.set.heroCan.position.set(hp[0], hp[1], hp[2]);
+    this.set.heroCan.position.set(hp[0], hp[1], hp[2]); this.set.heroCan.scale.setScalar(0.62);
     this.set.heroCan.rotation.y = Math.sin(f * 0.01) * 0.12;
     this.set.flavorGroup.visible = seg === 10;
     this.set.chipStack.visible = seg === 4 || seg === 5;
@@ -359,7 +359,7 @@ export class World {
     this.set.urnGroup.position.set(30, 0.14, 0.55);
     this.fireLight.position.set(hp[0], hp[1] + 1.4, hp[2] + 0.6);
     this.fireLight.color.set("#ffd9a0");
-    this.fireLight.intensity = seg >= 11 ? 7 : 3.5;
+    this.fireLight.intensity = seg >= 11 ? 2.5 : 2.0;
     // ---- snow: butir salju jatuh pelan di semua shot luar ruangan ----
     {
       const amt = snowAt(f);

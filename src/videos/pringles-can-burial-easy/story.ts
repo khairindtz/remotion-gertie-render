@@ -143,20 +143,20 @@ export const segAt = (f: number): number => {
 };
 // [tommy, raka, baur] xz per segmen
 const POS: [number, number][][] = [
-  [[-0.62, 0], [0.62, 0], [0, -99]],
-  [[-31.3, 0.8], [-28.7, 0.8], [-30, -0.6]],
-  [[-0.62, 0.2], [0.62, 0.2], [0, -99]],
-  [[-31.3, 0.8], [-28.7, 0.8], [-30, -0.6]],
-  [[-31.3, 0.8], [-28.7, 0.8], [-30, -0.6]],
-  [[29.35, 0.4], [30.65, 0.4], [30, -99]],
-  [[-31.4, 25.8], [-28.6, 25.8], [-30, 24.2]],
-  [[-1.3, 25.6], [1.3, 25.6], [0, -99]],
-  [[-0.62, 0.2], [0.62, 0.2], [0, -99]],
-  [[-1.5, 0.6], [1.5, 0.6], [0, -99]],
-  [[28.9, 1.0], [31.1, 1.0], [30, -99]],
-  [[29.35, 0.4], [30.65, 0.4], [30, -99]],
-  [[29.35, 0.4], [30.65, 0.4], [30, -99]],
-  [[29.35, 0.4], [30.65, 0.4], [30, -99]],
+  [[-0.52, 0], [0.52, 0], [0, -99]],
+  [[-30.85, 0.8], [-29.15, 0.8], [-30, -0.6]],
+  [[-0.52, 0.2], [0.52, 0.2], [0, -99]],
+  [[-30.85, 0.8], [-29.15, 0.8], [-30, -0.6]],
+  [[-30.85, 0.8], [-29.15, 0.8], [-30, -0.6]],
+  [[29.2, 0.4], [30.8, 0.4], [30, -99]],
+  [[-30.8, 25.8], [-29.2, 25.8], [-30, 24.2]],
+  [[-0.8, 25.6], [0.8, 25.6], [0, -99]],
+  [[-0.52, 0.2], [0.52, 0.2], [0, -99]],
+  [[-0.8, 0.6], [0.8, 0.6], [0, -99]],
+  [[29.2, 1.0], [30.8, 1.0], [30, -99]],
+  [[29.2, 0.4], [30.8, 0.4], [30, -99]],
+  [[29.2, 0.4], [30.8, 0.4], [30, -99]],
+  [[29.2, 0.4], [30.8, 0.4], [30, -99]],
 ];
 export type CharState = { x: number; y: number; z: number; mode: string };
 const posOf = (who: number, f: number): CharState => {
@@ -291,12 +291,12 @@ const ZC: Record<number, V3> = { 1: [0, 0, 0], 2: [-30, 0, 0], 3: [0, 0, 0.2], 4
 const mk = (i: number) => {
   const a = SHOT_A[i], d = SHOT_A[i + 1] - a, c = ZC[BASES[i]];
   const kind = i % 4;
-  if (i === 0) return toCamFn(lowAngle(c, 2.35, 0.92, { azDeg: -6, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
-  if (i === 19) return toCamFn(craneUp(c, 1.6, 4.2, d / 30, { dist: 5.2, azDeg: 8, lookY: 0.8, fov: 50 }), a, d);
-  if (kind === 0) return toCamFn(pushIn3d(c, 3.4, 2.5, d / 30, { azDeg: -14, elevDeg: 7, lookY: 0.9, fov: 50 }), a, d);
-  if (kind === 1) return toCamFn(orbit3d(c, 2.9, 1.5, 26, d / 30, { startAzDeg: -16, lookY: 0.9, fov: 50 }), a, d);
-  if (kind === 2) return toCamFn(lowAngle(c, 2.5, 0.95, { azDeg: 12, lookY: 0.9, fov: 50, creep: 0.12 }), a, d);
-  return toCamFn(pushIn3d(c, 5.6, 4.4, d / 30, { azDeg: 10, elevDeg: 12, lookY: 0.95, fov: 50 }), a, d);
+  if (i === 0) return toCamFn(lowAngle(c, 2.7, 1.0, { azDeg: -6, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
+  if (i === 19) return toCamFn(craneUp(c, 1.4, 2.6, d / 30, { dist: 3.6, azDeg: 8, lookY: 0.8, fov: 50 }), a, d);
+  if (kind === 0) return toCamFn(pushIn3d(c, 3.1, 2.55, d / 30, { azDeg: -14, elevDeg: 7, lookY: 0.9, fov: 50 }), a, d);
+  if (kind === 1) return toCamFn(orbit3d(c, 2.75, 1.35, 22, d / 30, { startAzDeg: -16, lookY: 0.9, fov: 50 }), a, d);
+  if (kind === 2) return toCamFn(lowAngle(c, 2.65, 1.0, { azDeg: 12, lookY: 0.9, fov: 50, creep: 0.12 }), a, d);
+  return toCamFn(pushIn3d(c, 3.5, 2.9, d / 30, { azDeg: 10, elevDeg: 12, lookY: 0.95, fov: 50 }), a, d);
 };
 const CAMS: Record<number, Key[]> = Object.fromEntries(
   Array.from({ length: 20 }, (_, i) => [i + 1, [{ f: SHOT_A[i], s: mk(i) }]]));
