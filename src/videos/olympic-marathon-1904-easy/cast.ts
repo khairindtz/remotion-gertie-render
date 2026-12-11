@@ -303,8 +303,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   const base = baseOf(id);
   const lorz = lorzAt(f), hicks = hicksAt(f), carv = carvajalAt(f), alice = aliceAt(f), sul = sullivanAt(f);
   switch (base) {
-    case 1: { // HOOK duo besar + Lorz melambai di mobil + penonton
-      spectators(cam, t, f, out, "shock");
+    case 1: { // HOOK duo besar + Lorz melambai di mobil
+
       put(cam, t, f, out, { o: LORZ_O, okey: "lorz", i: 2910, x: lorz.x, y: lorz.y, z: lorz.z, expr: "grin", mode: "sit", wave: 0.5 + 0.45 * Math.sin(f * 0.35) });
       put(cam, t, f, out, { o: SUIT_O, okey: "driver", i: 2911, x: lorz.x + 0.05, y: lorz.y, z: lorz.z - 0.55, expr: "neutral", mode: "sit" });
       duo(cam, t, f, out);

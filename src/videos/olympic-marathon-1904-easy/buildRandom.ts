@@ -98,7 +98,7 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // rumput berbilah (kerucut kecil rapat di tepi jalan)
   for (let i = 0; i < 700; i++) {
     const x = -26 + r() * 52, side = r() > 0.5 ? 1 : -1, z = side * (2.3 + r() * 5) - 0.35;
-    cone(r() > 0.5 ? leafM : leaf2M, 0.045, 0.22 + r() * 0.2, x, 0.11, z, 5);
+    cone(r() > 0.5 ? leafM : leaf2M, 0.06, 0.13 + r() * 0.1, x, 0.06, z, 5);
   }
   // bukit latar
   for (const [x, z, s] of [[-30, -34, 16], [-8, -38, 20], [16, -36, 18], [36, -32, 14]] as const)
@@ -118,7 +118,7 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
     }
   };
   for (let i = 0; i < 16; i++) { const x = -24 + i * 3.3 + (r() - 0.5); tree(x, -7.6 - r() * 3, 0.72 + r() * 0.42); }
-  for (let i = 0; i < 10; i++) { const x = -22 + i * 4.6 + (r() - 0.5); if (Math.abs(x) > 4) tree(x, 6.8 + r() * 3, 0.85 + r() * 0.6); }
+  for (let i = 0; i < 10; i++) { const x = -22 + i * 4.6 + (r() - 0.5); if (Math.abs(x) > 7) tree(x, 8.5 + r() * 3, 0.8 + r() * 0.5); }
   // pagar kayu tepi jalan
   for (const z of [-3.1]) {
     for (let x = -24; x <= 24; x += 2.4) box(woodDarkM, 0.11, 0.95, 0.11, x, 0.47, z);
@@ -172,13 +172,13 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // arch finis di x=1.0 (garis finis), banner MARATHON 1904
   for (const z of [-2.5]) { scyl(woodDarkM, 0.11, 0.13, 3.6, 1.0, 1.8, z); sb.add(new THREE.SphereGeometry(0.17, 14, 10), goldM, M4(1.0, 3.72, z)); }
   { const ban = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.72, 4.7), bannerM);
-    ban.position.set(1.0, 3.25, -0.3); ban.castShadow = true; stadiumGroup.add(ban); }
-  sbox(whiteM, 0.14, 0.02, 4.6, 1.0, 0.02, -0.35);
+    ban.position.set(1.9, 3.25, -0.35); ban.castShadow = true; stadiumGroup.add(ban); }
+  sbox(whiteM, 0.14, 0.02, 4.6, 1.9, 0.02, -0.35);
   // bendera segitiga di tali arch
   for (let i = 0; i < 9; i++) {
     const z = -2.3 + i * 0.5;
     sb.add(new THREE.ConeGeometry(0.16, 0.42, 4), [redM, whiteM, lam("omBlue", () => ({ color: "#2E5A88" }))][i % 3],
-      M4(1.0, 2.72, z, 0, 1, 1, 0.25, Math.PI, 0));
+      M4(1.9, 2.72, z, 0, 1, 1, 0.25, Math.PI, 0));
   }
   sb.build(stadiumGroup);
 
