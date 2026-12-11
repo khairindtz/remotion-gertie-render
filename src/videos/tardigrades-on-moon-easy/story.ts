@@ -33,7 +33,7 @@ export type CastMember = { who: string; action: string; pos?: V3; rotY?: number;
 const R = (action: string, x = -0.68, z = -0.4): CastMember => ({ who: "raka", action, pos: [x, 0, z], rotY: 0 });
 const T = (action: string, x = 0.78, z = -0.4): CastMember => ({ who: "tommy", action, pos: [x, 0, z], rotY: 0 });
 export const CAST: Record<number, CastMember[]> = {
-  1: [R("point", -0.52, 0.25), T("cross", 0.72, -0.85)],
+  1: [R("point", -0.48, 0.62), T("cross", 0.66, -0.25)],
   2: [R("point", -1.6, 0.6), T("idle", 1.8, 0.6)],
   3: [R("idle", -1.2, 0.2), T("idle", 1.4, 0.2)],
   4: [R("point", -0.7, -0.2), T("idle", 1.1, -0.6)],
@@ -114,7 +114,7 @@ export const hachiLieAt = (f: number): number => smooth((f - 1044) / 90) * (1 - 
 export const rakaExpr = (f: number): string => (f >= 1873 ? "grin" : f >= 1320 && f < 1436 ? "stern" : "neutral");
 export const tommyExpr = (f: number): string => (f >= 499 && f < 625 ? "stern" : f >= 1781 ? "grin" : "neutral");
 export const uenoExpr = (_f: number): string => "neutral";
-export const newspaperAt = (f: number): { visible: boolean } => ({ visible: f >= 319 && f < 1043 });
+export const newspaperAt = (f: number): { visible: boolean } => ({ visible: f >= 319 && f < 627 });
 export const uenoBagAt = (_f: number): { visible: boolean } => ({ visible: false });
 export const passengersAt = (_f: number): V3[] => [];
 export const DECK_CREW: [number, number][] = [];
@@ -168,7 +168,7 @@ const CAMKEYS: [CamKey, CamKey][] = [
   [K([3.2,1.35,1.2],[0,0.55,-1.2],46), K([1.9,1.55,3.0],[0,0.7,-1.0],46)],
   [K([4.2,1.6,0.2],[1.0,0.7,-3.6],46), K([3.7,1.5,-0.5],[1.1,0.65,-3.8],46)],
   [K([0,7.2,6.4],[0.5,0,-2.8],50), K([1.2,6.2,5.5],[0.6,0,-3.0],50)],
-  [K([2.4,1.0,1.4],[0,0.42,-1.35],46), K([2.05,0.92,1.0],[0,0.4,-1.35],46)],
+  [K([2.7,1.35,1.9],[0,0.5,-1.35],46), K([2.35,1.25,1.5],[0,0.48,-1.35],46)],
   [K([-0.4,1.55,4.2],[0,0.98,-0.9],46), K([0.35,1.6,3.8],[0,0.98,-0.9],46)],
   [K([2.9,1.75,3.3],[0,1.08,-0.6],46), K([2.5,1.68,2.9],[0,1.05,-0.6],46)],
   [K([-3.0,1.8,3.4],[0,1.05,-0.7],46), K([-2.5,1.7,3.0],[0,1.02,-0.7],46)],

@@ -36,7 +36,7 @@ const strut = (mat: THREE.Material, a: [number,number,number], b: [number,number
   m.castShadow = true; m.receiveShadow = true; return m;
 };
 
-function tardigrade(scale = 1, tint = "#e8c9a8") {
+function tardigrade(scale = 1, tint = "#dfbd94") {
   const g = new THREE.Group();
   const body = new THREE.Group(); body.position.y = 0.42; g.add(body);
   const skin = lam("tardiSkin" + tint, () => ({ color: tint }));
@@ -109,7 +109,7 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
     new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.96, metalness: 0 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; plazaGroup.add(ground);
   // dataran terang dekat hero (kontras, tidak tercuci)
-  const pad = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lam("regolithPad", () => ({ color: "#9d978b" })));
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lam("regolithPad", () => ({ color: "#8f897d" })));
   pad.rotation.x = -Math.PI / 2; pad.position.y = 0.015; pad.receiveShadow = true; plazaGroup.add(pad);
 
   // kawah: rim torus pipih + lantai gelap
@@ -258,8 +258,8 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
   }
 
   // ---- Lunar Library statis: tumpukan cakram nikel + epoksi amber ----
-  const nickel = std("#b9bec7", 0.24, 0.95);
-  const epoxy = std("#c98a2e", 0.35, 0.15);
+  const nickel = lam("nickel127", () => ({ color: "#c8ced8" }));
+  const epoxy = lam("epoxy127", () => ({ color: "#d99a3a" }));
   const libGroup = new THREE.Group(); libGroup.position.set(...LIBRARY_POS); libGroup.rotation.set(0.5, 0.4, 0.15);
   platformGroup.add(libGroup);
   for (let i = 0; i < 7; i++) {
@@ -293,7 +293,7 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
     const d = mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.025, 40), i % 2 ? epoxy : nickel, 0, 0, i * 0.028);
     d.rotation.x = Math.PI / 2; newspaperGroup.add(d);
   }
-  const libFace = new THREE.Mesh(new THREE.CircleGeometry(0.18, 40), std("#d7dce3", 0.3, 0.9));
+  const libFace = new THREE.Mesh(new THREE.CircleGeometry(0.18, 40), new THREE.MeshBasicMaterial({ color: "#dfe6ee" }));
   libFace.position.z = 0.13; newspaperGroup.add(libFace);
   const libBack = libFace.clone(); libBack.position.z = -0.02; libBack.rotation.y = Math.PI; newspaperGroup.add(libBack);
   root.add(newspaperGroup);
@@ -303,7 +303,7 @@ export const buildShibuya = (root: THREE.Object3D, _kit: Kit, _rays: Ray[] = [])
   const smokeGroup = new THREE.Group(); smokeGroup.position.set(LANDER_POS[0], 0.4, LANDER_POS[2]);
   for (let i = 0; i < 9; i++) {
     const puff = new THREE.Mesh(new THREE.SphereGeometry(0.35 + rnd() * 0.4, 18, 14),
-      new THREE.MeshStandardMaterial({ color: "#b8b2a6", transparent: true, opacity: 0.30, roughness: 1 }));
+      new THREE.MeshStandardMaterial({ color: "#b8b2a6", transparent: true, opacity: 0.12, roughness: 1 }));
     puff.position.set((rnd() - 0.5) * 3.4, rnd() * 0.9, (rnd() - 0.5) * 3.4);
     smokeGroup.add(puff);
   }
