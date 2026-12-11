@@ -117,7 +117,7 @@ const mix = (a: Cam, b: Cam, k: number): Cam => ({ pos: a.pos.map((v, i) => v + 
 const full = (c: Shot): Cam => ({ fov: 38, roll: 0, ...c });
 const run = (keys: Key[], f: number) => { let cur = full(keys[0].s(f)); for (let i = 1; i < keys.length; i++) { const k = keys[i]; if (f < k.f) break; cur = k.cut ? full(k.s(f)) : mix(cur, full(k.s(f)), glide((f - k.f) / (k.dur ?? 24))); } return cur; };
 const A = BOUNDS;
-const C1 = toCamFn(lowAngle([-0.1, 0, 1.1], 3.5, 1.0, { azDeg: -6, lookY: 0.9, fov: 50, creep: 0.08 }), A[0], 70);
+const C1 = toCamFn(lowAngle([-0.1, 0, 1.1], 3.05, 1.0, { azDeg: -6, lookY: 0.9, fov: 50, creep: 0.08 }), A[0], 70);
 const C2 = toCamFn(pushIn3d([0.1, 0, 0.3], 4.7, 3.9, 2.33, { azDeg: 14, elevDeg: 7, lookY: 0.9, fov: 50 }), A[1], 70);
 const C3 = toCamFn(orbit3d([-0.1, 0, 0.3], 4.9, 1.5, 26, 2.5, { startAzDeg: -16, lookY: 0.9, fov: 50 }), A[2], 75);
 const C4 = toCamFn(pushIn3d([0.3, 0, 0.1], 4.5, 3.7, 2.5, { azDeg: 10, elevDeg: 8, lookY: 0.9, fov: 50 }), A[3], 75);

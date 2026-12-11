@@ -340,7 +340,7 @@ export class World {
     for (const w of this.set.carWheels) w.rotation.z = car.moving ? -(f * 0.22) : (id === 4 ? -17.5 : 0);
     this.set.medalGroup.visible = id === 1 || id === 5 || id === 8;
     this.set.medalGroup.scale.setScalar(id === 1 ? 1.5 : 1.15);
-    if (id === 1) this.set.medalGroup.position.set(0.72, 1.78 + Math.sin(f * 0.06) * 0.04, 1.15);
+    if (id === 1) this.set.medalGroup.position.set(0.68, 1.52 + Math.sin(f * 0.06) * 0.04, 1.15);
     else if (id === 5) this.set.medalGroup.position.set(1.45, 1.35, 0.15);
     else this.set.medalGroup.position.set(0.1, 2.15 + Math.sin(f * 0.05) * 0.05, 0.6);
     this.set.medalGroup.rotation.y = Math.sin(f * 0.045) * 0.55;

@@ -150,10 +150,10 @@ export const buildMarathon = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   cyl(woodDarkM, 0.3, 0.24, 0.42, -3.9, 0.21, -3.55, 14);
   box(woodDarkM, 0.09, 1.7, 0.09, -5.7, 0.85, -3.8); box(woodDarkM, 0.09, 1.7, 0.09, -4.3, 0.85, -3.8);
   { const s = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.75, 0.05), signM);
-    s.position.set(-5.0, 1.55, -3.8); s.castShadow = true; roadGroup.add(s); }
+    s.position.set(-8.5, 1.55, -4.2); s.castShadow = true; roadGroup.add(s); }
   // batu + semak
   for (let i = 0; i < 60; i++) { const x = -25 + r() * 50, z = (r() > 0.5 ? 1 : -1) * (2.6 + r() * 6) - 0.35;
-    sph(stoneM, 0.09 + r() * 0.16, x, 0.05, z, 1, 0.6, 1); }
+    sph(stoneM, 0.05 + r() * 0.08, x, 0.03, z, 1, 0.55, 1); }
   for (let i = 0; i < 36; i++) { const x = -25 + r() * 50, z = (r() > 0.5 ? 1 : -1) * (3 + r() * 6) - 0.35;
     sph(r() > 0.5 ? leafM : leaf3M, 0.32 + r() * 0.3, x, 0.28, z, 1, 0.75, 1); }
 

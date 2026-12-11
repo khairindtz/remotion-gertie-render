@@ -260,7 +260,7 @@ const put = (cam: CamInfo, t: number, f: number, out: Stage, p: P) => {
   const fo: FrontOpts = { mode: p.mode ?? "stand", expr: p.expr, blink: lidAt(t, p.i), phase, talk: p.talk ?? 0,
     ...(p.wave !== undefined ? { wave: p.wave } : {}), ...(p.prop ? { prop: p.prop } : {}),
     ...(p.tilt ? { tilt: p.tilt } : {}) };
-  const so: SideOpts = { mode: p.mode === "march" ? "march" : "stand", expr: p.expr, blink: lidAt(t, p.i), phase, talk: p.talk ?? 0, stride: 1.15 };
+  const so: SideOpts = { mode: p.mode === "march" ? "march" : "stand", expr: p.expr, blink: lidAt(t, p.i), phase, talk: p.talk ?? 0, stride: 0.9 };
   const bo: BackOpts = { mode: p.mode === "sit" ? "sit" : "stand", expr: p.expr, blink: lidAt(t, p.i), phase, talk: 0, look: 0 };
   out.places.push(person(cam, { i: p.i, o: p.o, okey: p.okey }, p.x, p.y ?? 0, p.z,
     { side: !!p.side, mirror: !!p.mirror, back: !!p.back }, fo, so, bo, p.scale ?? 1, p.roll ?? 0));
@@ -269,8 +269,8 @@ const put = (cam: CamInfo, t: number, f: number, out: Stage, p: P) => {
 const duo = (cam: CamInfo, t: number, f: number, out: Stage) => {
   const tom = tommyAt(f), rak = rakaAt(f);
   put(cam, t, f, out, { o: TOMMY_O, okey: "tommy", i: 2900, x: tom.x, z: tom.z, expr: tommyExpr(f) as Expr,
-    talk: tommyTalking(f) ? talkQ(f) : 0, ...(tommyTalking(f) ? { prop: "write" as const } : {}) });
-  put(cam, t, f, out, { o: RAKA_O, okey: "raka", i: 2901, x: rak.x, z: rak.z, expr: rakaExpr(f) as Expr, scale: 0.97,
+    scale: 1.12, talk: tommyTalking(f) ? talkQ(f) : 0, ...(tommyTalking(f) ? { prop: "write" as const } : {}) });
+  put(cam, t, f, out, { o: RAKA_O, okey: "raka", i: 2901, x: rak.x, z: rak.z, expr: rakaExpr(f) as Expr, scale: 1.09,
     talk: rakaTalking(f) ? talkQ(f) : 0, ...(rakaTalking(f) ? { wave: 0.45 + 0.35 * Math.sin(f * 0.3) } : {}) });
 };
 const crowdRow = (cam: CamInfo, t: number, f: number, out: Stage, n: number, y: number, z: number, expr: Expr, seed: number) => {
