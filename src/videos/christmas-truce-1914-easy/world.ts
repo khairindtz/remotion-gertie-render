@@ -235,7 +235,17 @@ export class World {
     const t = f / FPS, s = SHOTS[rawId - 1];
     const light = lightAt(f);
     const tau = s.tau(t);
-    const L = LIGHTS[light];
+    // Blend cahaya fajar/senja 4 dtk (gerbang luminance: tanpa lonjakan >40)
+    const blendWin = (a:number,b:number,from:string,to:string)=> f>=a&&f<b?{u:smooth((f-a)/(b-a)),from,to}:null;
+    const bw = blendWin(555,675,"night","silver") ?? blendWin(1590,1710,"silver","golden");
+    const lerpHex=(a:string,b:string,u:number)=>{const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));const pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return "#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*u).toString(16).padStart(2,"0")).join("");};
+    const lv=(a:any,b:any,u:number):any=> typeof a==="number"&&typeof b==="number"?a+(b-a)*u
+      : typeof a==="string"&&typeof b==="string"&&a.startsWith("#")&&b.startsWith("#")?lerpHex(a,b,u)
+      : Array.isArray(a)&&Array.isArray(b)?a.map((v,i)=>lv(v,b[i],u))
+      : a&&b&&typeof a==="object"&&typeof b==="object"?Object.fromEntries(Object.keys(a).map(k=>[k,lv(a[k],b[k],u)]))
+      : (u>0.5?b:a);
+    const L = (bw ? lv(LIGHTS[bw.from as keyof typeof LIGHTS],LIGHTS[bw.to as keyof typeof LIGHTS],bw.u) : LIGHTS[light]) as typeof LIGHTS.day;
+    const Kblend = (bw ? lv(LOOK[bw.from as keyof typeof LOOK],LOOK[bw.to as keyof typeof LOOK],bw.u) : null) as typeof LOOK.day | null;
     // ---- camera ----
     const c = camAt(rawId, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
@@ -259,7 +269,7 @@ export class World {
     }
     cam.layers.enable(NOINK);
     // ---- light rig ----
-    const K = LOOK[light], sunDir = this.shotSun(rawId, s, L);
+    const K = Kblend ?? LOOK[light], sunDir = this.shotSun(rawId, s, L);
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 12, 95);
@@ -278,7 +288,7 @@ export class World {
     this.hemi.intensity = L.hemiI + fl * 1.2;
     this.sun.intensity = L.sunI + fl * 1.5;
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
-    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LOOK[light].bounce); TONE.uSat.value = LOOK[light].sat;
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog, sun disc + halo, clouds ----
