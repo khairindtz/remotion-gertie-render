@@ -250,19 +250,19 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
   root.add(cone(0.24,0.22,std("#2a8a7a",{roughness:0.6}),x,y+0.14,z,16));}
  const boards:Record<string,THREE.Group>={};
  const mk=(k:string,t:string,sub:string,x:number,y:number,z:number,bg="#2a1e08",fg="#ffffff",ac="#e8a81e")=>{
-  const b=board(t,1.38,0.86,bg,fg,sub,ac);b.position.set(x-0.12,y,z);root.add(b);boards[k]=b;};
+  const b=board(t,1.2,0.78,bg,fg,sub,ac);b.position.set(x,y,z);root.add(b);boards[k]=b;};
  mk("recipe","1,600-YEAR\nOLD RECIPE!","",0,3.45,-2.75,"#340e0e","#ffe2a8","#e83a2a");
- mk("because","BECAUSE","BOILING KILLED IT",0,3.3,-2.75,"#0c2a4a","#bfe6ff","#35a8ff");
+ mk("because","BECAUSE","BOILING KILLED IT",0.42,3.3,-2.75,"#0c2a4a","#bfe6ff","#35a8ff");
  mk("lab1969","CHINA 1969","MALARIA WINS?",0,3.4,-3.1,"#2a1e08","#ffe2a8");
- mk("gehong","GE HONG","SWEET WORMWOOD",0,3.3,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
- mk("folklore","FOLKLORE?","OR REAL CURE?",1.0,3.1,-2.45,"#2a2408","#f7e34a","#f2d81e");
- mk("boiled","BOILED...","IT FAILED",-1.0,3.1,-2.45,"#340e0e","#ffb8a8","#e83a2a");
+ mk("gehong","GE HONG","SWEET WORMWOOD",-0.1,3.3,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
+ mk("folklore","FOLKLORE?","OR REAL CURE?",0.05,3.25,-2.6,"#2a2408","#f7e34a","#f2d81e");
+ mk("boiled","BOILED...","IT FAILED",-0.05,3.25,-2.6,"#340e0e","#ffb8a8","#e83a2a");
  mk("heat","THE HEAT","BROKE IT APART",0,3.3,-2.75,"#340e0e","#ffb8a8","#e83a2a");
- mk("cold","EXTRACT\nCOLD + ETHER!","",-0.1,3.35,-2.75,"#0c2a34","#bff2ff","#12c8d8");
+ mk("cold","EXTRACT\nCOLD + ETHER!","",-0.05,3.35,-2.75,"#0c2a34","#bff2ff","#12c8d8");
  mk("hundred","100%","PARASITES GONE",0,3.3,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
- mk("selftest","TESTED ON","HERSELF FIRST",0,3.25,-2.75);
- mk("artemisinin","ARTEMISININ","21 RECOVERED",0,3.3,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
- mk("nobel","NOBEL 2015","NO DOCTORATE",0,3.3,-2.75,"#2a2408","#ffe14d","#f2c84a");
+ mk("selftest","TESTED ON","HERSELF FIRST",0.05,3.25,-2.75);
+ mk("artemisinin","ARTEMISININ","21 RECOVERED",-0.1,3.3,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
+ mk("nobel","NOBEL 2015","NO DOCTORATE",0.1,3.3,-2.75,"#2a2408","#ffe14d","#f2c84a");
  mk("millions","MILLIONS","SAVED",0,3.35,-2.85,"#0c2a1a","#c8ffd8","#2ecc71");
  mk("payoff","ONE OLD RECIPE\nMILLIONS SAVED","",0,3.4,-2.75,"#0c2a1a","#c8ffd8","#2ecc71");
  return{beetle,head,antennae,legs,ant,spray,steam,droplets,reactor,valve,droplet,sparks,boards,ferns,leaves,stars,moon,lampGlows};
