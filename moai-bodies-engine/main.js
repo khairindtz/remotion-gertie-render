@@ -224,7 +224,7 @@ shot(3,t=>{hideAll();duo(-2.2,0.9,1.9,0.2,0.4,-0.6);idle(mara,t);idle(ben,t);fac
  camFov(t,3,V(0,6.2,10.5),V(0,2.6,7.6),V(0,1.4,-4.5),V(0,1.6,-4),56,50);shadowR=16;cardAt=['150 MOAI',300,110,'#ffe36b']});
 shot(4,t=>{hideAll();duo(-1.7,-0.9,1.15,-0.45,0.55,-0.85);idle(mara,t);idle(ben,t);face(ben,'smug');face(mara,'calm');wave(ben,t);
  camMove(t,4,V(-2.7,1.7,3.5),V(-2.2,1.6,2.9),V(0,1.55,-1.6),V(-0.1,1.6,-1.8),44);shadowR=11});
-shot(5,t=>{hideAll();duo(38.3,-0.6,41.9,-1.3,0.6,-0.8);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');
+shot(5,t=>{hideAll();duo(38.78,-1.18,41.9,-1.3,0.6,-0.8);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');
  shovelProp.visible=true;shovelProp.position.set(39.25,1.05+Math.sin(t*6)*0.16,-1.75);shovelProp.rotation.set(0.55+Math.sin(t*6)*0.22,0,0.35);shovelProp.updateMatrixWorld(true);arm(mara,'Right',shovelProp.localToWorld(V(0,0.68,0)));arm(mara,'Left',shovelProp.localToWorld(V(0,0.05,0)));pointAt(ben,V(40.4,2.2,-3.4),'Left');
  camMove(t,5,V(39.7,2.2,6.2),V(39.65,1.95,5.0),V(39.95,1.85,-2.6),V(40.05,1.95,-3),47);shadowR=13;cardAt=['A TORSO!',315,112,'#ffe36b']});
 shot(6,t=>{hideAll();duo(-2.4,0.7,2.3,0.0,0.4,-0.6);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(0,3.5,-9));
@@ -256,7 +256,7 @@ shot(16,t=>{hideAll();duo(38.9,-0.7,41.7,-1.1,0.5,-0.7);idle(mara,t);idle(ben,t)
  {const u=eio(prog(t,16));look(vl(V(40.2,1.15,3.3),V(40.15,1.5,5.6),u),V(40.25,2.7,-3.1),lerp(52,36,u),0.075*u);}shadowR=13;bangAt=headC(ben).add(V(0.3,0.55,0))});
 shot(17,t=>{hideAll();duo(-0.55,-0.5,1.4,-1.35,0.35,-0.65);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'grin');pointAt(mara,V(1.15,0.3,-3.1));
  camMove(t,17,V(0.25,1.0,4.5),V(0.1,1.15,3.85),V(0.1,1.9,-1.7),V(0.15,2.0,-1.9),45);shadowR=12;cardAt=['MORE THAN HALF!',300,96,'#ffe36b']});
-shot(18,t=>{hideAll();duo(38.4,-0.8,42.0,-1.3,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'calm');
+shot(18,t=>{hideAll();duo(38.85,-1.28,42.0,-1.3,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'calm');
  shovelProp.visible=true;shovelProp.position.set(39.35,1.05+Math.sin(t*5)*0.15,-1.85);shovelProp.rotation.set(0.55+Math.sin(t*5)*0.2,0,0.35);shovelProp.updateMatrixWorld(true);arm(mara,'Right',shovelProp.localToWorld(V(0,0.68,0)));arm(mara,'Left',shovelProp.localToWorld(V(0,0.05,0)));
  crowd.slice(0,3).forEach((c,i)=>{place(c,37.6+i*0.6,-2.6-i*0.9,0.45);idle(c,t);face(c,'calm')});
  camMove(t,18,V(39.8,2.5,6.8),V(39.9,3.1,8.2),V(40.0,1.9,-3.2),V(40.1,1.85,-3.6),49);shadowR=15;cardAt=['COVERED AGAIN',300,96,'#7fe8d8']});
