@@ -158,7 +158,7 @@ const museum=new THREE.Group();scene.add(museum);
  board('ATHENS',0,3.4,-6.6,0,0.95,museum,'FRAGMENTS');
  board('ECLIPSE',6.9,2.4,-1.2,-0.9,0.9,museum,'PREDICTED');
  for(let i=0;i<10;i++)amphora(-7.4+rnd()*1.4,-6+rnd()*7,museum,0.75+rnd()*0.4);
- for(let i=0;i<8;i++){const sc=cyl(0.09,0.09,0.85,M.white,3.6+rnd()*3.6,0.1,-0.5+rnd()*2.5,museum,10);sc.rotation.z=Math.PI/2;sc.rotation.y=rnd()*3}
+ for(let i=0;i<8;i++){const sc=cyl(0.055,0.055,0.8,mat('#e8dcc0',0.9),3.6+rnd()*3.6,0.1,-0.5+rnd()*2.5,museum,10);sc.rotation.z=Math.PI/2;sc.rotation.y=rnd()*3}
  // gerhana di jendela tengah (setup D)
  const ecl=new THREE.Group();ecl.position.set(0,4.35,-8.75);museum.add(ecl);
  const sunD=sph(0.95,new THREE.MeshBasicMaterial({color:'#ffd76a'}),0,0,0,ecl);sunD.scale.z=0.12;sunD.castShadow=false;
@@ -219,7 +219,7 @@ const shop=new THREE.Group();shop.position.x=-40;scene.add(shop);
  for(let i=0;i<8;i++)amphora(5.8+rnd()*2.2,-5.5+rnd()*6,shop,0.85+rnd()*0.4);
  board('GREECE',-3.4,3.1,-6.5,0.15,1.0,shop,'2,000 YEARS AGO');
  board('223 MONTHS',3.6,2.9,-6.4,-0.15,0.95,shop,'ECLIPSE SPIRAL');
- for(let i=0;i<14;i++){const sc=cyl(0.09,0.09,0.9,M.white,-4.5+rnd()*9,1.12,-1.8+rnd()*1.1,shop,10);sc.rotation.z=Math.PI/2;sc.rotation.y=rnd()*3}
+ for(let i=0;i<14;i++){const sc=cyl(0.055,0.055,0.85,mat('#e8dcc0',0.9),-4.5+rnd()*9,1.12,-1.8+rnd()*1.1,shop,10);sc.rotation.z=Math.PI/2;sc.rotation.y=rnd()*3}
  for(let i=0;i<16;i++){const t=box(0.5,0.06,0.16,M.metal,-4.8+rnd()*9.6,1.08,-1.9+rnd()*1.2,shop);t.rotation.y=rnd()*3}
 }
 // camera + shots
@@ -299,12 +299,12 @@ shot(3,t=>{hideAll();duo(38.6,0.9,40.9,0.1,0.55,-0.75);idle(elias,t);idle(cur,t)
  camMove(t,3,V(40.2,3.0,7.4),V(40.1,2.3,5.7),V(40,1.2,-2.4),V(40,1.25,-2.6),50);shadowR=14});
 shot(4,t=>{hideAll();duo(-1.3,-0.9,0.75,-0.4,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,4,V(-2.4,1.7,3.4),V(-1.9,1.6,2.8),V(0,1.45,-1.4),V(-0.1,1.45,-1.5),44);shadowR=10});
-shot(5,t=>{hideAll();place(elias,0.72,-1.12,-0.65);idle(elias,t);face(elias,'grin');
+shot(5,t=>{hideAll();place(elias,0.5,-1.5,-1.15);idle(elias,t);face(elias,'grin');
  const a=t*1.4,gy=-0.38*Math.cos(a)-0.24*Math.sin(a),gz=-0.38*Math.sin(a)+0.24*Math.cos(a);
  const cp=V(1.04,0.9+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
  arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(-0.05,1.3,-1.55));
  place(cur,-1.9,-1.3,0.7);idle(cur,t);face(cur,'wide');
- camMove(t,5,V(2.2,1.75,2.2),V(1.65,1.7,1.55),V(-0.3,1.7,-2),V(-0.4,1.75,-2.1),41);shadowR=8});
+ camMove(t,5,V(3.95,2.0,0.65),V(3.55,1.9,0.1),V(0.05,1.5,-1.95),V(0,1.48,-2.0),42);shadowR=8});
 shot(6,t=>{hideAll();duo(-41.7,-0.7,-38.6,-1.1,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40,2.2,-2.7));
  crowd.slice(0,4).forEach((c,i)=>{place(c,-43.2+i*1.6,-4.6-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,6,V(-40,2.9,7.2),V(-40,2.3,5.6),V(-40,1.5,-2.4),V(-40,1.55,-2.6),50);shadowR=14});
