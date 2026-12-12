@@ -277,13 +277,6 @@ for(let li=0;li<32;li++){const off=OFFS[li],type=TYPES[li];
   shadowR=type==='crane'?16:11;
   if(sp==='leo')bangAt=headC(leo).add(V(0.32,0.55,0));
   cardAt=CARDS[li];});}
- camOTS(t,21,V(42.15,1.7,2.9),V(41.85,1.65,2.25),V(39.6,1.55,-2.2),V(39.55,1.6,-2.5));shadowR=11;cardAt=['A PINCH STILL HURTS',285,76,'#ffffff']});
-shot(22,t=>{hideAll();duo(-0.95,-0.3,1.05,-0.7,0.45,-0.65);idle(awa,t);idle(leo,t);face(awa,'grin');face(leo,'grin');holdTorch(awa);holdClip(leo);pointAt(awa,V(0.7,2.5,-2.6));
- crowd.slice(0,4).forEach((c,i)=>{place(c,-3.7+i*1.2,-1.6-(i%2)*0.7,0.1);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camCrane(t,22,V(0,2.6,7.0),V(0,5.0,11.2),V(0,2.2,-3.6),V(0,2.1,-4.2));shadowR=16;cardAt=['A CANCER SHIELD',295,92,'#ffe36b']});
-shot(23,t=>{hideAll();duo(-0.85,0.5,1.05,0.0,0.2,-0.4);idle(awa,t);idle(leo,t);face(awa,'grin');face(leo,'grin');wave(awa,t);holdClip(leo);
- crowd.forEach((c,i)=>{place(c,-3.8+i*1.3,-0.9-(i%2)*1.0,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camCrane(t,23,V(0,2.5,6.8),V(0,5.2,11.4),V(0,2.2,-3.6),V(0,2.1,-4.4));shadowR=17;cardAt=['RULED BY A QUEEN',290,84,'#7ff2e2']});
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
