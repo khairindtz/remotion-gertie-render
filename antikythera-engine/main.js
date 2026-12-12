@@ -123,7 +123,7 @@ function device(x,y,z,parent,scale=1,open=true){const g=new THREE.Group();g.posi
   box(1.3,1.72,0.06,M.wood,0.65,0,0,door);const ins=box(1.1,1.5,0.03,M.dial,0.65,0,0.05,door);}
  const crank=new THREE.Group();crank.position.set(0.74,0.9,0.1);g.add(crank);
  cyl(0.045,0.045,0.34,M.metal,0.14,0,0,crank,10).rotation.z=Math.PI/2;
- box(0.06,0.42,0.06,M.wood2,0.3,-0.18,0.06,crank);cyl(0.055,0.055,0.44,M.wood,0.3,-0.38,0.24,crank,12).rotation.x=Math.PI/2;
+ box(0.06,0.3,0.06,M.wood2,0.3,-0.12,0.04,crank);cyl(0.06,0.06,0.44,M.wood,0.3,-0.26,0.16,crank,12).rotation.x=Math.PI/2;
  animGears.push({g:crank,speed:1.4,axis:'x'});
  return g}
 function lump(x,y,z,parent,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
@@ -299,12 +299,12 @@ shot(3,t=>{hideAll();duo(38.6,0.9,40.9,0.1,0.55,-0.75);idle(elias,t);idle(cur,t)
  camMove(t,3,V(40.2,3.0,7.4),V(40.1,2.3,5.7),V(40,1.2,-2.4),V(40,1.25,-2.6),50);shadowR=14});
 shot(4,t=>{hideAll();duo(-1.3,-0.9,0.75,-0.4,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,4,V(-2.4,1.7,3.4),V(-1.9,1.6,2.8),V(0,1.45,-1.4),V(-0.1,1.45,-1.5),44);shadowR=10});
-shot(5,t=>{hideAll();place(elias,0.5,-1.5,-1.15);idle(elias,t);face(elias,'grin');
- const a=t*1.4,gy=-0.38*Math.cos(a)-0.24*Math.sin(a),gz=-0.38*Math.sin(a)+0.24*Math.cos(a);
+shot(5,t=>{hideAll();place(elias,0.85,-0.95,-2.35);idle(elias,t);face(elias,'grin');
+ const a=t*1.4,gy=-0.26*Math.cos(a)-0.16*Math.sin(a),gz=-0.26*Math.sin(a)+0.16*Math.cos(a);
  const cp=V(1.04,0.9+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
- arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(-0.05,1.3,-1.55));
+ arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(0.45,1.12,-1.25));
  place(cur,-1.9,-1.3,0.7);idle(cur,t);face(cur,'wide');
- camMove(t,5,V(3.95,2.0,0.65),V(3.55,1.9,0.1),V(0.05,1.5,-1.95),V(0,1.48,-2.0),42);shadowR=8});
+ camMove(t,5,V(2.35,1.85,-3.05),V(2.1,1.8,-2.65),V(0.2,1.35,-1.5),V(0.15,1.37,-1.55),42);shadowR=8});
 shot(6,t=>{hideAll();duo(-41.7,-0.7,-38.6,-1.1,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40,2.2,-2.7));
  crowd.slice(0,4).forEach((c,i)=>{place(c,-43.2+i*1.6,-4.6-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,6,V(-40,2.9,7.2),V(-40,2.3,5.6),V(-40,1.5,-2.4),V(-40,1.55,-2.6),50);shadowR=14});
