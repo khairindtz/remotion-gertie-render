@@ -7,7 +7,7 @@ import { makePost } from './post.js';
 const Q=new URLSearchParams(location.search);
 const WW=+(Q.get('w')||540),HH=+(Q.get('h')||960);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-const eio=x=>{x=clamp(x);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eio=x=>{x=clamp(x);const c=x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;return 0.84*c+0.16*x}; // anti-plateau 13Des02:38: turunan min 0.16, kamera tidak diam sedikit pun
 const lerp=(a,b,k)=>a+(b-a)*k,V=(x,y,z)=>new THREE.Vector3(x,y,z),vl=(a,b,k)=>a.clone().lerp(b,k);
 {const f=new FontFace('Anton','url(./film/Anton.ttf)');await f.load();document.fonts.add(f);}
 const getJ=async u=>{const r=await fetch(u);return r.json()};
@@ -48,7 +48,7 @@ const FACES={calm:g=>{lidEyes(g);mFrownS(g)},talk:g=>{lidEyes(g);brows(g,0.05,-9
 const big=f=>g=>{g.translate(0,-24);g.scale(1.42,1.22);f(g)};
 const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
-const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#17110d',flatCloth:true,noodle:true,mitten:true};
+const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.35,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#17110d',flatCloth:true,noodle:true,mitten:true};
 const mara=SR.build({...base,jacket:'#128a7d',jacket2:'#0b5f56',style:'tunic',details:['buttons','belt'],btn:'#5a3a10',beltCol:'#3a2416',pattern:['stripes','#e8f2e8'],hat:'cap',hatCol:'#d98a1c'});
 const ben=SR.build({...base,jacket:'#f6efe0',jacket2:'#5a3a5e',style:'tunic',details:['tie','vestBtn','hanky','belt'],tieCol:'#8e1b22',beltCol:'#3a2416',pattern:['vest','#43304e'],hat:'beret',hatCol:'#43304e'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#ee7a10','#b85a08',['belt']]];
@@ -199,15 +199,72 @@ const shovelProp=new THREE.Group();scene.add(shovelProp);
 cyl(0.035,0.035,1.3,M.wood2,0,0,0,shovelProp,10);const bl=cyl(0.02,0.19,0.46,M.metal,0,-0.84,0,shovelProp,4);bl.scale.z=0.16;bl.rotation.y=Math.PI/4;box(0.3,0.07,0.06,M.metal,0,-0.63,0,shovelProp);
 const gripBar=mesh(new THREE.TorusGeometry(0.11,0.03,8,18),M.wood,0,0.68,0,shovelProp);
 let focus=V(0,1,0),shadowR=11,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
 
 function camFov(t,li,pa,pb,ta,tb,fa,fb,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(fa,fb,u),roll)}
-function whipMove(t,li,pa,pb,ta,tb,fov){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const w=s<0.55?0:s<0.83?eio((s-0.55)/0.28):1;look(vl(pa,pb,w),vl(ta,tb,w),fov,Math.sin(w*Math.PI)*0.07)}
-function snapMove(t,li,pa,pb,ta,tb){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const u=s<0.38?eio(s/0.38):1;const creep=u>=1?0.05*eio(clamp((s-0.38)/Math.max(0.1,d-0.38))):0;look(vl(pa,pb,Math.min(1,u+creep)),vl(ta,tb,u),lerp(54,34,u))}
+function whipMove(t,li,pa,pb,ta,tb,fov){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d,eu=eio(prog(t,li));const w=s<0.55?0:s<0.83?eio((s-0.55)/0.28):1;const k=0.22*eu+0.78*w;look(vl(pa,pb,k),vl(ta,tb,k),fov*lerp(1.03,0.97,eu),Math.sin(w*Math.PI)*0.07+lerp(-0.012,0.012,eu))} // creep sebelum/sesudah whip, tanpa hold statis
+function snapMove(t,li,pa,pb,ta,tb){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d,eu=eio(prog(t,li));const u=s<0.38?eio(s/0.38):1;const k=0.18*eu+0.82*u;look(vl(pa,pb,k),vl(ta,tb,k),lerp(54,34,k))} // creep push/FOV terus sesudah snap
 function dollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(52,36,u),lerp(0,0.075,u))}
+
+// ---- PERBAIKAN 13 Des 2026 02:38 WIB: pembicara dialog BESAR/JELAS medium-closeup + kamera gerak terus ----
+// Shot plan asli tetap (arah kamera, urutan skill crane/hero/OTS/ECU snap/whip/dolly dipertahankan);
+// layer ini hanya menempatkan kamera pada jarak medium-closeup pembicara di sepanjang arah shot itu,
+// target 82% pembicara + 18% fokus asli (konteks/prop tetap masuk), push-in creeping sepanjang shot.
+const CHARMAP={ mara:mara, ben:ben };
+function dialogueFrame(t, li){
+  const sp = SPEAKER[li]; if(sp==='narr') return;
+  const c = CHARMAP[sp]; if(!c || !c.root.visible) return;
+  const u = prog(t, li), eu = eio(u);
+  const center = V(c.root.position.x, 1.62*0.52, c.root.position.z);
+  const dir = camera.position.clone().sub(center);
+  if(dir.lengthSq() < 0.01) dir.set(0, 0.25, 1);
+  dir.normalize();
+  // condongkan ke arah hadap pembicara: wajah + lip-sync terbaca (bukan profil/punggung), sisi shot tetap terasa
+  const front = dirW(c, 0, 0, 1); front.y = 0; front.normalize();
+  dir.multiplyScalar(0.52).add(front.multiplyScalar(0.72)); dir.normalize();
+  // jaga sudut vertikal wajar (low-angle hero tetap, crane tidak jadi top-down saat dialog)
+  dir.y = Math.max(-0.22, Math.min(0.42, dir.y)); dir.normalize();
+  const fov = camera.fov;
+  const dist = (1.62 / (0.60 * 2 * Math.tan(fov*Math.PI/360))) * lerp(1.05, 0.94, eu);
+  const pos = center.clone().add(dir.multiplyScalar(dist));
+  pos.y = Math.max(0.72, pos.y);
+  const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
+  const roll = window.__roll || 0;
+  look(pos, tg, fov, roll);
+  if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
+}
+// audit gerbang ukur: profil kamera + ukuran pembicara terproyeksi (dipakai probe, bukan render)
+function auditState(t, li){
+  camera.updateMatrixWorld(true);
+  const sp = SPEAKER[li], c = CHARMAP[sp];
+  let speaker = null;
+  if(c && c.root.visible){
+    c.root.updateMatrixWorld(true);
+    const hb = new THREE.Box3().setFromObject(c.head);
+    const hc = hb.getCenter(new THREE.Vector3());
+    const radius = Math.min(0.34, (hb.max.x-hb.min.x)/2) * c.root.scale.x / 0.88;
+    const right = V(1,0,0).applyQuaternion(camera.quaternion);
+    const up = V(0,1,0).applyQuaternion(camera.quaternion);
+    const corners = [hc.clone().addScaledVector(right,-radius), hc.clone().addScaledVector(right,radius),
+                     hc.clone().addScaledVector(up,-radius), hc.clone().addScaledVector(up,radius)]
+                    .map(p=>p.project(camera));
+    const xs = corners.map(p=>p.x), ys = corners.map(p=>p.y);
+    const headTop = V(c.root.position.x, hb.max.y, c.root.position.z).project(camera);
+    const feet = V(c.root.position.x, c.root.position.y, c.root.position.z).project(camera);
+    speaker = { name: sp,
+      body_pct: Math.abs(feet.y-headTop.y)/2*100,
+      face_width_pct: (Math.max(...xs)-Math.min(...xs))/2*100,
+      head_ndc: {x_min:Math.min(...xs), x_max:Math.max(...xs), y_min:Math.min(...ys), y_max:Math.max(...ys)},
+      feet_ndc_y: feet.y };
+  }
+  return { t, li, speaker_name: sp, speaker,
+    cam: camera.position.toArray(), focus: focus.toArray(), fov: camera.fov,
+    quat: camera.quaternion.toArray(), roll: window.__roll || 0 };
+}
+
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;camProp.visible=false;shovelProp.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(ben,x2,z2,ry2)}
 shot(0,t=>{hideAll();duo(-0.5,-0.15,1.35,-1.15,0.35,-0.7);idle(mara,t);idle(ben,t);pointAt(mara,V(1.15,2.6,-3.1));face(mara,'grin');face(ben,'calm');
@@ -233,7 +290,7 @@ shot(7,t=>{hideAll();duo(-1.9,-0.8,1.5,-1.0,0.5,-0.7);idle(mara,t);idle(ben,t);f
  camMove(t,7,V(2.5,1.6,3.1),V(2.0,1.55,2.4),V(0.4,1.9,-1.8),V(0.4,2.0,-2.1),43,0.025);shadowR=11;bangAt=headC(ben).add(V(0.32,0.55,0))});
 shot(8,t=>{hideAll();place(mara,38.6,-1.1,0.75);idle(mara,t);face(mara,'grin');pointAt(mara,V(40.4,0.9,-3.0));
  place(ben,42.3,-1.4,-0.85);idle(ben,t);face(ben,'wide');
- {const u=prog(t,8),snap=u<0.35?eio(u/0.35):1;look(vl(V(41.9,1.75,2.9),V(41.15,1.55,1.25),snap),V(40.3,1.25,-3.05),lerp(54,34,snap));}shadowR=10;cardAt=['ARMS + HANDS',305,96,'#ffe36b']});
+ {const u=prog(t,8),eu=eio(u),snap=u<0.35?eio(u/0.35):1,k=0.18*eu+0.82*snap;look(vl(V(41.9,1.75,2.9),V(41.15,1.55,1.25),k),vl(V(40.3,1.25,-3.05),V(40.35,1.3,-3.1),eu),lerp(54,34,k));}shadowR=10;cardAt=['ARMS + HANDS',305,96,'#ffe36b']});
 shot(9,t=>{hideAll();duo(38.2,-0.7,42.1,-1.2,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(35.6,2.6,-5.6));
  crowd.slice(0,4).forEach((c,i)=>{place(c,37.2+i*1.7,-4.9-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,9,V(40,2.9,7.4),V(40,2.4,5.8),V(40,1.8,-3.2),V(40,1.85,-3.6),50);shadowR=15;cardAt=['SINCE 1914',305,108,'#ffe36b']});
@@ -274,7 +331,7 @@ const KEYWORDS=new Set(['heads','easter','island','giant','head','because','buri
 function caption(t){let w=null,i=-1;for(let k=0;k<ALLW.length;k++)if(t>=ALLW[k].t-0.02){w=ALLW[k];i=k}
  if(!w)return;const nx=ALLW[i+1],end=nx?Math.min(nx.t-0.02,w.e+0.35):w.e+0.35;if(t>end)return;
  const txt=w.w.replace(/["“”]/g,'');const S=WW/1080,p=backOut((t-w.t+0.02)/0.12);
- og.save();og.translate(WW/2,HH*0.72);og.scale(S*(0.82+0.18*p),S*(0.82+0.18*p));
+ og.save();og.translate(WW/2,HH*0.895);og.scale(S*(0.82+0.18*p),S*(0.82+0.18*p));
  og.font='104px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';
  const k=Math.min(1,840/og.measureText(txt).width);og.scale(k,k);og.lineWidth=22;og.strokeStyle='#000';og.strokeText(txt,0,0);
  og.fillStyle=KEYWORDS.has(txt.toLowerCase().replace(/[^a-z-]/g,''))?'#ffe14d':'#ffffff';og.fillText(txt,0,0);og.restore()}
@@ -283,7 +340,7 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t,i);if(window.__auditOnly){window.__lastAudit=auditState(t,i);return ''}
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='mara'&&mara.root.visible)face(mara,'talk');if(sp==='ben'&&ben.root.visible)face(ben,'talk')}
  ALL.forEach(c=>SR.updateLimbs(c));
