@@ -330,13 +330,16 @@ function dialogueFrame(t, li){
   const dir = camera.position.clone().sub(center);
   if(dir.lengthSq() < 0.01) dir.set(0, 0.25, 1);
   dir.normalize();
+  // condongkan ke arah hadap pembicara: wajah + lip-sync terbaca (bukan profil/punggung), sisi shot tetap terasa
+  const front = dirW(c, 0, 0, 1); front.y = 0; front.normalize();
+  dir.multiplyScalar(0.52).add(front.multiplyScalar(0.72)); dir.normalize();
   // jaga sudut vertikal wajar (low-angle hero tetap, crane tidak jadi top-down saat dialog)
   dir.y = Math.max(-0.22, Math.min(0.42, dir.y)); dir.normalize();
   const fov = camera.fov;
   const dist = (1.78 / (0.60 * 2 * Math.tan(fov*Math.PI/360))) * lerp(1.05, 0.94, eu);
   const pos = center.clone().add(dir.multiplyScalar(dist));
   pos.y = Math.max(0.72, pos.y);
-  const tg = center.clone().lerp(focus, 0.18); tg.y = center.y + (focus.y-center.y)*0.18;
+  const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
   const roll = window.__roll || 0;
   __lookOrig(pos, tg, fov, roll);
   if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
@@ -349,9 +352,13 @@ function auditState(t, li){
   if(c && c.root.visible){
     c.root.updateMatrixWorld(true);
     const hb = new THREE.Box3().setFromObject(c.head);
-    const corners = [];
-    for(const x of [hb.min.x, hb.max.x]) for(const y of [hb.min.y, hb.max.y]) for(const z of [hb.min.z, hb.max.z])
-      corners.push(V(x,y,z).project(camera));
+    const hc = hb.getCenter(new THREE.Vector3());
+    const radius = Math.min(0.34, (hb.max.x-hb.min.x)/2) * c.root.scale.x / 0.88;
+    const right = V(1,0,0).applyQuaternion(camera.quaternion);
+    const up = V(0,1,0).applyQuaternion(camera.quaternion);
+    const corners = [hc.clone().addScaledVector(right,-radius), hc.clone().addScaledVector(right,radius),
+                     hc.clone().addScaledVector(up,-radius), hc.clone().addScaledVector(up,radius)]
+                    .map(p=>p.project(camera));
     const xs = corners.map(p=>p.x), ys = corners.map(p=>p.y);
     const headTop = V(c.root.position.x, hb.max.y, c.root.position.z).project(camera);
     const feet = V(c.root.position.x, c.root.position.y, c.root.position.z).project(camera);
@@ -369,7 +376,7 @@ function auditState(t, li){
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95;EXP=0.78}
 function duo(x1,z1,x2,z2,ry1,ry2){place(nek,x1,z1,ry1);place(rao,x2,z2,ry2)}
 // 1 HOOK kerajaan
-shot(0,t=>{hideAll();duo(-0.55,-0.45,1.85,-2.6,0.25,-0.5);idle(nek,t);idle(rao,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');face(rao,'calm');
+shot(0,t=>{hideAll();place(nek,-0.55,-0.45,0.25);idle(nek,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');
  crowd.slice(0,3).forEach((c,i)=>{place(c,-3.4+i*0.2,-3.4-i*1.1,0.4);idle(c,t);face(c,'calm')});
  camMove(t,0,V(0.25,1.1,3.15),V(0.05,1.22,2.65),V(-0.3,1.3,-0.8),V(-0.35,1.35,-0.9),46);shadowR=11;cardAt=['18 YEARS',300,120,'#ffe36b']});
 // 2 Rao mengejek OTS
@@ -381,7 +388,7 @@ shot(2,t=>{hideAll();place(nek,-0.35,-0.7,0.35);idle(nek,t);face(nek,'grin');
  if(!window.__bangles){window.__bangles=[];const cols=['#e5483a','#2fb3a6','#f2cf2c','#3f8de0','#9a6ad6'];
   for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],scene,0.68);b.rotation.set(0.18+i*0.13,i*0.22,0.12);window.__bangles.push(b)}}
  window.__bangles.forEach((b,i)=>{b.visible=true;b.position.copy(hp).add(V(Math.sin(i*2.1)*0.045,Math.cos(i*1.7)*0.04+Math.sin(t*3+i)*0.012,0.018*i))});
- place(rao,1.5,-2.0,-0.7);idle(rao,t);face(rao,'wide');
+ place(rao,2.6,-3.2,-0.7);idle(rao,t);face(rao,'wide');
  camMove(t,2,V(0.9,1.6,2.5),V(0.45,1.55,1.65),V(-0.3,1.45,-0.7),V(-0.33,1.5,-0.7),40);shadowR=8;});
 // 4 kota jalan inspeksi
 shot(3,t=>{hideAll();EXP=1.35;HEMI=1.55;if(window.__bangles)window.__bangles.forEach(b=>b.visible=false);
