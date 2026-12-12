@@ -118,11 +118,11 @@ const MM={soil:mat('#ffffff',1,0,texSoil),soilD:mat('#5e3c20',1),soilL:mat('#b08
  skin:mat('#ffffff',0.62,0,texSkin),skinD:mat('#c98f7c',0.7),nose:mat('#b85a6e',0.55),tooth:mat('#f2e2c4',0.4),
  sav:mat('#ffffff',1,0,texSav),tuber:mat('#9a6a3a',0.95),tuber2:mat('#7a4c28',0.95),
  gold:mat('#e8b62c',0.3,0.85),red:mat('#d92323',0.35),green:mat('#2e7a3e',0.8),
- cell:mat('#e88aa8',0.45),cell2:mat('#c96a9e',0.45),nuc:mat('#6e2a7a',0.5),
+ cell:mat('#d47496',0.45),cell2:mat('#b45686',0.45),nuc:mat('#6e2a7a',0.5),
  goo:new THREE.MeshStandardMaterial({color:'#2ee6c8',emissive:'#0a7a68',emissiveIntensity:0.55,roughness:0.25}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.28,roughness:0.08}),
  steel:mat('#3a4248',0.45,0.7),steel2:mat('#8a9298',0.35,0.8),black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),
- wood:mat('#7a4c28',0.9),paper:mat('#fdf8ec',0.9),bench:mat('#4a5a62',0.6,0.2)};
+ wood:mat('#7a4c28',0.9),paper:mat('#fdf8ec',0.9),bench:mat('#33424a',0.6,0.2)};
 // mole-rat realistis ref: badan pink berkerut, kepala tumpul, mata kecil, gigi seri besar, kaki bercakar, ekor tipis
 function moleRat(scale=1,queen=false){const g=new THREE.Group();g.scale.setScalar(scale);
  const body=mesh(new THREE.CapsuleGeometry(0.34,0.85,8,18),MM.skin,0,0.42,0,g);body.rotation.z=Math.PI/2;body.scale.set(1,1,0.92);
@@ -200,13 +200,13 @@ const burrow=new THREE.Group();scene.add(burrow);let queen=null,dragTuber=null,g
 // SET B lab sel x+40
 const lab=new THREE.Group();lab.position.x=40;scene.add(lab);const cells=[];let gooStrands=[];
 {box(18,0.5,4.6,MM.bench,0,-0.25,1.0,lab);
- box(26,8.5,1.2,mat('#7a8a8e',0.9),0,2.6,-4.4,lab);
+ box(26,8.5,1.2,mat('#4e5e64',0.9),0,2.6,-4.4,lab);
  const benchTop=box(11,0.22,2.8,MM.wood,0,0.62,-2.9,lab);
  for(const [lx,lz] of[[-5.2,-4.1],[5.2,-4.1],[-5.2,-1.7],[5.2,-1.7]])box(0.24,0.62,0.24,MM.steel,lx,0.31,lz,lab);
  // petri raksasa tegak berisi sel berdesakan + untaian hyaluronan
  const dish=cyl(2.15,2.15,0.22,MM.glass,0.4,2.85,-3.3,lab,40);dish.rotation.x=Math.PI/2;dish.castShadow=false;
  const rimD=mesh(new THREE.TorusGeometry(2.15,0.09,10,48),MM.steel2,0.4,2.85,-3.18,lab);
- const agar=cyl(2.02,2.02,0.1,mat('#f2d8c8',0.7),0.4,2.85,-3.38,lab,40);agar.rotation.x=Math.PI/2;
+ const agar=cyl(2.02,2.02,0.1,mat('#c8a894',0.7),0.4,2.85,-3.38,lab,40);agar.rotation.x=Math.PI/2;
  for(let i=0;i<34;i++){const a=rnd()*6.28,rr=Math.sqrt(rnd())*1.62;
   const cx=0.4+Math.cos(a)*rr,cy=2.85+Math.sin(a)*rr*0.92;
   const cell=sph(0.3+rnd()*0.13,i%2?MM.cell:MM.cell2,cx,cy,-3.18+rnd()*0.14,lab);cell.scale.z=0.55;
