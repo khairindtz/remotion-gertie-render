@@ -26,13 +26,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#7fae8e');
 scene.fog=new THREE.Fog('#8fb598',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#d8e6f2','#7a6248',1.75);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#e8f2e2','#7a6248',2.15);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.16;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.34;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -81,7 +81,7 @@ const texLeaf=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#2e6e3e';g.fillRect(0,0,w
  for(let i=0;i<900;i++){g.fillStyle=['rgba(90,160,80,.85)','rgba(34,92,46,.9)','rgba(150,195,95,.7)','rgba(22,66,34,.9)'][i%4];
   g.save();g.translate(rnd()*w,rnd()*h);g.rotate(rnd()*3);g.beginPath();g.ellipse(0,0,13,6,0,0,7);g.fill();g.restore()}},3,3);
 const M={bark:mat('#ffffff',1,0,texBark),floor:mat('#ffffff',1,0,texFloor),leaf:mat('#ffffff',1,0,texLeaf),
- leaf2:mat('#3f8a4a',1),leaf3:mat('#27603a',1),pine:mat('#2c5e40',1),dark:mat('#24201e',0.85),
+ leaf2:mat('#4ea85a',1),leaf3:mat('#357a48',1),pine:mat('#3a7a52',1),dark:mat('#24201e',0.85),
  white:mat('#e8e2d4',0.75),cream:mat('#d8cdb2',0.85),wood:mat('#7a5230',0.92),wood2:mat('#96602f',0.9),
  metal:mat('#8a9298',0.38,0.8),steel:mat('#5c646c',0.45,0.75),orange:mat('#e07a1e',0.65,0.1),
  red:mat('#c83a2a',0.6),gold:mat('#a87c22',0.45,0.8),rock:mat('#6e7a72',1),rock2:mat('#54645e',1),
@@ -145,8 +145,8 @@ const setA=new THREE.Group();scene.add(setA);
  [[-5.6,-8.5,2.9],[-1.9,-9.2,3.1],[1.9,-9.0,3.0],[5.6,-8.4,2.8],[-3.8,-6.2,2.3],[0,-6.6,2.5],[3.8,-6.1,2.3],[-7.4,-5.4,2.0],[7.4,-5.4,2.0]]
   .forEach(([x,z,r],i)=>{const tr=tree(setA,x,z,4.7+(i%3)*0.55,r*1.08,(rnd()-0.5)*0.05);crownsA.push(tr.cr)});
  ANIM.push(t=>{crownsA.forEach((c,i)=>{c.rotation.z=Math.sin(t*0.8+i*1.3)*0.018;c.position.y=(4.95+(i%3)*0.55)+Math.sin(t*0.9+i)*0.05})});
- board('CROWN SHYNESS',-2.65,2.45,-3.3,0.32,0.8,setA,'TREES NEVER TOUCH?');
- board('RIVER GAPS',2.65,2.4,-3.4,-0.3,0.8,setA,'GREEN JIGSAW');}
+ board('CROWN SHYNESS',-2.2,2.35,-2.9,0.25,0.72,setA,'TREES NEVER TOUCH?');
+ board('RIVER GAPS',2.2,2.3,-3.0,-0.25,0.72,setA,'GREEN JIGSAW');}
 // SET B wind abrasion x-40 — two crowns collide, broken twigs
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {ground(setB);forestDecor(setB);
@@ -163,8 +163,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
   lf.scale.set(1.6,0.25,0.9);lf.castShadow=false;gusts.push({m:lf,ph:rnd()*9,sp:1.4+rnd()})}
  ANIM.push(t=>{gusts.forEach(l=>{l.m.position.x=-8+((t*l.sp+l.ph)%16);l.m.position.y=2.6+Math.sin(t*2.2+l.ph)*1.1;
   l.m.rotation.set(t*2+l.ph,t*1.6,0)})});
- board('SUSPECT: WIND',-2.65,2.45,-3.3,0.32,0.8,setB,'BRANCHES COLLIDE');
- board('BROKEN BUDS',2.65,2.4,-3.4,-0.3,0.8,setB,'EDGE PRUNED');}
+ board('SUSPECT: WIND',-2.2,2.35,-2.9,0.25,0.72,setB,'BRANCHES COLLIDE');
+ board('BROKEN BUDS',2.2,2.3,-3.0,-0.25,0.72,setB,'EDGE PRUNED');}
 // SET C far-red sensing x+40 — giant leaves, red reflection signal
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {ground(setC);forestDecor(setC);
@@ -180,8 +180,8 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
   bm.rotation.z=Math.PI/2+(i-1)*0.13;bm.castShadow=false;bm.receiveShadow=false;beams.push(bm)}
  ANIM.push(t=>{leafL.rotation.z=0.25+Math.sin(t*1.1)*0.045;leafR.rotation.z=-0.25-Math.sin(t*1.1+0.6)*0.045;
   beams.forEach((b,i)=>{b.material.opacity=0.10+0.13*(0.5+0.5*Math.sin(t*2.6-i*0.9))})});
- board('FAR-RED LIGHT',-2.65,2.45,-3.3,0.32,0.8,setC,'NEIGHBOUR NEAR!');
- board('SHADE WARNING',2.65,2.4,-3.4,-0.3,0.8,setC,'STOP GROWING?');}
+ board('FAR-RED LIGHT',-2.2,2.35,-2.9,0.25,0.72,setC,'NEIGHBOUR NEAR!');
+ board('SHADE WARNING',2.2,2.3,-3.0,-0.25,0.72,setC,'STOP GROWING?');}
 // SET D lodgepole webbing Alberta x+80 — orange straps, gaps closing
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {ground(setD);forestDecor(setD);
@@ -197,10 +197,10 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
   box(0.2,0.26,0.1,M.metal,x,4.9,z+0.36,setD)});
  ANIM.push(t=>{const sway=Math.sin(t*1.2)*0.02;pines.forEach((p,i)=>{p.cr.rotation.z=sway*(i<4?1:0.5);
    const close=1+0.05*(0.5+0.5*Math.sin(t*0.45));p.cr.scale.set(close,1,close)})});
- board('WEBBED PINES',-2.65,2.45,-3.3,0.32,0.82,setD,'ALBERTA, CANADA');
- board('14.4% vs 2.1%',2.65,2.4,-3.4,-0.3,0.82,setD,'SIX YEARS');}
+ board('WEBBED PINES',-2.2,2.35,-2.9,0.25,0.722,setD,'ALBERTA, CANADA');
+ board('14.4% vs 2.1%',2.2,2.3,-3.0,-0.25,0.722,setD,'SIX YEARS');}
 // held props — mitten at prop sides (real grip)
-const binoculars=new THREE.Group();scene.add(binoculars);binoculars.userData.hw=0.24;
+const binoculars=new THREE.Group();scene.add(binoculars);binoculars.userData.hw=0.19;binoculars.scale.setScalar(0.8);
 {for(const dx of[-0.14,0.14]){cyl(0.1,0.115,0.42,M.dark,dx,0,0,binoculars,14).rotation.x=Math.PI/2;
   cyl(0.115,0.115,0.07,M.metal,dx,0,0.2,binoculars,14).rotation.x=Math.PI/2;
   const lens=mesh(new THREE.CircleGeometry(0.09,18),M.glass,dx,0,0.24,binoculars);lens.castShadow=false;
@@ -226,7 +226,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.2
  const lens=mesh(new THREE.CircleGeometry(0.22,28),M.glass,0,0.14,0,magnifier);lens.castShadow=false;
  cyl(0.04,0.05,0.42,M.wood,0,-0.32,0,magnifier,9)}
 const leafProp=new THREE.Group();scene.add(leafProp);leafProp.userData.hw=0.2;
-{const lf=sph(0.22,M.leaf,0,0.12,0,leafProp);lf.scale.set(1.5,0.85,0.16);
+{const lf=sph(0.15,M.leaf,0,0.12,0,leafProp);lf.scale.set(1.5,0.85,0.16);
  tube([V(-0.48,0.12,0.05),V(0,0.16,0.07),V(0.5,0.12,0.05)],0.02,M.leaf3,leafProp);
  cyl(0.025,0.035,0.4,M.wood,-0.55,-0.12,0,leafProp,8).rotation.z=0.8}
 const ruler=new THREE.Group();scene.add(ruler);ruler.userData.hw=0.36;
