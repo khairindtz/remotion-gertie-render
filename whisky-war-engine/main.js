@@ -151,7 +151,7 @@ islandSet(0,1);islandSet(40,2);
 const mapSet=new THREE.Group();mapSet.position.x=-40;scene.add(mapSet);
 {const fl=mesh(new THREE.CircleGeometry(16,40),M.ice,0,-0.55,-4,mapSet);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  mountains(mapSet);
- box(6.4,0.16,3.4,M.wood,0,0.78,-3.3,mapSet);
+ box(6.4,0.16,3.4,M.wood,0,0.62,-4.3,mapSet);
  for(const [lx,lz] of [[-2.9,-3.7],[2.9,-3.7],[-2.9,-0.9],[2.9,-0.9]])cyl(0.07,0.08,0.95,M.wood2,lx,0.48,lz,mapSet,9);
  const mapTex=canvasTex(1024,512,(g,w,h)=>{g.fillStyle='#8fb6c4';g.fillRect(0,0,w,h);
   g.fillStyle='#d8cdb2';g.beginPath();g.moveTo(0,0);g.lineTo(w*0.36,0);g.quadraticCurveTo(w*0.42,h*0.5,w*0.34,h);g.lineTo(0,h);g.closePath();g.fill();
@@ -163,7 +163,7 @@ const mapSet=new THREE.Group();mapSet.position.x=-40;scene.add(mapSet);
   g.fillStyle='#8e2f1c';g.font='44px Anton, sans-serif';g.fillText('TARTUPALUK',w*0.51,h*0.51+96);
   g.fillStyle='#c8102e';g.font='40px Anton, sans-serif';g.fillText('GAP!',w*0.6,h*0.42);});
  const mp=mesh(new THREE.PlaneGeometry(6.1,3.1),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),0,1.05,-2.3,mapSet);
- mp.rotation.x=-Math.PI/2+0.62;mp.position.set(0,1.35,-3.3);
+ mp.rotation.x=-Math.PI/2+0.62;mp.position.set(0,1.55,-4.3);
  rockPile(mapSet,0.1,-3.2,0.45);
  flagUnit('ca',mapSet,-2.5,1.05,-3.3,0.55);flagUnit('dk',mapSet,2.6,1.05,-3.3,0.55);
  board('1973: THE GAP',-4.4,2.8,-3.6,0.35,0.9,mapSet,'SEA BORDER');
@@ -216,7 +216,7 @@ function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;if(prop===
  const hw=(prop===bottleW||prop===bottleS)?0.13:prop===mapScroll?0.5:prop===note?0.38:prop===binoc?0.22:0.1;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
-function holdFlag(c,prop,side=1){prop.visible=true;const P=Lw(c,side*0.52,0,0.34);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y+(side>0?0.15:Math.PI-0.15),0);
+function holdFlag(c,prop,side=1){prop.visible=true;const P=Lw(c,side*0.52,0,0.34);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y+(side>0?Math.PI-0.15:0.15),0);
  arm(c,side>0?'Right':'Left',P.clone().add(V(0,1.05,0)),dirW(c,side*-0.5,-0.6,0.4));
  arm(c,side>0?'Left':'Right',P.clone().add(V(0,0.62,0)),dirW(c,side*0.5,-0.8,0.4))}
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
