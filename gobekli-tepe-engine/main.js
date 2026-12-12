@@ -131,7 +131,7 @@ const texWall=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#8a6f4c';g.fillRect(0,0,w
   for(let i=0;i<40;i++){g.fillStyle='rgba(90,68,42,.35)';g.fillRect(x+6+rnd()*60,y+6+rnd()*30,3,2)}}},4,1);
 const texWeave=canvasTex(256,256,(g,w,h)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){g.fillStyle=(x+y)%2?'#a87c3e':'#c49a54';g.fillRect(x*16,y*16,16,16)}},3,2);
 M.stone=mat('#ffffff',0.95,0,texStone);M.ground=mat('#ffffff',1,0,texGround);M.wall=mat('#ffffff',1,0,texWall);
-M.weave=mat('#ffffff',0.95,0,texWeave);M.flint=mat('#5a5148',0.55,0.1);M.rope=mat('#b99a62',1);
+M.weave=mat('#ffffff',0.95,0,texWeave);M.flint=mat('#7d6c58',0.55,0.1);M.rope=mat('#b99a62',1);
 M.earth=mat('#8a6844',1);M.earth2=mat('#6e5234',1);M.grass=mat('#8a8a4e',1);M.wheat=mat('#d8a83c',0.9);
 M.flame=new THREE.MeshStandardMaterial({color:'#ff9a2a',emissive:'#ff6a00',emissiveIntensity:2.2,roughness:0.5});
 // relief canvas: incised animal + arms/belt (ref pillar43 + central fox pillar)
@@ -370,7 +370,7 @@ for(let li=0;li<34;li++){
    duo(off-1.05,0.2,off+1.1,-0.4,0.55,-0.8);
    place(elder,off+2.3,-1.1,-0.5);idle(elder,t);face(elder,'wide');
   }else{
-   duo(off-0.6+sway,0.55,off+0.9,-0.35,0.38,-0.55);
+   duo(off-0.42+sway,0.55,off+0.95,-0.35,0.38,-0.55);
    place(elder,off+2.05,-1.05,-0.5);idle(elder,t);face(elder,li%5===0?'wide':'calm');
   }
   idle(aylin,t);idle(marco,t);
