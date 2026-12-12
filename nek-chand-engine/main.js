@@ -330,13 +330,18 @@ function dialogueFrame(t, li){
   const dir = camera.position.clone().sub(center);
   if(dir.lengthSq() < 0.01) dir.set(0, 0.25, 1);
   dir.normalize();
+  // condongkan ke arah hadap pembicara: wajah + lip-sync terbaca (bukan profil/punggung), sisi shot tetap terasa
+  const front = dirW(c, 0, 0, 1); front.y = 0; front.normalize();
+  dir.multiplyScalar(0.52).add(front.multiplyScalar(0.72)); dir.normalize();
   // jaga sudut vertikal wajar (low-angle hero tetap, crane tidak jadi top-down saat dialog)
   dir.y = Math.max(-0.22, Math.min(0.42, dir.y)); dir.normalize();
   const fov = camera.fov;
   const dist = (1.78 / (0.60 * 2 * Math.tan(fov*Math.PI/360))) * lerp(1.05, 0.94, eu);
   const pos = center.clone().add(dir.multiplyScalar(dist));
   pos.y = Math.max(0.72, pos.y);
-  const tg = center.clone().lerp(focus, 0.18); tg.y = center.y + (focus.y-center.y)*0.18;
+  const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
+  const off = tg.clone().sub(center); off.y = 0;
+  if(off.length() > 0.32){ off.setLength(0.32); tg.x = center.x + off.x; tg.z = center.z + off.z; } // wajah tidak terdorong ke tepi
   const roll = window.__roll || 0;
   __lookOrig(pos, tg, fov, roll);
   if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
@@ -349,9 +354,13 @@ function auditState(t, li){
   if(c && c.root.visible){
     c.root.updateMatrixWorld(true);
     const hb = new THREE.Box3().setFromObject(c.head);
-    const corners = [];
-    for(const x of [hb.min.x, hb.max.x]) for(const y of [hb.min.y, hb.max.y]) for(const z of [hb.min.z, hb.max.z])
-      corners.push(V(x,y,z).project(camera));
+    const hc = hb.getCenter(new THREE.Vector3());
+    const radius = Math.min(0.34, (hb.max.x-hb.min.x)/2) * c.root.scale.x / 0.88;
+    const right = V(1,0,0).applyQuaternion(camera.quaternion);
+    const up = V(0,1,0).applyQuaternion(camera.quaternion);
+    const corners = [hc.clone().addScaledVector(right,-radius), hc.clone().addScaledVector(right,radius),
+                     hc.clone().addScaledVector(up,-radius), hc.clone().addScaledVector(up,radius)]
+                    .map(p=>p.project(camera));
     const xs = corners.map(p=>p.x), ys = corners.map(p=>p.y);
     const headTop = V(c.root.position.x, hb.max.y, c.root.position.z).project(camera);
     const feet = V(c.root.position.x, c.root.position.y, c.root.position.z).project(camera);
@@ -369,7 +378,7 @@ function auditState(t, li){
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95;EXP=0.78}
 function duo(x1,z1,x2,z2,ry1,ry2){place(nek,x1,z1,ry1);place(rao,x2,z2,ry2)}
 // 1 HOOK kerajaan
-shot(0,t=>{hideAll();duo(-0.55,-0.45,1.85,-2.6,0.25,-0.5);idle(nek,t);idle(rao,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');face(rao,'calm');
+shot(0,t=>{hideAll();place(nek,-0.55,-0.45,0.25);idle(nek,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');
  crowd.slice(0,3).forEach((c,i)=>{place(c,-3.4+i*0.2,-3.4-i*1.1,0.4);idle(c,t);face(c,'calm')});
  camMove(t,0,V(0.25,1.1,3.15),V(0.05,1.22,2.65),V(-0.3,1.3,-0.8),V(-0.35,1.35,-0.9),46);shadowR=11;cardAt=['18 YEARS',300,120,'#ffe36b']});
 // 2 Rao mengejek OTS
@@ -381,7 +390,7 @@ shot(2,t=>{hideAll();place(nek,-0.35,-0.7,0.35);idle(nek,t);face(nek,'grin');
  if(!window.__bangles){window.__bangles=[];const cols=['#e5483a','#2fb3a6','#f2cf2c','#3f8de0','#9a6ad6'];
   for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],scene,0.68);b.rotation.set(0.18+i*0.13,i*0.22,0.12);window.__bangles.push(b)}}
  window.__bangles.forEach((b,i)=>{b.visible=true;b.position.copy(hp).add(V(Math.sin(i*2.1)*0.045,Math.cos(i*1.7)*0.04+Math.sin(t*3+i)*0.012,0.018*i))});
- place(rao,1.5,-2.0,-0.7);idle(rao,t);face(rao,'wide');
+ place(rao,2.6,-3.2,-0.7);idle(rao,t);face(rao,'wide');
  camMove(t,2,V(0.9,1.6,2.5),V(0.45,1.55,1.65),V(-0.3,1.45,-0.7),V(-0.33,1.5,-0.7),40);shadowR=8;});
 // 4 kota jalan inspeksi
 shot(3,t=>{hideAll();EXP=1.35;HEMI=1.55;if(window.__bangles)window.__bangles.forEach(b=>b.visible=false);
@@ -404,7 +413,7 @@ shot(6,t=>{hideAll();EXP=1.6;HEMI=1.9;const u=eio(prog(t,6));const bx=lerp(-41.3
  arm(nek,'Left',hb.clone().add(V(0.17,0,0.07)),dirW(nek,1,-0.4,0));arm(nek,'Right',hb.clone().add(V(-0.17,0,-0.07)),dirW(nek,-1,-0.4,0));
  camMove(t,6,V(-35.7,2.0,5.9),V(-35.5,2.1,2.1),V(-40.6,1.1,2.2),V(-39.7,1.1,-0.9),48);shadowR=12});
 // 8 Rao panik hutan whip
-shot(7,t=>{hideAll();EXP=1.55;HEMI=1.85;duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');wave(rao,t);
+shot(7,t=>{hideAll();EXP=1.12;HEMI=1.85; /*v9 luma: 1.55->1.12 (x0.72) cut dtk20 143,7->~123, jump<=40*/duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');wave(rao,t);
  camMove(t,7,V(-35.2,1.8,1.6),V(-35.7,1.65,0.6),V(-38.2,1.3,-3.2),V(-38.0,1.3,-3.1),44,0.03);shadowR=10;bangAt=headC(rao).add(V(0.3,0.55,0))});
 // 9 Nek menyusun tile
 shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.15,-4.9,0.55);idle(nek,t);face(nek,'grin');
@@ -432,11 +441,11 @@ shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle
 shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
  camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
 // 15 air terjun tilt
-shot(14,t=>{hideAll();EXP=1.45;HEMI=1.45;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
+shot(14,t=>{hideAll();EXP=1.16;HEMI=1.45; /*v9 luma: 1.45->1.16 (x0.80) 137,2->~124, cut dtk44*/place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
  place(rao,1.15,-2.2,-0.9);idle(rao,t);face(rao,'wide');
  camMove(t,14,V(0.7,3.2,2.9),V(1.2,1.6,2.4),V(4.4,2.6,-6.4),V(3.9,1.6,-4.8),48);shadowR=12});
 // 16 publik amfiteater
-shot(15,t=>{hideAll();EXP=0.52;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
+shot(15,t=>{hideAll();EXP=0.63;HEMI=0.9; /*v9 luma: 0.52->0.63 (x1.22) 92,1->~107, cut dtk44*/duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
  crowd.forEach((c,i)=>{place(c,-5.9+i*0.95,0.65-(i%2)*0.75,0.15);idle(c,t);face(c,i%2?'grin':'wide');wave(c,t+i*0.2)});
  camMove(t,15,V(-0.6,2.4,7.8),V(-0.2,3.4,9.6),V(-1.2,1.2,-1.6),V(-0.8,1.2,-2.2),50);shadowR=14});
 // 17 fifty workers?
@@ -485,7 +494,7 @@ function render(t){
  // lip-sync: pembicara baris aktif mulut bergerak
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='nek'&&nek.root.visible)face(nek,'talk');if(sp==='rao'&&rao.root.visible)face(rao,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
  waterfallMats.forEach((m,j)=>{m.map.offset.y=-(t*(0.55+j*0.13))%1});
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
