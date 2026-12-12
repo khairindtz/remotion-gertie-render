@@ -339,11 +339,19 @@ export class World {
     this.set.carGroup.position.set(car.x, car.moving ? Math.abs(Math.sin(f * 0.9)) * 0.02 : 0, car.z);
     for (const w of this.set.carWheels) w.rotation.z = car.moving ? -(f * 0.22) : (id === 4 ? -17.5 : 0);
     this.set.medalGroup.visible = id === 1 || id === 5 || id === 8;
-    this.set.medalGroup.scale.setScalar(id === 1 ? 1.5 : 1.15);
-    if (id === 1) this.set.medalGroup.position.set(0.88, 1.42 + Math.sin(f * 0.06) * 0.04, 1.15);
+    // FIX 12 Des 2026: di hook (shot 1, f<70, kamera dekat) medali lama di
+    // (0.88,1.42,1.15) terpotong tepi kanan + tertutup kepala Raka — cuma
+    // seiris kuning terbaca. Sekarang medali utuh di tengah depan duo
+    // setinggi dada (-0.16 = titik tengah Tommy/Raka, z 1.95 di depan
+    // kartu duo) skala 0.72 (still f15 skala 1.05 terlalu besar, menutup
+    // sisi dalam wajah duo); shot 2 (f>=70, kamera lebar) posisi lama
+    // sudah utuh terbaca di kanan, dipertahankan.
+    this.set.medalGroup.scale.setScalar(id === 1 ? (f < 70 ? 0.72 : 1.5) : 1.15);
+    if (id === 1 && f < 70) this.set.medalGroup.position.set(-0.16, 0.92 + Math.sin(f * 0.06) * 0.03, 1.82);
+    else if (id === 1) this.set.medalGroup.position.set(0.88, 1.42 + Math.sin(f * 0.06) * 0.04, 1.15);
     else if (id === 5) this.set.medalGroup.position.set(1.45, 1.35, 0.15);
     else this.set.medalGroup.position.set(0.1, 2.15 + Math.sin(f * 0.05) * 0.05, 0.6);
-    this.set.medalGroup.rotation.y = Math.sin(f * 0.045) * 0.55;
+    this.set.medalGroup.rotation.y = Math.sin(f * 0.045) * (id === 1 && f < 70 ? 0.3 : 0.55);
     const lorz = lorzAt(f);
     this.set.wreathGroup.visible = id === 5;
     if (f < 940) this.set.wreathGroup.position.set(1.45, 1.55, 0.1);
