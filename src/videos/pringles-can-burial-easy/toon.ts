@@ -709,7 +709,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | "shake" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "can" | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | "shake" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -857,10 +857,19 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   } else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
-    arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
+    if (prop === "can") {
+      // FIX v6: dua lengan ke depan memegang kaleng 3D di dada; tangan di
+      // sisi kaleng, jari 3D melingkar di buildRandom (heroCan held).
+      for (const side of [-1, 1]) {
+        const S = sh(side);
+        arms.push({ pts: [S, [tcx + side * 1.05 * T.a, S[1] + 0.42 * HH], [tcx + side * 0.62 * T.a, S[1] + 0.62 * HH]], front: true });
+      }
+    } else arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
       const G = lerp2(R0, R1, 0.1);
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
+    } else if (prop === "can") {
+      // lengan kanan sudah ditambah di blok prop can di atas
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });

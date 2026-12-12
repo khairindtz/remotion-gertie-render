@@ -142,27 +142,41 @@ export const segAt = (f: number): number => {
   return 14;
 };
 // [tommy, raka, baur] xz per segmen
+// FIX v6 (verifikasi 12 Des): duo mundur ke z zona+0,95 (dulu 1,7 = terlalu
+// dekat kamera, badan kepotong tepi) dan melebar x +-0,58 supaya kaleng
+// yang dipegang Raka di tengah tidak menutup Tommy.
 const POS: [number, number][][] = [
-  [[-0.45, 1.7], [0.45, 1.7], [0, -99]],
-  [[-30.45, 1.7], [-29.55, 1.7], [-30, 0.9]],
-  [[-0.45, 1.7], [0.45, 1.7], [0, -99]],
-  [[-30.45, 1.7], [-29.55, 1.7], [-30, 0.9]],
-  [[-30.45, 1.7], [-29.55, 1.7], [-30, 0.9]],
-  [[29.55, 1.7], [30.45, 1.7], [0, -99]],
-  [[-30.45, 26.7], [-29.55, 26.7], [-30, 25.9]],
-  [[-0.45, 26.7], [0.45, 26.7], [0, -99]],
-  [[-0.45, 1.7], [0.45, 1.7], [0, -99]],
-  [[-0.45, 1.7], [0.45, 1.7], [0, -99]],
-  [[29.55, 1.7], [30.45, 1.7], [0, -99]],
-  [[29.55, 1.7], [30.45, 1.7], [0, -99]],
-  [[29.55, 1.7], [30.45, 1.7], [0, -99]],
-  [[29.55, 1.7], [30.45, 1.7], [0, -99]],
+  [[-0.38, 0.95], [0.38, 0.95], [0, -99]],
+  [[-30.38, 0.95], [-29.42, 0.95], [-30, 0.15]],
+  [[-0.38, 0.95], [0.38, 0.95], [0, -99]],
+  [[-30.38, 0.95], [-29.42, 0.95], [-30, 0.15]],
+  [[-30.38, 0.95], [-29.42, 0.95], [-30, 0.15]],
+  [[29.42, 0.95], [30.38, 0.95], [0, -99]],
+  [[-30.38, 25.95], [-29.42, 25.95], [-30, 25.15]],
+  [[-0.38, 25.95], [0.38, 25.95], [0, -99]],
+  [[-0.38, 0.95], [0.38, 0.95], [0, -99]],
+  [[-0.38, 0.95], [0.38, 0.95], [0, -99]],
+  [[29.42, 0.95], [30.38, 0.95], [0, -99]],
+  [[29.42, 0.95], [30.38, 0.95], [0, -99]],
+  [[29.42, 0.95], [30.38, 0.95], [0, -99]],
+  [[29.42, 0.95], [30.38, 0.95], [0, -99]],
 ];
+// Zona posisi mengikuti SHOT (kamera), bukan segmen suara: dulu kamera
+// pindah zona di batas shot tapi karakter baru teleport di batas segmen
+// -> frame kosong 0,5-1 dtk (t=3 lab kosong, t=8, t=24). Batas shot dan
+// peta base sama dengan SHOT_A/BASES di bawah.
+const SHOT_A_EARLY = [0, 85, 170, 255, 350, 445, 535, 620, 710, 800, 895, 980, 1065, 1150, 1240, 1325, 1415, 1505, 1590, 1660, 1721];
+const BASES_EARLY = [1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14];
+export const baseAtFrame = (f: number): number => {
+  for (let i = 0; i < 20; i++) if (f < SHOT_A_EARLY[i + 1]) return BASES_EARLY[i];
+  return 14;
+};
 export type CharState = { x: number; y: number; z: number; mode: string };
 const posOf = (who: number, f: number): CharState => {
-  const s = segAt(f), p = POS[s - 1][who];
+  const s = baseAtFrame(f), p = POS[s - 1][who];
+  const seg = segAt(f);
   // gerak kecil hidup: geser halus ±0,12 m di dalam segmen (bukan jalan mundur)
-  const u = (f - SEG_A[s - 1]) / Math.max(1, SEG_A[s] - SEG_A[s - 1]);
+  const u = (f - SEG_A[seg - 1]) / Math.max(1, SEG_A[seg] - SEG_A[seg - 1]);
   const drift = who === 2 ? 0 : (who === 0 ? -1 : 1) * 0.1 * Math.sin(u * Math.PI);
   return { x: p[0] + drift, y: 0, z: p[1], mode: "stand" };
 };
@@ -172,7 +186,7 @@ export const fritzAt = (f: number) => posOf(2, f);
 export const generalAt = (_f: number): CharState => ({ x: 0, y: 0, z: -99, mode: "stand" });
 export const tommyVisible = (_f: number) => true;
 export const rakaVisible = (_f: number) => true;
-export const fritzVisible = (f: number) => [2, 4, 5, 7].includes(segAt(f));
+export const fritzVisible = (f: number) => [2, 4, 5, 7].includes(baseAtFrame(f));
 export const generalVisible = (_f: number) => false;
 export const walkXAt = (f: number): number => rakaAt(f).x;
 export const captainAt = tommyAt; export const welderAt = fritzAt;
@@ -207,7 +221,7 @@ export const ANVIL_X = -1.2; export const ANVIL_Z = -0.8;
 
 // Crowd positions per zona (semua 2.98D)
 const cyc = (P: [number, number][], i: number) => P[i % P.length];
-export const crowdAt_pos = (i: number) => cyc([[-1.6, -2.5], [1.6, -2.5], [-1.7, -4.5], [1.7, -4.5], [-1.5, 2.8], [1.5, 2.8]], i);
+export const crowdAt_pos = (i: number) => cyc([[-2.3, -3.2], [2.3, -3.2], [-2.2, -5.2], [2.2, -5.2], [-2.1, 2.4], [2.1, 2.4]], i);
 export const crowdSide = (i: number) => i % 3 === 1;
 export const crowdCard = (i: number) => (i % 2 ? "CUP" : "BTN");
 export const parapetBrit_pos = crowdAt_pos;
@@ -251,11 +265,11 @@ export const XFADE: Record<number, number> = {};
 export const shotAt = (f: number) =>
   SHOTS.find((s) => f >= s.a && f < s.b) ?? [...SHOTS].reverse().find((s) => s.a <= f) ?? SHOTS[0];
 export const lightAt = (f: number): Light => f < 1505 ? "day" : "golden";
-export const layersAt = (f: number): { id: number; alpha: number }[] => {
-  const cur = shotAt(f); const prev = SHOTS[cur.id - 2];
-  if (prev && f - cur.a < 6 && cur.a > 0) return [{ id: prev.id, alpha: 1 }, { id: cur.id, alpha: (f - cur.a + 1) / 6 }];
-  return [{ id: cur.id, alpha: 1 }];
-};
+// FIX v6: TANPA dissolve. Dissolve 6 frame antar-zona = ghosting dobel
+// terbukti di frame t=3/8/24/41/50 file 09:06. Hard cut bersih (carry
+// duo+kaleng tetap sama di kedua sisi cut).
+export const layersAt = (f: number): { id: number; alpha: number }[] =>
+  [{ id: shotAt(f).id, alpha: 1 }];
 export const BEATS: Beat[] = SHOTS.map((sh, i) => ({ id: sh.id, kind: (i === 0 ? "hook" : i === 19 ? "penutup" : i % 3 === 0 ? "emosi" : "aksi") as Beat["kind"] }));
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const CAMERA_CONCEPT =
@@ -291,12 +305,12 @@ const ZC: Record<number, V3> = { 1: [0, 0, 0.2], 2: [-30, 0, 0.9], 3: [0, 0, 0.2
 const mk = (i: number) => {
   const a = SHOT_A[i], d = SHOT_A[i + 1] - a, c = ZC[BASES[i]];
   const kind = i % 4;
-  if (i === 0) return toCamFn(lowAngle(c, 4.0, 1.05, { azDeg: 0, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
-  if (i === 19) return toCamFn(craneUp(c, 1.6, 3.0, d / 30, { dist: 4.8, azDeg: 8, lookY: 0.8, fov: 50 }), a, d);
-  if (kind === 0) return toCamFn(pushIn3d(c, 4.6, 4.0, d / 30, { azDeg: -14, elevDeg: 7, lookY: 0.9, fov: 50 }), a, d);
-  if (kind === 1) return toCamFn(orbit3d(c, 4.3, 1.6, 20, d / 30, { startAzDeg: -16, lookY: 0.9, fov: 50 }), a, d);
-  if (kind === 2) return toCamFn(lowAngle(c, 4.2, 1.05, { azDeg: 12, lookY: 0.9, fov: 50, creep: 0.12 }), a, d);
-  return toCamFn(pushIn3d(c, 5.0, 4.4, d / 30, { azDeg: 10, elevDeg: 12, lookY: 0.95, fov: 50 }), a, d);
+  if (i === 0) return toCamFn(lowAngle(c, 4.35, 1.05, { azDeg: 0, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
+  if (i === 19) return toCamFn(craneUp(c, 1.6, 3.0, d / 30, { dist: 4.9, azDeg: 8, lookY: 0.8, fov: 50 }), a, d);
+  if (kind === 0) return toCamFn(pushIn3d(c, 4.8, 4.2, d / 30, { azDeg: -14, elevDeg: 7, lookY: 0.9, fov: 50 }), a, d);
+  if (kind === 1) return toCamFn(orbit3d(c, 4.5, 1.6, 20, d / 30, { startAzDeg: -16, lookY: 0.9, fov: 50 }), a, d);
+  if (kind === 2) return toCamFn(lowAngle(c, 4.4, 1.05, { azDeg: 12, lookY: 0.9, fov: 50, creep: 0.12 }), a, d);
+  return toCamFn(pushIn3d(c, 5.0, 4.5, d / 30, { azDeg: 10, elevDeg: 12, lookY: 0.95, fov: 50 }), a, d);
 };
 const CAMS: Record<number, Key[]> = Object.fromEntries(
   Array.from({ length: 20 }, (_, i) => [i + 1, [{ f: SHOT_A[i], s: mk(i) }]]));

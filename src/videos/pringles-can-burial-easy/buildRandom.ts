@@ -44,7 +44,7 @@ const canTex = (base: string, word: string) => ctex("can" + base + word, 512, 51
   gr.addColorStop(0.6, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,0.30)");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   // oval krem + kumis generik sederhana (bukan logo persis)
-  g.fillStyle = "#FFF6E8"; g.beginPath(); g.ellipse(256, 170, 92, 74, 0, 0, 7); g.fill();
+  g.fillStyle = "#FFF6E8"; g.beginPath(); g.ellipse(256, 170, 78, 68, 0, 0, 7); g.fill();
   g.fillStyle = "#2B2118";
   g.beginPath(); g.arc(222, 150, 10, 0, 7); g.arc(290, 150, 10, 0, 7); g.fill();
   g.beginPath(); g.ellipse(256, 198, 62, 26, 0, 0, 7); g.fill();
@@ -57,12 +57,12 @@ const canTex = (base: string, word: string) => ctex("can" + base + word, 512, 51
     g.fillStyle = "rgba(160,90,20,0.35)";
     g.beginPath(); g.ellipse(-8, -6, 34, 18, 0, 0, 7); g.fill(); g.restore();
   }
-  g.fillStyle = "#FFFFFF"; g.font = "900 54px Arial"; g.textAlign = "center";
+  g.fillStyle = "#FFFFFF"; g.font = "900 37px Arial"; g.textAlign = "center";
   g.fillText(word, 256, 330);
   g.font = "700 30px Arial"; g.fillText("STACKED CRISPS", 256, 378);
   g.fillStyle = "rgba(255,255,255,0.9)"; g.fillRect(0, 452, 512, 14);
 });
-export const makeCan = (h = 0.85, base = "#D92323", word = "ORIGINAL") => {
+export const makeCan = (h = 0.85, base = "#D92323", word = "ORIGINAL", held = false) => {
   const grp = new THREE.Group();
   const r = h * 0.33;
   const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40),
@@ -73,6 +73,25 @@ export const makeCan = (h = 0.85, base = "#D92323", word = "ORIGINAL") => {
   rim.rotation.x = Math.PI / 2; rim.position.y = h + h * 0.055; rim.castShadow = true;
   const baseDisc = cyl(std("#B8B8B8", 0.3, 0.8), r * 0.98, r * 0.98, h * 0.03, 0, h * 0.015, 0, 40);
   grp.add(body, lid, rim, baseDisc);
+  if (held) {
+    // FIX v6: jari 3D melingkar menutup sisi depan kaleng + bayangan
+    // kontak gelap di bawah jari (gerbang prop dipegang).
+    const skin = std("#E8A878", 0.6);
+    const shadowM = new THREE.MeshStandardMaterial({ color: "#2A0E04", transparent: true, opacity: 0.38, roughness: 1 });
+    for (const side of [-1, 1]) {
+      const cs = new THREE.Mesh(new THREE.SphereGeometry(h * 0.24, 18, 12), shadowM);
+      cs.position.set(side * r * 0.94, h * 0.52, r * 0.66); cs.scale.set(0.34, 1.05, 0.22); grp.add(cs);
+      for (let i = 0; i < 4; i++) {
+        const finger = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.072, h * 0.20, 4, 10), skin);
+        finger.position.set(side * r * 0.96, h * (0.34 + i * 0.13), r * 0.84);
+        finger.rotation.z = Math.PI / 2 - side * 0.18; finger.rotation.y = -side * 0.45;
+        finger.castShadow = true; finger.receiveShadow = true; grp.add(finger);
+      }
+      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.075, h * 0.17, 4, 10), skin);
+      thumb.position.set(side * r * 0.72, h * 0.30, r * 0.92);
+      thumb.rotation.z = Math.PI / 2 + side * 0.7; thumb.castShadow = true; grp.add(thumb);
+    }
+  }
   return grp;
 };
 const chip = (x: number, y: number, z: number, s = 1, ry = 0) => {
@@ -179,7 +198,7 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     const signTex = ctex("pbSign", 512, 128, (gg) => {
       gg.fillStyle = "#26355D"; gg.fillRect(0, 0, 512, 128);
       gg.fillStyle = "#FFFFFF"; gg.font = "900 62px Arial"; gg.textAlign = "center";
-      gg.fillText("6  SNACKS", 256, 86);
+      gg.fillText("SNACKS", 256, 86);
     });
     const signFace = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 0.52),
       new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.6 }));
@@ -189,9 +208,8 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
       const can = makeCan(0.55, prodCols[i], "ORIGINAL");
       can.position.set(-0.9 + i * 0.45, 0.9, -6.8); g.add(can);
     }
-    // pedestal hero di tengah lorong
-    g.add(cyl(std("#8A5A3C", 0.7), 0.46, 0.54, 0.48, 0, 0.24, 0.4, 24));
-    g.add(cyl(std("#A8724A", 0.6), 0.55, 0.55, 0.08, 0, 0.52, 0.4, 24));
+    // FIX v6: pedestal hero DIHAPUS — kaleng hero dipegang Raka, bukan
+    // dipajang di pedestal (cacat file 09:06).
     // keranjang belanja
     const basket = new THREE.Group();
     basket.add(box(std("#D92323", 0.5), 0.55, 0.34, 0.4, 0, 0.2, 0));
@@ -407,7 +425,7 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   }
 
   // ---------- Prop hero + varian (diposisi world.ts per segmen) ----------
-  const heroCan = makeCan(0.9, "#D92323", "ORIGINAL");
+  const heroCan = makeCan(0.9, "#D92323", "ORIGINAL", true);
   root.add(heroCan);
   const flavorGroup = new THREE.Group();
   const flavors: [string, string][] = [["#2E7D32", "SOUR CREAM"], ["#7A4A21", "BARBECUE"],

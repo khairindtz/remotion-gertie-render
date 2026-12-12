@@ -23,7 +23,7 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
   fogAt, flashAt, candleAt, smokeAt, snowAt, ballAt, artyAt, BALL_HOME,
-  baseOf, shakeAt, floatEnv, BOOM1, BOOM2, BOOM3 } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
+  baseOf, shakeAt, floatEnv, BOOM1, BOOM2, BOOM3, rakaAt } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
 
 const hh = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -347,10 +347,16 @@ export class World {
       13: [30, 0.14, 0.55], 14: [30, 0.14, 0.55],
     };
     const hp = heroPos[seg] ?? [0, 0.8, 0.55];
-    this.set.heroCan.visible = seg !== 10;
-    this.set.heroCan.position.set(hp[0], hp[1], hp[2]); this.set.heroCan.scale.setScalar(0.62);
-    this.set.heroCan.rotation.y = Math.sin(f * 0.01) * 0.12;
-    this.set.heroCan.scale.setScalar(0.82);
+    // FIX v6: kaleng hero DIPEGANG Raka (dua tangan + jari 3D), label
+    // ORIGINAL menghadap kamera. UV silinder: pusat label u=0,5 ada di
+    // -z, jadi rotation.y=PI membawanya ke +z (dulu label di samping,
+    // tak terbaca). Posisi = dada Raka, sedikit ke kamera.
+    const rak = rakaAt(f);
+    this.set.heroCan.visible = true;
+    this.set.heroCan.position.set(rak.x, 0.78, rak.z + 0.34);
+    this.set.heroCan.scale.setScalar(0.5);
+    this.set.heroCan.rotation.y = Math.PI + Math.sin(f * 0.01) * 0.06;
+    void hp;
     this.set.flavorGroup.visible = seg === 10;
     this.set.flavorGroup.position.set(0, 0, 0.55);
     this.set.flavorGroup.scale.setScalar(0.78);
@@ -359,7 +365,7 @@ export class World {
     this.set.bagGroup.visible = seg === 5;
     this.set.bagGroup.position.set(-30.2, 1.1, -2.05);
     this.set.urnGroup.visible = seg >= 11;
-    this.set.urnGroup.position.set(30, 0.14, 0.55);
+    this.set.urnGroup.position.set(28.55, 0.14, -0.25); this.set.urnGroup.scale.setScalar(0.72);
     this.fireLight.position.set(hp[0], hp[1] + 1.4, hp[2] + 0.6);
     this.fireLight.color.set("#ffd9a0");
     this.fireLight.intensity = seg >= 11 ? 2.5 : 2.0;

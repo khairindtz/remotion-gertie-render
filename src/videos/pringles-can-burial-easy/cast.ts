@@ -302,6 +302,7 @@ const raka = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: num
   const fo: FrontOpts = {
     mode: "stand", expr, blink: lidAt(t, 2901, SWAPS_RAKA), phase, talk,
     ...(action === "gift" ? { prop: "write" as const } : {}),
+    ...(action === "can" ? { prop: "can" as const } : {}),
     ...(action === "wave" ? { wave: 0.4 + 0.4 * Math.sin(f * 0.35 + 1) } : {}),
   };
   const so: SideOpts = { mode: "stand", talk };
@@ -459,32 +460,32 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   const cast = castFor(baseOf(id));
   const seg = baseOf(id);
   // Duo selalu (Tommy kiri, Raka kanan lead), Baur di lab/rumah.
-  tommy(cam, t, f, out, tomExpr, tom.x, tom.z, tom.y, false, seg === 3 || seg === 6 ? "wave" : "idle", 1);
-  raka(cam, t, f, out, rakExpr, rak.x, rak.z, rak.y, false, "wave", 0.97);
-  if (fritzVisible(f)) fritz(cam, t, f, out, friExpr, fri.x, fri.z, fri.y, false, "wave", 1);
+  tommy(cam, t, f, out, tomExpr, tom.x, tom.z, tom.y, false, seg === 3 || seg === 6 ? "wave" : "idle", 1.45); // FIX v6 skala: kartu 1,35m -> 1,96m, hook 60-70%
+  raka(cam, t, f, out, rakExpr, rak.x, rak.z, rak.y, false, "can", 1.4); // FIX v6: Raka memegang kaleng hero di semua shot
+  if (fritzVisible(f)) fritz(cam, t, f, out, friExpr, fri.x, fri.z, fri.y, false, "wave", 1.45);
   if (seg === 1 || seg === 3 || seg === 9) {
     for (let k = 0; k < 6; k++) { const [x, z] = crowdAt_pos(k);
-      soldierCrowd(cam, f, out, k, x, z, k % 2 ? "grin" : "smile", "brit", 0, 0.92); }
+      soldierCrowd(cam, f, out, k, x, z, k % 2 ? "grin" : "smile", "brit", 0, 1.32); }
   } else if (seg === 2 || seg === 4 || seg === 5) {
     for (let k = 0; k < 4; k++) { const [x, z] = aides_pos(k % 2);
-      soldierCrowd(cam, f, out, k + 8, x + (k > 1 ? 1.4 : -0.4), z - 1.6, "smile", "brit", 0, 0.92); }
+      soldierCrowd(cam, f, out, k + 8, x + (k > 1 ? 1.4 : -0.4), z - 1.6, "smile", "brit", 0, 1.32); }
   } else if (seg === 7) {
     for (let k = 0; k < 4; k++) { const [x, z] = parapetGer_pos(k);
-      soldierCrowd(cam, f, out, k + 12, x, z, "laugh", "ger", 0, 0.92); }
+      soldierCrowd(cam, f, out, k + 12, x, z, "laugh", "ger", 0, 1.32); }
   } else if (seg === 8) {
     for (let k = 0; k < 5; k++) { const [x, z] = singersGer_pos(k);
-      soldierCrowd(cam, f, out, k + 16, x, z, "smile", "ger", 0, 0.92); }
+      soldierCrowd(cam, f, out, k + 16, x, z, "smile", "ger", 0, 1.32); }
   } else if (seg === 10) {
     for (let k = 0; k < 4; k++) { const [x, z] = giftBrit_pos(k);
-      soldierCrowd(cam, f, out, k + 21, x, z, k % 2 ? "grin" : "laugh", "ger", 0, 0.92); }
+      soldierCrowd(cam, f, out, k + 21, x, z, k % 2 ? "grin" : "laugh", "ger", 0, 1.32); }
     for (let k = 0; k < 4; k++) { const [x, z] = crowdAt_pos(k);
-      soldierCrowd(cam, f, out, k + 25, x, z - 1.5, "smile", "brit", 0, 0.9); }
+      soldierCrowd(cam, f, out, k + 25, x, z - 1.5, "smile", "brit", 0, 1.3); }
   } else if (seg === 11) {
     for (let k = 0; k < 4; k++) { const [x, z] = giftGer_pos(k);
-      soldierCrowd(cam, f, out, k + 29, x, z, "relief", "ger", 0, 0.92); }
+      soldierCrowd(cam, f, out, k + 29, x, z, "relief", "ger", 0, 1.32); }
   } else if (seg >= 12) {
     for (let k = 0; k < 4; k++) { const [x, z] = giftGer_pos(k);
-      soldierCrowd(cam, f, out, k + 33, x, z - 1.2, "smile", "ger", 0, 0.9); }
+      soldierCrowd(cam, f, out, k + 33, x, z - 1.2, "smile", "ger", 0, 1.3); }
   }
   void cast;
   return out;
