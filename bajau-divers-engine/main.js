@@ -93,7 +93,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e5a86');gr.addColorStop(0.45,'#6a9ab8');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e5a86');gr.addColorStop(0.45,'#4a7ea6');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
 const flags=[],floaters=[],fishes=[],bubbles=[],turtles=[];
@@ -132,7 +132,7 @@ function palm(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,-0.5,z)
 function dock(parent,x0=0){for(let i=0;i<14;i++)box(0.72,0.14,3.4,M.wood,x0-4.9+i*0.76,-0.07,-0.2,parent);
  for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,-1.75,parent,8);}
  box(10.4,0.09,0.12,M.wood2,x0,0.62,-1.82,parent);
- for(let i=0;i<9;i++)cyl(0.035,0.035,0.62,M.wood2,x0-4.8+i*1.2,0.31,-1.82,parent,7)}
+ for(let i=0;i<9;i++)cyl(0.035,0.035,0.62,M.wood2,x0-4.2+i*1.2,0.31,-1.82,parent,7)}
 function crate(parent,x,z,ry=0,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  box(0.78,0.58,0.58,M.wood2,0,0.29,0,g);box(0.84,0.09,0.64,M.wood,0,0.6,0,g);return g}
 function barrel(parent,x,z,col='#2a5a8e',y=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
@@ -275,10 +275,10 @@ function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0
  look(vl(pa,pb,w),vl(ta,tb,w),44,w>0&&w<1?roll:0)}
 function swim(c,x,z,ry,t){place(c,x,z,ry,1.55+Math.sin(t*2.1+c.phase)*0.08);c.root.rotation.x=-1.22;c.blob.visible=false;c.root.updateMatrixWorld(true);idle(c,t)}
 // 1 hero low push hook: Jaya kacamata kayu, Bram tabung O2, Sari keranjang
-shot(0,t=>{hideAll();duo(-0.55,0.35,0.85,-0.95,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
+shot(0,t=>{hideAll();duo(-0.8,0.35,0.5,-0.95,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
  holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0,1.05,0.5);
- place(sari,1.95,0.15,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
- camMove(t,0,V(0.05,0.95,3.95),V(0.05,1.15,3.3),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
+ place(sari,1.7,0.1,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
+ camMove(t,0,V(0.15,0.95,4.25),V(0.15,1.15,3.6),V(0.15,1.45,-1.8),V(0.17,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
 // 2 OTS doubter
 shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,2.4);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');
  holdProp(bram,tank,0,1.05,0.5);holdSpear(jaya);
@@ -315,8 +315,8 @@ shot(8,t=>{hideAll();place(jaya,39.4,-0.1,0.6);idle(jaya,t);face(jaya,'grin');ho
  place(bram,40.8,-0.95,-0.8);idle(bram,t);face(bram,'wide');
  camMove(t,8,V(41.35,2.0,3.9),V(41.0,1.9,3.0),V(39.55,1.35,-1.7),V(39.4,1.4,-2.0),40,0,31);shadowR=8;cardAt=['READY TO SQUEEZE',294,86,'#ffe36b']});
 // 10 crane underwater contracts: Jaya+Sari berenang fin/kaki terlihat
-shot(9,t=>{hideAll();under();swim(jaya,-40.7,-0.4,0.9,t);face(jaya,'grin');holdSpear(jaya);
- swim(sari,-39.2,-1.6,0.75,t+0.4);face(sari,'grin');
+shot(9,t=>{hideAll();under();swim(jaya,-40.6,0.7,0.9,t);face(jaya,'grin');holdSpear(jaya);
+ swim(sari,-39.1,-0.5,0.75,t+0.4);face(sari,'grin');
  camMove(t,9,V(-40,3.6,6.6),V(-40,2.4,4.9),V(-40,1.7,-3.2),V(-40,1.75,-3.7),50);shadowR=14;cardAt=['SPLEEN CONTRACTS',296,90,'#7fe8d8']});
 // 11 whip backup bottle (dermaga sains)
 shot(10,t=>{hideAll();duo(38.75,-0.6,41.05,-1.1,0.55,-0.7);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');wave(bram,t);
@@ -358,7 +358,7 @@ shot(18,t=>{hideAll();duo(78.7,0.65,80.95,0.1,0.45,-0.65);idle(jaya,t);idle(bram
 // 20 OTS goggles+weights
 shot(19,t=>{hideAll();duo(79.15,-0.4,80.85,-0.95,0.5,-0.7);idle(jaya,t);idle(bram,t);face(bram,'grin');face(jaya,'calm');
  holdProp(jaya,goggles,0,1.3,0.55);holdProp(bram,weights,0,1.05,0.52);
- camMove(t,19,V(78.0,1.7,3.6),V(78.35,1.62,2.9),V(80.1,1.58,-2.2),V(80.0,1.58,-2.4),44);shadowR=10;cardAt=['GOGGLES + WEIGHTS',294,86,'#ffffff']});
+ camMove(t,19,V(77.9,1.7,4.1),V(78.2,1.62,3.4),V(80.05,1.58,-2.2),V(79.95,1.58,-2.4),44);shadowR=10;cardAt=['GOGGLES + WEIGHTS',294,86,'#ffffff']});
 // 21 hero close inherited
 shot(20,t=>{hideAll();duo(-0.5,-0.35,0.85,-1.25,0.3,-0.55);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'grin');
  holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0,1.0,0.5);
