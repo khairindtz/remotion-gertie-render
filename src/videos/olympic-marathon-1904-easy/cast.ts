@@ -328,7 +328,6 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 4: { // Lorz naik mobil melambai, pelari tertinggal, penonton
-      spectators(cam, t, f, out, "shock");
       runners(cam, t, f, out, 6, -2, -1.8, "pained");
       put(cam, t, f, out, { o: LORZ_O, okey: "lorz", i: 2910, x: lorz.x, y: lorz.y, z: lorz.z, expr: "laugh", mode: "sit", wave: 0.5 + 0.45 * Math.sin(f * 0.4) });
       put(cam, t, f, out, { o: SUIT_O, okey: "driver", i: 2911, x: lorz.x + 0.05, y: lorz.y, z: lorz.z - 0.55, expr: "neutral", mode: "sit" });
