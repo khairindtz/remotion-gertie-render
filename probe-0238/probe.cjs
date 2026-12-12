@@ -2,7 +2,8 @@
 // usage: node probe.cjs <engineDir> <outJson> <stillTimesCsv> <stillDir>
 const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]);
-const puppeteer=require(path.join(ROOT,'node_modules','puppeteer-core'));,OUT=process.argv[3],stills=(process.argv[4]||'').split(',').filter(Boolean),SDIR=process.argv[5];
+const puppeteer=require(path.join(ROOT,'node_modules','puppeteer-core'));
+const OUT=process.argv[3],stills=(process.argv[4]||'').split(',').filter(Boolean),SDIR=process.argv[5];
 const TYPES={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.glb':'model/gltf-binary'};
 (async()=>{
  const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);
