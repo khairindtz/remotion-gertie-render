@@ -1,0 +1,26 @@
+name: Probe Bajau Stills 178
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: bajau-divers-engine/package-lock.json
+      - name: Install + stills
+        working-directory: bajau-divers-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.2 1.5 4 6.5 10 15 21 24.5 30 34 37 40 44 49 52 55
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bajau-divers-stills
+          path: bajau-divers-engine/out/still-*.jpg
+          retention-days: 2
