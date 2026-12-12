@@ -21,7 +21,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#3a3f4a');scene.fog=new THREE.Fog('#4a4238',26,72);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,300);
 scene.add(new THREE.HemisphereLight('#d6e4f5','#8a6d4a',1.55));
-const sun=new THREE.DirectionalLight('#ffd29a',4.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight('#ffd29a',4.6);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.55,0.8,0.45).normalize();
 const warm=new THREE.PointLight('#ffb36b',42,22,1.6);warm.position.set(0,4.8,2.0);scene.add(warm);
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
@@ -40,13 +40,15 @@ const FACES={calm:g=>{lidEyes(g);mFrown(g)},talk:g=>{lidEyes(g);brows(g,0.05,-92
 const big=f=>g=>{g.translate(0,-24);g.scale(1.42,1.09);f(g)};const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 // cast gaya baru TANPA Tommy/Raka: Snow pahlawan vs Official peragu + Resident
-const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
+const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#17110d',flatCloth:true,noodle:true,mitten:true};
 const snow=SR.build({...base,jacket:'#f6efe0',jacket2:'#33415e',style:'tunic',details:['tie','vestBtn','hanky','belt'],tieCol:'#8e2f1c',beltCol:'#3a2416',pattern:['vest','#33415e'],hat:'beret',hatCol:'#26324a'});
 const off=SR.build({...base,jacket:'#159a8c',jacket2:'#0d6e63',style:'tunic',details:['buttons','belt'],btn:'#083f39',beltCol:'#3a2416',pattern:['stripes','#e8f4f0'],hat:'cap',hatCol:'#e43a2a'});
 const res=SR.build({...base,jacket:'#e8a33a',jacket2:'#b87a24',style:'tunic',details:['collar','buttons','belt'],btn:'#6a4a10',beltCol:'#3a2416',pattern:['hstripes','#8a5a1c'],hat:'boonie',hatCol:'#6b7a4a'});
 const CROWDDEF=[['#e5483a','#b02e24'],['#9a6ad6','#6e46a6'],['#3f8de0','#2a65a8'],['#6cc04a','#4a9431']];
 const crowd=CROWDDEF.map(([a,b],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:['buttons'],pattern:[['dots','#fff'],['plaid','#4a2a7a'],['pinstripe','#bcd8f7'],['zigzag','#e0a60f']][i],hat:i%2?'beret':'cap',hatCol:['#333','#8e1b22','#2a65a8','#333'][i]}));
 const ALL=[snow,off,res,...crowd];ALL.forEach((c,i)=>{c.root.scale.setScalar(0.8);c.phase=i*0.37;c.root.rotation.order='YXZ';face(c,'calm')});
+
+const blobs=ALL.map(c=>{const b=new THREE.Mesh(new THREE.CircleGeometry(0.58,24),new THREE.MeshBasicMaterial({color:'#140b06',transparent:true,opacity:0.5,depthWrite:false}));b.rotation.x=-Math.PI/2;b.position.y=0.02;b.renderOrder=2;scene.add(b);return b});
 const Lw=(c,x,y,z)=>{c.root.updateMatrixWorld(true);return c.root.localToWorld(V(x,y,z))};
 const dirW=(c,x,y,z)=>V(x,y,z).applyQuaternion(c.root.quaternion).normalize();
 const arm=(c,s,target,hint)=>SR.limb(c,s+'Arm',s+'ForeArm',s+'Hand',target,hint||dirW(c,(s==='Left'?1:-1)*0.7,-0.6,-0.3));
@@ -139,7 +141,7 @@ let handleGroup,waterStream;
  handleGroup=new THREE.Group();handleGroup.position.set(0.34,2.55,0);pump.add(handleGroup);
  sph(0.13,M.brass,0,0,0,handleGroup);
  const lever=cyl(0.045,0.055,1.55,M.iron,0.72,0.28,0,handleGroup,12);lever.rotation.z=-1.35;
- sph(0.10,M.wood2,1.38,0.62,0,handleGroup);
+ sph(0.10,M.wood2,1.38,0.62,0,handleGroup);const grip=cyl(0.065,0.065,0.42,M.wood2,1.22,0.53,0,handleGroup,12);grip.rotation.z=-1.35;
  const link=cyl(0.03,0.03,0.55,M.metal,0.18,-0.25,0,handleGroup,8);link.rotation.z=0.5;
  // bucket under spout
  cyl(0.34,0.27,0.5,M.metal,-0.86,0.68,0.28,pump,20);cyl(0.31,0.31,0.04,M.water,-0.86,0.92,0.28,pump,20);
@@ -164,22 +166,27 @@ function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);c
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
+
+function camFov(t,li,pa,pb,ta,tb,fa,fb,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(fa,fb,u),roll)}
+function whipMove(t,li,pa,pb,ta,tb,fov){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const w=s<0.55?0:s<0.83?eio((s-0.55)/0.28):1;look(vl(pa,pb,w),vl(ta,tb,w),fov,Math.sin(w*Math.PI)*0.07)}
+function snapMove(t,li,pa,pb,ta,tb){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const u=s<0.38?eio(s/0.38):1;const creep=u>=1?0.05*eio(clamp((s-0.38)/Math.max(0.1,d-0.38))):0;look(vl(pa,pb,Math.min(1,u+creep)),vl(ta,tb,u),lerp(54,34,u))}
+function dollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(52,36,u),lerp(0,0.075,u))}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);hideProps();bangAt=null;cardAt=null;EXP=1.09;pinGroup.visible=true;cesspitSign.visible=false;graphBoard.visible=false}
 const PUMP=V(0.65,2.3,-1.85),MAP=V(-2.35,1.25,-1.7);
 shot(0,t=>{hideAll();place(snow,-0.35,1.45,0.25);place(off,1.9,-0.1,-0.6);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'calm');pointAt(snow,PUMP);
- camMove(t,0,V(0.0,1.7,4.6),V(-0.1,1.75,3.95),V(-0.15,1.85,-0.9),V(-0.2,1.9,-1.1),53);cardAt=['LONDON 1854',300,116,'#ffe36b']});
+ camFov(t,0,V(0.0,1.12,5.9),V(-0.1,1.28,5.05),V(-0.15,1.55,-0.9),V(-0.2,1.62,-1.1),42,38);cardAt=['LONDON 1854',300,116,'#ffe36b']});
 shot(1,t=>{hideAll();place(off,0.8,0.55,-0.35);place(snow,-1.6,-0.4,0.7);idle(off,t);idle(snow,t);face(off,'smug');face(snow,'calm');pointAt(off,V(-2,5.2,-6),'Left');
- camMove(t,1,V(2.0,1.75,3.6),V(1.6,1.7,2.9),V(0,1.95,-1),V(-0.1,2.0,-1.1),50);cardAt=['BAD AIR?',320,122,'#ffe36b'];bangAt=headC(off).add(V(0.3,0.5,0))});
+ camMove(t,1,V(2.0,1.75,3.6),V(1.6,1.7,2.9),V(0,1.95,-1),V(-0.1,2.0,-1.1),44);cardAt=['BAD AIR?',320,122,'#ffe36b'];bangAt=headC(off).add(V(0.3,0.5,0))});
 shot(2,t=>{hideAll();place(snow,-1.15,0.15,0.55);place(off,1.75,-0.3,-0.7);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'wide');pointAt(snow,MAP);
- camMove(t,2,V(2.6,2.4,3.2),V(-2.9,2.5,2.6),V(0.2,1.9,-1.6),V(-2.1,1.35,-1.7),52,0.02);cardAt=['BECAUSE: CLUSTER!',320,92,'#ffe36b']});
+ whipMove(t,2,V(2.6,2.4,3.2),V(-2.9,2.5,2.6),V(0.2,1.9,-1.6),V(-2.1,1.35,-1.7),50);cardAt=['BECAUSE: CLUSTER!',320,92,'#ffe36b']});
 shot(3,t=>{hideAll();place(snow,-1.8,-0.2,0.7);place(res,2.1,-0.3,-0.7);idle(snow,t);idle(res,t);face(snow,'calm');face(res,'calm');
  crowd.slice(0,2).forEach((c,i)=>{place(c,-3.8+i*0.5,-3.4-i*0.6,0.4);idle(c,t);face(c,'calm')});
- camMove(t,3,V(0,3.2,6.6),V(0,2.6,5.5),V(0,2.0,-1.8),V(0,2.0,-1.9),56);shadowR=14;cardAt=['BROAD STREET',320,104,'#ffe36b']});
+ camFov(t,3,V(0,4.3,7.6),V(0,2.6,5.5),V(0,2.0,-1.8),V(0,2.0,-1.9),56,50);shadowR=14;cardAt=['BROAD STREET',320,104,'#ffe36b']});
 shot(4,t=>{hideAll();place(res,-0.35,0.55,0.25);place(off,1.85,-0.4,-0.7);idle(res,t);idle(off,t);face(res,'grin');face(off,'smug');
- bucket.visible=true;const bp=Lw(res,0.15,1.55,0.45);bucket.position.copy(bp);holdBoth(res,bp);
- camMove(t,4,V(-2.3,1.9,4.3),V(-1.8,1.95,3.5),V(0.3,2.0,-1.4),V(0.4,2.05,-1.5),51);cardAt=['PERFECTLY CLEAR!',320,94,'#ffe36b']});
+ bucket.visible=true;bucket.scale.setScalar(0.78);const bp=Lw(res,0.32,1.12,0.42);bucket.position.copy(bp);arm(res,'Left',bp.clone().add(V(0.08,0.38,0)));arm(res,'Right',bp.clone().add(V(-0.08,0.38,0)));
+ camMove(t,4,V(-2.6,1.9,5.2),V(-2.1,1.95,4.4),V(0.2,1.85,-1.4),V(0.3,1.9,-1.5),51);cardAt=['PERFECTLY CLEAR!',320,94,'#ffe36b']});
 shot(5,t=>{hideAll();place(snow,-1.35,0.3,0.55);place(res,1.75,-0.5,-0.75);idle(snow,t);idle(res,t);face(snow,'grin');face(res,'wide');
- listPaper.visible=true;const lp=Lw(snow,-0.5,1.45,0.4);listPaper.position.copy(lp);listPaper.rotation.y=0.4;arm(snow,'Right',lp.clone());
+ listPaper.visible=true;const lp=Lw(snow,-0.5,1.45,0.4);listPaper.position.copy(lp);listPaper.rotation.y=0.4;arm(snow,'Right',lp.clone().add(V(-0.3,-0.32,0.06)));arm(snow,'Left',lp.clone().add(V(0.28,-0.34,0.02)));
  camMove(t,5,V(-2.5,2.0,4.2),V(-1.95,2.05,3.4),V(0.1,2.0,-1.4),V(0.2,2.05,-1.5),51);cardAt=['ASK EVERY FAMILY',320,94,'#ffe36b']});
 shot(6,t=>{hideAll();place(snow,-1.15,0.85,-0.5);idle(snow,t);face(snow,'calm');pointAt(snow,MAP);
  camMove(t,6,V(-0.2,3.0,3.4),V(-0.9,2.7,2.4),V(-2.2,1.3,-1.65),V(-2.32,1.09,-1.7),47);cardAt=['DOOR BY DOOR',320,108,'#ffe36b']});
@@ -195,20 +202,20 @@ shot(10,t=>{hideAll();place(off,2.3,0.25,-0.55);place(snow,-0.9,-0.3,0.55);idle(
 shot(11,t=>{hideAll();place(snow,-0.8,0.45,0.35);place(off,1.85,-0.35,-0.7);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'wide');pointAt(snow,PUMP);
  camMove(t,11,V(0.15,1.7,4.7),V(0.0,1.8,4.0),V(-0.05,2.05,-1.5),V(-0.05,2.1,-1.6),52);cardAt=['EXCEPTIONS POINT HOME',320,82,'#ffe36b']});
 shot(12,t=>{hideAll();place(snow,-1.5,0.1,0.6);place(off,1.7,-0.2,-0.65);place(res,2.7,-1.3,-0.85);idle(snow,t);idle(off,t);idle(res,t);face(snow,'calm');face(off,'calm');face(res,'calm');
- listPaper.visible=true;const lp=Lw(snow,-0.5,1.5,0.4);listPaper.position.copy(lp);arm(snow,'Right',lp.clone());
+ listPaper.visible=true;const lp=Lw(snow,-0.5,1.5,0.4);listPaper.position.copy(lp);arm(snow,'Right',lp.clone().add(V(-0.3,-0.32,0.06)));arm(snow,'Left',lp.clone().add(V(0.28,-0.34,0.02)));
  camMove(t,12,V(-2.4,2.1,4.6),V(-1.9,2.1,3.8),V(0.3,2.05,-1.4),V(0.35,2.1,-1.5),52);cardAt=['7 SEPTEMBER',320,108,'#ffe36b']});
 shot(13,t=>{hideAll();place(off,0.45,0.75,-0.2);place(snow,-1.7,-0.4,0.75);idle(off,t);idle(snow,t);face(off,'shout');face(snow,'calm');wave(off,t);
  camMove(t,13,V(2.1,1.75,3.9),V(1.7,1.7,3.1),V(0.15,2.05,-1.2),V(0.05,2.05,-1.3),50,-0.025);cardAt=['CLEANEST PUMP?!',320,100,'#ff7a5c'];bangAt=headC(off).add(V(0.32,0.55,0))});
 shot(14,t=>{hideAll();place(snow,-0.95,0.2,0.6);place(off,2.0,-0.5,-0.75);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'wide');
  const u=eio(prog(t,14));handleGroup.position.set(0.34+u*0.55,2.55-u*0.75,0.25*u);handleGroup.rotation.z=-u*0.9;waterStream.visible=u<0.55;
- pointAt(snow,V(1.3,2.9,-1.85));
- camMove(t,14,V(3.1,2.8,2.6),V(2.45,2.6,1.6),V(0.8,2.5,-1.8),V(0.85,2.4,-1.85),47);cardAt=['8 SEP: HANDLE OFF',320,94,'#ffe36b']});
+ arm(snow,'Right',V(0.65+0.34+u*0.55+1.15,2.55-u*0.75+0.5,-1.85+0.25*u));
+ snapMove(t,14,V(3.4,2.7,3.6),V(2.9,2.55,2.7),V(0.45,2.35,-1.8),V(0.55,2.3,-1.85));cardAt=['8 SEP: HANDLE OFF',320,94,'#ffe36b']});
 shot(15,t=>{hideAll();place(snow,-1.6,-0.2,0.7);place(off,1.8,-0.4,-0.7);idle(snow,t);idle(off,t);face(snow,'calm');face(off,'wide');
  handleGroup.position.set(0.95,1.8,0.25);handleGroup.rotation.z=-0.9;waterStream.visible=false;
  camMove(t,15,V(-0.8,2.6,6.0),V(-1.5,2.45,5.0),V(-1.2,2.2,-2.4),V(-1.9,2.2,-2.9),54);graphBoard.visible=true;cardAt=['ALREADY FALLING',320,100,'#ffe36b']});
 shot(16,t=>{hideAll();place(off,0.6,0.7,-0.25);place(snow,-1.75,-0.5,0.8);idle(off,t);idle(snow,t);face(off,'shout');face(snow,'calm');wave(off,t);
  handleGroup.position.set(0.95,1.8,0.25);handleGroup.rotation.z=-0.9;waterStream.visible=false;
- camMove(t,16,V(2.0,1.7,3.8),V(1.6,1.65,3.0),V(0.1,2.0,-1.1),V(0.0,2.0,-1.2),50,0.025);graphBoard.visible=true;cardAt=['143 -> 12?!',320,118,'#ff7a5c'];bangAt=headC(off).add(V(0.32,0.55,0))});
+ dollyZoom(t,16,V(1.6,1.65,3.0),V(2.3,1.85,4.4),V(0.1,2.0,-1.1),V(0.0,2.0,-1.2));graphBoard.visible=true;cardAt=['143 -> 12?!',320,118,'#ff7a5c'];bangAt=headC(off).add(V(0.32,0.55,0))});
 shot(17,t=>{hideAll();place(snow,-0.85,0.5,0.35);place(off,1.8,-0.4,-0.7);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'calm');
  handleGroup.position.set(0.95,1.8,0.25);handleGroup.rotation.z=-0.9;waterStream.visible=false;pointAt(snow,V(1.6,2.0,-1.6));
  camMove(t,17,V(0.1,1.65,4.6),V(-0.05,1.75,3.9),V(-0.05,2.05,-1.4),V(-0.1,2.1,-1.5),52);cardAt=['NO MORE DRINKS',320,102,'#ffe36b']});
@@ -247,7 +254,7 @@ function render(t){let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
  sun.target.position.copy(focus);sun.position.copy(focus).addScaledVector(SUNDIR,40);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=100;sc.updateProjectionMatrix();
- post.bokeh.enabled=false;renderer.toneMappingExposure=EXP;U.uTime.value=t;post.render();
+ ALL.forEach((c,i)=>{blobs[i].visible=c.root.visible;blobs[i].position.set(c.root.position.x,c.root.position.y+0.02,c.root.position.z)});post.bokeh.enabled=true;post.bokeh.uniforms.focus.value=camera.position.distanceTo(focus);post.bokeh.uniforms.aperture.value=[0,1,8,14].includes(i)?0.013:0.0045;renderer.toneMappingExposure=EXP;U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);cardDraw();bangDraw(t);caption(t);
  return out2.toDataURL('image/jpeg',0.92)}
 window.DUR=DUR;window.frame=render;window.FL=FL;window.ready=true;
