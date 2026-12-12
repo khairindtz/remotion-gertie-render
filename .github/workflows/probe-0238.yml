@@ -1,0 +1,38 @@
+name: Probe DialogKamera 0238
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    name: Probe ${{ matrix.slug }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - slug: nek-chand
+            stills: "0.6,3.6,6.8,12.5,20.8,29.5,39,47,55,57.8"
+          - slug: antikythera
+            stills: "0.6,3.6,6.8,12.5,20.8,29.5,39,47,55,57.8"
+          - slug: moai-bodies
+            stills: "0.6,3.4,6.5,12.5,20.8,29.5,39,47,54,56.5"
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: probe-0238/${{ matrix.slug }}/package-lock.json
+      - name: Install deps
+        working-directory: probe-0238/${{ matrix.slug }}
+        run: npm ci --no-audit --no-fund
+      - name: Probe audit + stills
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node probe-0238/probe.cjs probe-0238/${{ matrix.slug }} probe-out/${{ matrix.slug }}/audit-raw.json "${{ matrix.stills }}" probe-out/${{ matrix.slug }}/stills
+          ls -lhR probe-out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-0238-${{ matrix.slug }}
+          path: probe-out/${{ matrix.slug }}
+          retention-days: 3
