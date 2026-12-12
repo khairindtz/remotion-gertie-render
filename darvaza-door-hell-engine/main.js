@@ -156,14 +156,15 @@ const shovel=new THREE.Group();scene.add(shovel);
 function hideProps(){bucket.visible=torch.visible=mapPaper.visible=jar.visible=ropeCoil.visible=shovel.visible=false}
 // ---------- shots ----------
 let focus=V(0,1.4,-2),shadowR=12,bangAt=null,cardAt=null,EXP=1.3;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
-function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function camFov(t,li,pa,pb,ta,tb,fa,fb,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(fa,fb,u),roll)}
-function whipMove(t,li,pa,pb,ta,tb,fov){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const w=s<0.55?0:s<0.83?eio((s-0.55)/0.28):1;look(vl(pa,pb,w),vl(ta,tb,w),fov,Math.sin(w*Math.PI)*0.07)}
-function snapMove(t,li,pa,pb,ta,tb){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const u=s<0.38?eio(s/0.38):1;const creep=u>=1?0.05*eio(clamp((s-0.38)/Math.max(0.1,d-0.38))):0;look(vl(pa,pb,Math.min(1,u+creep)),vl(ta,tb,u),lerp(54,34,u))}
-function dollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),lerp(52,36,u),lerp(0,0.075,u))}
+const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
+function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=camU(t,li);look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
+function camFov(t,li,pa,pb,ta,tb,fa,fb,roll=0){const u=camU(t,li);look(vl(pa,pb,u),vl(ta,tb,u),lerp(fa,fb,u),roll)}
+function whipMove(t,li,pa,pb,ta,tb,fov){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const wr=s<0.55?0:s<0.83?eio((s-0.55)/0.28):1;const w=clamp(wr*0.88+0.12*camU(t,li));look(vl(pa,pb,w),vl(ta,tb,w),fov,Math.sin(w*Math.PI)*0.07)}
+function snapMove(t,li,pa,pb,ta,tb){const d=(li<21?L(li+1):DUR)-L(li);const s=prog(t,li)*d;const u=s<0.38?eio(s/0.38):1;const creep=u>=1?0.09*camU(t,li):0;look(vl(pa,pb,Math.min(1,u+creep)),vl(ta,tb,Math.min(1,u+creep*0.5)),lerp(54,34,u)-creep*8)}
+function dollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);look(vl(pa,pb,u),vl(ta,tb,u),lerp(52,36,u),lerp(0,0.075,u))}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);hideProps();bangAt=null;cardAt=null;EXP=1.3;fireLevel=1;gasOn=false;well.visible=true;rig.visible=true}
 const CRATER=V(0,0.2,-6.2);
 shot(0,t=>{hideAll();place(hero,-0.65,1.5,0.3);place(dou,1.9,0.0,-0.55);idle(hero,t);idle(dou,t);face(hero,'grin');face(dou,'calm');pointAt(hero,CRATER);
@@ -181,7 +182,7 @@ shot(4,t=>{hideAll();place(dou,-1.15,0.6,0.4);place(hero,1.7,-0.4,-0.7);idle(dou
 shot(5,t=>{hideAll();place(hero,-2.3,-0.2,0.85);idle(hero,t);face(hero,'grin');pointAt(hero,CRATER);
  snapMove(t,5,V(3.8,4.4,3.8),V(2.9,3.6,1.4),V(0,-0.2,-5.2),V(0,-0.7,-6.1));cardAt=['70M WIDE!',320,128,'#ffe36b']});
 shot(6,t=>{hideAll();gasOn=true;place(hero,-1.9,0.2,0.7);place(dou,2.05,0.1,-0.7);idle(hero,t);idle(dou,t);face(hero,'calm');face(dou,'wide');pointAt(hero,V(0,0.8,-6.2));
- const u=eio(prog(t,6));const a=lerp(-0.55,0.5,u);look(V(Math.sin(a)*7.4,2.9,Math.cos(a)*7.4-1.4),V(0,0.5,-5.2),48);shadowR=13;cardAt=['METHANE!',320,130,'#a8e8b8']});
+ const u=camU(t,6);const a=lerp(-0.55,0.5,u);look(V(Math.sin(a)*7.4,2.9,Math.cos(a)*7.4-1.4),V(0,0.5,-5.2),48);shadowR=13;cardAt=['METHANE!',320,130,'#a8e8b8']});
 shot(7,t=>{hideAll();place(dou,0.55,0.85,-0.25);place(hero,-1.9,-0.4,0.8);idle(dou,t);idle(hero,t);face(dou,'shout');face(hero,'calm');wave(dou,t);
  dollyZoom(t,7,V(1.6,1.6,3.3),V(2.3,1.8,4.7),V(0,1.7,-1.2),V(-0.1,1.7,-1.4));cardAt=['SET IT ON FIRE?!',320,106,'#ff7a5c'];bangAt=headC(dou).add(V(0.32,0.55,0))});
 shot(8,t=>{hideAll();place(hero,-1.2,0.45,0.5);place(dou,1.8,-0.2,-0.65);place(guide,2.9,-1.4,-0.4);idle(hero,t);idle(dou,t);idle(guide,t);face(hero,'grin');face(dou,'wide');face(guide,'calm');
@@ -189,7 +190,7 @@ shot(8,t=>{hideAll();place(hero,-1.2,0.45,0.5);place(dou,1.8,-0.2,-0.65);place(g
  camMove(t,8,V(-2.5,1.9,4.3),V(-2.0,1.85,3.6),V(-0.2,1.7,-1.4),V(-0.2,1.75,-1.6),50);cardAt=['BURN THE GAS!',320,112,'#ffe36b']});
 shot(9,t=>{hideAll();fireLevel=1.18;place(hero,-2.1,-0.3,0.7);place(guide,2.2,-0.4,0.45);idle(hero,t);idle(guide,t);face(hero,'calm');face(guide,'calm');
  crowd.slice(0,2).forEach((c,i)=>{place(c,-3.8+i*0.9,-2.6-i*0.7,0.4);idle(c,t);face(c,'calm')});
- const u=eio(prog(t,9));const a=lerp(0.55,-0.5,u);look(V(Math.sin(a)*7.8,3.2,Math.cos(a)*7.8-1.6),V(0,0.4,-5.4),49);shadowR=13;cardAt=['DECADES OF FIRE',320,104,'#ffe36b']});
+ const u=camU(t,9);const a=lerp(0.55,-0.5,u);look(V(Math.sin(a)*7.8,3.2,Math.cos(a)*7.8-1.6),V(0,0.4,-5.4),49);shadowR=13;cardAt=['DECADES OF FIRE',320,104,'#ffe36b']});
 shot(10,t=>{hideAll();place(dou,-1.15,0.6,0.45);place(hero,1.75,-0.4,-0.7);idle(dou,t);idle(hero,t);face(dou,'wide');face(hero,'grin');pointAt(dou,CRATER,'Left');
  camMove(t,10,V(-2.6,2.05,4.6),V(-2.0,2.1,3.8),V(0.2,1.8,-2.0),V(0.3,1.85,-2.2),51);cardAt=['DOOR TO HELL!',320,118,'#ff7a5c'];bangAt=headC(dou).add(V(0.3,0.5,0))});
 shot(11,t=>{hideAll();place(guide,-1.5,0.3,0.55);place(dou,1.35,0.2,-0.5);idle(guide,t);idle(dou,t);face(guide,'grin');face(dou,'grin');pointAt(guide,V(-6.4,1.4,-3.4));
@@ -237,7 +238,26 @@ function cardDraw(){if(!cardAt)return;const[text,y,sz,colr]=cardAt,S=WW/1080;og.
  og.font=`${sz}px Anton`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
-function render(t){let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+
+// Gerbang dialog 02:38: pembicara medium-closeup (wajah >=18% lebar / badan >=55%), wajah utuh margin aman.
+const CHARMAP={hero,dou,guide};
+function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
+ c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
+ camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
+ const need=dist>dNeed||Math.abs(hn0.x)>0.58||hn0.y>0.72||hn0.y<-0.35;
+ if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
+  const upper=head.clone();upper.y-=0.30;look(pos,upper,fov,(window.__cam&&window.__cam.roll)||0)}
+ camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
+ const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
+ const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
+ const toCam=camera.position.clone().sub(head).normalize();
+ window.__speaker={li,sp,faceWidthPct:+(Math.abs(bb.x-a.x)/2*100).toFixed(1),bodyHeightPct:+(Math.abs(tp.y-fp.y)/2*100).toFixed(1),
+  headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],dist:+camera.position.distanceTo(head).toFixed(2),
+  facingDot:+dirW(c,0,0,1).dot(toCam).toFixed(2),reframed:need}}
+window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
+function render(t){let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='hero'&&hero.root.visible)face(hero,'talk');if(sp==='dou'&&dou.root.visible)face(dou,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
