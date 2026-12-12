@@ -206,7 +206,7 @@ shot(12,t=>{hideAll();place(snow,-1.5,0.1,0.6);place(off,1.7,-0.2,-0.65);place(r
  camMove(t,12,V(-2.4,2.1,4.6),V(-1.9,2.1,3.8),V(0.3,2.05,-1.4),V(0.35,2.1,-1.5),52);cardAt=['7 SEPTEMBER',320,108,'#ffe36b']});
 shot(13,t=>{hideAll();place(off,0.45,0.75,-0.2);place(snow,-1.7,-0.4,0.75);idle(off,t);idle(snow,t);face(off,'shout');face(snow,'calm');wave(off,t);
  camMove(t,13,V(2.1,1.75,3.9),V(1.7,1.7,3.1),V(0.15,2.05,-1.2),V(0.05,2.05,-1.3),50,-0.025);cardAt=['CLEANEST PUMP?!',320,100,'#ff7a5c'];bangAt=headC(off).add(V(0.32,0.55,0))});
-shot(14,t=>{hideAll();place(snow,-0.95,0.2,0.6);place(off,2.0,-0.5,-0.75);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'wide');
+shot(14,t=>{hideAll();place(snow,1.55,0.55,-0.55);place(off,-1.7,-0.3,0.75);idle(snow,t);idle(off,t);face(snow,'grin');face(off,'wide');
  const u=eio(prog(t,14));handleGroup.position.set(0.34+u*0.55,2.55-u*0.75,0.25*u);handleGroup.rotation.z=-u*0.9;waterStream.visible=u<0.55;
  arm(snow,'Right',V(0.65+0.34+u*0.55+1.15,2.55-u*0.75+0.5,-1.85+0.25*u));
  snapMove(t,14,V(3.4,2.7,3.6),V(2.9,2.55,2.7),V(0.45,2.35,-1.8),V(0.55,2.3,-1.85));cardAt=['8 SEP: HANDLE OFF',320,94,'#ffe36b']});
