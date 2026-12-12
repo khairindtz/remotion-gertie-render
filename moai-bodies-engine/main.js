@@ -103,11 +103,11 @@ function moai(x,y,z,parent,s=1,ry=0,pukao=false){const g=new THREE.Group();g.pos
  const neck=cyl(0.5,0.62,0.5,M.tuff,0,2.85,0,g,18);neck.scale.z=0.7;
  const head=sph(0.62,M.tuff,0,3.98,0,g);head.scale.set(0.94,1.62,0.72);
  const jaw=sph(0.5,M.tuff,0,3.12,0.08,g);jaw.scale.set(0.88,0.72,0.68);
- const brow=cyl(0.11,0.11,0.92,M.tuff2,0,4.5,0.4,g,12);brow.rotation.z=Math.PI/2;brow.scale.z=0.8;
- for(const sd of[-1,1]){const sock=sph(0.13,M.dark,sd*0.27,4.3,0.4,g);sock.scale.set(1.25,0.62,0.4);
+ const brow=cyl(0.065,0.065,0.8,M.tuff2,0,4.48,0.42,g,12);brow.rotation.z=Math.PI/2;brow.scale.z=0.75;
+ for(const sd of[-1,1]){const sock=sph(0.1,M.dark,sd*0.26,4.3,0.41,g);sock.scale.set(1.2,0.55,0.35);
   const ear=cyl(0.09,0.11,1.3,M.tuff,sd*0.6,3.82,0.02,g,12);ear.scale.z=1.7;ear.rotation.z=sd*0.04;
   const earIn=cyl(0.045,0.055,0.95,M.tuffD,sd*0.66,3.8,0.1,g,10);earIn.scale.z=1.4;}
- const nose=cyl(0.085,0.13,1.18,M.tuff2,0,3.86,0.47,g,12);nose.scale.z=0.85;nose.rotation.x=0.05;
+ const nose=cyl(0.062,0.1,1.18,M.tuff2,0,3.86,0.46,g,12);nose.scale.z=0.8;nose.rotation.x=0.05;
  const noseBase=sph(0.2,M.tuff2,0,3.3,0.48,g);noseBase.scale.set(1.15,0.55,0.7);
  for(const sd of[-1,1]){const nos=sph(0.05,M.dark,sd*0.1,3.26,0.58,g);nos.scale.set(1,0.7,0.5)}
  const lips=cyl(0.045,0.045,0.4,M.tuffD,0,3.04,0.44,g,10);lips.rotation.z=Math.PI/2;
@@ -226,7 +226,7 @@ shot(4,t=>{hideAll();duo(-1.7,-0.9,1.15,-0.45,0.55,-0.85);idle(mara,t);idle(ben,
  camMove(t,4,V(-2.7,1.7,3.5),V(-2.2,1.6,2.9),V(0,1.55,-1.6),V(-0.1,1.6,-1.8),44);shadowR=11});
 shot(5,t=>{hideAll();duo(38.3,-0.6,41.9,-1.3,0.6,-0.8);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');
  shovelProp.visible=true;shovelProp.position.set(39.25,1.05+Math.sin(t*6)*0.16,-1.75);shovelProp.rotation.set(0.55+Math.sin(t*6)*0.22,0,0.35);arm(mara,'Right',V(39.18,1.68+Math.sin(t*6)*0.16,-1.95));arm(mara,'Left',V(39.32,1.15+Math.sin(t*6)*0.16,-1.62));pointAt(ben,V(40.4,2.2,-3.4),'Left');
- camMove(t,5,V(40.2,2.2,5.6),V(40.1,1.9,4.4),V(40.1,1.9,-2.6),V(40.2,2.0,-3),47);shadowR=13;cardAt=['A TORSO!',315,112,'#ffe36b']});
+ camMove(t,5,V(39.7,2.2,6.2),V(39.65,1.95,5.0),V(39.95,1.85,-2.6),V(40.05,1.95,-3),47);shadowR=13;cardAt=['A TORSO!',315,112,'#ffe36b']});
 shot(6,t=>{hideAll();duo(-2.4,0.7,2.3,0.0,0.4,-0.6);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(0,3.5,-9));
  camMove(t,6,V(0.4,2.6,7.6),V(0.2,2.1,6.0),V(0,1.9,-4.5),V(0,1.8,-5),49);shadowR=15;cardAt=['CENTURIES OF SOIL',295,84,'#ffe36b']});
 shot(7,t=>{hideAll();duo(-1.9,-0.8,1.5,-1.0,0.5,-0.7);idle(mara,t);idle(ben,t);face(ben,'shout');face(mara,'calm');wave(ben,t);
@@ -259,7 +259,7 @@ shot(17,t=>{hideAll();duo(-0.55,-0.5,1.4,-1.35,0.35,-0.65);idle(mara,t);idle(ben
 shot(18,t=>{hideAll();duo(38.4,-0.8,42.0,-1.3,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'calm');
  shovelProp.visible=true;shovelProp.position.set(39.35,1.05+Math.sin(t*5)*0.15,-1.85);shovelProp.rotation.set(0.55+Math.sin(t*5)*0.2,0,0.35);arm(mara,'Right',V(39.28,1.68+Math.sin(t*5)*0.15,-2.05));arm(mara,'Left',V(39.42,1.15+Math.sin(t*5)*0.15,-1.72));
  crowd.slice(0,3).forEach((c,i)=>{place(c,37.6+i*0.6,-2.6-i*0.9,0.45);idle(c,t);face(c,'calm')});
- camMove(t,18,V(40.2,2.5,6.4),V(40.1,3.1,7.8),V(40.2,1.9,-3.2),V(40.2,1.85,-3.6),49);shadowR=15;cardAt=['COVERED AGAIN',300,96,'#7fe8d8']});
+ camMove(t,18,V(39.8,2.5,6.8),V(39.9,3.1,8.2),V(40.0,1.9,-3.2),V(40.1,1.85,-3.6),49);shadowR=15;cardAt=['COVERED AGAIN',300,96,'#7fe8d8']});
 shot(19,t=>{hideAll();duo(-0.5,-0.15,1.35,-1.15,0.35,-0.7);idle(mara,t);idle(ben,t);face(ben,'grin');face(mara,'calm');pointAt(ben,V(1.15,2.6,-3.1),'Left');
  camMove(t,19,V(-2.5,1.65,3.6),V(-2.05,1.6,2.9),V(0.1,1.7,-1.7),V(0.15,1.75,-1.9),44);shadowR=12});
 shot(20,t=>{hideAll();duo(-0.5,-0.45,1.3,-1.3,0.3,-0.6);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'grin');pointAt(mara,V(1.15,2.6,-3.1));
