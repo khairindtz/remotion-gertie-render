@@ -300,21 +300,21 @@ shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.6,-4.3,0.55);idle(nek,t);fa
  place(rao,-39.3,-2.6,1.15);idle(rao,t);face(rao,'calm');
  camMove(t,8,V(-35.3,1.6,-0.6),V(-35.8,1.55,-1.5),V(-37.7,1.3,-4.6),V(-37.6,1.35,-4.8),42);shadowR=10});
 // 10 reveal courtyard crane
-shot(9,t=>{hideAll();if(window.__tile)window.__tile.visible=false;duo(-0.6,0.7,0.8,0.2,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');pointAt(nek,V(0,2.2,-7));
+shot(9,t=>{hideAll();EXP=0.66;if(window.__tile)window.__tile.visible=false;duo(-0.6,0.7,0.8,0.2,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');pointAt(nek,V(0,2.2,-7));
  camMove(t,9,V(0,2.2,8.6),V(0,5.2,10.5),V(0,1.3,-3.4),V(0,1.2,-4.2),50);shadowR=15});
 // 11 Rao orbit patung
-shot(10,t=>{hideAll();duo(-1.5,-1.8,0.65,-0.9,0.7,-0.9);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
+shot(10,t=>{hideAll();EXP=0.68;duo(-1.5,-1.8,0.65,-0.9,0.7,-0.9);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
  const a=lerp(-0.55,0.35,eio(prog(t,10)));look(V(Math.sin(a)*5.2,2.0,Math.cos(a)*5.2-0.8),V(0,1.35,-2.2),46);shadowR=12;bangAt=headC(rao).add(V(0.3,0.5,0))});
 // 12 peacock push-in
 shot(11,t=>{hideAll();EXP=1.05;HEMI=1.15;place(nek,-1.65,-0.9,0.65);idle(nek,t);face(nek,'grin');pointAt(nek,V(-3.4,1.7,-2.2));
  place(rao,0.9,-1.6,-0.8);idle(rao,t);face(rao,'wide');
  camMove(t,11,V(-0.4,1.7,3.2),V(-1.1,1.65,1.7),V(-2.2,1.45,-1.8),V(-2.9,1.5,-2.1),44);shadowR=10;});
 // 13 discovery dolly-zoom
-shot(12,t=>{hideAll();duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
+shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
  crowd.slice(0,2).forEach((c,i)=>{place(c,1.9+i*0.85,-1.9-i*0.5,-0.7);idle(c,t);face(c,'wide')});
  const u=eio(prog(t,12));look(V(lerp(0.2,0.1,u),lerp(1.7,1.55,u),lerp(5.4,3.6,u)),V(0.1,1.35,-1),lerp(38,52,u),lerp(0,0.045,u));shadowR=11;cardAt=['12 ACRES',300,125,'#ffe36b']});
 // 14 Rao shout ECU
-shot(13,t=>{hideAll();duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
+shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
  camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
 // 15 air terjun tilt
 shot(14,t=>{hideAll();EXP=1.05;HEMI=1.15;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
@@ -325,11 +325,11 @@ shot(15,t=>{hideAll();EXP=0.7;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek
  crowd.forEach((c,i)=>{place(c,-5.9+i*0.95,0.65-(i%2)*0.75,0.15);idle(c,t);face(c,i%2?'grin':'wide');wave(c,t+i*0.2)});
  camMove(t,15,V(-0.6,2.4,7.8),V(-0.2,3.4,9.6),V(-1.2,1.2,-1.6),V(-0.8,1.2,-2.2),50);shadowR=14});
 // 17 fifty workers?
-shot(16,t=>{hideAll();duo(-0.65,-1.0,0.75,-0.55,0.55,-0.75);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
+shot(16,t=>{hideAll();EXP=0.66;duo(-0.65,-1.0,0.75,-0.55,0.55,-0.75);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
  crowd.slice(0,4).forEach((c,i)=>{place(c,-3.2+i*0.75,-3.9-(i%2)*0.8,0.3);SR.clipAt(c,'walk',t*1.3+i);face(c,'calm')});
  camMove(t,16,V(0.4,1.6,4.3),V(0.25,1.55,3.5),V(0,1.35,-1),V(0,1.35,-1.1),44);shadowR=11;bangAt=headC(rao).add(V(0.3,0.5,0))});
 // 18 permission pekerja bawa tile
-shot(17,t=>{hideAll();duo(-0.55,-0.7,0.85,-1.35,0.35,-0.6);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'calm');wave(nek,t);
+shot(17,t=>{hideAll();EXP=0.66;duo(-0.55,-0.7,0.85,-1.35,0.35,-0.6);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'calm');wave(nek,t);
  crowd.slice(0,4).forEach((c,i)=>{place(c,-2.9+i*0.8,-3.3-(i%2)*0.7,0.25);idle(c,t);face(c,'grin');const hp=Lw(c,0,1.45,0.55);holdBoth(c,hp)});
  camMove(t,17,V(-1.8,1.75,4.0),V(-1.25,1.65,3.2),V(0.1,1.35,-1.4),V(0.05,1.35,-1.5),45);shadowR=11});
 // 19 1976 gerbang wide golden
