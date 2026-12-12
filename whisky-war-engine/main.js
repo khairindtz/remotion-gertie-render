@@ -245,7 +245,7 @@ const CFG=[
 [40,'crane','ONE SHARED ROCK','flagDK','flagCA',1,4],[40,'pull','FRIENDLIEST WAR EVER','bottleS','bottleW',1,6]];
 const PROP={flagCA,flagDK,bottleW,bottleS,map:mapScroll,pen,binoc,note};
 CFG.forEach((cfg,li)=>{const[cx,cam,card,pa,pc,hasNaja,crowdN]=cfg;
- shot(li,t=>{hideAll();
+ shot(li,t=>{hideAll();if(cx===-40)hemi.intensity=1.42;if(cx===80)hemi.intensity=2.05;
   place(asta,cx-0.62,-0.25,0.32);place(cole,cx+0.68,-0.85,-0.55);idle(asta,t);idle(cole,t);
   const sp=SPEAKER[li];
   face(asta,sp==='asta'?'grin':'wide');face(cole,sp==='cole'?'smug':'wide');
