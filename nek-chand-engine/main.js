@@ -29,7 +29,7 @@ scene.fog=new THREE.Fog('#a8c4d8',26,95);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#bcd2f0','#7d8a5c',0.95);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.6);sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -56,13 +56,13 @@ const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 
 // ---------- cast gaya baru ----------
-const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
+const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.45,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
 const nek=SR.build({...base,jacket:'#ee7a10',jacket2:'#b85a08',style:'tunic',details:['buttons','belt'],btn:'#6a3208',beltCol:'#3a2416',pattern:['plaid','#c95f06'],hat:'cap',hatCol:'#e43a2a'});
 const rao=SR.build({...base,jacket:'#f6efe0',jacket2:'#8a5634',style:'tunic',details:['tie','vestBtn','hanky','belt'],tieCol:'#1d3c8f',beltCol:'#3a2416',pattern:['vest','#5e3a22'],hat:'boonie',hatCol:'#6b7a4a'});
 const CROWDDEF=[['#2fb3a6','#1f8379',['buttons']],['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']]];
 const crowd=CROWDDEF.map(([a,b,det],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:det,pattern:[['stripes','#ffffff'],['dots','#ffffff'],['plaid','#16857a'],['hstripes','#c5a6ef'],['zigzag','#e0a60f'],['pinstripe','#bcd8f7']][i],hat:i%3===0?'cap':i%3===1?'beret':undefined,hatCol:['#2a65a8','#8e1b22','#333'][i%3]}));
 const ALL=[nek,rao,...crowd];
-ALL.forEach((c,i)=>{c.root.scale.setScalar(0.8);c.phase=i*0.37;c.root.rotation.order='YXZ';face(c,'calm')});
+ALL.forEach((c,i)=>{c.root.scale.setScalar(0.88);c.phase=i*0.37;c.root.rotation.order='YXZ';face(c,'calm')});
 const UP=V(0,1,0), Lw=(c,x,y,z)=>{c.root.updateMatrixWorld(true);return c.root.localToWorld(V(x,y,z))};
 const dirW=(c,x,y,z)=>V(x,y,z).applyQuaternion(c.root.quaternion).normalize();
 const arm=(c,s,target,hint)=>SR.limb(c,s+'Arm',s+'ForeArm',s+'Hand',target,hint||dirW(c,(s==='Left'?1:-1)*0.7,-0.6,-0.3));
@@ -115,14 +115,18 @@ function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(
   g.fillText(text,w/2,sub?h/2-34:h/2);if(sub){g.fillStyle='#3a2e26';g.font='44px Anton, sans-serif';g.fillText(sub,w/2,h/2+58);}});
  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;parent.add(g);
  const p=mesh(new THREE.PlaneGeometry(2.2*scale,1.1*scale),new THREE.MeshStandardMaterial({map:tex,roughness:0.8,side:THREE.DoubleSide}),0,0,0,g);
- box(2.3*scale,1.2*scale,0.07,M.trunk,0,0,-0.05,g);cyl(0.05,0.06,1.5,M.trunk,-0.8*scale,-1.15*scale,-0.05,g);cyl(0.05,0.06,1.5,M.trunk,0.8*scale,-1.15*scale,-0.05,g);return g}
+ box(2.3*scale,1.2*scale,0.07,M.trunk,0,0,-0.05,g);cyl(0.05,0.06,1.5*scale,M.trunk,-0.8*scale,-1.02*scale,-0.05,g);cyl(0.05,0.06,1.5*scale,M.trunk,0.8*scale,-1.02*scale,-0.05,g);return g}
 
 // statue mosaic (dancer/musician/animal) mengikuti ref: badan pear mosaik, kepala, lengan
 function statue(x,z,ry=0,s=1,kind=0,parent=scene){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  const bodyMat=kind%3===0?M.shard:M.bangle;
  cyl(0.42,0.52,0.22,M.stone,0,0.11,0,g,18); // pedestal batu
  if(kind===4){ // peacock mosaik gelang
-   const tail=mesh(new THREE.CircleGeometry(0.85,24),new THREE.MeshStandardMaterial({map:texBangle,roughness:0.7,side:THREE.DoubleSide}),0,1.25,-0.32,g);tail.scale.set(1,1.25,1);
+   const tail=mesh(new THREE.CircleGeometry(0.85,28),new THREE.MeshStandardMaterial({map:texBangle,roughness:0.7,side:THREE.DoubleSide}),0,1.25,-0.32,g);tail.scale.set(1,1.25,1);
+   const trim=mesh(new THREE.TorusGeometry(0.85,0.045,10,36),M.bangle,0,1.25,-0.3,g);trim.scale.set(1,1.25,1);
+   for(let i=0;i<9;i++){const a=(i/8-0.5)*2.2,ex=Math.sin(a)*0.62,ey=1.25+Math.cos(a)*0.78;
+     const eye=sph(0.11,mat('#1d6d8f',0.45),ex,ey,-0.26,g);eye.scale.set(0.8,1.15,0.4);
+     const core=sph(0.055,mat('#e8a33a',0.4),ex,ey,-0.21,g);core.scale.set(0.8,1.1,0.4)}
    const b=sph(0.34,bodyMat,0,0.85,0,g);b.scale.set(0.85,0.8,1.5);
    const neck=cyl(0.09,0.13,0.75,bodyMat,0,1.35,0.42,g);neck.rotation.x=-0.25;
    sph(0.17,bodyMat,0,1.78,0.55,g);const beak=mesh(new THREE.ConeGeometry(0.06,0.24,8),mat('#e8a33a',0.6),0,1.76,0.78,g);beak.rotation.x=Math.PI/2;
@@ -132,8 +136,8 @@ function statue(x,z,ry=0,s=1,kind=0,parent=scene){const g=new THREE.Group();g.po
  const torso=sph(0.34,bodyMat,0,1.28,0,g);torso.scale.set(0.95,1.15,0.8);
  sph(0.24,kind%2?M.bangle:M.shard,0,1.92,0,g);
  cyl(0.16,0.2,0.16,bodyMat,0,2.16,0,g,12); // mahkota mosaik
- const armL=cyl(0.07,0.06,0.78,bodyMat,-0.48,1.42,0.08,g,10);armL.rotation.z=kind===1?2.4:0.85;armL.rotation.x=kind===2?-0.9:0;
- const armR=cyl(0.07,0.06,0.78,bodyMat,0.48,1.42,0.08,g,10);armR.rotation.z=kind===1?-0.7:-2.35;armR.rotation.x=kind===2?-0.9:0;
+ const armL=cyl(0.095,0.08,0.78,bodyMat,-0.48,1.42,0.08,g,10);armL.rotation.z=kind===1?2.4:0.85;armL.rotation.x=kind===2?-0.9:0;
+ const armR=cyl(0.095,0.08,0.78,bodyMat,0.48,1.42,0.08,g,10);armR.rotation.z=kind===1?-0.7:-2.35;armR.rotation.x=kind===2?-0.9:0;
  if(kind===2){const drum=cyl(0.3,0.3,0.34,M.bangle,0,1.05,0.42,g,16);drum.rotation.x=Math.PI/2}
  if(kind===3){const horn=cyl(0.05,0.16,0.7,mat('#d9a83a',0.4,0.6),0.25,1.8,0.4,g,12);horn.rotation.x=1.1}
  return g}
@@ -254,7 +258,63 @@ function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);c
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95}
+
+// ---- PERBAIKAN 13 Des 2026: framing kaki + kamera persis skill (director layer) ----
+// look(): target diturunkan + kamera mundur supaya dua kaki+sepatu masuk frame (bukan di tepi bawah).
+const __lookOrig = look;
+look = function(p, tg, fov=45, roll=0){
+  const d0 = p.distanceTo(tg), ecu = d0 < 2.9 && tg.y > 1.12;
+  const tg2 = tg.clone(); tg2.y -= ecu ? 0.04 : 0.27;
+  const p2 = tg2.clone().add(p.clone().sub(tg).multiplyScalar(ecu ? 1.06 : 1.15));
+  if(!ecu) p2.y -= 0.1;
+  __lookOrig(p2, tg2, fov, roll);
+};
+// bayangan kontak blob di bawah tiap karakter (selalu terlihat menapak)
+const blobMat = new THREE.MeshBasicMaterial({color:'#1a120c', transparent:true, opacity:0.32, depthWrite:false});
+const blobs = ALL.map(()=>{ const b = new THREE.Mesh(new THREE.CircleGeometry(0.46,24), blobMat);
+  b.rotation.x = -Math.PI/2; b.position.y = 0.13; b.renderOrder = 2; scene.add(b); return b; });
+function updateBlobs(){ ALL.forEach((c,i)=>{ blobs[i].visible = c.root.visible;
+  blobs[i].position.x = c.root.position.x + 0.07; blobs[i].position.z = c.root.position.z + 0.05; }); }
+// director: establish crane-down 24-28mm -> hero low-angle 38mm push-in DOF -> OTS insert ->
+// ECU snap-zoom aksi -> whip-pan 0,28dtk+roll antar reaksi -> dolly-zoom Dutch 'oh no'. Shot 2-3,5dtk.
+const CRANE=[3, 6], SNAP=[2, 8, 11], WHIP=[1, 7, 13], DOLLY=12;
+function director(t, li){
+  const u = prog(t, li), eu = eio(u);
+  const dir = camera.position.clone().sub(focus);
+  post.bokeh.enabled = false;
+  const setCam = (pos, fov, roll=0)=>{ camera.position.copy(pos); camera.up.set(0,1,0);
+    camera.lookAt(focus); if(roll) camera.rotateZ(roll); camera.fov = fov;
+    camera.aspect = WW/HH; camera.updateProjectionMatrix(); };
+  const dof = (pos, ap)=>{ post.bokeh.enabled = true;
+    post.bokeh.uniforms.focus.value = pos.distanceTo(focus);
+    post.bokeh.uniforms.aperture.value = ap; };
+  if(CRANE.includes(li)){ // establish: crane-down sudut tinggi, 24-28mm (fov vert 52->46)
+    const pos = camera.position.clone(); pos.y += (1-eu)*1.3; pos.x += (1-eu)*0.55;
+    setCam(pos, lerp(52, 46, eu));
+  } else if(li===0 || li===20){ // hero: low-angle 38mm push-in pelan + DOF dangkal
+    const pos = focus.clone().add(dir.multiplyScalar(lerp(1.08, 0.93, eu)));
+    pos.y = lerp(pos.y, 0.95, 0.62); setCam(pos, 40); dof(pos, 0.0016);
+  } else if(SNAP.includes(li)){ // ECU snap-zoom pada aksi (expo-out, lalu creep)
+    const snap = u<0.16 ? lerp(1.24, 0.84, 1-Math.pow(1-u/0.16,3))
+                        : 0.84 + 0.05*eio((u-0.16)/0.84);
+    const pos = focus.clone().add(dir.multiplyScalar(lerp(1.04, 0.95, eu)));
+    setCam(pos, camera.fov*snap); dof(pos, 0.0013);
+  } else if(WHIP.includes(li)){ // whip-pan antar reaksi: hold, whip 0,28dtk + roll, hold
+    const dur = (li<21 ? L(li+1) : DUR) - L(li);
+    const w0 = 0.46, w1 = w0 + 0.28/Math.max(dur, 0.5);
+    const w = clamp((u-w0)/(w1-w0)), we = w*w*(3-2*w);
+    setCam(camera.position.clone(), camera.fov, Math.sin(Math.PI*we)*0.045);
+    camera.rotateY(-0.115*(1-we));
+  } else if(li===DOLLY){ // dolly-zoom (vertigo) + dutch tilt momen 'oh no'
+    const pos = focus.clone().add(dir.multiplyScalar(lerp(0.9, 1.24, eu)));
+    setCam(pos, lerp(54, 37, eu), lerp(0, 0.065, eu));
+  } else if(li===10 || li===11){ // OTS insert: push pelan + DOF
+    const pos = focus.clone().add(dir.multiplyScalar(lerp(1.04, 0.96, eu)));
+    setCam(pos, camera.fov); dof(pos, 0.0011);
+  }
+  updateBlobs();
+}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95;EXP=0.78}
 function duo(x1,z1,x2,z2,ry1,ry2){place(nek,x1,z1,ry1);place(rao,x2,z2,ry2)}
 // 1 HOOK kerajaan
 shot(0,t=>{hideAll();duo(-0.55,-0.45,1.0,-1.6,0.25,-0.5);idle(nek,t);idle(rao,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');face(rao,'calm');
@@ -265,10 +325,10 @@ shot(1,t=>{hideAll();duo(-0.7,-1.3,0.55,-0.35,-0.45,2.15);idle(nek,t);idle(rao,t
  camMove(t,1,V(1.7,1.5,2.6),V(1.35,1.45,2.1),V(0.1,1.3,-0.8),V(0,1.3,-0.9),42);shadowR=9;bangAt=headC(rao).add(V(0.3,0.5,0))});
 // 3 ECU gelang -> penari
 shot(2,t=>{hideAll();place(nek,-0.35,-0.7,0.35);idle(nek,t);face(nek,'grin');
- const hp=Lw(nek,0,1.32,0.62);holdBoth(nek,hp);
+ const hp=Lw(nek,-0.34,1.18,0.68);arm(nek,'Right',hp.clone().add(V(0,-0.13,0.02)),dirW(nek,-1,-0.4,0.2));pointAt(nek,V(-1.9,1.6,-3.6),'Left');
  if(!window.__bangles){window.__bangles=[];const cols=['#e5483a','#2fb3a6','#f2cf2c','#3f8de0','#9a6ad6'];
-  for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],scene,1.15);b.rotation.set(0.5+i*0.22,i*0.4,0.3);window.__bangles.push(b)}}
- window.__bangles.forEach((b,i)=>{b.visible=true;b.position.copy(hp).add(V(Math.sin(i*2.1)*0.09,Math.cos(i*1.7)*0.08+Math.sin(t*3+i)*0.015,0.03*i))});
+  for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],scene,0.68);b.rotation.set(0.18+i*0.13,i*0.22,0.12);window.__bangles.push(b)}}
+ window.__bangles.forEach((b,i)=>{b.visible=true;b.position.copy(hp).add(V(Math.sin(i*2.1)*0.045,Math.cos(i*1.7)*0.04+Math.sin(t*3+i)*0.012,0.018*i))});
  place(rao,1.5,-2.0,-0.7);idle(rao,t);face(rao,'wide');
  camMove(t,2,V(0.9,1.6,2.5),V(0.45,1.55,1.65),V(-0.3,1.45,-0.7),V(-0.33,1.5,-0.7),40);shadowR=8;});
 // 4 kota jalan inspeksi
@@ -284,19 +344,22 @@ shot(5,t=>{hideAll();EXP=1.3;HEMI=1.5;place(nek,39.3,0.9,0.9);idle(nek,t);face(n
  place(rao,40.7,-0.9,-1.15);idle(rao,t);face(rao,'calm');
  camMove(t,5,V(40.6,1.35,4.4),V(40.3,1.3,3.5),V(40.1,1.05,-0.4),V(40.2,1.0,-0.5),46);shadowR=10});
 // 7 sepeda hutan
-shot(6,t=>{hideAll();EXP=1.6;HEMI=1.9;const u=eio(prog(t,6));const bx=lerp(-41.6,-39.2,u),bz=lerp(3.4,-1.8,u);
- bikeForest.position.set(bx+39.1,0.06,bz-0.35);bikeForest.rotation.y=Math.atan2(-(bz-3.4),(bx+41.6))+Math.PI;bikeForest.rotation.y=2.35;
- place(nek,bx+0.95,bz+0.45,2.35);SR.clipAt(nek,'walk',t*1.6);face(nek,'calm');
- const hp=V(bx+0.35,1.32,bz-0.55);arm(nek,'Left',hp.clone().add(V(0.12,0,0.12)));arm(nek,'Right',hp.clone().add(V(-0.12,0,-0.12)));
- camMove(t,6,V(-34.7,2.1,5.6),V(-35.1,2.2,0.9),V(-40.2,1.15,0.9),V(-39.4,1.15,-1.5),48);shadowR=12});
+shot(6,t=>{hideAll();EXP=1.6;HEMI=1.9;const u=eio(prog(t,6));const bx=lerp(-41.3,-39.6,u),bz=lerp(2.6,-1.4,u);
+ // bikeForest child forest(x=-40): posisi lokal = dunia+40. Arah jalan dir=(0.39,-0.92).
+ bikeForest.position.set(bx+40,0.06,bz);bikeForest.rotation.y=1.17;
+ place(nek,bx+0.62,bz+0.3,2.74);SR.clipAt(nek,'walk',t*1.6);face(nek,'calm');
+ const hb=V(bx+0.24,1.06,bz-0.57); // stang sepeda (depan), dua mitten menutup grip stang
+ arm(nek,'Left',hb.clone().add(V(0.17,0,0.07)),dirW(nek,1,-0.4,0));arm(nek,'Right',hb.clone().add(V(-0.17,0,-0.07)),dirW(nek,-1,-0.4,0));
+ camMove(t,6,V(-36.9,2.0,5.4),V(-36.6,2.1,1.2),V(-40.6,1.1,2.2),V(-39.7,1.1,-0.9),48);shadowR=12});
 // 8 Rao panik hutan whip
 shot(7,t=>{hideAll();EXP=1.55;HEMI=1.85;duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');wave(rao,t);
  camMove(t,7,V(-35.2,1.8,1.6),V(-35.7,1.65,0.6),V(-38.2,1.3,-3.2),V(-38.0,1.3,-3.1),44,0.03);shadowR=10;bangAt=headC(rao).add(V(0.3,0.55,0))});
 // 9 Nek menyusun tile
 shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.6,-4.3,0.55);idle(nek,t);face(nek,'grin');
- const tp=V(-37.15,1.35+Math.sin(t*4)*0.05,-5.5);holdBoth(nek,tp);
+ const tp=V(-37.15,1.28+Math.sin(t*4)*0.04,-5.5);
+ arm(nek,'Left',tp.clone().add(V(0.17,-0.1,0.06)),dirW(nek,1,-0.5,0));arm(nek,'Right',tp.clone().add(V(-0.17,-0.1,0.06)),dirW(nek,-1,-0.5,0));
  if(!window.__tile){window.__tile=box(0.42,0.05,0.42,mat('#2fb3a6',0.45),0,0,0,scene)}
- window.__tile.visible=true;window.__tile.position.copy(tp).add(V(0,0.06,-0.08));window.__tile.rotation.set(0.4,0.5,0.1);
+ window.__tile.visible=true;window.__tile.position.copy(tp).add(V(0,0.09,-0.04));window.__tile.rotation.set(0.4,0.5,0.1);
  place(rao,-39.3,-2.6,1.15);idle(rao,t);face(rao,'calm');
  camMove(t,8,V(-35.3,1.6,-0.6),V(-35.8,1.55,-1.5),V(-37.7,1.3,-4.6),V(-37.6,1.35,-4.8),42);shadowR=10});
 // 10 reveal courtyard crane
@@ -355,7 +418,7 @@ const KEYWORDS=new Set(['eighteen','kingdom','trash','garbage','because','bangle
 function caption(t){let w=null,i=-1;for(let k=0;k<ALLW.length;k++)if(t>=ALLW[k].t-0.02){w=ALLW[k];i=k}
  if(!w)return;const nx=ALLW[i+1],end=nx?Math.min(nx.t-0.02,w.e+0.35):w.e+0.35;if(t>end)return;
  const txt=w.w.replace(/["“”]/g,'');const S=WW/1080,p=backOut((t-w.t+0.02)/0.12);
- og.save();og.translate(WW/2,HH*0.72);og.scale(S*(0.82+0.18*p),S*(0.82+0.18*p));
+ og.save();og.translate(WW/2,HH*0.895);og.scale(S*(0.82+0.18*p),S*(0.82+0.18*p));
  og.font='104px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';
  const k=Math.min(1,920/og.measureText(txt).width);og.scale(k,k);og.lineWidth=22;og.strokeStyle='#000';og.strokeText(txt,0,0);
  og.fillStyle=KEYWORDS.has(txt.toLowerCase().replace(/[^a-z-]/g,''))?'#ffe14d':'#ffffff';og.fillText(txt,0,0);og.restore()}
@@ -366,7 +429,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 
 function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;const S=SHOTS[i];
- dofOn=null;S.fn(t);
+ dofOn=null;S.fn(t);director(t,S.li);
  // lip-sync: pembicara baris aktif mulut bergerak
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='nek'&&nek.root.visible)face(nek,'talk');if(sp==='rao'&&rao.root.visible)face(rao,'talk')}
@@ -374,7 +437,7 @@ function render(t){
  waterfallMats.forEach((m,j)=>{m.map.offset.y=-(t*(0.55+j*0.13))%1});
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
- post.bokeh.enabled=!!dofOn;if(dofOn){post.bokeh.uniforms.focus.value=dofOn[0];post.bokeh.uniforms.aperture.value=dofOn[1]}
+ // DOF diatur director() per shot
  renderer.toneMappingExposure=EXP;hemi.intensity=HEMI;U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);
  cardDraw(t);bangDraw(t);caption(t);
