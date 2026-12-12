@@ -103,10 +103,6 @@ function tree(parent,x,z,s=1,y=0){const tr=new THREE.Group();tr.position.set(x,y
  return tr}
 function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){const r=cyl(0.03,0.03,len,M.steel2,(x0+x1)/2,y+dy,z,parent,8);r.rotation.z=Math.PI/2}
  for(let x=x0;x<=x1+0.01;x+=1.1)cyl(0.025,0.025,0.85,M.steel,x,y-0.0,z,parent,6)}
-// ===== Video 183 sets: A potongan burrow, B meja lab sel. Benda ref ref-photos/ =====
-const texSoil=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a5a34';g.fillRect(0,0,w,h);
- const bands=['#7a4c28','#96683c','#6e4426','#a4764a','#835631'];
-
 // ===== Video 189 sets ref ref-photos/: air mauve-pink, pirogue kayu, sekop panjang, keranjang saring, gundukan garam, dune =====
 const texPink=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c47a8a';g.fillRect(0,0,w,h);
  for(let i=0;i<1100;i++){g.fillStyle=['#d48a9a','#b0687c','#e8a8b4','#9a5a6e','#f2c4cc'][i%5];g.globalAlpha=i%5>=3?0.5:0.4;g.fillRect(rnd()*w,rnd()*h,i%5>=3?5:26,2)}g.globalAlpha=1},7,7);
