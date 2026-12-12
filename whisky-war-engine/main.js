@@ -28,13 +28,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#5a7a96');
 scene.fog=new THREE.Fog('#7a94a8',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#cfe0ee','#6a5540',1.65);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#cfe0ee','#6a5540',1.85);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.1);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.94;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.08;U.uVig.value=0.44;U.uTeal.value=0.05;
+renderer.toneMappingExposure=1.1;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.08;U.uVig.value=0.44;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -125,7 +125,7 @@ function rockPile(parent,x,z,s=1){for(let i=0;i<7;i++){const r=mesh(new THREE.Do
  x+(rnd()-0.5)*0.5*s,0.16*s+i*0.2*s,z+(rnd()-0.5)*0.5*s,parent);r.rotation.set(rnd()*3,rnd()*3,rnd()*3)}}
 function crate(parent,x,z,ry=0,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  box(0.78,0.58,0.58,M.wood2,0,0.29,0,g);box(0.84,0.09,0.64,M.wood,0,0.6,0,g);return g}
-function mountains(parent){for(let i=0;i<7;i++){const x=-26+i*8.5,z=-24-(i%3)*5,hh=6+(i%4)*1.8;
+function mountains(parent){for(let i=0;i<7;i++){const x=-30+i*10,z=-36-(i%3)*6,hh=4.5+(i%4)*1.3;
  const c=mesh(new THREE.ConeGeometry(5.5,hh,7),M.mount,x,hh/2-1.2,z,parent);
  const cap=mesh(new THREE.ConeGeometry(2.1,hh*0.38,7),M.snow,x,hh-1.2-hh*0.19+hh*0.38/2,z,parent);cap.position.y=hh*0.81-1.2;}}
 function islandSet(cx,variant){const g=new THREE.Group();g.position.x=cx;scene.add(g);
@@ -134,11 +134,10 @@ function islandSet(cx,variant){const g=new THREE.Group();g.position.x=cx;scene.a
  for(let i=0;i<12;i++){const a=rnd()*6.28,rr=3.5+rnd()*7.5;
   const sn=mesh(new THREE.CircleGeometry(0.5+rnd()*1.1,14),M.snow,Math.cos(a)*rr,0.015,Math.sin(a)*rr*0.7-3,g);sn.rotation.x=-Math.PI/2;sn.castShadow=false}
  for(let i=0;i<18;i++){const a=rnd()*6.28,rr=3+rnd()*8;
-  const r=mesh(new THREE.DodecahedronGeometry(0.22+rnd()*0.5,0),M.rock2,Math.cos(a)*rr,0.12,Math.sin(a)*rr*0.65-3.4,g);r.rotation.set(rnd()*3,rnd()*3,rnd()*3)}
+  const r=mesh(new THREE.DodecahedronGeometry(0.16+rnd()*0.3,0),M.rock2,Math.cos(a)*rr,0.1,Math.sin(a)*rr*0.65-4.2,g);r.rotation.set(rnd()*3,rnd()*3,rnd()*3)}
  mountains(g);
  rockPile(g,0,-2.6,1.15); // cairn tengah
- flagUnit('ca',g,-1.7,0,-2.7,0.95);flagUnit('dk',g,1.7,0,-2.7,0.95);
- bottle('w',g,-0.55,0.34,-2.15,0.9);bottle('s',g,0.55,0.34,-2.15,0.9);
+ bottle('w',g,-0.55,0.27,-2.15,0.72);bottle('s',g,0.55,0.27,-2.15,0.72);
  board(variant===2?'40% / 60%':'TARTUPALUK',-3.9,2.75,-3.4,0.35,0.9,g,variant===2?'RAVINE BORDER':'HANS ISLAND');
  board(variant===2?'SHARED ROCK':'WHISKY WAR',4.1,2.7,-3.5,-0.32,0.9,g,variant===2?'NO BATTLE':'NO SHOTS FIRED');
  crate(g,-3.4,-1.0,0.4);crate(g,3.8,-1.1,-0.3,0.9);
@@ -152,7 +151,7 @@ islandSet(0,1);islandSet(40,2);
 const mapSet=new THREE.Group();mapSet.position.x=-40;scene.add(mapSet);
 {const fl=mesh(new THREE.CircleGeometry(16,40),M.ice,0,-0.55,-4,mapSet);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  mountains(mapSet);
- box(6.4,0.16,3.4,M.wood,0,0.95,-2.3,mapSet);
+ box(6.4,0.16,3.4,M.wood,0,0.78,-3.3,mapSet);
  for(const [lx,lz] of [[-2.9,-3.7],[2.9,-3.7],[-2.9,-0.9],[2.9,-0.9]])cyl(0.07,0.08,0.95,M.wood2,lx,0.48,lz,mapSet,9);
  const mapTex=canvasTex(1024,512,(g,w,h)=>{g.fillStyle='#8fb6c4';g.fillRect(0,0,w,h);
   g.fillStyle='#d8cdb2';g.beginPath();g.moveTo(0,0);g.lineTo(w*0.36,0);g.quadraticCurveTo(w*0.42,h*0.5,w*0.34,h);g.lineTo(0,h);g.closePath();g.fill();
@@ -164,8 +163,8 @@ const mapSet=new THREE.Group();mapSet.position.x=-40;scene.add(mapSet);
   g.fillStyle='#8e2f1c';g.font='44px Anton, sans-serif';g.fillText('TARTUPALUK',w*0.51,h*0.51+96);
   g.fillStyle='#c8102e';g.font='40px Anton, sans-serif';g.fillText('GAP!',w*0.6,h*0.42);});
  const mp=mesh(new THREE.PlaneGeometry(6.1,3.1),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),0,1.05,-2.3,mapSet);
- mp.rotation.x=-Math.PI/2+0.18;
- rockPile(mapSet,0.1,-2.25,0.55);
+ mp.rotation.x=-Math.PI/2+0.62;mp.position.set(0,1.35,-3.3);
+ rockPile(mapSet,0.1,-3.2,0.45);
  flagUnit('ca',mapSet,-2.5,1.05,-3.3,0.55);flagUnit('dk',mapSet,2.6,1.05,-3.3,0.55);
  board('1973: THE GAP',-4.4,2.8,-3.6,0.35,0.9,mapSet,'SEA BORDER');
  board('1.3 KM2 ROCK',4.5,2.75,-3.7,-0.32,0.9,mapSet,'KENNEDY CHANNEL');
@@ -213,7 +212,7 @@ const note=new THREE.Group();scene.add(note);
   g.fillText('THE DANISH',w/2,h/2+14);g.fillText('ISLAND',w/2,h/2+80);});
  mesh(new THREE.PlaneGeometry(0.66,0.44),new THREE.MeshStandardMaterial({map:nt,roughness:0.85,side:THREE.DoubleSide}),0,0,0.03,note);}
 const PROPS=[flagCA,flagDK,bottleW,bottleS,mapScroll,pen,binoc,note];
-function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;if(prop===bottleW||prop===bottleS)prop.scale.setScalar(0.62);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=(prop===bottleW||prop===bottleS)?0.13:prop===mapScroll?0.5:prop===note?0.38:prop===binoc?0.22:0.1;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
@@ -226,7 +225,7 @@ const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<33?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false);
- scene.fog.color.set('#7a94a8');hemi.color.set('#cfe0ee');hemi.intensity=1.65}
+ scene.fog.color.set('#7a94a8');hemi.color.set('#cfe0ee');hemi.intensity=1.85}
 function whipCam(t,li,cx){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
  const drift=V(Math.sin(u*Math.PI)*0.22,u*0.14,-u*0.3);
  look(vl(V(cx-1.9,1.75,3.7),V(cx+1.9,1.65,3.3),w).add(drift),vl(V(cx-0.4,1.58,-2.0),V(cx+0.5,1.58,-2.1),w).add(V(0,u*0.06,0)),44,w>0&&w<1?0.05:0)}
@@ -259,13 +258,13 @@ CFG.forEach((cfg,li)=>{const[cx,cam,card,pa,pc,hasNaja,crowdN]=cfg;
   if(li===33){wave(asta,t);wave(cole,t+0.3);if(hasNaja)wave(naja,t+0.5);
    // re-grip bottles after wave would fight; keep bottles held instead of wave for leads
    holdProp(asta,bottleS,0,1.22,0.58);holdProp(cole,bottleW,0,1.22,0.56);}
-  if(cam==='hero')camMove(t,li,V(cx+0.05,1.02,4.55),V(cx+0.05,1.2,3.8),V(cx+0.05,1.58,-2.2),V(cx+0.08,1.64,-2.5),46);
+  if(cam==='hero')camMove(t,li,V(cx+0.05,1.02,4.1),V(cx+0.05,1.2,3.4),V(cx+0.05,1.58,-2.2),V(cx+0.08,1.64,-2.5),46);
   else if(cam==='ots')camMove(t,li,V(cx+1.5,1.5,3.9),V(cx+1.25,1.6,3.15),V(cx-0.2,1.52,-2.0),V(cx-0.3,1.58,-2.3),43);
   else if(cam==='ecu')camMove(t,li,V(cx+1.15,1.95,4.0),V(cx+0.85,1.86,3.05),V(cx-0.35,1.42,-2.0),V(cx-0.45,1.48,-2.4),42,0,32);
-  else if(cam==='crane')camMove(t,li,V(cx,4.3,7.5),V(cx,2.45,5.4),V(cx,1.68,-3.5),V(cx,1.74,-4.0),50);
+  else if(cam==='crane')camMove(t,li,V(cx,3.6,6.4),V(cx,2.05,4.55),V(cx,1.68,-3.5),V(cx,1.74,-4.0),50);
   else if(cam==='whip'){whipCam(t,li,cx);bangAt=headC(cole).add(V(0.35,0.55,0));}
   else if(cam==='dutch')camMove(t,li,V(cx,2.9,7.9),V(cx,3.9,9.4),V(cx+0.1,1.7,-3.4),V(cx+0.1,1.65,-3.9),50,0.045,36);
-  else camMove(t,li,V(cx,2.3,6.9),V(cx,3.7,9.2),V(cx,1.85,-3.2),V(cx,1.78,-4.0),50,0,37);
+  else camMove(t,li,V(cx,2.1,5.9),V(cx,3.2,8.2),V(cx,1.85,-3.2),V(cx,1.78,-4.0),50,0,37);
   shadowR=(cam==='crane'||cam==='dutch'||cam==='pull')?15:10;
   if(card)cardAt=[card,292,card.length>18?72:88,'#ffe36b'];
  });});
