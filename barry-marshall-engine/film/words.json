@@ -1,0 +1,837 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.21
+ },
+ {
+  "w": "doctor",
+  "start": 0.21,
+  "end": 0.45
+ },
+ {
+  "w": "drank",
+  "start": 0.45,
+  "end": 0.69
+ },
+ {
+  "w": "bacteria",
+  "start": 0.69,
+  "end": 1.13
+ },
+ {
+  "w": "to",
+  "start": 1.13,
+  "end": 1.41
+ },
+ {
+  "w": "prove",
+  "start": 1.41,
+  "end": 1.63
+ },
+ {
+  "w": "everyone",
+  "start": 1.63,
+  "end": 2.09
+ },
+ {
+  "w": "wrong.",
+  "start": 2.09,
+  "end": 2.29
+ },
+ {
+  "w": "Ulcers",
+  "start": 2.585,
+  "end": 2.865
+ },
+ {
+  "w": "come",
+  "start": 2.865,
+  "end": 2.985
+ },
+ {
+  "w": "from",
+  "start": 2.985,
+  "end": 3.125
+ },
+ {
+  "w": "stress,",
+  "start": 3.125,
+  "end": 3.385
+ },
+ {
+  "w": "Barry.",
+  "start": 3.385,
+  "end": 3.725
+ },
+ {
+  "w": "Not",
+  "start": 3.845,
+  "end": 3.925
+ },
+ {
+  "w": "germs!",
+  "start": 3.925,
+  "end": 4.205
+ },
+ {
+  "w": "Because",
+  "start": 4.643,
+  "end": 4.823
+ },
+ {
+  "w": "Robin",
+  "start": 4.823,
+  "end": 5.083
+ },
+ {
+  "w": "Warren",
+  "start": 5.083,
+  "end": 5.303
+ },
+ {
+  "w": "kept",
+  "start": 5.303,
+  "end": 5.463
+ },
+ {
+  "w": "finding",
+  "start": 5.463,
+  "end": 5.683
+ },
+ {
+  "w": "spiral",
+  "start": 5.683,
+  "end": 6.063
+ },
+ {
+  "w": "bacteria",
+  "start": 6.063,
+  "end": 6.383
+ },
+ {
+  "w": "in",
+  "start": 6.383,
+  "end": 6.703
+ },
+ {
+  "w": "inflamed",
+  "start": 6.703,
+  "end": 7.083
+ },
+ {
+  "w": "stomachs.",
+  "start": 7.083,
+  "end": 7.463
+ },
+ {
+  "w": "First,",
+  "start": 7.674,
+  "end": 7.874
+ },
+ {
+  "w": "an",
+  "start": 8.074,
+  "end": 8.154
+ },
+ {
+  "w": "endoscopy",
+  "start": 8.154,
+  "end": 8.614
+ },
+ {
+  "w": "proved",
+  "start": 8.614,
+  "end": 8.934
+ },
+ {
+  "w": "my",
+  "start": 8.934,
+  "end": 9.074
+ },
+ {
+  "w": "stomach",
+  "start": 9.074,
+  "end": 9.294
+ },
+ {
+  "w": "was",
+  "start": 9.294,
+  "end": 9.514
+ },
+ {
+  "w": "clean.",
+  "start": 9.514,
+  "end": 9.734
+ },
+ {
+  "w": "Then",
+  "start": 10.079,
+  "end": 10.299
+ },
+ {
+  "w": "you",
+  "start": 10.299,
+  "end": 10.439
+ },
+ {
+  "w": "drank",
+  "start": 10.439,
+  "end": 10.819
+ },
+ {
+  "w": "a",
+  "start": 10.819,
+  "end": 11.059
+ },
+ {
+  "w": "patient's",
+  "start": 11.059,
+  "end": 11.519
+ },
+ {
+  "w": "bacteria?!",
+  "start": 11.519,
+  "end": 11.939
+ },
+ {
+  "w": "Two",
+  "start": 12.345,
+  "end": 12.525
+ },
+ {
+  "w": "culture",
+  "start": 12.525,
+  "end": 12.805
+ },
+ {
+  "w": "plates,",
+  "start": 12.805,
+  "end": 13.065
+ },
+ {
+  "w": "in",
+  "start": 13.065,
+  "end": 13.405
+ },
+ {
+  "w": "beef",
+  "start": 13.405,
+  "end": 13.625
+ },
+ {
+  "w": "broth.",
+  "start": 13.625,
+  "end": 13.865
+ },
+ {
+  "w": "Down",
+  "start": 14.125,
+  "end": 14.285
+ },
+ {
+  "w": "it",
+  "start": 14.285,
+  "end": 14.425
+ },
+ {
+  "w": "went.",
+  "start": 14.425,
+  "end": 14.565
+ },
+ {
+  "w": "Perth,",
+  "start": 14.892,
+  "end": 15.192
+ },
+ {
+  "w": "Australia,",
+  "start": 15.232,
+  "end": 15.339
+ },
+ {
+  "w": "nineteen",
+  "start": 15.339,
+  "end": 15.445
+ },
+ {
+  "w": "eighty-four.",
+  "start": 15.445,
+  "end": 15.552
+ },
+ {
+  "w": "Doctors",
+  "start": 15.752,
+  "end": 16.832
+ },
+ {
+  "w": "blamed",
+  "start": 16.832,
+  "end": 17.112
+ },
+ {
+  "w": "acid",
+  "start": 17.112,
+  "end": 17.472
+ },
+ {
+  "w": "and",
+  "start": 17.472,
+  "end": 17.752
+ },
+ {
+  "w": "stress.",
+  "start": 17.752,
+  "end": 18.012
+ },
+ {
+  "w": "A",
+  "start": 18.395,
+  "end": 18.515
+ },
+ {
+  "w": "sterile",
+  "start": 18.515,
+  "end": 18.935
+ },
+ {
+  "w": "stomach",
+  "start": 18.935,
+  "end": 19.255
+ },
+ {
+  "w": "cannot",
+  "start": 19.255,
+  "end": 19.695
+ },
+ {
+  "w": "grow",
+  "start": 19.695,
+  "end": 19.975
+ },
+ {
+  "w": "bacteria!",
+  "start": 19.975,
+  "end": 20.335
+ },
+ {
+  "w": "But",
+  "start": 20.717,
+  "end": 20.897
+ },
+ {
+  "w": "silver-stained",
+  "start": 20.897,
+  "end": 21.517
+ },
+ {
+  "w": "biopsies",
+  "start": 21.517,
+  "end": 22.157
+ },
+ {
+  "w": "showed",
+  "start": 22.157,
+  "end": 22.417
+ },
+ {
+  "w": "corkscrews",
+  "start": 22.417,
+  "end": 23.197
+ },
+ {
+  "w": "everywhere.",
+  "start": 23.197,
+  "end": 23.577
+ },
+ {
+  "w": "Warren",
+  "start": 23.987,
+  "end": 24.267
+ },
+ {
+  "w": "saw",
+  "start": 24.267,
+  "end": 24.467
+ },
+ {
+  "w": "them",
+  "start": 24.467,
+  "end": 24.607
+ },
+ {
+  "w": "in",
+  "start": 24.607,
+  "end": 24.807
+ },
+ {
+  "w": "gastritis.",
+  "start": 24.807,
+  "end": 25.287
+ },
+ {
+  "w": "Marshall",
+  "start": 25.627,
+  "end": 25.827
+ },
+ {
+  "w": "connected",
+  "start": 25.827,
+  "end": 26.147
+ },
+ {
+  "w": "ulcers.",
+  "start": 26.147,
+  "end": 26.607
+ },
+ {
+  "w": "Piglets",
+  "start": 26.988,
+  "end": 27.248
+ },
+ {
+  "w": "stayed",
+  "start": 27.248,
+  "end": 27.508
+ },
+ {
+  "w": "healthy.",
+  "start": 27.508,
+  "end": 27.908
+ },
+ {
+  "w": "Your",
+  "start": 28.148,
+  "end": 28.268
+ },
+ {
+  "w": "theory",
+  "start": 28.268,
+  "end": 28.568
+ },
+ {
+  "w": "is",
+  "start": 28.568,
+  "end": 28.828
+ },
+ {
+  "w": "dead.",
+  "start": 28.828,
+  "end": 29.068
+ },
+ {
+  "w": "No",
+  "start": 29.391,
+  "end": 29.631
+ },
+ {
+  "w": "animal",
+  "start": 29.631,
+  "end": 29.931
+ },
+ {
+  "w": "model",
+  "start": 29.931,
+  "end": 30.131
+ },
+ {
+  "w": "worked.",
+  "start": 30.131,
+  "end": 30.451
+ },
+ {
+  "w": "So",
+  "start": 30.591,
+  "end": 30.751
+ },
+ {
+  "w": "I",
+  "start": 30.751,
+  "end": 31.171
+ },
+ {
+  "w": "became",
+  "start": 31.171,
+  "end": 31.411
+ },
+ {
+  "w": "the",
+  "start": 31.411,
+  "end": 31.611
+ },
+ {
+  "w": "experiment.",
+  "start": 31.611,
+  "end": 31.851
+ },
+ {
+  "w": "Days",
+  "start": 32.183,
+  "end": 32.363
+ },
+ {
+  "w": "later:",
+  "start": 32.363,
+  "end": 32.623
+ },
+ {
+  "w": "nausea,",
+  "start": 32.883,
+  "end": 33.343
+ },
+ {
+  "w": "bloating,",
+  "start": 33.403,
+  "end": 33.723
+ },
+ {
+  "w": "terrible",
+  "start": 33.863,
+  "end": 34.303
+ },
+ {
+  "w": "breath.",
+  "start": 34.303,
+  "end": 34.543
+ },
+ {
+  "w": "Barry,",
+  "start": 34.803,
+  "end": 35.043
+ },
+ {
+  "w": "you",
+  "start": 35.163,
+  "end": 35.243
+ },
+ {
+  "w": "look",
+  "start": 35.243,
+  "end": 35.383
+ },
+ {
+  "w": "awful.",
+  "start": 35.383,
+  "end": 35.823
+ },
+ {
+  "w": "What",
+  "start": 36.063,
+  "end": 36.163
+ },
+ {
+  "w": "happened?",
+  "start": 36.163,
+  "end": 36.443
+ },
+ {
+  "w": "Gastritis.",
+  "start": 36.791,
+  "end": 37.211
+ },
+ {
+  "w": "My",
+  "start": 37.551,
+  "end": 37.671
+ },
+ {
+  "w": "stomach",
+  "start": 37.671,
+  "end": 37.891
+ },
+ {
+  "w": "lining",
+  "start": 37.891,
+  "end": 38.111
+ },
+ {
+  "w": "was",
+  "start": 38.111,
+  "end": 38.291
+ },
+ {
+  "w": "inflamed,",
+  "start": 38.291,
+  "end": 38.751
+ },
+ {
+  "w": "not",
+  "start": 38.791,
+  "end": 39.011
+ },
+ {
+  "w": "ulcered.",
+  "start": 39.011,
+  "end": 39.331
+ },
+ {
+  "w": "Biopsy",
+  "start": 39.589,
+  "end": 39.989
+ },
+ {
+  "w": "found",
+  "start": 39.989,
+  "end": 40.229
+ },
+ {
+  "w": "H.",
+  "start": 40.229,
+  "end": 40.489
+ },
+ {
+  "w": "pylori",
+  "start": 40.509,
+  "end": 40.869
+ },
+ {
+  "w": "colonizing",
+  "start": 40.869,
+  "end": 41.389
+ },
+ {
+  "w": "his",
+  "start": 41.389,
+  "end": 41.509
+ },
+ {
+  "w": "stomach.",
+  "start": 41.509,
+  "end": 41.689
+ },
+ {
+  "w": "The",
+  "start": 41.964,
+  "end": 42.064
+ },
+ {
+  "w": "bacteria",
+  "start": 42.064,
+  "end": 42.544
+ },
+ {
+  "w": "caused",
+  "start": 42.544,
+  "end": 42.844
+ },
+ {
+  "w": "the",
+  "start": 42.844,
+  "end": 43.004
+ },
+ {
+  "w": "inflammation.",
+  "start": 43.004,
+  "end": 43.444
+ },
+ {
+  "w": "Proof!",
+  "start": 43.684,
+  "end": 43.824
+ },
+ {
+  "w": "Antibiotics",
+  "start": 44.291,
+  "end": 44.831
+ },
+ {
+  "w": "helped",
+  "start": 44.831,
+  "end": 45.071
+ },
+ {
+  "w": "clear",
+  "start": 45.071,
+  "end": 45.211
+ },
+ {
+  "w": "it.",
+  "start": 45.211,
+  "end": 45.371
+ },
+ {
+  "w": "Never",
+  "start": 45.531,
+  "end": 45.891
+ },
+ {
+  "w": "try",
+  "start": 45.891,
+  "end": 46.171
+ },
+ {
+  "w": "this",
+  "start": 46.171,
+  "end": 46.291
+ },
+ {
+  "w": "yourself.",
+  "start": 46.291,
+  "end": 46.511
+ },
+ {
+  "w": "Most",
+  "start": 46.839,
+  "end": 47.079
+ },
+ {
+  "w": "peptic",
+  "start": 47.079,
+  "end": 47.319
+ },
+ {
+  "w": "ulcers",
+  "start": 47.319,
+  "end": 47.639
+ },
+ {
+  "w": "were",
+  "start": 47.639,
+  "end": 47.799
+ },
+ {
+  "w": "infections,",
+  "start": 47.799,
+  "end": 48.239
+ },
+ {
+  "w": "curable",
+  "start": 48.559,
+  "end": 48.839
+ },
+ {
+  "w": "with",
+  "start": 48.839,
+  "end": 49.059
+ },
+ {
+  "w": "antibiotics.",
+  "start": 49.059,
+  "end": 49.539
+ },
+ {
+  "w": "So",
+  "start": 49.925,
+  "end": 50.085
+ },
+ {
+  "w": "stress",
+  "start": 50.085,
+  "end": 50.605
+ },
+ {
+  "w": "was",
+  "start": 50.605,
+  "end": 50.845
+ },
+ {
+  "w": "not",
+  "start": 50.845,
+  "end": 51.185
+ },
+ {
+  "w": "the",
+  "start": 51.185,
+  "end": 51.545
+ },
+ {
+  "w": "whole",
+  "start": 51.545,
+  "end": 51.705
+ },
+ {
+  "w": "story.",
+  "start": 51.705,
+  "end": 51.925
+ },
+ {
+  "w": "Warren",
+  "start": 52.244,
+  "end": 52.524
+ },
+ {
+  "w": "and",
+  "start": 52.524,
+  "end": 52.624
+ },
+ {
+  "w": "I",
+  "start": 52.624,
+  "end": 52.744
+ },
+ {
+  "w": "shared",
+  "start": 52.744,
+  "end": 53.024
+ },
+ {
+  "w": "the",
+  "start": 53.024,
+  "end": 53.244
+ },
+ {
+  "w": "Nobel",
+  "start": 53.244,
+  "end": 53.444
+ },
+ {
+  "w": "Prize",
+  "start": 53.444,
+  "end": 53.844
+ },
+ {
+  "w": "in",
+  "start": 53.844,
+  "end": 54.084
+ },
+ {
+  "w": "two",
+  "start": 54.084,
+  "end": 54.251
+ },
+ {
+  "w": "thousand",
+  "start": 54.251,
+  "end": 54.417
+ },
+ {
+  "w": "five.",
+  "start": 54.417,
+  "end": 54.584
+ },
+ {
+  "w": "Subscribe,",
+  "start": 54.988,
+  "end": 55.308
+ },
+ {
+  "w": "like,",
+  "start": 55.608,
+  "end": 55.728
+ },
+ {
+  "w": "and",
+  "start": 55.728,
+  "end": 55.948
+ },
+ {
+  "w": "share,",
+  "start": 55.948,
+  "end": 56.228
+ },
+ {
+  "w": "the",
+  "start": 56.228,
+  "end": 56.648
+ },
+ {
+  "w": "bacteria",
+  "start": 56.648,
+  "end": 57.188
+ },
+ {
+  "w": "drink.",
+  "start": 57.188,
+  "end": 57.448
+ }
+]
