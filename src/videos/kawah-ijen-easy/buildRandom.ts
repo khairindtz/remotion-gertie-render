@@ -84,9 +84,9 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
   const wall=cone(3.4+((i*13)%3)*0.8,h,std(["#3a3a42","#45424a","#33313a","#4c463e"][i%4],{roughness:0.98,flatShading:true}),x,h/2-0.4,z,7);
   wall.rotation.y=i*0.7;root.add(wall);
   const shoulder=rock(x,z+0.8,2.2,R,"#3f3c44");shoulder.position.y=h*0.42;root.add(shoulder);}
- const lake=mesh(new THREE.CircleGeometry(4.4,44),std("#12a8b8",{roughness:0.14,metalness:0.1,emissive:"#0a5a6e",emissiveIntensity:0.7}),-2.1,0.10,-4.7);
+ const lake=mesh(new THREE.CircleGeometry(4.4,44),std("#12a8b8",{roughness:0.14,metalness:0.1,emissive:"#0a5a6e",emissiveIntensity:0.85}),-2.55,0.12,-2.35);
  lake.rotation.x=-Math.PI/2;lake.scale.set(1.45,0.72,1);lake.castShadow=false;root.add(lake);
- const lake2=mesh(new THREE.CircleGeometry(3.2,40),std("#2ec8d8",{roughness:0.12,transparent:true,opacity:0.75,emissive:"#128a9e",emissiveIntensity:0.75}),-2.0,0.14,-4.5);
+ const lake2=mesh(new THREE.CircleGeometry(3.2,40),std("#2ec8d8",{roughness:0.12,transparent:true,opacity:0.75,emissive:"#128a9e",emissiveIntensity:0.9}),-2.45,0.16,-2.25);
  lake2.rotation.x=-Math.PI/2;lake2.scale.set(1.4,0.68,1);lake2.castShadow=false;root.add(lake2);
  for(let i=0;i<26;i++){const x=-7.6+R()*8.4,z=-8.2+R()*3.4;
   const rip=mesh(new THREE.TorusGeometry(0.12+R()*0.26,0.014,6,24),std("#bff2ff",{transparent:true,opacity:0.65,emissive:"#7ad8f2",emissiveIntensity:0.8}),x,0.18,z);
@@ -164,8 +164,8 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  mk("flame5m","5 METERS","BLUE FLAMES",1.02,2.72,-2.3,"#0e1a34","#7ad8ff");
  mk("liquid","LIQUID\nSULFUR","STILL BURNING",0,2.88,-2.5);
  mk("yellow","YELLOW\nSULFUR","WHEN COOL",1.0,2.72,-2.25,"#2a2408","#f7e34a","#f2d81e");
- mk("acid","ACID LAKE","WORLD'S LARGEST",-1.02,2.72,-2.9,"#062a34","#bff2ff","#12c8d8");
- mk("ph0","pH ~ 0","NEVER SWIM",-1.0,2.72,-2.7,"#340e0e","#ffb8a8","#e83a2a");
+ mk("acid","ACID LAKE","WORLD'S LARGEST",0,2.92,-2.9,"#062a34","#bff2ff","#12c8d8");
+ mk("ph0","pH ~ 0","NEVER SWIM",0,2.92,-2.7,"#340e0e","#ffb8a8","#e83a2a");
  mk("miners","SULFUR\nMINERS","HEAVY BASKETS",1.0,2.72,-2.4,"#241a0c","#ffe2a8","#e8a81e");
  mk("dark","ONLY IN\nDARKNESS","BLUE FIRE",0,2.92,-2.55);
  mk("respect","RESPECT\nIJEN","RESPECT MINERS",0,2.92,-2.55,"#0c2a1a","#c8ffd8","#2ecc71");
