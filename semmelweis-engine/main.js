@@ -33,7 +33,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.99;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -164,8 +164,8 @@ function ward(parent,boards,doorL,doorR){const fl=mesh(new THREE.PlaneGeometry(2
  doorSign(parent,-2.65,-5.35,doorL[0],doorL[1],'#8e1b14');doorSign(parent,2.65,-5.35,doorR[0],doorR[1],'#0e5a5a');
  bed(parent,-4.4,-2.4,0.12);bed(parent,4.4,-2.4,-0.12);bed(parent,-5.4,0.4,0.3);bed(parent,5.4,0.4,-0.3);
  basinStand(parent,-2.5,-3.4,1.0);basinStand(parent,2.5,-3.4,1.0);
- board(boards[0],-3.55,3.0,-3.6,0.3,0.9,parent,boards[1]);
- board(boards[2],3.55,2.95,-3.6,-0.3,0.9,parent,boards[3]);
+ board(boards[0],-2.95,2.8,-3.3,0.3,0.8,parent,boards[1]);
+ board(boards[2],2.95,2.75,-3.3,-0.3,0.8,parent,boards[3]);
  for(const lx of[-4.2,0,4.2]){cyl(0.03,0.03,0.9,M.iron,lx,5.15,-3.2,parent,6);
   const shade=mesh(new THREE.ConeGeometry(0.34,0.3,14,1,true),M.teal,lx,4.62,-3.2,parent);
   sph(0.13,M.lamp,lx,4.48,-3.2,parent)}
@@ -236,8 +236,8 @@ function makeShot(li){
  const kind=li===0?'hero':li===2||li===17||li===23?'ecu':li===27?'dolly':[3,9,12,15,21,24,30].includes(li)?'crane':[1,4,7,10,16,19,22,25,28,31].includes(li)?'whip':[6,13,27].includes(li)?'ots':li===33?'payoff':'hero';
  return t=>{hideAll();
   const heroFirst=sp!=='prof';
-  duo(off+(heroFirst?-0.35:0.85),heroFirst?0.35:-0.55,off+(heroFirst?0.85:-0.35),heroFirst?-0.65:0.35,0.3,-0.45);
-  idle(semm,t);idle(prof,t);place(anna,off+1.8,-1.15,-0.4);idle(anna,t);face(anna,'calm');holdProp(anna,towel,0,1.0,0.52);
+  duo(off+(heroFirst?-0.28:0.68),heroFirst?0.35:-0.5,off+(heroFirst?0.68:-0.28),heroFirst?-0.6:0.35,0.3,-0.45);
+  idle(semm,t);idle(prof,t);place(anna,off-1.75,-1.2,0.4);idle(anna,t);face(anna,'calm');holdProp(anna,towel,0,1.0,0.52);
   face(semm,sp==='semm'?'grin':'calm');face(prof,sp==='prof'?'shout':'wide');
   const props=[basin,clipboard,basin,clipboard,clipboard,basin,clipboard,clipboard,clipboard,clipboard,clipboard,clipboard,tray,tray,tray,tray,tray,basin,clipboard,clipboard,basin,limeBottle,limeBottle,basin,basin,jug,clipboard,clipboard,clipboard,basin,basin,clipboard,basin,basin];
   holdProp(semm,props[li],0,1.0,0.58);
@@ -255,7 +255,7 @@ function makeShot(li){
   else if(kind==='ots')camMove(t,li,C(1.25,1.5,3.5),C(0.95,1.42,2.95),C(-0.25,1.5,-2.2),C(-0.35,1.53,-2.6),43);
   else if(kind==='ecu')camMove(t,li,C(0.95,1.85,3.6),C(0.72,1.78,2.85),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
   else if(kind==='crane')camMove(t,li,C(0,3.15,5.5),C(0,2.05,4.35),C(0,1.6,-3.2),C(0,1.65,-3.6),50);
-  else if(kind==='whip')whipCam(t,li,C(-0.85,1.55,3.7),C(0.85,1.5,3.55),C(-0.2,1.5,-2.0),C(0.18,1.5,-2.1),li%2?0.05:-0.05);
+  else if(kind==='whip')whipCam(t,li,C(-0.55,1.55,3.8),C(0.55,1.5,3.65),C(-0.12,1.5,-2.0),C(0.1,1.5,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.3,6.4),C(0,3.0,7.6),C(0.1,1.6,-3.2),C(0.1,1.55,-3.7),50,0.045,38);
   else camMove(t,li,C(0,2.0,5.9),C(0,3.1,7.4),C(0,1.75,-3.2),C(0,1.7,-4.0),50,0,39);
   shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
