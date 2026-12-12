@@ -32,7 +32,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.02;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.16;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -120,7 +120,7 @@ function tree(parent,x,z,h=8,r=2.4,lean=0,pine=false){const g=new THREE.Group();
   for(let i=0;i<4;i++){const cone=mesh(new THREE.ConeGeometry(r*(1-i*0.18),1.5,12),M.pine,0,i*0.62,0,cr);cone.scale.z=0.85}}
  else cr=crown(g,0,h+0.25,0,r);
  return {g,cr}}
-function forestDecor(parent){for(let i=0;i<8;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,5+rnd()*3,7),M.leaf3,-30+i*8.5,2.2,-28-rnd()*7,parent);m.castShadow=false;m.scale.z=0.55}
+function forestDecor(parent){for(let i=0;i<8;i++){const m=sph(6+rnd()*4,M.leaf3,-30+i*8.5,0.4,-28-rnd()*7,parent);m.castShadow=false;m.scale.set(1,0.42,0.55)}
  for(let i=0;i<18;i++){const x=-8.5+i*1.0+(rnd()-0.5)*0.7,z=-1.6-rnd()*4.2;
   if(i%3===0){const b=sph(0.42+rnd()*0.35,i%2?M.leaf2:M.leaf3,x,0.34,z,parent);b.scale.y=0.7}
   else if(i%3===1){for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const fr=mesh(new THREE.ConeGeometry(0.09,0.85,5),M.leaf2,x+Math.cos(a)*0.22,0.36,z+Math.sin(a)*0.22,parent);
@@ -143,15 +143,15 @@ const setA=new THREE.Group();scene.add(setA);
 {ground(setA);forestDecor(setA);
  const crownsA=[];
  [[-5.6,-8.5,2.9],[-1.9,-9.2,3.1],[1.9,-9.0,3.0],[5.6,-8.4,2.8],[-3.8,-6.2,2.3],[0,-6.6,2.5],[3.8,-6.1,2.3],[-7.4,-5.4,2.0],[7.4,-5.4,2.0]]
-  .forEach(([x,z,r],i)=>{const tr=tree(setA,x,z,6.4+(i%3)*0.7,r,(rnd()-0.5)*0.05);crownsA.push(tr.cr)});
- ANIM.push(t=>{crownsA.forEach((c,i)=>{c.rotation.z=Math.sin(t*0.8+i*1.3)*0.018;c.position.y=(6.65+(i%3)*0.7)+Math.sin(t*0.9+i)*0.05})});
- board('CROWN SHYNESS',-3.3,2.75,-3.9,0.32,0.8,setA,'TREES NEVER TOUCH?');
- board('RIVER GAPS',3.3,2.7,-4.0,-0.3,0.8,setA,'GREEN JIGSAW');}
+  .forEach(([x,z,r],i)=>{const tr=tree(setA,x,z,4.7+(i%3)*0.55,r*1.08,(rnd()-0.5)*0.05);crownsA.push(tr.cr)});
+ ANIM.push(t=>{crownsA.forEach((c,i)=>{c.rotation.z=Math.sin(t*0.8+i*1.3)*0.018;c.position.y=(4.95+(i%3)*0.55)+Math.sin(t*0.9+i)*0.05})});
+ board('CROWN SHYNESS',-2.65,2.45,-3.3,0.32,0.8,setA,'TREES NEVER TOUCH?');
+ board('RIVER GAPS',2.65,2.4,-3.4,-0.3,0.8,setA,'GREEN JIGSAW');}
 // SET B wind abrasion x-40 — two crowns collide, broken twigs
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {ground(setB);forestDecor(setB);
- const t1=tree(setB,-2.7,-7.6,6.8,3.0,0.03),t2=tree(setB,2.7,-7.6,6.8,3.0,-0.03);
- tree(setB,-6.8,-8.6,7.4,2.6,0.02);tree(setB,6.8,-8.6,7.4,2.6,-0.02);tree(setB,0,-10.5,7.8,3.2,0);
+ const t1=tree(setB,-2.7,-7.6,5.0,3.1,0.03),t2=tree(setB,2.7,-7.6,5.0,3.1,-0.03);
+ tree(setB,-6.8,-8.6,5.6,2.7,0.02);tree(setB,6.8,-8.6,5.6,2.7,-0.02);tree(setB,0,-10.5,6.0,3.3,0);
  ANIM.push(t=>{const s=Math.sin(t*1.5);t1.cr.rotation.z=s*0.055;t2.cr.rotation.z=-s*0.055;
   t1.cr.position.x=s*0.22;t2.cr.position.x=-s*0.22});
  // broken twigs + damaged buds at gap edge (ECU evidence)
@@ -163,31 +163,31 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
   lf.scale.set(1.6,0.25,0.9);lf.castShadow=false;gusts.push({m:lf,ph:rnd()*9,sp:1.4+rnd()})}
  ANIM.push(t=>{gusts.forEach(l=>{l.m.position.x=-8+((t*l.sp+l.ph)%16);l.m.position.y=2.6+Math.sin(t*2.2+l.ph)*1.1;
   l.m.rotation.set(t*2+l.ph,t*1.6,0)})});
- board('SUSPECT: WIND',-3.3,2.75,-3.9,0.32,0.8,setB,'BRANCHES COLLIDE');
- board('BROKEN BUDS',3.3,2.7,-4.0,-0.3,0.8,setB,'EDGE PRUNED');}
+ board('SUSPECT: WIND',-2.65,2.45,-3.3,0.32,0.8,setB,'BRANCHES COLLIDE');
+ board('BROKEN BUDS',2.65,2.4,-3.4,-0.3,0.8,setB,'EDGE PRUNED');}
 // SET C far-red sensing x+40 — giant leaves, red reflection signal
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {ground(setC);forestDecor(setC);
- tree(setC,-5.8,-8.4,7.2,2.7,0.02);tree(setC,5.8,-8.4,7.2,2.7,-0.02);tree(setC,0,-10.6,7.8,3.1,0);
+ tree(setC,-5.8,-8.4,5.5,2.8,0.02);tree(setC,5.8,-8.4,5.5,2.8,-0.02);tree(setC,0,-10.6,6.0,3.2,0);
  function bigLeaf(x,y,z,ry,rz){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(0,ry,rz);setC.add(g);
   const lf=sph(1.15,M.leaf,0,0,0,g);lf.scale.set(1.5,0.85,0.14);
   tube([V(-1.6,0,0.1),V(0,0.08,0.14),V(1.65,0,0.1)],0.035,M.leaf3,g);
   for(let i=-3;i<=3;i++)tube([V(i*0.42,0,0.12),V(i*0.42+0.3,0.55,0.1)],0.016,M.leaf3,g);
   cyl(0.05,0.07,1.6,M.wood,-1.9,-0.7,-0.1,g,8).rotation.z=0.7;return g}
- const leafL=bigLeaf(-2.5,3.3,-5.2,0.35,0.25),leafR=bigLeaf(2.5,3.5,-5.2,-0.35,-0.25);
+ const leafL=bigLeaf(-2.6,3.9,-5.6,0.35,0.25),leafR=bigLeaf(2.6,4.1,-5.6,-0.35,-0.25);leafL.scale.setScalar(0.78);leafR.scale.setScalar(0.78);
  const beams=[];
  for(let i=0;i<3;i++){const bm=mesh(new THREE.ConeGeometry(0.34,3.4,10,1,true),M.farRed.clone(),0,3.25+i*0.35,-5.0,setC);
   bm.rotation.z=Math.PI/2+(i-1)*0.13;bm.castShadow=false;bm.receiveShadow=false;beams.push(bm)}
  ANIM.push(t=>{leafL.rotation.z=0.25+Math.sin(t*1.1)*0.045;leafR.rotation.z=-0.25-Math.sin(t*1.1+0.6)*0.045;
-  beams.forEach((b,i)=>{b.material.opacity=0.2+0.22*(0.5+0.5*Math.sin(t*2.6-i*0.9))})});
- board('FAR-RED LIGHT',-3.3,2.75,-3.9,0.32,0.8,setC,'NEIGHBOUR NEAR!');
- board('SHADE WARNING',3.3,2.7,-4.0,-0.3,0.8,setC,'STOP GROWING?');}
+  beams.forEach((b,i)=>{b.material.opacity=0.10+0.13*(0.5+0.5*Math.sin(t*2.6-i*0.9))})});
+ board('FAR-RED LIGHT',-2.65,2.45,-3.3,0.32,0.8,setC,'NEIGHBOUR NEAR!');
+ board('SHADE WARNING',2.65,2.4,-3.4,-0.3,0.8,setC,'STOP GROWING?');}
 // SET D lodgepole webbing Alberta x+80 — orange straps, gaps closing
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {ground(setD);forestDecor(setD);
  const pines=[];
  [[-4.6,-8.2],[-1.6,-8.8],[1.6,-8.8],[4.6,-8.2],[-7.2,-7.2],[7.2,-7.2],[0,-11]].forEach(([x,z],i)=>{
-  pines.push(tree(setD,x,z,7.0+(i%3)*0.5,2.15,(rnd()-0.5)*0.04,true))});
+  pines.push(tree(setD,x,z,5.6+(i%3)*0.45,2.25,(rnd()-0.5)*0.04,true))});
  // webbing straps between trunks at height + collars
  const strapPts=[[-4.6,-8.2],[-1.6,-8.8],[1.6,-8.8],[4.6,-8.2]];
  for(let i=0;i<strapPts.length-1;i++){const [x1,z1]=strapPts[i],[x2,z2]=strapPts[i+1];
@@ -197,8 +197,8 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
   box(0.2,0.26,0.1,M.metal,x,4.9,z+0.36,setD)});
  ANIM.push(t=>{const sway=Math.sin(t*1.2)*0.02;pines.forEach((p,i)=>{p.cr.rotation.z=sway*(i<4?1:0.5);
    const close=1+0.05*(0.5+0.5*Math.sin(t*0.45));p.cr.scale.set(close,1,close)})});
- board('WEBBED PINES',-3.3,2.75,-3.9,0.32,0.82,setD,'ALBERTA, CANADA');
- board('14.4% vs 2.1%',3.3,2.7,-4.0,-0.3,0.82,setD,'SIX YEARS');}
+ board('WEBBED PINES',-2.65,2.45,-3.3,0.32,0.82,setD,'ALBERTA, CANADA');
+ board('14.4% vs 2.1%',2.65,2.4,-3.4,-0.3,0.82,setD,'SIX YEARS');}
 // held props — mitten at prop sides (real grip)
 const binoculars=new THREE.Group();scene.add(binoculars);binoculars.userData.hw=0.24;
 {for(const dx of[-0.14,0.14]){cyl(0.1,0.115,0.42,M.dark,dx,0,0,binoculars,14).rotation.x=Math.PI/2;
@@ -226,7 +226,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.2
  const lens=mesh(new THREE.CircleGeometry(0.22,28),M.glass,0,0.14,0,magnifier);lens.castShadow=false;
  cyl(0.04,0.05,0.42,M.wood,0,-0.32,0,magnifier,9)}
 const leafProp=new THREE.Group();scene.add(leafProp);leafProp.userData.hw=0.2;
-{const lf=sph(0.34,M.leaf,0,0.12,0,leafProp);lf.scale.set(1.5,0.85,0.16);
+{const lf=sph(0.22,M.leaf,0,0.12,0,leafProp);lf.scale.set(1.5,0.85,0.16);
  tube([V(-0.48,0.12,0.05),V(0,0.16,0.07),V(0.5,0.12,0.05)],0.02,M.leaf3,leafProp);
  cyl(0.025,0.035,0.4,M.wood,-0.55,-0.12,0,leafProp,8).rotation.z=0.8}
 const ruler=new THREE.Group();scene.add(ruler);ruler.userData.hw=0.36;
@@ -300,7 +300,7 @@ for(let li=0;li<36;li++){
   face(lina,sp==='lina'?'grin':'calm');face(bram,sp==='bram'?'shout':'wide');
   if(li===5||li===14||li===29)face(lina,'shout');
   const [pa,pb]=PROPPLAN[li];
-  holdProp(lina,pa,-0.18,0.92,0.52);holdProp(bram,pb,0.22,0.9,0.5);
+  holdProp(lina,pa,-0.14,1.04,0.52);holdProp(bram,pb,0.18,1.02,0.5);
   if(type==='whip'&&sp==='bram')wave(bram,t);
   if(li===35){wave(lina,t);wave(nia,t+0.3)}
   if(sp==='bram'&&(type==='whip'||type==='ots'))bangAt=headC(bram).add(V(0.34,0.55,0));
