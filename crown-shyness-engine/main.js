@@ -145,8 +145,8 @@ const setA=new THREE.Group();scene.add(setA);
  [[-5.6,-8.5,2.9],[-1.9,-9.2,3.1],[1.9,-9.0,3.0],[5.6,-8.4,2.8],[-3.8,-6.2,2.3],[0,-6.6,2.5],[3.8,-6.1,2.3],[-7.4,-5.4,2.0],[7.4,-5.4,2.0]]
   .forEach(([x,z,r],i)=>{const tr=tree(setA,x,z,4.7+(i%3)*0.55,r*1.08,(rnd()-0.5)*0.05);crownsA.push(tr.cr)});
  ANIM.push(t=>{crownsA.forEach((c,i)=>{c.rotation.z=Math.sin(t*0.8+i*1.3)*0.018;c.position.y=(4.95+(i%3)*0.55)+Math.sin(t*0.9+i)*0.05})});
- board('CROWN SHYNESS',-2.2,2.35,-2.9,0.25,0.72,setA,'TREES NEVER TOUCH?');
- board('RIVER GAPS',2.2,2.3,-3.0,-0.25,0.72,setA,'GREEN JIGSAW');}
+ board('CROWN SHYNESS',-2.95,2.55,-4.3,0.28,0.8,setA,'TREES NEVER TOUCH?');
+ board('RIVER GAPS',2.95,2.5,-4.4,-0.28,0.8,setA,'GREEN JIGSAW');}
 // SET B wind abrasion x-40 — two crowns collide, broken twigs
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {ground(setB);forestDecor(setB);
@@ -163,8 +163,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
   lf.scale.set(1.6,0.25,0.9);lf.castShadow=false;gusts.push({m:lf,ph:rnd()*9,sp:1.4+rnd()})}
  ANIM.push(t=>{gusts.forEach(l=>{l.m.position.x=-8+((t*l.sp+l.ph)%16);l.m.position.y=2.6+Math.sin(t*2.2+l.ph)*1.1;
   l.m.rotation.set(t*2+l.ph,t*1.6,0)})});
- board('SUSPECT: WIND',-2.2,2.35,-2.9,0.25,0.72,setB,'BRANCHES COLLIDE');
- board('BROKEN BUDS',2.2,2.3,-3.0,-0.25,0.72,setB,'EDGE PRUNED');}
+ board('SUSPECT: WIND',-2.95,2.55,-4.3,0.28,0.8,setB,'BRANCHES COLLIDE');
+ board('BROKEN BUDS',2.95,2.5,-4.4,-0.28,0.8,setB,'EDGE PRUNED');}
 // SET C far-red sensing x+40 — giant leaves, red reflection signal
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {ground(setC);forestDecor(setC);
@@ -180,8 +180,8 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
   bm.rotation.z=Math.PI/2+(i-1)*0.13;bm.castShadow=false;bm.receiveShadow=false;beams.push(bm)}
  ANIM.push(t=>{leafL.rotation.z=0.25+Math.sin(t*1.1)*0.045;leafR.rotation.z=-0.25-Math.sin(t*1.1+0.6)*0.045;
   beams.forEach((b,i)=>{b.material.opacity=0.10+0.13*(0.5+0.5*Math.sin(t*2.6-i*0.9))})});
- board('FAR-RED LIGHT',-2.2,2.35,-2.9,0.25,0.72,setC,'NEIGHBOUR NEAR!');
- board('SHADE WARNING',2.2,2.3,-3.0,-0.25,0.72,setC,'STOP GROWING?');}
+ board('FAR-RED LIGHT',-2.95,2.55,-4.3,0.28,0.8,setC,'NEIGHBOUR NEAR!');
+ board('SHADE WARNING',2.95,2.5,-4.4,-0.28,0.8,setC,'STOP GROWING?');}
 // SET D lodgepole webbing Alberta x+80 — orange straps, gaps closing
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {ground(setD);forestDecor(setD);
@@ -197,8 +197,8 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
   box(0.2,0.26,0.1,M.metal,x,4.9,z+0.36,setD)});
  ANIM.push(t=>{const sway=Math.sin(t*1.2)*0.02;pines.forEach((p,i)=>{p.cr.rotation.z=sway*(i<4?1:0.5);
    const close=1+0.05*(0.5+0.5*Math.sin(t*0.45));p.cr.scale.set(close,1,close)})});
- board('WEBBED PINES',-2.2,2.35,-2.9,0.25,0.722,setD,'ALBERTA, CANADA');
- board('14.4% vs 2.1%',2.2,2.3,-3.0,-0.25,0.722,setD,'SIX YEARS');}
+ board('WEBBED PINES',-2.95,2.55,-4.3,0.28,0.82,setD,'ALBERTA, CANADA');
+ board('14.4% vs 2.1%',2.95,2.5,-4.4,-0.28,0.82,setD,'SIX YEARS');}
 // held props — mitten at prop sides (real grip)
 const binoculars=new THREE.Group();scene.add(binoculars);binoculars.userData.hw=0.19;binoculars.scale.setScalar(0.8);
 {for(const dx of[-0.14,0.14]){cyl(0.1,0.115,0.42,M.dark,dx,0,0,binoculars,14).rotation.x=Math.PI/2;
@@ -226,7 +226,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.2
  const lens=mesh(new THREE.CircleGeometry(0.22,28),M.glass,0,0.14,0,magnifier);lens.castShadow=false;
  cyl(0.04,0.05,0.42,M.wood,0,-0.32,0,magnifier,9)}
 const leafProp=new THREE.Group();scene.add(leafProp);leafProp.userData.hw=0.2;
-{const lf=sph(0.15,M.leaf,0,0.12,0,leafProp);lf.scale.set(1.5,0.85,0.16);
+{const lf=sph(0.13,M.leaf,0,0.16,0,leafProp);lf.scale.set(1.25,0.8,0.16);lf.rotation.z=0.5;
  tube([V(-0.48,0.12,0.05),V(0,0.16,0.07),V(0.5,0.12,0.05)],0.02,M.leaf3,leafProp);
  cyl(0.025,0.035,0.4,M.wood,-0.55,-0.12,0,leafProp,8).rotation.z=0.8}
 const ruler=new THREE.Group();scene.add(ruler);ruler.userData.hw=0.36;
