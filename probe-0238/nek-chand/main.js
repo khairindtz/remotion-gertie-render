@@ -340,6 +340,8 @@ function dialogueFrame(t, li){
   const pos = center.clone().add(dir.multiplyScalar(dist));
   pos.y = Math.max(0.72, pos.y);
   const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
+  const off = tg.clone().sub(center); off.y = 0;
+  if(off.length() > 0.32){ off.setLength(0.32); tg.x = center.x + off.x; tg.z = center.z + off.z; } // wajah tidak terdorong ke tepi
   const roll = window.__roll || 0;
   __lookOrig(pos, tg, fov, roll);
   if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
