@@ -132,7 +132,14 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   }), 10, 10) }));
   const grassM = lam("pbGrass", () => ({ map: rep(grass(), 14, 14), color: "#A9BE96" }));
   const woodM = lam("pbWood", () => ({ map: planks() }));
-  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#B29468" }));
+  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#E8D9BC" }));
+  const labWallM = lam("pbLabWall", () => ({ map: rep(plaster(), 4, 2), color: "#9C8464" }));
+  const labTileM = lam("pbLabTile", () => ({ map: rep(ctex("pbTileT", 256, 256, (g) => {
+    g.fillStyle = "#E9E2D4"; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = "#B8AC96"; g.lineWidth = 5;
+    g.strokeRect(0, 0, 128, 128); g.strokeRect(128, 0, 128, 128);
+    g.strokeRect(0, 128, 128, 128); g.strokeRect(128, 128, 128, 128);
+  }), 10, 10), color: "#8E8272" }));
   const brickM = lam("pbBrick", () => ({ map: rep(brick(), 6, 3) }));
 
   // ---------- STORE: lorong snack dua sisi penuh ----------
@@ -195,9 +202,9 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---------- LAB 1966 ----------
   {
     const g = labGroup, cx = -30;
-    g.add(box(tileM, 18, 0.1, 16, cx, -0.05, 0));
-    g.add(box(wallM, 18, 6, 0.3, cx, 3, -4.6));
-    g.add(box(wallM, 0.3, 6, 14, cx - 6.5, 3, 0));
+    g.add(box(labTileM, 18, 0.1, 16, cx, -0.05, 0));
+    g.add(box(labWallM, 18, 6, 0.3, cx, 3, -4.6));
+    g.add(box(labWallM, 0.3, 6, 14, cx - 6.5, 3, 0));
     g.add(box(wallM, 0.3, 6, 14, cx + 6.5, 3, 0));
     // jendela terang
     for (let i = 0; i < 3; i++) {
