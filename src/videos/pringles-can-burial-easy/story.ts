@@ -291,7 +291,7 @@ const ZC: Record<number, V3> = { 1: [0, 0, 0], 2: [-30, 0, 0], 3: [0, 0, 0.2], 4
 const mk = (i: number) => {
   const a = SHOT_A[i], d = SHOT_A[i + 1] - a, c = ZC[BASES[i]];
   const kind = i % 4;
-  if (i === 0) return toCamFn(lowAngle(c, 4.3, 1.05, { azDeg: -6, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
+  if (i === 0) return toCamFn(lowAngle(c, 4.0, 1.05, { azDeg: 0, lookY: 0.9, fov: 50, creep: 0.1 }), a, d);
   if (i === 19) return toCamFn(craneUp(c, 1.6, 3.0, d / 30, { dist: 4.8, azDeg: 8, lookY: 0.8, fov: 50 }), a, d);
   if (kind === 0) return toCamFn(pushIn3d(c, 4.6, 4.0, d / 30, { azDeg: -14, elevDeg: 7, lookY: 0.9, fov: 50 }), a, d);
   if (kind === 1) return toCamFn(orbit3d(c, 4.3, 1.6, 20, d / 30, { startAzDeg: -16, lookY: 0.9, fov: 50 }), a, d);
