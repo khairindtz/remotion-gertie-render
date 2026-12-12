@@ -177,7 +177,7 @@ shot(2,t=>{hideAll();place(hero,-0.95,0.5,0.45);place(guide,1.35,0.3,-0.6);place
 shot(3,t=>{hideAll();place(hero,-1.9,0.1,0.8);place(dou,2.0,0.0,-0.7);place(guide,3.1,-1.3,-0.4);idle(hero,t);idle(dou,t);idle(guide,t);face(hero,'calm');face(dou,'calm');face(guide,'calm');pointAt(guide,V(6.6,3.4,-8.6));
  camFov(t,3,V(0,5.2,9.6),V(0,2.9,6.8),V(0.4,1.6,-3.4),V(0.3,1.7,-3.2),56,50);shadowR=15;cardAt=['KARAKUM DESERT',320,104,'#ffe36b']});
 shot(4,t=>{hideAll();place(dou,-1.15,0.6,0.4);place(hero,1.7,-0.4,-0.7);idle(dou,t);idle(hero,t);face(dou,'wide');face(hero,'calm');
- mapPaper.visible=true;const mp=Lw(dou,0,1.55,0.55);mapPaper.position.copy(mp);mapPaper.rotation.y=0.4;holdBoth(dou,mp);
+ mapPaper.visible=true;mapPaper.scale.setScalar(0.72);const mp=Lw(dou,0.95,1.02,0.42);mapPaper.position.copy(mp);mapPaper.rotation.y=0.4;holdBoth(dou,mp);
  camMove(t,4,V(-2.4,2.0,4.5),V(-1.9,2.05,3.7),V(0.1,1.85,-1.2),V(0.2,1.9,-1.4),50);cardAt=['REPORTEDLY?',320,120,'#ffe36b'];bangAt=headC(dou).add(V(0.3,0.5,0))});
 shot(5,t=>{hideAll();place(hero,-2.3,-0.2,0.85);idle(hero,t);face(hero,'grin');pointAt(hero,CRATER);
  snapMove(t,5,V(3.8,4.4,3.8),V(2.9,3.6,1.4),V(0,-0.2,-5.2),V(0,-0.7,-6.1));cardAt=['70M WIDE!',320,128,'#ffe36b']});
