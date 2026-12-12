@@ -28,7 +28,7 @@ scene.fog=new THREE.Fog('#a8c8c0',32,115);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#cfe0ee','#7a5c40',2.0);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.6);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -271,7 +271,8 @@ function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;
 function under(){scene.fog.color.set('#1a5a6d');hemi.color.set('#a8d8d8');hemi.intensity=1.55}
 function duo(x1,z1,x2,z2,ry1,ry2){place(jaya,x1,z1,ry1);place(bram,x2,z2,ry2)}
 function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
- look(vl(pa,pb,w),vl(ta,tb,w),44,w>0&&w<1?roll:0)}
+ const drift=V(Math.sin(u*Math.PI)*0.22,u*0.14,-u*0.3); // kamera bergerak terus, tidak diam
+ look(vl(pa,pb,w).add(drift),vl(ta,tb,w).add(V(0,u*0.06,0)),44,w>0&&w<1?roll:0)}
 function swim(c,x,z,ry,t){place(c,x,z,ry,1.55+Math.sin(t*2.1+c.phase)*0.08);c.root.rotation.x=-1.22;c.blob.visible=false;c.root.updateMatrixWorld(true);idle(c,t)}
 // 1 hero low push hook: Jaya kacamata kayu, Bram tabung O2, Sari keranjang
 shot(0,t=>{hideAll();duo(-0.55,0.35,0.5,-0.7,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
@@ -279,9 +280,9 @@ shot(0,t=>{hideAll();duo(-0.55,0.35,0.5,-0.7,0.3,-0.5);idle(jaya,t);idle(bram,t)
  place(sari,1.3,-1.15,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
  camMove(t,0,V(0.1,0.95,4.65),V(0.1,1.15,3.95),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
 // 2 OTS doubter
-shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,2.4);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');
- holdProp(bram,tank,0,1.05,0.5);holdSpear(jaya);
- camMove(t,1,V(2.25,1.65,3.0),V(1.75,1.55,2.35),V(0.3,1.45,-1.6),V(0.2,1.45,-1.9),42);shadowR=9;bangAt=headC(bram).add(V(0.3,0.5,0))});
+shot(1,t=>{hideAll();duo(-1.15,-1.15,0.35,-0.25,0.45,-0.25);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');
+ holdProp(bram,tank,0.1,0.95,0.5);holdSpear(jaya);
+ camMove(t,1,V(0.55,1.35,4.15),V(0.4,1.45,3.45),V(0.15,1.5,-1.7),V(0.1,1.55,-2.0),43);shadowR=9;bangAt=headC(bram).add(V(0.35,0.5,0))});
 // 3 ECU snap-zoom because
 shot(2,t=>{hideAll();place(jaya,-0.7,-0.5,0.55);idle(jaya,t);face(jaya,'grin');holdProp(jaya,spleenHeld,0,1.25,0.6);
  place(bram,0.75,-1.25,-0.7);idle(bram,t);face(bram,'wide');holdProp(bram,clipboard);
@@ -331,8 +332,8 @@ shot(12,t=>{hideAll();duo(38.6,0.6,41.0,0.05,0.45,-0.65);idle(jaya,t);idle(bram,
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.2,-0.4-i*0.35,0.35);idle(c,t);face(c,'wide')});
  camMove(t,12,V(40,4.0,7.3),V(40,2.35,5.3),V(40,1.65,-3.5),V(40,1.7,-4.0),50);shadowR=15;cardAt=['EVEN NON-DIVERS!',296,90,'#ffe36b']});
 // 14 OTS training
-shot(13,t=>{hideAll();duo(39.2,-0.7,40.8,-0.35,-0.55,2.55);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');wave(bram,t);
- camMove(t,13,V(42.05,1.6,2.75),V(41.65,1.55,2.05),V(39.9,1.52,-1.9),V(39.8,1.52,-2.1),41);shadowR=9;bangAt=headC(bram).add(V(0.32,0.55,0))});
+shot(13,t=>{hideAll();duo(38.85,-1.15,40.35,-0.25,0.5,-0.25);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');wave(bram,t);
+ camMove(t,13,V(40.55,1.35,4.1),V(40.4,1.45,3.4),V(40.15,1.5,-1.7),V(40.1,1.55,-2.0),43);shadowR=9;bangAt=headC(bram).add(V(0.35,0.5,0))});
 // 15 ECU snap PDE10A
 shot(14,t=>{hideAll();place(jaya,39.4,-0.15,0.6);idle(jaya,t);face(jaya,'grin');pointAt(jaya,V(43.6,2.85,-3.3));
  place(bram,40.8,-1.0,-0.8);idle(bram,t);face(bram,'wide');holdProp(bram,ultrasound,0,1.1,0.52);
@@ -355,9 +356,9 @@ shot(18,t=>{hideAll();duo(78.7,0.65,80.95,0.1,0.45,-0.65);idle(jaya,t);idle(bram
  holdSpear(jaya);holdProp(bram,clipboard);
  camMove(t,18,V(80,4.1,7.4),V(80,2.4,5.4),V(80,1.7,-3.6),V(80,1.75,-4.1),50);shadowR=15;cardAt=['A MEMORY, NOT A RECORD',288,76,'#7fe8d8']});
 // 20 OTS goggles+weights
-shot(19,t=>{hideAll();duo(79.15,-0.4,80.85,-0.95,0.5,-0.7);idle(jaya,t);idle(bram,t);face(bram,'grin');face(jaya,'calm');
+shot(19,t=>{hideAll();duo(78.85,-1.1,80.35,-0.25,0.5,-0.25);idle(jaya,t);idle(bram,t);face(bram,'grin');face(jaya,'calm');
  holdProp(jaya,goggles,0,1.3,0.55);holdProp(bram,weights,0,1.05,0.52);
- camMove(t,19,V(77.9,1.7,4.1),V(78.2,1.62,3.4),V(80.05,1.58,-2.2),V(79.95,1.58,-2.4),44);shadowR=10;cardAt=['GOGGLES + WEIGHTS',294,86,'#ffffff']});
+ camMove(t,19,V(80.55,1.35,4.15),V(80.4,1.45,3.45),V(80.15,1.5,-1.7),V(80.1,1.55,-2.0),43);shadowR=10;cardAt=['GOGGLES + WEIGHTS',294,86,'#ffffff']});
 // 21 hero close inherited
 shot(20,t=>{hideAll();duo(-0.5,-0.35,0.85,-1.25,0.3,-0.55);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'grin');
  holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0,1.0,0.5);
