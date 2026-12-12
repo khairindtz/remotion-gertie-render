@@ -132,7 +132,7 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   }), 10, 10) }));
   const grassM = lam("pbGrass", () => ({ map: rep(grass(), 14, 14), color: "#A9BE96" }));
   const woodM = lam("pbWood", () => ({ map: planks() }));
-  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#E4D2AE" }));
+  const wallM = lam("pbWall", () => ({ map: rep(plaster(), 4, 2), color: "#C9AE82" }));
   const brickM = lam("pbBrick", () => ({ map: rep(brick(), 6, 3) }));
 
   // ---------- STORE: lorong snack dua sisi penuh ----------

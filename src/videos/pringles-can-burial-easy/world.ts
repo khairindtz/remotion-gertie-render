@@ -352,7 +352,8 @@ export class World {
     this.set.heroCan.rotation.y = Math.sin(f * 0.01) * 0.12;
     this.set.heroCan.scale.setScalar(0.82);
     this.set.flavorGroup.visible = seg === 10;
-    this.set.flavorGroup.position.set(0, 0, 1.15);
+    this.set.flavorGroup.position.set(0, 0, 0.55);
+    this.set.flavorGroup.scale.setScalar(0.78);
     this.set.chipStack.visible = seg === 4 || seg === 5;
     this.set.chipStack.position.set(-32.3, 1.1, -1.3);
     this.set.bagGroup.visible = seg === 5;
