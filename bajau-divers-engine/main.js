@@ -26,13 +26,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#7fb6c9');
 scene.fog=new THREE.Fog('#a8c8c0',32,115);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#d8ecf5','#8a7350',2.55);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#cfe0ee','#7a5c40',2.0);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.6);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.28;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
+renderer.toneMappingExposure=1.0;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -69,7 +69,7 @@ const headC=c=>c.head.getWorldPosition(new THREE.Vector3());
 // materials — ref foto: perahu lepa kayu, rumah panggung atap rumbia, laut turquoise, limpa ungu-merah bean, terumbu karang
 function canvasTex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 let seed=178;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const texSea=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1e7a8a';g.fillRect(0,0,w,h);
+const texSea=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#14606f';g.fillRect(0,0,w,h);
  for(let i=0;i<340;i++){g.strokeStyle=['rgba(190,240,240,.5)','rgba(10,70,90,.6)','rgba(255,214,150,.4)','rgba(240,255,255,.35)'][i%4];g.lineWidth=2;g.beginPath();const y=rnd()*h;g.moveTo(rnd()*w,y);g.quadraticCurveTo(rnd()*w,y-7,rnd()*w,y);g.stroke()}},8,8);
 const texWood=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#7a5230';g.fillRect(0,0,w,h);
  for(let y=0;y<h;y+=42){g.fillStyle=['#8a5e36','#6e4826','#96683c'][y/42%3];g.fillRect(0,y,w,40);g.fillStyle='rgba(40,24,12,.7)';g.fillRect(0,y+40,w,2)}
@@ -85,15 +85,15 @@ const M={sea:new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.22,meta
  red:mat('#a8321e',0.7,0.2),teal:mat('#0e7a7a',0.65),metal:mat('#8a9298',0.4,0.75),lead:mat('#4a4e55',0.55,0.6),
  glass:new THREE.MeshStandardMaterial({color:'#bfe8f2',roughness:0.15,metalness:0.2,transparent:true,opacity:0.75}),
  leaf:mat('#2e7a3c',1),leaf2:mat('#4a9a4a',1),trunk:mat('#5a4028',1),sand:mat('#d8c08a',1),
- spleen:new THREE.MeshStandardMaterial({color:'#7a1e3a',roughness:0.35,metalness:0.05}),
- spleen2:new THREE.MeshStandardMaterial({color:'#96284a',roughness:0.35,metalness:0.05}),
+ spleen:new THREE.MeshStandardMaterial({color:'#5e1830',roughness:0.35,metalness:0.05}),
+ spleen2:new THREE.MeshStandardMaterial({color:'#7a2240',roughness:0.35,metalness:0.05}),
  coralA:mat('#e56a8a',0.9),coralB:mat('#ee8a3a',0.9),coralC:mat('#9a6ad6',0.9),rock:mat('#6a7a72',1),
  wallA:mat('#c9a86a',0.9),wallB:mat('#7ea6a0',0.9),wallC:mat('#c97e5a',0.9),flag:mat('#d93a2b',0.8),rope:mat('#b89a62',1)};
 function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5a8ab8');gr.addColorStop(0.45,'#a8c8d8');gr.addColorStop(0.78,'#f2c88a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e5a86');gr.addColorStop(0.45,'#6a9ab8');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
 const flags=[],floaters=[],fishes=[],bubbles=[],turtles=[];
@@ -130,7 +130,7 @@ function palm(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,-0.5,z)
  for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const lf=box(1.9,0.05,0.34,i%2?M.leaf:M.leaf2,Math.cos(a)*0.95+0.45,3.35,Math.sin(a)*0.95,g);lf.rotation.y=-a;lf.rotation.z=-0.42}
  for(let i=0;i<3;i++)sph(0.14,M.wood2,0.35+i*0.22,3.05,(i-1)*0.2,g);return g}
 function dock(parent,x0=0){for(let i=0;i<14;i++)box(0.72,0.14,3.4,M.wood,x0-4.9+i*0.76,-0.07,-0.2,parent);
- for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,-1.75,parent,8);cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,1.35,parent,8)}
+ for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,-1.75,parent,8);}
  box(10.4,0.09,0.12,M.wood2,x0,0.62,-1.82,parent);
  for(let i=0;i<9;i++)cyl(0.035,0.035,0.62,M.wood2,x0-4.8+i*1.2,0.31,-1.82,parent,7)}
 function crate(parent,x,z,ry=0,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
@@ -154,21 +154,21 @@ function fish(parent,x,y,z,s=1,col='#f2a03a'){const g=new THREE.Group();g.positi
  sph(0.035,M.dark,0.28,0.06,0.07,g);fishes.push({g,x0:x,y0:y,ph:rnd()*6});return g}
 // SET A dermaga kampung Bajau
 const village=new THREE.Group();scene.add(village);
-{const fl=mesh(new THREE.CircleGeometry(42,44),M.sea,0,-0.55,-4,village);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+{const fl=mesh(new THREE.CircleGeometry(19,44),M.sea,0,-0.55,-4,village);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  dock(village,0);
- stiltHouse(village,-5.1,-3.6,0.35,1.05,M.wallA);stiltHouse(village,5.4,-3.8,-0.38,1.0,M.wallB);
+ stiltHouse(village,-3.7,-4.4,0.35,1.05,M.wallA);stiltHouse(village,3.9,-4.6,-0.38,1.0,M.wallB);
  stiltHouse(village,-10,-8,0.55,0.9,M.wallC);stiltHouse(village,10.2,-8.2,-0.55,0.9,M.wallA);
- lepa(village,3.9,-5.2,-0.45,0.95);lepa(village,-4.3,-5.6,0.55,0.8);
- palm(village,-6.2,-2.2,0.95);palm(village,6.6,-2.5,1.05);palm(village,-11,-6,1.1);palm(village,11.4,-6.4,1.0);
- board('50% BIGGER!',-4.9,2.8,-2.8,0.32,0.9,village,'BAJAU SPLEENS');
- board('UP TO 70M',5.1,2.75,-2.9,-0.3,0.9,village,'ONE BREATH');
+ lepa(village,3.1,-5.6,-0.45,0.9);lepa(village,-3.3,-6.0,0.55,0.78);
+ palm(village,-4.4,-2.6,0.95);palm(village,4.7,-2.9,1.05);palm(village,-11,-6,1.1);palm(village,11.4,-6.4,1.0);
+ board('50% BIGGER!',-3.5,2.8,-3.0,0.32,0.85,village,'BAJAU SPLEENS');
+ board('UP TO 70M',3.7,2.75,-3.1,-0.3,0.85,village,'ONE BREATH');
  crate(village,-3.5,-0.9,0.4);crate(village,4.4,-1.0,-0.3,0.9);barrel(village,-4.3,-1.2,'#a8321e');barrel(village,3.7,-1.35,'#0e7a7a');
  for(let i=0;i<8;i++)cyl(0.05,0.07,1.6,M.trunk,-4.5+i*1.3,0.15,-2.5,village,7);
 }
 // SET B bawah air terumbu x-40
 const reef=new THREE.Group();reef.position.x=-40;scene.add(reef);
-{const back=mesh(new THREE.PlaneGeometry(70,34),new THREE.MeshBasicMaterial({color:'#1a6a7d',fog:false}),0,7,-22,reef);back.castShadow=false;
- const fl=mesh(new THREE.CircleGeometry(38,44),M.sand,0,-0.55,-3,reef);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+{const back=mesh(new THREE.PlaneGeometry(70,34),new THREE.MeshBasicMaterial({color:'#14586b',fog:false}),0,7,-22,reef);back.castShadow=false;
+ const fl=mesh(new THREE.CircleGeometry(19,44),M.sand,0,-0.55,-3,reef);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  for(let i=0;i<11;i++)coral(reef,-11+i*2.2+(rnd()-0.5),-6.5-rnd()*3.5,0.9+rnd()*0.8);
  coral(reef,-4.6,-2.6,1.15);coral(reef,4.8,-2.8,1.2);coral(reef,-7.5,-4,1);coral(reef,7.8,-4.2,1);
  for(let i=0;i<14;i++)fish(reef,-9+i*1.35,2.6+((i*37)%10)/6,-7.5-(i%3),0.75,['#f2a03a','#3ab8d8','#f2d23a','#e56a8a'][i%4]);
@@ -184,7 +184,7 @@ const reef=new THREE.Group();reef.position.x=-40;scene.add(reef);
 }
 // SET C meja sains dermaga x+40
 const science=new THREE.Group();science.position.x=40;scene.add(science);
-{const fl=mesh(new THREE.CircleGeometry(40,44),M.sea,0,-0.55,-4,science);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+{const fl=mesh(new THREE.CircleGeometry(19,44),M.sea,0,-0.55,-4,science);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  dock(science,0);
  stiltHouse(science,-6.8,-5,0.4,0.95,M.wallB);stiltHouse(science,7.0,-5.2,-0.42,0.95,M.wallC);
  lepa(science,-4.2,-5.4,0.5,0.85);lepa(science,4.6,-5.8,-0.5,0.78);
@@ -192,15 +192,15 @@ const science=new THREE.Group();science.position.x=40;scene.add(science);
  // meja sains: papan + dua model limpa + ultrasound
  box(3.4,0.12,1.1,M.wood,0,0.92,-1.85,science);
  for(const [lx,lz] of [[-1.55,-2.25],[1.55,-2.25],[-1.55,-1.45],[1.55,-1.45]])cyl(0.05,0.06,0.92,M.trunk,lx,0.46,lz,science,8);
- spleenModel(science,-0.95,1.78,-1.85,0.82,M.spleen2);       // kecil (tetangga)
- spleenModel(science,0.15,1.95,-1.85,1.23,M.spleen);          // 50% lebih besar (skala linear ~1.5x volume visual)
+ spleenModel(science,-0.95,1.55,-1.85,0.55,M.spleen2);       // kecil (tetangga)
+ spleenModel(science,0.15,1.72,-1.85,0.83,M.spleen);          // 50% lebih besar (skala linear ~1.5x volume visual)
  board('50% BIGGER',-3.4,2.9,-3.2,0.35,0.95,science,'MEDIAN SIZE');
  board('PDE10A GENE',3.6,2.85,-3.3,-0.32,0.95,science,'MAY HELP');
  crate(science,3.2,-0.9,-0.3,0.9);barrel(science,-3.4,-1.1,'#2a5a8e');
 }
 // SET D perahu rumah senja x+80
 const home=new THREE.Group();home.position.x=80;scene.add(home);
-{const fl=mesh(new THREE.CircleGeometry(40,44),M.sea,0,-0.55,-4,home);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+{const fl=mesh(new THREE.CircleGeometry(19,44),M.sea,0,-0.55,-4,home);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  dock(home,0);
  lepa(home,3.4,-4.6,-0.42,1.18);lepa(home,-4.8,-5.2,0.6,0.9);
  stiltHouse(home,-7.4,-6.6,0.42,0.95,M.wallB);stiltHouse(home,7.8,-6.9,-0.45,0.95,M.wallA);
@@ -216,7 +216,7 @@ const goggles=new THREE.Group();scene.add(goggles);
   const lens=cyl(0.1,0.1,0.03,M.glass,sd*0.14,0,0,goggles,18);lens.rotation.x=Math.PI/2;
   const cup=cyl(0.13,0.15,0.09,M.wood,sd*0.14,0,-0.05,goggles,18);cup.rotation.x=Math.PI/2;}
  box(0.09,0.05,0.05,M.wood2,0,0.02,0,goggles);
- const strap=mesh(new THREE.TorusGeometry(0.3,0.025,8,24,Math.PI),M.dark,0,0,-0.08,goggles);strap.rotation.z=0;strap.rotation.y=Math.PI/2;}
+ const strap=mesh(new THREE.TorusGeometry(0.3,0.025,8,24,Math.PI),M.dark,0,0,-0.16,goggles);strap.rotation.x=Math.PI/2;strap.rotation.z=Math.PI;}
 const spear=new THREE.Group();scene.add(spear);
 {const shaft=cyl(0.028,0.034,2.5,M.wood2,0,0,0,spear,10);
  const tip=mesh(new THREE.ConeGeometry(0.055,0.42,12),M.metal,0,1.45,0,spear);
@@ -229,7 +229,7 @@ const tank=new THREE.Group();scene.add(tank);
  const wheel=mesh(new THREE.TorusGeometry(0.09,0.025,8,18),M.red,0.11,0.6,0,tank);wheel.rotation.y=Math.PI/2;
  cyl(0.07,0.07,0.04,M.white,-0.1,0.58,0.08,tank,14).rotation.x=Math.PI/2;
  box(0.36,0.09,0.36,M.dark,0,0.12,0,tank);box(0.36,0.09,0.36,M.dark,0,-0.22,0,tank);}
-const spleenHeld=new THREE.Group();scene.add(spleenHeld);
+const spleenHeld=new THREE.Group();spleenHeld.scale.setScalar(0.68);scene.add(spleenHeld);
 {const body=sph(0.34,M.spleen,0,0,0,spleenHeld);body.scale.set(1.25,0.85,0.55);body.rotation.z=-0.35;
  const hil=sph(0.13,M.dark,0.08,-0.1,0.16,spleenHeld);hil.scale.set(1.2,0.6,0.4);}
 const basket=new THREE.Group();scene.add(basket);
@@ -240,7 +240,7 @@ const basket=new THREE.Group();scene.add(basket);
  for(let i=0;i<4;i++)sph(0.07,M.cream,(rnd()-0.5)*0.4,0.24,(rnd()-0.5)*0.3,basket).scale.y=0.5;}
 const weights=new THREE.Group();scene.add(weights);
 {const belt=mesh(new THREE.TorusGeometry(0.34,0.04,8,26,Math.PI*1.25),M.dark,0,0,0,weights);belt.rotation.z=Math.PI*0.87;
- for(let i=0;i<5;i++){const a=Math.PI*(0.95+i*0.27);box(0.13,0.17,0.07,M.lead,Math.cos(a)*0.34,Math.sin(a)*0.34,0,weights)}}
+ for(let i=0;i<5;i++){box(0.13,0.18,0.08,M.lead,(i-2)*0.16,-0.3+Math.abs(i-2)*0.035,0.05,weights)}}
 const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood2,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
@@ -256,7 +256,7 @@ const ultrasound=new THREE.Group();scene.add(ultrasound);
  const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.3,-0.2,0),V(0.55,-0.42,0.05),V(0.42,-0.22,0.05)]),16,0.018,6),M.dark);ultrasound.add(cable);}
 const PROPS=[goggles,spear,tank,spleenHeld,basket,weights,clipboard,phone,ultrasound];
 function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
- const hw=prop===goggles?0.3:prop===tank?0.2:prop===basket?0.36:prop===spleenHeld?0.42:prop===weights?0.36:prop===ultrasound?0.34:prop===phone?0.13:0.2;
+ const hw=prop===goggles?0.3:prop===tank?0.2:prop===basket?0.36:prop===spleenHeld?0.3:prop===weights?0.36:prop===ultrasound?0.34:prop===phone?0.13:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
 function holdSpear(c){spear.visible=true;const P=Lw(c,0.42,1.35,0.42);spear.position.copy(P);spear.rotation.set(0.25,c.root.rotation.y,0.38);
@@ -277,8 +277,8 @@ function swim(c,x,z,ry,t){place(c,x,z,ry,1.55+Math.sin(t*2.1+c.phase)*0.08);c.ro
 // 1 hero low push hook: Jaya kacamata kayu, Bram tabung O2, Sari keranjang
 shot(0,t=>{hideAll();duo(-0.55,0.35,0.85,-0.95,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
  holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0,1.05,0.5);
- place(sari,2.15,-0.35,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
- camMove(t,0,V(0.05,1.0,4.7),V(0.05,1.22,3.9),V(0.1,1.5,-1.8),V(0.12,1.55,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
+ place(sari,1.95,0.15,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
+ camMove(t,0,V(0.05,0.95,3.95),V(0.05,1.15,3.3),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
 // 2 OTS doubter
 shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,2.4);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');
  holdProp(bram,tank,0,1.05,0.5);holdSpear(jaya);
@@ -292,7 +292,7 @@ shot(3,t=>{hideAll();duo(38.4,0.85,41.3,0.35,0.3,-0.5);idle(jaya,t);idle(bram,t)
  pointAt(jaya,V(40,1.9,-1.85));holdProp(bram,ultrasound,0,1.15,0.55);
  place(sari,42.5,-0.3,-0.5);idle(sari,t);face(sari,'calm');holdProp(sari,basket,0,1.0,0.52);
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.15,-0.15-i*0.3,0.35);idle(c,t);face(c,'calm')});
- camMove(t,3,V(40,4.6,8.6),V(40,2.6,6.2),V(40,1.7,-3.4),V(40,1.75,-3.9),50);shadowR=15;cardAt=['59 BAJAU MEASURED',292,84,'#ffe36b']});
+ camMove(t,3,V(40,4.2,7.4),V(40,2.4,5.4),V(40,1.7,-3.4),V(40,1.75,-3.9),50);shadowR=15;cardAt=['59 BAJAU MEASURED',292,84,'#ffe36b']});
 // 5 whip made up
 shot(4,t=>{hideAll();duo(38.9,0.2,41.1,-0.4,0.55,-0.8);idle(jaya,t);idle(bram,t);face(bram,'shout');face(jaya,'calm');wave(bram,t);
  whipCam(t,4,V(37.4,1.7,3.6),V(42.1,1.65,3.3),V(39,1.58,-1.9),V(40.8,1.58,-2.0));shadowR=10;bangAt=headC(bram).add(V(0.32,0.55,0));cardAt=['MADE UP?!',310,104,'#ffe36b']});
@@ -317,7 +317,7 @@ shot(8,t=>{hideAll();place(jaya,39.4,-0.1,0.6);idle(jaya,t);face(jaya,'grin');ho
 // 10 crane underwater contracts: Jaya+Sari berenang fin/kaki terlihat
 shot(9,t=>{hideAll();under();swim(jaya,-40.7,-0.4,0.9,t);face(jaya,'grin');holdSpear(jaya);
  swim(sari,-39.2,-1.6,0.75,t+0.4);face(sari,'grin');
- camMove(t,9,V(-40,4.4,8.4),V(-40,2.7,6.0),V(-40,1.7,-3.2),V(-40,1.75,-3.7),50);shadowR=14;cardAt=['SPLEEN CONTRACTS',296,90,'#7fe8d8']});
+ camMove(t,9,V(-40,3.6,6.6),V(-40,2.4,4.9),V(-40,1.7,-3.2),V(-40,1.75,-3.7),50);shadowR=14;cardAt=['SPLEEN CONTRACTS',296,90,'#7fe8d8']});
 // 11 whip backup bottle (dermaga sains)
 shot(10,t=>{hideAll();duo(38.75,-0.6,41.05,-1.1,0.55,-0.7);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');wave(bram,t);
  whipCam(t,10,V(37.3,1.75,3.7),V(42.1,1.65,3.3),V(39.3,1.58,-2.1),V(40.2,1.58,-2.2),-0.05);shadowR=10;cardAt=['BACKUP BOTTLE?',296,90,'#ffffff']});
@@ -330,7 +330,7 @@ shot(12,t=>{hideAll();duo(38.6,0.6,41.0,0.05,0.45,-0.65);idle(jaya,t);idle(bram,
  pointAt(jaya,V(40.15,1.95,-1.85));holdProp(bram,clipboard);
  place(sari,42.4,-0.4,-0.5);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.2,-0.4-i*0.35,0.35);idle(c,t);face(c,'wide')});
- camMove(t,12,V(40,4.4,8.5),V(40,2.55,6.0),V(40,1.65,-3.5),V(40,1.7,-4.0),50);shadowR=15;cardAt=['EVEN NON-DIVERS!',296,90,'#ffe36b']});
+ camMove(t,12,V(40,4.0,7.3),V(40,2.35,5.3),V(40,1.65,-3.5),V(40,1.7,-4.0),50);shadowR=15;cardAt=['EVEN NON-DIVERS!',296,90,'#ffe36b']});
 // 14 OTS training
 shot(13,t=>{hideAll();duo(39.2,-0.7,40.8,-0.35,-0.55,2.55);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');wave(bram,t);
  camMove(t,13,V(42.05,1.6,2.75),V(41.65,1.55,2.05),V(39.9,1.52,-1.9),V(39.8,1.52,-2.1),41);shadowR=9;bangAt=headC(bram).add(V(0.32,0.55,0))});
@@ -354,7 +354,7 @@ shot(17,t=>{hideAll();duo(79.35,-0.45,80.9,-1.1,0.5,-0.65);idle(jaya,t);idle(bra
 // 19 crane memory not record
 shot(18,t=>{hideAll();duo(78.7,0.65,80.95,0.1,0.45,-0.65);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
  holdSpear(jaya);holdProp(bram,clipboard);
- camMove(t,18,V(80,4.5,8.6),V(80,2.6,6.1),V(80,1.7,-3.6),V(80,1.75,-4.1),50);shadowR=15;cardAt=['A MEMORY, NOT A RECORD',288,76,'#7fe8d8']});
+ camMove(t,18,V(80,4.1,7.4),V(80,2.4,5.4),V(80,1.7,-3.6),V(80,1.75,-4.1),50);shadowR=15;cardAt=['A MEMORY, NOT A RECORD',288,76,'#7fe8d8']});
 // 20 OTS goggles+weights
 shot(19,t=>{hideAll();duo(79.15,-0.4,80.85,-0.95,0.5,-0.7);idle(jaya,t);idle(bram,t);face(bram,'grin');face(jaya,'calm');
  holdProp(jaya,goggles,0,1.3,0.55);holdProp(bram,weights,0,1.05,0.52);
