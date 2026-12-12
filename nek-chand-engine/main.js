@@ -29,7 +29,7 @@ scene.fog=new THREE.Fog('#a8c4d8',26,95);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#bcd2f0','#7d8a5c',0.95);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.6);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -438,10 +438,10 @@ shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle
  crowd.slice(0,2).forEach((c,i)=>{place(c,1.9+i*0.85,-1.9-i*0.5,-0.7);idle(c,t);face(c,'wide')});
  const u=eio(prog(t,12));look(V(lerp(0.2,0.1,u),lerp(1.7,1.55,u),lerp(5.4,3.6,u)),V(0.1,1.35,-1),lerp(38,52,u),lerp(0,0.045,u));shadowR=11;cardAt=['12 ACRES',300,125,'#ffe36b']});
 // 14 Rao shout ECU
-shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
+shot(13,t=>{hideAll();EXP=0.68; /*v10 luma: 0.62->0.68 shot sebelum air terjun 91->~99, jump masuk<=40*/duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
  camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
 // 15 air terjun tilt
-shot(14,t=>{hideAll();EXP=1.16;HEMI=1.45; /*v9 luma: 1.45->1.16 (x0.80) 137,2->~124, cut dtk44*/place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
+shot(14,t=>{hideAll();EXP=1.07;HEMI=1.45; /*v9/v10 luma: 1.45->1.16->1.07, v9 maks131,7 jump masuk40,8 -> target~125 jump<=40, cut dtk44*/place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
  place(rao,1.15,-2.2,-0.9);idle(rao,t);face(rao,'wide');
  camMove(t,14,V(0.7,3.2,2.9),V(1.2,1.6,2.4),V(4.4,2.6,-6.4),V(3.9,1.6,-4.8),48);shadowR=12});
 // 16 publik amfiteater
@@ -496,7 +496,8 @@ function render(t){
  if(talking(li,t)){if(sp==='nek'&&nek.root.visible)face(nek,'talk');if(sp==='rao'&&rao.root.visible)face(rao,'talk')}
  ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
  waterfallMats.forEach((m,j)=>{m.map.offset.y=-(t*(0.55+j*0.13))%1});
- const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
+ const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
+ sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
  // DOF diatur director() per shot
  renderer.toneMappingExposure=EXP;hemi.intensity=HEMI;U.uTime.value=t;post.render();
