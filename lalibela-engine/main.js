@@ -142,10 +142,10 @@ const setA=new THREE.Group();scene.add(setA);
  // hills, trees, round houses, grass tufts, rocks
  for(let i=0;i<7;i++){const h=sph(6+rnd()*5,i%2?M.leaf:M.leaf2,-20+i*6.5,-2.5,-24-rnd()*6,setA);h.scale.set(1.4,0.55,1)}
  tree(-7.5,-6.5,setA,1.25);tree(7.8,-7.5,setA,1.1);tree(-8.6,1.8,setA,0.95);tree(8.8,0.8,setA,1.0);tree(-6.2,-11,setA,1.35);tree(6.4,-11.5,setA,1.2);
- for(let i=0;i<5;i++){const x=-11+i*5.4,z=-12.5-(i%2)*1.6;cyl(1.05,1.15,1.5,M.rock2,x,0.75,z,setA,14);mesh(new THREE.ConeGeometry(1.45,1.15,14),M.wood2,x,2.05,z,setA);box(0.5,0.85,0.1,M.dark,x,0.45,z+1.12,setA)}
- for(let i=0;i<70;i++){const x=(rnd()-0.5)*22,z=-13+rnd()*17;if(Math.abs(x)<5&&z>-8.5&&z<1)continue;
+ for(let i=0;i<5;i++){const x=-13.5+i*5.4,z=-12.5-(i%2)*1.6;cyl(1.05,1.15,1.5,M.rock2,x,0.75,z,setA,14);mesh(new THREE.ConeGeometry(1.45,1.15,14),M.wood2,x,2.05,z,setA);box(0.5,0.85,0.1,M.dark,x,0.45,z+1.12,setA)}
+ for(let i=0;i<70;i++){const x=(rnd()-0.5)*22,z=-13+rnd()*17;if(Math.abs(x)<5&&z>-8.5&&z<2.5)continue;
   const t=mesh(new THREE.ConeGeometry(0.13,0.42+rnd()*0.3,6),i%2?M.leaf:M.leaf2,x,0.2,z,setA);t.rotation.z=(rnd()-0.5)*0.4}
- for(let i=0;i<24;i++){const x=(rnd()-0.5)*20,z=-12+rnd()*15;if(Math.abs(x)<5.2&&z>-8.5&&z<1.2)continue;
+ for(let i=0;i<24;i++){const x=(rnd()-0.5)*20,z=-12+rnd()*15;if(Math.abs(x)<5.2&&z>-8.5&&z<3.5)continue;
   const r=mesh(new THREE.DodecahedronGeometry(0.18+rnd()*0.4),M.rock,x,0.14,z,setA);r.rotation.set(rnd()*3,rnd()*3,0)}
  board('11 CHURCHES',-5.9,1.85,-2.2,0.5,0.95,setA,'LALIBELA');
  board('LALIBELA',5.9,1.85,-2.4,-0.5,0.95,setA,'ETHIOPIA');
@@ -166,8 +166,8 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {box(30,0.5,22,M.plateau,0,-0.26,-3,setB);
  // giant block being freed + trench ring (dark groove) + emerging cross roof
- box(6.4,2.6,6.4,M.rock,0,1.3,-3.6,setB);
- [[5.9,1.95],[4.9,1.6],[3.9,1.28]].forEach(([L,W],i)=>{box(W,0.16,L,M.rock2,0,2.68+i*0.1,-3.6,setB);box(L,0.16,W,M.rock2,0,2.68+i*0.1,-3.6,setB)});
+ box(6.4,2.0,6.4,M.rock,0,1.0,-3.6,setB);
+ [[5.9,1.95],[4.9,1.6],[3.9,1.28]].forEach(([L,W],i)=>{box(W,0.16,L,M.rock2,0,2.08+i*0.1,-3.6,setB);box(L,0.16,W,M.rock2,0,2.08+i*0.1,-3.6,setB)});
  box(8.6,0.18,1.1,M.dark,0,0.06,0.35,setB);box(8.6,0.18,1.1,M.dark,0,0.06,-7.55,setB);
  box(1.1,0.18,8.6,M.dark,-3.95,0.06,-3.6,setB);box(1.1,0.18,8.6,M.dark,3.95,0.06,-3.6,setB);
  for(let i=0;i<40;i++){const r=mesh(new THREE.DodecahedronGeometry(0.14+rnd()*0.36),M.rock,(rnd()-0.5)*13,0.16,-8+rnd()*10,setB);if(Math.abs(r.position.x)<3.6&&r.position.z>-7&&r.position.z<0)r.position.x+=5;r.rotation.set(rnd()*3,rnd()*3,0)}
@@ -183,12 +183,12 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('ROOF FIRST',-6.2,1.85,-1.5,0.55,0.95,setB,'FLOOR LAST');
  board('ONE BLOCK',6.2,1.85,-1.5,-0.55,0.95,setB,'SOLID ROCK');
  // crack line on block front (wrong cut)
- for(let i=0;i<6;i++){const c=box(0.07,0.55,0.06,M.dark,1.7+i*0.17,2.15-i*0.34,-0.36,setB);c.rotation.z=0.5}
+ for(let i=0;i<6;i++){const c=box(0.07,0.45,0.06,M.dark,1.7+i*0.17,1.65-i*0.27,-0.36,setB);c.rotation.z=0.5}
 }
 // SET C interior x-40
 const setC=new THREE.Group();setC.position.x=-40;scene.add(setC);
-{box(17,0.4,15,M.rock2,0,-0.2,-3,setC);box(17,7,0.6,M.rock,0,3.5,-9.4,setC);
- box(0.6,7,15,M.rock,-8,3.5,-3,setC);box(0.6,7,15,M.rock,8,3.5,-3,setC);box(17,0.6,15,M.rock,0,6.9,-3,setC);
+{box(17,0.4,15,mat('#c8a878',0.95,0,texRock),0,-0.2,-3,setC);box(17,7,0.6,M.rock2,0,3.5,-9.4,setC);for(const [lx,ly,lz] of [[-40,4.5,-2],[-44,3.5,-6],[-36,3.5,-6],[-40,2.5,1]]){const pl=new THREE.PointLight('#ffd9a0',90,22,1.6);pl.position.set(lx,ly,lz);scene.add(pl)}
+ box(0.6,7,15,M.rock2,-8,3.5,-3,setC);box(0.6,7,15,M.rock2,8,3.5,-3,setC);box(17,0.6,15,M.rock2,0,6.9,-3,setC);
  for(let i=0;i<4;i++)box(16,0.42,0.55,M.wood,0,6.45,-7.5+i*2.6,setC);
  for(const sx of[-3.4,3.4])for(let i=0;i<4;i++){const z=-7+i*2.7;
   box(0.95,0.4,0.95,M.rock2,sx,0.2,z,setC);cyl(0.42,0.5,4.6,M.rock,sx,2.7,z,setC,14);box(1.0,0.42,1.0,M.rock2,sx,5.2,z,setC);
@@ -227,7 +227,7 @@ function makeCrossStaff(){const g=new THREE.Group();scene.add(g);
  const ring=mesh(new THREE.TorusGeometry(0.3,0.035,8,26),M.gold,0,2.85,0,g);
  for(let i=0;i<4;i++){const a=i/4*6.28+0.78;sph(0.06,mat('#b03a2a',0.35),Math.cos(a)*0.3,2.85+Math.sin(a)*0.3,0.05,g)}
  return g}
-const camProp=makeCamera(),toolProp=makeTools(),staffProp=makeCrossStaff();
+const camProp=makeCamera(),toolProp=makeTools(),staffProp=makeCrossStaff();camProp.scale.setScalar(0.82);toolProp.scale.setScalar(0.72);
 function hideProps(){camProp.visible=toolProp.visible=staffProp.visible=false}
 function marcoCamera(t){camProp.visible=true;const p=Lw(marco,0,1.28,0.52);camProp.position.copy(p);camProp.rotation.set(0,marco.root.rotation.y,0);
  arm(marco,'Left',Lw(marco,0.34,1.3,0.5),dirW(marco,1,-0.5,0));arm(marco,'Right',Lw(marco,-0.34,1.3,0.5),dirW(marco,-1,-0.5,0))}
@@ -269,61 +269,61 @@ function duo(x1,z1,x2,z2,ry1,ry2,y1=0,y2=0){place(selam,x1,z1,ry1,y1);place(marc
 function pilgrims(list){list.forEach(([x,z,ry,y],i)=>{place(crowd[i],x,z,ry,y||0);idle(crowd[i],performance.now()/1000+i);face(crowd[i],'calm')})}
 // NOTE pilgrims idle time replaced per-shot below via t param wrapper
 function pil(t,list){list.forEach(([x,z,ry,y],i)=>{place(crowd[i],x,z,ry,y||0);idle(crowd[i],t+i*0.7);face(crowd[i],i%3?'calm':'grin')})}
-shot(0,t=>{hideAll();duo(-1.15,1.7,1.35,1.35,0.3,-0.35);idle(selam,t);idle(marco,t);pointAt(selam,V(0,-0.4,-3.8));face(selam,'grin');face(marco,'wide');marcoCamera(t);
+shot(0,t=>{hideAll();duo(-0.95,2.0,1.0,1.8,0.3,-0.35);idle(selam,t);idle(marco,t);pointAt(selam,V(0,-0.4,-3.8));face(selam,'grin');face(marco,'wide');marcoCamera(t);
  pil(t,[[-3.4,0.9,0.4],[3.5,0.7,-0.4],[-4.9,-2.5,0.9]]);
- camMove(t,0,V(0.1,1.7,6.4),V(0,1.55,5.5),V(-0.2,0.4,-2.2),V(-0.25,0.3,-2.6),46);shadowR=13;cardAt=['CARVED DOWN!',300,112,'#ffe36b']});
-shot(1,t=>{hideAll();duo(-1.5,1.2,0.75,1.8,-0.5,2.75);idle(selam,t);idle(marco,t);face(marco,'smug');face(selam,'calm');pointAt(marco,V(2.6,0.1,2.7),'Left');
- camMove(t,1,V(2.3,1.6,4.6),V(1.9,1.5,3.9),V(0.1,0.9,0.6),V(0,0.85,0.4),42);shadowR=10;bangAt=headC(marco).add(V(0.3,0.5,0))});
-shot(2,t=>{hideAll();duo(-1.7,1.5,1.6,1.2,0.45,-0.5);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(0,-1.2,-3.8));marcoCamera(t);
- camMove(t,2,V(0.4,2.6,6.8),V(0.1,2.1,5.4),V(0,-0.5,-3.4),V(0,-0.7,-3.8),44);shadowR=13;cardAt=['BELOW YOUR FEET',305,92,'#ffe36b']});
+ camMove(t,0,V(0.1,2.0,7.6),V(0,1.85,6.7),V(0,0.35,-1.8),V(0,0.25,-2.2),46);shadowR=13;cardAt=['CARVED DOWN!',300,112,'#ffe36b']});
+shot(1,t=>{hideAll();duo(-1.15,1.6,0.65,2.0,-0.5,2.75);idle(selam,t);idle(marco,t);face(marco,'smug');face(selam,'calm');pointAt(marco,V(2.6,0.1,2.7),'Left');
+ camMove(t,1,V(2.4,1.8,5.6),V(2.05,1.7,4.8),V(-0.1,0.9,0.8),V(-0.15,0.85,0.6),42);shadowR=10;bangAt=headC(marco).add(V(0.3,0.5,0))});
+shot(2,t=>{hideAll();duo(-1.25,1.9,1.25,1.7,0.45,-0.5);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(0,-1.2,-3.8));marcoCamera(t);
+ camMove(t,2,V(0.3,3.0,8.2),V(0.1,2.6,7.0),V(0,-0.2,-2.6),V(0,-0.35,-3.0),44);shadowR=13;cardAt=['BELOW YOUR FEET',305,92,'#ffe36b']});
 shot(3,t=>{hideAll();duo(-2.2,2.2,2.3,2.0,0.35,-0.4);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');
  pil(t,[[-4.2,0.8,0.5],[4.3,0.6,-0.5],[-5.6,-4.5,1.0],[5.7,-4.8,-1.0],[0,-10.6,0.1]]);
  camMove(t,3,V(0,5.2,10.5),V(0,3.6,8.2),V(0,-0.6,-3.8),V(0,-0.8,-4.0),50);shadowR=16;cardAt=['11 CHURCHES',300,104,'#ffe36b']});
-shot(4,t=>{hideAll();duo(-1.8,1.6,0.4,2.1,0.6,-0.9);idle(selam,t);idle(marco,t);face(marco,'smug');face(selam,'calm');pointAt(marco,V(-3.4,0.35,2.7),'Left');
- camMove(t,4,V(-2.9,1.7,5.2),V(-2.4,1.6,4.4),V(-0.9,0.85,1.2),V(-1.0,0.8,1.1),43);shadowR=10});
-shot(5,t=>{hideAll();duo(-0.85,2.0,1.55,1.5,0.25,-0.55);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');selamTools(t,0.4);
- camMove(t,5,V(0.9,1.75,5.0),V(0.55,1.65,4.1),V(-0.35,0.95,0.6),V(-0.4,0.9,0.4),42);shadowR=10;cardAt=['SOLID ROCK',310,104,'#ffffff']});
-shot(6,t=>{hideAll();duo(37.6,2.2,42.5,1.8,0.55,-0.6);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(40,1.2,-3.6));
+shot(4,t=>{hideAll();duo(-1.35,1.9,0.35,2.2,0.6,-0.9);idle(selam,t);idle(marco,t);face(marco,'smug');face(selam,'calm');pointAt(marco,V(-3.4,0.35,2.7),'Left');
+ camMove(t,4,V(-2.7,1.9,6.2),V(-2.35,1.8,5.4),V(-0.7,0.85,1.2),V(-0.8,0.8,1.1),43);shadowR=10});
+shot(5,t=>{hideAll();duo(-0.8,2.2,1.15,1.9,0.25,-0.55);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');selamTools(t,0.4);
+ camMove(t,5,V(0.7,1.9,6.2),V(0.45,1.8,5.3),V(0,0.95,0.9),V(-0.05,0.9,0.7),42);shadowR=10;cardAt=['SOLID ROCK',310,104,'#ffffff']});
+shot(6,t=>{hideAll();duo(38.2,2.6,41.9,2.3,0.55,-0.6);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(40,1.2,-3.6));
  pil(t,[[36.8,-1.2,0.9],[43.2,-1.4,-0.9],[37.4,-6.8,0.7],[42.7,-6.6,-0.7],[40,2.6,0.05]]);
  crowd.slice(0,4).forEach((c,i)=>pointAt(c,V(40,1.6,-3.6),i%2?'Left':'Right'));
- camMove(t,6,V(40,4.6,8.6),V(40,3.2,6.8),V(40,0.7,-3.2),V(40,0.6,-3.6),50);shadowR=15});
-shot(7,t=>{hideAll();duo(38.5,1.9,41.3,2.3,-0.45,2.6);idle(selam,t);idle(marco,t);face(marco,'shout');face(selam,'calm');wave(marco,t);
- camMove(t,7,V(42.2,1.65,5.2),V(41.8,1.55,4.4),V(40.2,1.0,0.8),V(40.1,0.95,0.6),42,0.025);shadowR=11;bangAt=headC(marco).add(V(0.32,0.55,0))});
-shot(8,t=>{hideAll();duo(38.2,2.1,42.0,1.7,0.5,-0.65);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');selamTools(t,1);pointAt(marco,V(40,2.9,-3.6),'Left');
- camMove(t,8,V(40.7,2.5,6.4),V(40.3,2.25,5.2),V(39.8,1.25,-1.6),V(39.9,1.3,-2.0),44);shadowR=13;cardAt=['ROOF FIRST',305,108,'#ffe36b']});
+ camMove(t,6,V(40,4.8,9.6),V(40,3.6,8.0),V(40,0.8,-2.6),V(40,0.7,-3.0),50);shadowR=15});
+shot(7,t=>{hideAll();duo(38.8,2.2,41.1,2.5,-0.45,2.6);idle(selam,t);idle(marco,t);face(marco,'shout');face(selam,'calm');wave(marco,t);
+ camMove(t,7,V(42.3,1.9,6.4),V(41.9,1.8,5.6),V(40.1,1.0,0.9),V(40,0.95,0.7),42,0.025);shadowR=11;bangAt=headC(marco).add(V(0.32,0.55,0))});
+shot(8,t=>{hideAll();duo(38.6,2.5,41.6,2.2,0.5,-0.65);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');selamTools(t,1);pointAt(marco,V(40,2.9,-3.6),'Left');
+ camMove(t,8,V(40.6,3.0,8.0),V(40.3,2.7,6.8),V(40,1.15,-1.2),V(40,1.2,-1.6),44);shadowR=13;cardAt=['ROOF FIRST',305,108,'#ffe36b']});
 shot(9,t=>{hideAll();duo(-2.4,1.9,2.5,1.7,0.4,-0.45);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');marcoCamera(t);
  camMove(t,9,V(0,7.6,4.8),V(0,6.4,3.4),V(0,-0.5,-3.8),V(0,-0.6,-3.9),46);shadowR=14;cardAt=['A PERFECT CROSS',300,92,'#ffe36b']});
 shot(10,t=>{hideAll();duo(-1.6,1.5,0.95,1.9,-0.4,2.5);idle(selam,t);idle(marco,t);face(marco,'wide');face(selam,'grin');pointAt(marco,V(0,-0.2,-3.8),'Left');
  camMove(t,10,V(2.5,2.0,5.4),V(2.1,1.85,4.5),V(0.1,0.7,-0.8),V(0,0.6,-1.2),44);shadowR=12;bangAt=headC(marco).add(V(0.3,0.55,0))});
-shot(11,t=>{hideAll();duo(38.4,2.0,41.8,1.8,0.5,-0.6);idle(selam,t);idle(marco,t);face(selam,'calm');face(marco,'wide');selamTools(t,0.7);
- camMove(t,11,V(40.9,1.9,4.9),V(40.5,1.8,4.0),V(40.1,1.15,-0.6),V(40.05,1.1,-0.9),42);shadowR=11;cardAt=['NO UNDO',315,112,'#ff9a7a']});
-shot(12,t=>{hideAll();duo(-2.2,1.7,1.7,1.9,0.75,-0.7);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'calm');pointAt(selam,V(-3.6,1.15,1.4));
+shot(11,t=>{hideAll();duo(38.7,2.4,41.5,2.1,0.5,-0.6);idle(selam,t);idle(marco,t);face(selam,'calm');face(marco,'wide');selamTools(t,0.7);
+ camMove(t,11,V(40.8,2.2,6.6),V(40.5,2.05,5.7),V(40.05,1.1,-0.2),V(40,1.05,-0.5),42);shadowR=11;cardAt=['NO UNDO',315,112,'#ff9a7a']});
+shot(12,t=>{hideAll();duo(-1.7,2.0,1.35,2.1,0.75,-0.7);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'calm');pointAt(selam,V(-3.6,1.15,1.4));
  pil(t,[[-4.6,0.6,0.5],[4.5,0.8,-0.5]]);
- camMove(t,12,V(-0.6,1.8,6.0),V(-0.85,1.7,5.0),V(-1.3,0.9,0.4),V(-1.45,0.9,0.2),44);shadowR=11;cardAt=['KING LALIBELA',300,96,'#ffe36b']});
-shot(13,t=>{hideAll();duo(-2.0,2.4,0.2,2.7,0.85,-1.15);idle(selam,t);idle(marco,t);face(marco,'wide');face(selam,'grin');pointAt(marco,V(-6.1,1.8,2.6),'Left');
- camMove(t,13,V(-3.6,1.75,6.2),V(-3.25,1.65,5.3),V(-2.2,1.0,1.4),V(-2.35,0.95,1.2),43);shadowR=11;bangAt=headC(marco).add(V(0.3,0.5,0))});
+ camMove(t,12,V(-0.4,2.0,7.2),V(-0.6,1.9,6.3),V(-0.7,0.9,0.6),V(-0.8,0.9,0.4),44);shadowR=11;cardAt=['KING LALIBELA',300,96,'#ffe36b']});
+shot(13,t=>{hideAll();duo(-1.55,2.5,0.15,2.7,0.85,-1.15);idle(selam,t);idle(marco,t);face(marco,'wide');face(selam,'grin');pointAt(marco,V(-6.1,1.8,2.6),'Left');
+ camMove(t,13,V(-3.2,1.95,7.4),V(-2.9,1.85,6.5),V(-1.5,1.0,1.4),V(-1.6,0.95,1.2),43);shadowR=11;bangAt=headC(marco).add(V(0.3,0.5,0))});
 shot(14,t=>{hideAll();duo(-1.4,2.0,1.5,1.8,0.35,-0.5);idle(selam,t);idle(marco,t);face(selam,'calm');face(marco,'calm');wave(selam,t);
  pil(t,[[-4.0,0.7,0.5],[4.1,0.6,-0.5],[-5.5,-5,1.0]]);
  camMove(t,14,V(0.3,3.4,8.8),V(0.1,2.7,7.2),V(0,0.1,-2.6),V(0,0,-3.0),48);shadowR=14;cardAt=['800 YEARS',305,104,'#ffffff']});
-shot(15,t=>{hideAll();duo(1.15,2.3,2.75,2.0,0.55,-0.75);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(3.6,0.85,2.9));
- camMove(t,15,V(3.4,2.7,7.0),V(3.1,2.3,5.9),V(2.2,0.75,1.4),V(2.3,0.7,1.2),45);shadowR=11;cardAt=['5 + 5 + 1',300,112,'#ffe36b']});
+shot(15,t=>{hideAll();duo(0.9,2.6,2.35,2.3,0.55,-0.75);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(3.6,0.85,2.9));
+ camMove(t,15,V(3.2,2.9,8.4),V(3.0,2.6,7.4),V(1.9,0.75,1.4),V(2.0,0.7,1.2),45);shadowR=11;cardAt=['5 + 5 + 1',300,112,'#ffe36b']});
 shot(16,t=>{hideAll();duo(-2.5,1.8,2.6,1.6,0.45,-0.5);idle(selam,t);idle(marco,t);face(marco,'wide');face(selam,'grin');
- pil(t,[[4.0,-0.9,-0.2,-0.35],[4.0,-2.4,-0.15,-1.35],[4.0,-3.9,-0.1,-2.35]]);
+ pil(t,[[3.3,1.1,-0.35],[4.0,-0.9,-0.2,-0.35],[4.0,-2.4,-0.15,-1.35]]);
  camMove(t,16,V(1.2,2.8,7.4),V(0.9,2.4,6.2),V(0.6,-0.4,-2.8),V(0.5,-0.6,-3.2),47);shadowR=14});
 shot(17,t=>{hideAll();duo(-1.9,1.7,1.8,1.5,0.5,-0.55);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');pointAt(selam,V(4.0,-1.6,-2.8));
- pil(t,[[4.0,-1.6,-0.15,-0.85],[4.0,-3.1,-0.1,-1.85]]);
+ pil(t,[[3.35,1.0,-0.35],[4.0,-1.6,-0.15,-0.85]]);
  camMove(t,17,V(0.6,2.4,7.0),V(0.35,2.1,5.9),V(0.4,-0.5,-2.8),V(0.35,-0.65,-3.2),46);shadowR=13;cardAt=['ALL CARVED',305,104,'#ffe36b']});
-shot(18,t=>{hideAll();duo(-42.3,-1.2,-37.8,-1.4,0.55,-0.6);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');
+shot(18,t=>{hideAll();duo(-41.4,-0.6,-38.7,-0.8,0.55,-0.6);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'wide');
  pil(t,[[-41.6,-4.6,0.15],[-38.5,-4.8,-0.15],[-42.6,-6.2,0.3],[-37.5,-6.4,-0.3]]);
  pilgrimStaff(crowd[0]);
- camMove(t,18,V(-40,2.3,4.6),V(-40,2.05,3.5),V(-40,1.25,-4.2),V(-40,1.3,-4.6),46);shadowR=12;cardAt=['100,000 PILGRIMS',300,88,'#ffe36b']});
-shot(19,t=>{hideAll();duo(-41.5,-2.2,-38.6,-2.4,0.5,-0.6);idle(selam,t);idle(marco,t);face(marco,'grin');face(selam,'grin');wave(marco,t);
+ camMove(t,18,V(-40,2.4,5.8),V(-40,2.2,4.8),V(-40,1.2,-3.4),V(-40,1.25,-3.8),46);shadowR=12;cardAt=['100,000 PILGRIMS',300,88,'#ffe36b']});
+shot(19,t=>{hideAll();duo(-41.3,-1.4,-38.8,-1.6,0.5,-0.6);idle(selam,t);idle(marco,t);face(marco,'grin');face(selam,'grin');wave(marco,t);
  pil(t,[[-42.4,-5.2,0.25],[-37.7,-5.4,-0.25],[-40,-6.6,0.05]]);
  pilgrimStaff(crowd[2]);
- camMove(t,19,V(-39.2,1.85,2.6),V(-39.45,1.75,1.8),V(-40.2,1.2,-3.6),V(-40.25,1.25,-3.9),44);shadowR=11});
-shot(20,t=>{hideAll();duo(-1.05,1.8,1.4,1.45,0.3,-0.4);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'grin');pointAt(selam,V(0,-0.5,-3.8));marcoCamera(t);
+ camMove(t,19,V(-39.0,2.1,4.4),V(-39.25,2.0,3.6),V(-40.15,1.2,-2.8),V(-40.2,1.25,-3.1),44);shadowR=11});
+shot(20,t=>{hideAll();duo(-0.95,2.0,1.05,1.8,0.3,-0.4);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'grin');pointAt(selam,V(0,-0.5,-3.8));marcoCamera(t);
  pil(t,[[-3.5,0.8,0.45],[3.6,0.7,-0.45]]);
- camMove(t,20,V(0.15,1.65,6.2),V(0.02,1.5,5.3),V(-0.2,0.35,-2.3),V(-0.25,0.25,-2.7),46);shadowR=13});
+ camMove(t,20,V(0.1,1.95,7.5),V(0,1.8,6.6),V(0,0.35,-1.9),V(0,0.25,-2.3),46);shadowR=13});
 shot(21,t=>{hideAll();duo(-1.6,2.4,1.7,2.2,0.25,-0.35);idle(selam,t);idle(marco,t);face(selam,'grin');face(marco,'grin');wave(selam,t);wave(marco,t);
  pil(t,[[-4.1,1.0,0.45],[4.2,0.9,-0.45],[-5.6,-4.6,1.0],[5.7,-4.9,-1.0],[0,-10.7,0.05]]);
  camMove(t,21,V(0,3.2,10.8),V(0,4.6,13.2),V(0,-0.3,-3.2),V(0,-0.5,-3.8),50);shadowR=16;cardAt=['CARVED DOWNWARD',295,88,'#ffe36b']});
