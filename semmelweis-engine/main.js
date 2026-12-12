@@ -161,11 +161,11 @@ function ward(parent,boards,doorL,doorR){const fl=mesh(new THREE.PlaneGeometry(2
   box(1.66,0.12,0.14,M.woodDark,wx,5.3,-5.38,parent);box(1.66,0.12,0.14,M.woodDark,wx,2.5,-5.38,parent);
   box(0.1,2.7,0.14,M.woodDark,wx,3.9,-5.38,parent);box(1.5,0.1,0.14,M.woodDark,wx,3.9,-5.38,parent);
   const arch=cyl(0.75,0.75,0.1,M.windowGlow,wx,5.25,-5.42,parent,20);arch.rotation.x=Math.PI/2;arch.castShadow=false}
- doorSign(parent,-3.1,-5.35,doorL[0],doorL[1],'#8e1b14');doorSign(parent,3.1,-5.35,doorR[0],doorR[1],'#0e5a5a');
- bed(parent,-5.6,-2.6,0.12);bed(parent,5.6,-2.6,-0.12);bed(parent,-6.6,0.6,0.3);bed(parent,6.6,0.6,-0.3);
+ doorSign(parent,-2.65,-5.35,doorL[0],doorL[1],'#8e1b14');doorSign(parent,2.65,-5.35,doorR[0],doorR[1],'#0e5a5a');
+ bed(parent,-4.4,-2.4,0.12);bed(parent,4.4,-2.4,-0.12);bed(parent,-5.4,0.4,0.3);bed(parent,5.4,0.4,-0.3);
  basinStand(parent,-2.5,-3.4,1.0);basinStand(parent,2.5,-3.4,1.0);
- board(boards[0],-4.7,3.1,-3.6,0.3,0.95,parent,boards[1]);
- board(boards[2],4.7,3.05,-3.6,-0.3,0.95,parent,boards[3]);
+ board(boards[0],-3.55,3.0,-3.6,0.3,0.9,parent,boards[1]);
+ board(boards[2],3.55,2.95,-3.6,-0.3,0.9,parent,boards[3]);
  for(const lx of[-4.2,0,4.2]){cyl(0.03,0.03,0.9,M.iron,lx,5.15,-3.2,parent,6);
   const shade=mesh(new THREE.ConeGeometry(0.34,0.3,14,1,true),M.teal,lx,4.62,-3.2,parent);
   sph(0.13,M.lamp,lx,4.48,-3.2,parent)}
@@ -214,7 +214,7 @@ const tray=new THREE.Group();scene.add(tray);
  const blade=box(0.34,0.015,0.05,M.steel,0.05,0.05,0,tray);blade.rotation.y=0.3;
  const grip=cyl(0.025,0.025,0.24,M.woodDark,-0.18,0.05,0.08,tray,8);grip.rotation.z=Math.PI/2;grip.rotation.y=0.3;}
 const PROPS=[basin,jug,towel,clipboard,limeBottle,tray];
-function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===basin?0.82:prop===tray?0.85:prop===towel?0.9:0.92);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===basin?0.72:prop===jug?0.62:prop===tray?0.85:prop===towel?0.9:0.85);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===basin?0.46:prop===tray?0.30:prop===towel?0.28:0.20;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
@@ -237,7 +237,7 @@ function makeShot(li){
  return t=>{hideAll();
   const heroFirst=sp!=='prof';
   duo(off+(heroFirst?-0.35:0.85),heroFirst?0.35:-0.55,off+(heroFirst?0.85:-0.35),heroFirst?-0.65:0.35,0.3,-0.45);
-  idle(semm,t);idle(prof,t);place(anna,off+2.15,-0.9,-0.4);idle(anna,t);face(anna,'calm');holdProp(anna,towel,0,1.0,0.52);
+  idle(semm,t);idle(prof,t);place(anna,off+1.8,-1.15,-0.4);idle(anna,t);face(anna,'calm');holdProp(anna,towel,0,1.0,0.52);
   face(semm,sp==='semm'?'grin':'calm');face(prof,sp==='prof'?'shout':'wide');
   const props=[basin,clipboard,basin,clipboard,clipboard,basin,clipboard,clipboard,clipboard,clipboard,clipboard,clipboard,tray,tray,tray,tray,tray,basin,clipboard,clipboard,basin,limeBottle,limeBottle,basin,basin,jug,clipboard,clipboard,clipboard,basin,basin,clipboard,basin,basin];
   holdProp(semm,props[li],0,1.0,0.58);
@@ -251,13 +251,13 @@ function makeShot(li){
    crowd.forEach((c,i)=>{place(c,off-3.9+i*1.25,-0.55-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
   }
   const C=(x,y,z)=>V(off+x,y,z);
-  if(kind==='hero')camMove(t,li,C(0.1,0.98,4.65),C(0.1,1.16,3.92),C(0.1,1.5,-2.0),C(0.12,1.55,-2.3),46);
-  else if(kind==='ots')camMove(t,li,C(1.55,1.55,3.9),C(1.15,1.45,3.05),C(-0.3,1.55,-2.2),C(-0.4,1.58,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(1.1,1.95,4.0),C(0.82,1.86,3.05),C(-0.35,1.45,-2.0),C(-0.45,1.5,-2.3),42,0,33);
-  else if(kind==='crane')camMove(t,li,C(0,3.7,6.4),C(0,2.25,4.9),C(0,1.7,-3.2),C(0,1.75,-3.6),50);
-  else if(kind==='whip')whipCam(t,li,C(-1.35,1.65,3.9),C(1.35,1.6,3.7),C(-0.35,1.55,-2.0),C(0.3,1.55,-2.1),li%2?0.05:-0.05);
-  else if(kind==='dolly')camMove(t,li,C(0,2.6,7.6),C(0,3.5,9.0),C(0.1,1.65,-3.2),C(0.1,1.6,-3.7),50,0.045,36);
-  else camMove(t,li,C(0,2.3,6.9),C(0,3.7,9.2),C(0,1.85,-3.2),C(0,1.78,-4.0),50,0,37);
+  if(kind==='hero')camMove(t,li,C(0.1,1.05,3.85),C(0.1,1.2,3.3),C(0.1,1.42,-2.0),C(0.12,1.46,-2.3),46);
+  else if(kind==='ots')camMove(t,li,C(1.25,1.5,3.5),C(0.95,1.42,2.95),C(-0.25,1.5,-2.2),C(-0.35,1.53,-2.6),43);
+  else if(kind==='ecu')camMove(t,li,C(0.95,1.85,3.6),C(0.72,1.78,2.85),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
+  else if(kind==='crane')camMove(t,li,C(0,3.15,5.5),C(0,2.05,4.35),C(0,1.6,-3.2),C(0,1.65,-3.6),50);
+  else if(kind==='whip')whipCam(t,li,C(-0.85,1.55,3.7),C(0.85,1.5,3.55),C(-0.2,1.5,-2.0),C(0.18,1.5,-2.1),li%2?0.05:-0.05);
+  else if(kind==='dolly')camMove(t,li,C(0,2.3,6.4),C(0,3.0,7.6),C(0.1,1.6,-3.2),C(0.1,1.55,-3.7),50,0.045,38);
+  else camMove(t,li,C(0,2.0,5.9),C(0,3.1,7.4),C(0,1.75,-3.2),C(0,1.7,-4.0),50,0,39);
   shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
   if(sp==='prof')bangAt=headC(prof).add(V(0.34,0.52,0));
   cardAt=[CARDS[li],li===0?288:292,CARDS[li].length>22?58:li===0?88:76,li%3===0?'#ffe36b':li%3===1?'#ffffff':'#7fe8d8'];
