@@ -137,29 +137,29 @@ M.flame=new THREE.MeshStandardMaterial({color:'#ff9a2a',emissive:'#ff6a00',emiss
 // relief canvas: incised animal + arms/belt (ref pillar43 + central fox pillar)
 function reliefTex(animal){return canvasTex(256,512,(g,w,h)=>{g.fillStyle='#cdb694';g.fillRect(0,0,w,h);
  for(let i=0;i<1500;i++){g.fillStyle=['rgba(160,130,92,.3)','rgba(235,218,182,.45)'][i%2];g.fillRect(rnd()*w,rnd()*h,3,2)}
- g.strokeStyle='rgba(96,72,44,.9)';g.lineWidth=7;g.lineCap='round';g.lineJoin='round';
+ g.strokeStyle='rgba(96,72,44,.95)';g.fillStyle='rgba(120,90,54,.55)';g.lineWidth=7;g.lineCap='round';g.lineJoin='round';
  // arms down sides + belt + hands (anthropomorphic pillar)
  g.beginPath();g.moveTo(28,60);g.lineTo(28,330);g.moveTo(228,60);g.lineTo(228,330);g.stroke();
  g.lineWidth=10;g.beginPath();g.moveTo(28,345);g.lineTo(228,345);g.stroke();
  g.lineWidth=6;for(const hx of[105,128,151]){g.beginPath();g.moveTo(hx,345);g.lineTo(hx,385);g.stroke()}
  g.beginPath();g.moveTo(128,385);g.lineTo(105,445);g.lineTo(151,445);g.closePath();g.stroke(); // fox-pelt loincloth
  g.lineWidth=8;
- if(animal==='fox'){g.beginPath();g.ellipse(128,205,72,34,0,0,7);g.stroke();
+ if(animal==='fox'){g.beginPath();g.ellipse(128,205,72,34,0,0,7);g.fill();g.stroke();
   g.beginPath();g.moveTo(190,190);g.lineTo(228,172);g.lineTo(196,214);g.stroke(); // head/snout
   g.beginPath();g.moveTo(196,178);g.lineTo(190,150);g.lineTo(212,168);g.stroke(); // ear
   g.beginPath();g.moveTo(60,195);g.quadraticCurveTo(18,225,34,268);g.stroke(); // tail
   for(const lx of[88,112,150,172]){g.beginPath();g.moveTo(lx,232);g.lineTo(lx-6,292);g.stroke()}
   g.fillStyle='rgba(96,72,44,.95)';g.beginPath();g.arc(205,188,5,0,7);g.fill();}
- else if(animal==='crane'){g.beginPath();g.ellipse(118,215,58,30,-0.25,0,7);g.stroke();
+ else if(animal==='crane'){g.beginPath();g.ellipse(118,215,58,30,-0.25,0,7);g.fill();g.stroke();
   g.beginPath();g.moveTo(165,195);g.quadraticCurveTo(205,150,198,105);g.lineTo(238,118);g.stroke(); // neck+beak
   g.beginPath();g.moveTo(80,200);g.quadraticCurveTo(40,165,58,235);g.stroke(); // wing
   for(const lx of[112,140]){g.beginPath();g.moveTo(lx,240);g.lineTo(lx,320);g.stroke()}}
- else if(animal==='vulture'){g.beginPath();g.ellipse(128,230,44,52,0,0,7);g.stroke();
+ else if(animal==='vulture'){g.beginPath();g.ellipse(128,230,44,52,0,0,7);g.fill();g.stroke();
   g.beginPath();g.moveTo(95,205);g.quadraticCurveTo(30,150,22,95);g.quadraticCurveTo(80,120,112,175);g.stroke();
   g.beginPath();g.moveTo(161,205);g.quadraticCurveTo(226,150,234,95);g.quadraticCurveTo(176,120,144,175);g.stroke();
   g.beginPath();g.arc(128,158,20,0,7);g.stroke();g.beginPath();g.moveTo(142,168);g.lineTo(162,182);g.lineTo(140,186);g.stroke();
   g.beginPath();g.arc(128,285,17,0,7);g.stroke();}
- else if(animal==='boar'){g.beginPath();g.ellipse(125,215,76,40,0,0,7);g.stroke();
+ else if(animal==='boar'){g.beginPath();g.ellipse(125,215,76,40,0,0,7);g.fill();g.stroke();
   g.beginPath();g.moveTo(192,200);g.lineTo(232,218);g.lineTo(196,240);g.stroke();
   g.beginPath();g.moveTo(205,232);g.quadraticCurveTo(222,205,210,192);g.stroke(); // tusk
   for(let i=0;i<7;i++){g.beginPath();g.moveTo(70+i*18,182);g.lineTo(64+i*18,158);g.stroke()} // bristles
@@ -194,7 +194,7 @@ function groundDisc(parent){const fl=mesh(new THREE.CircleGeometry(36,48),M.grou
 // SET A enclosure circle x0
 const setA=new THREE.Group();scene.add(setA);
 {hills(setA);groundDisc(setA);
- pillar(setA,-1.85,-5.2,0.12,5.2,'fox');pillar(setA,1.85,-5.2,-0.12,5.2,'crane');
+ pillar(setA,-2.35,-6.6,0.12,5.2,'fox');pillar(setA,2.35,-6.6,-0.12,5.2,'crane');
  const animals=['vulture','boar','snake','fox','crane','boar','vulture'];
  for(let i=0;i<7;i++){const a=Math.PI*(0.08+i*0.14);const x=Math.cos(a)*8.6,z=-5.2-Math.sin(a)*5.6;
   pillar(setA,x,z,-a+Math.PI/2+(rnd()-0.5)*0.2,3.4+rnd()*0.7,animals[i]);}
@@ -288,22 +288,22 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 }
 // held props — mitten at prop sides (real grip)
 const hammer=new THREE.Group();scene.add(hammer);
-{cyl(0.045,0.055,0.62,M.wood,0,0,0,hammer,9);
- const hs=sph(0.19,M.flint,0,0.38,0,hammer);hs.scale.set(1.35,0.8,0.95);hs.rotation.z=0.3;
- const fl=sph(0.13,M.flint,0.3,0.3,0.12,hammer);fl.scale.set(1.2,0.55,0.8);}
+{cyl(0.035,0.045,0.46,M.wood,0,-0.05,0,hammer,9);
+ const hs=sph(0.115,M.flint,0,0.24,0,hammer);hs.scale.set(1.35,0.8,0.95);hs.rotation.z=0.3;
+ const fl=sph(0.08,M.flint,0.2,0.18,0.08,hammer);fl.scale.set(1.2,0.55,0.8);}
 const ropeCoil=new THREE.Group();scene.add(ropeCoil);
 {for(let i=0;i<3;i++){const t=mesh(new THREE.TorusGeometry(0.3-i*0.035,0.055,9,26),M.rope,0,-0.12+i*0.13,0,ropeCoil);t.rotation.x=Math.PI/2}
  const tail=cyl(0.04,0.04,0.55,M.rope,0.34,-0.32,0.1,ropeCoil,7);tail.rotation.z=0.5;}
 const grainBasket=new THREE.Group();scene.add(grainBasket);
-{cyl(0.36,0.27,0.52,M.weave,0,0,0,grainBasket,16);
- const rim=mesh(new THREE.TorusGeometry(0.36,0.04,8,24),M.wood2,0,0.27,0,grainBasket);rim.rotation.x=Math.PI/2;
- for(let i=0;i<11;i++){const st=cyl(0.016,0.02,0.8,M.wheat,(rnd()-0.5)*0.45,0.55,(rnd()-0.5)*0.45,grainBasket,5);st.rotation.z=(rnd()-0.5)*0.6;
-  sph(0.06,M.wheat,(rnd()-0.5)*0.55,0.95,(rnd()-0.5)*0.55,grainBasket).scale.y=1.9}}
+{cyl(0.27,0.2,0.4,M.weave,0,0,0,grainBasket,16);
+ const rim=mesh(new THREE.TorusGeometry(0.27,0.035,8,24),M.wood2,0,0.21,0,grainBasket);rim.rotation.x=Math.PI/2;
+ for(let i=0;i<11;i++){const st=cyl(0.014,0.018,0.52,M.wheat,(rnd()-0.5)*0.34,0.38,(rnd()-0.5)*0.34,grainBasket,5);st.rotation.z=(rnd()-0.5)*0.6;
+  sph(0.05,M.wheat,(rnd()-0.5)*0.42,0.64,(rnd()-0.5)*0.42,grainBasket).scale.y=1.9}}
 const tape=new THREE.Group();scene.add(tape);
-{box(0.34,0.34,0.14,mat('#f2cf2c',0.55),0,0,0,tape);
+{box(0.26,0.26,0.12,mat('#f2cf2c',0.55),0,0,0,tape);
  cyl(0.1,0.1,0.16,M.dark,0,0,0,tape,16).rotation.x=Math.PI/2;
- box(0.07,0.95,0.02,mat('#e8e2c8',0.4,0.4),0.24,0.55,0,tape);
- for(let i=0;i<8;i++)box(0.055,0.02,0.012,M.dark,0.24,0.18+i*0.11,0.02,tape);}
+ box(0.06,0.7,0.02,mat('#e8e2c8',0.4,0.4),0.19,0.42,0,tape);
+ for(let i=0;i<7;i++)box(0.045,0.02,0.012,M.dark,0.19,0.14+i*0.09,0.02,tape);}
 const shovel=new THREE.Group();scene.add(shovel);
 {cyl(0.04,0.045,1.05,M.wood,0,0.25,0,shovel,9);
  const blade=box(0.3,0.42,0.05,M.steel,0,-0.48,0,shovel);blade.rotation.x=0.12;
@@ -313,7 +313,7 @@ box(0.36,0.5,0.04,M.wood2,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,c
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
 const PROPS=[hammer,ropeCoil,grainBasket,tape,shovel,clipboard];
 function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
- const hw=prop===hammer?0.16:prop===ropeCoil?0.34:prop===grainBasket?0.4:prop===tape?0.2:prop===shovel?0.14:0.2;
+ const hw=prop===hammer?0.13:prop===ropeCoil?0.34:prop===grainBasket?0.3:prop===tape?0.2:prop===shovel?0.14:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
@@ -358,14 +358,17 @@ for(let li=0;li<34;li++){
   const sway=Math.sin(t*1.7+li)*0.06;
   if(type==='crane'||type==='pullback'){
    duo(off-1.5,0.85,off+1.35,0.35,0.3,-0.5);
-   place(elder,off+2.6,-0.3,-0.5);idle(elder,t);face(elder,li===33?'grin':'calm');
-   crowd.slice(0,li===33?6:3).forEach((c,i)=>{place(c,off-3.6+i*1.2,-0.25-(i%2)*0.85,0.3);idle(c,t);face(c,li===33?'grin':'calm');if(li===33)wave(c,t+i*0.22)});
+   place(elder,off+2.9,-0.7,-0.5);idle(elder,t);face(elder,li===33?'grin':'calm');
+   crowd.slice(0,li===33?6:3).forEach((c,i)=>{place(c,off-4.1+i*1.35,-0.7-(i%2)*0.9,0.3);idle(c,t);face(c,li===33?'grin':'calm');if(li===33)wave(c,t+i*0.22)});
   }else if(type==='ots'){
    duo(off-1.2,-1.05,off+0.4,-0.2,0.5,-0.25);
    place(elder,off+2.1,-0.95,-0.55);idle(elder,t);face(elder,'calm');
   }else if(type==='ecu'){
-   duo(off-0.7,-0.45,off+0.95,-1.2,0.55,-0.7);
+   duo(off-0.55,-0.4,off+0.8,-1.05,0.55,-0.7);
    place(elder,off+2.2,-0.7,-0.5);idle(elder,t);face(elder,'wide');
+  }else if(type==='whip'){
+   duo(off-1.05,0.2,off+1.1,-0.4,0.55,-0.8);
+   place(elder,off+2.3,-1.1,-0.5);idle(elder,t);face(elder,'wide');
   }else{
    duo(off-0.6+sway,0.55,off+0.9,-0.35,0.38,-0.55);
    place(elder,off+2.05,-1.05,-0.5);idle(elder,t);face(elder,li%5===0?'wide':'calm');
@@ -374,7 +377,7 @@ for(let li=0;li<34;li++){
   face(aylin,sp==='aylin'?'grin':'calm');face(marco,sp==='marco'?'shout':'wide');
   if(li===20||li===29)face(aylin,'shout');
   const [pa,pb]=PROPPLAN[li];
-  holdProp(aylin,pa,0,1.16,0.56);holdProp(marco,pb,0.05,1.08,0.52);
+  holdProp(aylin,pa,-0.18,0.92,0.52);holdProp(marco,pb,0.22,0.9,0.5);
   if(type==='whip'&&sp==='marco')wave(marco,t);
   if(li===33){wave(aylin,t);wave(elder,t+0.3)}
   if(sp==='marco'&&(type==='whip'||type==='ots'))bangAt=headC(marco).add(V(0.34,0.55,0));
@@ -383,7 +386,7 @@ for(let li=0;li<34;li++){
   if(type==='hero')camMove(t,li,V(off+0.1,0.98,4.65),V(off+0.1,1.16,3.95),V(off+0.1,1.5,-2.1),V(off+0.12,1.56,-2.4),46);
   else if(type==='ots')camMove(t,li,V(off+1.85,1.78,3.8),V(off+1.3,1.64,3.0),V(off-0.35,1.56,-2.4),V(off-0.45,1.6,-2.8),43);
   else if(type==='ecu')camMove(t,li,V(off+1.1,2.0,4.05),V(off+0.8,1.88,3.15),V(off-0.4,1.52,-2.3),V(off-0.5,1.58,-2.7),42,0,33);
-  else if(type==='crane')camMove(t,li,V(off,4.5,7.7),V(off,2.55,5.65),V(off,1.95,-3.7),V(off,2.0,-4.2),50);
+  else if(type==='crane')camMove(t,li,V(off,3.9,6.6),V(off,2.3,5.1),V(off,1.85,-3.2),V(off,1.9,-3.7),48);
   else if(type==='whip')whipCam(t,li,V(off-2.55,1.72,3.65),V(off+2.15,1.62,3.3),V(off-1.0,1.6,-2.0),V(off+0.8,1.6,-2.1),li%2?0.05:-0.05);
   else if(type==='dolly')camMove(t,li,V(off,2.55,7.4),V(off,3.45,8.9),V(off+0.1,1.68,-3.2),V(off+0.1,1.62,-3.7),50,0.05,36);
   else camMove(t,li,V(off,2.3,6.9),V(off,3.7,9.2),V(off,1.9,-3.4),V(off,1.82,-4.2),50,0,37);
