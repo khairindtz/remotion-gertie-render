@@ -130,7 +130,7 @@ function palm(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,-0.5,z)
  for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const lf=box(1.9,0.05,0.34,i%2?M.leaf:M.leaf2,Math.cos(a)*0.95+0.45,3.35,Math.sin(a)*0.95,g);lf.rotation.y=-a;lf.rotation.z=-0.42}
  for(let i=0;i<3;i++)sph(0.14,M.wood2,0.35+i*0.22,3.05,(i-1)*0.2,g);return g}
 function dock(parent,x0=0){for(let i=0;i<14;i++)box(0.72,0.14,3.4,M.wood,x0-4.9+i*0.76,-0.07,-0.2,parent);
- for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,-1.75,parent,8);}
+ for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.2+i*1.4,-0.75,-1.75,parent,8);}
 }
 function crate(parent,x,z,ry=0,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  box(0.78,0.58,0.58,M.wood2,0,0.29,0,g);box(0.84,0.09,0.64,M.wood,0,0.6,0,g);return g}
@@ -155,7 +155,7 @@ function fish(parent,x,y,z,s=1,col='#f2a03a'){const g=new THREE.Group();g.positi
 const village=new THREE.Group();scene.add(village);
 {const fl=mesh(new THREE.CircleGeometry(19,44),M.sea,0,-0.55,-4,village);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  dock(village,0);
- stiltHouse(village,-3.7,-4.4,0.35,1.05,M.wallA);stiltHouse(village,3.9,-4.6,-0.38,1.0,M.wallB);
+ stiltHouse(village,-4.4,-4.6,0.35,1.05,M.wallA);stiltHouse(village,3.9,-4.6,-0.38,1.0,M.wallB);
  stiltHouse(village,-10,-8,0.55,0.9,M.wallC);stiltHouse(village,10.2,-8.2,-0.55,0.9,M.wallA);
  lepa(village,3.1,-5.6,-0.45,0.9);lepa(village,-3.3,-6.0,0.55,0.78);
  palm(village,-4.4,-2.6,0.95);palm(village,4.7,-2.9,1.05);palm(village,-11,-6,1.1);palm(village,11.4,-6.4,1.0);
