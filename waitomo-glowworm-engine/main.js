@@ -198,22 +198,23 @@ const entrance=new THREE.Group();entrance.position.x=-40;scene.add(entrance);
  board('30 MILLION YEARS',5.5,2.9,-4.9,-0.2,0.8,entrance,'BENEATH THE SEA');
  for(let i=0;i<28;i++){const r=mesh(new THREE.DodecahedronGeometry(0.14+rnd()*0.4),i%3?M.rock:M.moss,-10+rnd()*20,0.13,-3.6+rnd()*6.5,entrance);r.scale.y=0.6}}
 let focus=V(0,1,0),dofAp=0.004,camDist=5,shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg)}
+function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg);window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
-function camCrane(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(60,54,u))}
-function camHero(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
-function camOTS(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
+const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
+function camCrane(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(60,54,u))}
+function camHero(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
+function camOTS(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
 function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
-function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,eio(u)),vl(ta,tb,eio(u)),lerp(52,33,s))}
-function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,w+0.06*eio(u));dofAp=0.006;look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
-function camDollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
+function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,camU(t,li)),vl(ta,tb,camU(t,li)),lerp(52,33,s))}
+function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,w*0.9+0.1*camU(t,li));dofAp=0.006;look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
+function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;lantern.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(elias,x1,z1,ry1);place(cur,x2,z2,ry2)}
 shot(0,t=>{hideAll();duo(-0.55,0.4,0.95,-0.9,0.35,-0.6);idle(elias,t);idle(cur,t);pointAt(elias,V(0,5.6,-4));face(elias,'grin');face(cur,'wide');holdLantern(cur);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.8+i*1.1,-2.2-i*0.5,-0.5);idle(c,t);face(c,'wide')});
  camHero(t,0,V(-0.05,0.95,5.3),V(-0.08,1.05,4.7),V(0.05,1.85,-1.8),V(0.08,1.95,-2.1));shadowR=11;cardAt=['LIVING SKY!',300,112,'#7ff2e2']});
-shot(1,t=>{hideAll();duo(-0.95,-0.7,0.85,-0.2,-0.5,2.35);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');holdLantern(cur);pointAt(cur,V(0,5.4,-4),'Left');
+shot(1,t=>{hideAll();duo(-0.95,-0.7,0.85,-0.2,-0.5,-0.35);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');holdLantern(cur);pointAt(cur,V(0,5.4,-4),'Left');
  camOTS(t,1,V(2.05,1.6,2.8),V(1.8,1.55,2.2),V(-0.5,1.35,-2.2),V(-0.55,1.4,-2.5));shadowR=9;bangAt=headC(cur).add(V(0.3,0.5,0));cardAt=['BLOW IT OUT!',305,100,'#ffe36b']});
 shot(2,t=>{hideAll();place(elias,-1.4,-0.3,0.6);idle(elias,t);face(elias,'grin');pointAt(elias,V(0,5.8,-4));
  place(cur,1.1,-0.8,-0.75);idle(cur,t);face(cur,'wide');holdLantern(cur);
@@ -227,14 +228,14 @@ shot(5,t=>{hideAll();duo(-41.5,0.5,-38.8,0.0,0.4,-0.6);idle(elias,t);idle(cur,t)
  camCrane(t,5,V(-39.6,5.4,10.8),V(-40,2.8,7.0),V(-40,1.9,-3.4),V(-40,1.95,-3.8));shadowR=14;cardAt=['WAITOMO',315,112,'#7ff2e2']});
 shot(6,t=>{hideAll();duo(-1.15,-0.6,0.75,-0.2,-0.55,2.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdLantern(cur);pointAt(elias,V(2.9,0.5,-1.5));
  camDollyZoom(t,6,V(1.9,1.45,2.8),V(2.4,1.6,4.2),V(0,1.3,-1.6),V(-0.1,1.35,-1.8));shadowR=9;cardAt=['1887',330,120,'#ffe36b']});
-shot(7,t=>{hideAll();duo(-0.95,-0.8,0.85,-0.25,-0.5,2.35);idle(elias,t);idle(cur,t);face(cur,'shout');face(elias,'calm');holdLantern(cur);
+shot(7,t=>{hideAll();duo(-0.95,-0.8,0.85,-0.25,-0.5,-0.35);idle(elias,t);idle(cur,t);face(cur,'shout');face(elias,'calm');holdLantern(cur);
  camOTS(t,7,V(2.05,1.6,2.8),V(1.8,1.55,2.2),V(-0.5,1.3,-2.2),V(-0.55,1.35,-2.5));shadowR=9;bangAt=headC(cur).add(V(0.32,0.55,0));cardAt=['FLAX RAFT!',305,104,'#ffe36b']});
 shot(8,t=>{hideAll();duo(-1.5,0.6,1.25,0.1,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(0,5.6,-4));holdLantern(cur);
  crowd.slice(0,3).forEach((c,i)=>{place(c,3.2+i*0.9,-2.4-i*0.6,-0.5);idle(c,t);face(c,'calm')});
  camCrane(t,8,V(0.2,2.6,7.4),V(0.3,5.4,11),V(0,2.0,-3.8),V(0,2.0,-4.2));shadowR=15;cardAt=['THE GROTTO',305,100,'#7ff2e2']});
 shot(9,t=>{hideAll();duo(-1.3,-0.5,0.9,-0.7,0.55,-0.75);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdLantern(cur);pointAt(elias,V(6.4,2.4,-1.2));
  camWhip(t,9,V(-2.8,1.55,4.0),V(2.1,1.55,3.8),V(-1.15,1.4,-1.3),V(0.8,1.4,-1.3));shadowR=10;cardAt=['WAI + TOMO',305,104,'#7ff2e2']});
-shot(10,t=>{hideAll();duo(-1.2,-0.5,0.85,-0.25,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');holdLantern(cur);
+shot(10,t=>{hideAll();duo(-1.2,-0.5,0.85,-0.25,0.55,-0.3);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');holdLantern(cur);
  camSnap(t,10,V(2.1,1.7,3.4),V(1.7,1.65,2.5),V(0.2,1.35,-1.6),V(0.15,1.4,-1.9));shadowR=9;cardAt=['ACTUAL WORMS?',300,96,'#ffffff']});
 shot(11,t=>{hideAll();duo(38.6,0.5,40.9,-0.1,0.5,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(40,4.4,-3.2));holdLantern(cur);
  camCrane(t,11,V(40.4,5.4,10.8),V(40.1,2.9,7.0),V(40,2.4,-3.6),V(40,2.45,-4));shadowR=14;cardAt=['FUNGUS-GNAT LARVAE',290,78,'#7ff2e2']});
@@ -274,8 +275,27 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
  og.font=`${sz}px Anton, sans-serif`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
+
+// Gerbang dialog 02:38: pembicara medium-closeup (wajah >=18% lebar / badan >=55%), wajah utuh margin aman.
+const CHARMAP={elias,cur};
+function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
+ c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
+ camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
+ const need=dist>dNeed||Math.abs(hn0.x)>0.58||hn0.y>0.72||hn0.y<-0.35;
+ if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
+  const upper=head.clone();upper.y-=0.30;look(pos,upper,fov,(window.__cam&&window.__cam.roll)||0)}
+ camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
+ const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
+ const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
+ const toCam=camera.position.clone().sub(head).normalize();
+ window.__speaker={li,sp,faceWidthPct:+(Math.abs(bb.x-a.x)/2*100).toFixed(1),bodyHeightPct:+(Math.abs(tp.y-fp.y)/2*100).toFixed(1),
+  headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],dist:+camera.position.distanceTo(head).toFixed(2),
+  facingDot:+dirW(c,0,0,1).dot(toCam).toFixed(2),reframed:need}}
+window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='elias'&&elias.root.visible)face(elias,'talk');if(sp==='cur'&&cur.root.visible)face(cur,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
@@ -290,7 +310,7 @@ function render(t){
  if(tailGlow)tailGlow.material.emissiveIntensity=2.2+0.9*Math.sin(t*3.4);
  // midge terbang menuju thread baris16, stuck sesudahnya
  if(midge){if(li<15){midge.position.set(38.2+Math.sin(t*1.7)*0.5,2.2+Math.sin(t*3.1)*0.25,-2.2);midge.rotation.y=1.2}
-  else if(li===15){const u=eio(prog(t,15));midge.position.set(lerp(38.6,39.75,u),lerp(2.3,3.15,u)+Math.sin(u*22)*0.09*(1-u),lerp(-2.2,-3.15,u));midge.rotation.y=lerp(1.2,0.2,u)}
+  else if(li===15){const u=camU(t,15);midge.position.set(lerp(38.6,39.75,u),lerp(2.3,3.15,u)+Math.sin(u*22)*0.09*(1-u),lerp(-2.2,-3.15,u));midge.rotation.y=lerp(1.2,0.2,u)}
   else{midge.position.set(39.75,3.15+Math.sin(t*16)*0.015,-3.15);midge.rotation.y=0.2}}
  flags.forEach((f,k)=>{f.rotation.y=Math.sin(t*5.2+k*1.3)*0.32});
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
