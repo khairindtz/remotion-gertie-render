@@ -1,0 +1,25 @@
+name: Probe LakeRetba Stills 189
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: lake-retba-engine/package-lock.json
+      - name: Install + stills
+        working-directory: lake-retba-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.6 3.6 6.6 9.6 12.6 15.6 19 21.8 24.8 27.8 30.5 33.4 36 38.6 41 43.8 47 49.4 51.8 54.6 57.4 59.8 62.6 65.4 68.8 72 74.6 77.6 80.6 83.6 86.6 89.6
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lake-retba-stills
+          path: lake-retba-engine/out/still-*.jpg
+          retention-days: 2

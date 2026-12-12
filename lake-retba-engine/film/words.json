@@ -1,0 +1,1217 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.21
+ },
+ {
+  "w": "lake",
+  "start": 0.21,
+  "end": 0.37
+ },
+ {
+  "w": "turns",
+  "start": 0.37,
+  "end": 0.61
+ },
+ {
+  "w": "pink,",
+  "start": 0.61,
+  "end": 0.93
+ },
+ {
+  "w": "then",
+  "start": 1.11,
+  "end": 1.27
+ },
+ {
+  "w": "people",
+  "start": 1.27,
+  "end": 1.63
+ },
+ {
+  "w": "harvest",
+  "start": 1.63,
+  "end": 1.99
+ },
+ {
+  "w": "its",
+  "start": 1.99,
+  "end": 2.23
+ },
+ {
+  "w": "salt!",
+  "start": 2.23,
+  "end": 2.47
+ },
+ {
+  "w": "Pink",
+  "start": 2.799,
+  "end": 3.039
+ },
+ {
+  "w": "water?",
+  "start": 3.039,
+  "end": 3.439
+ },
+ {
+  "w": "Someone",
+  "start": 3.679,
+  "end": 3.839
+ },
+ {
+  "w": "dumped",
+  "start": 3.839,
+  "end": 4.119
+ },
+ {
+  "w": "strawberry",
+  "start": 4.119,
+  "end": 4.559
+ },
+ {
+  "w": "juice",
+  "start": 4.559,
+  "end": 4.829
+ },
+ {
+  "w": "in",
+  "start": 4.829,
+  "end": 5.099
+ },
+ {
+  "w": "it!",
+  "start": 5.099,
+  "end": 5.279
+ },
+ {
+  "w": "Because",
+  "start": 5.451,
+  "end": 5.691
+ },
+ {
+  "w": "tiny",
+  "start": 5.691,
+  "end": 6.131
+ },
+ {
+  "w": "algae",
+  "start": 6.131,
+  "end": 6.511
+ },
+ {
+  "w": "make",
+  "start": 6.511,
+  "end": 6.771
+ },
+ {
+  "w": "red",
+  "start": 6.771,
+  "end": 7.031
+ },
+ {
+  "w": "sunscreen",
+  "start": 7.031,
+  "end": 7.511
+ },
+ {
+  "w": "in",
+  "start": 7.511,
+  "end": 7.811
+ },
+ {
+  "w": "salty",
+  "start": 7.811,
+  "end": 8.131
+ },
+ {
+  "w": "water.",
+  "start": 8.131,
+  "end": 8.451
+ },
+ {
+  "w": "Look:",
+  "start": 8.711,
+  "end": 8.911
+ },
+ {
+  "w": "salt",
+  "start": 9.051,
+  "end": 9.331
+ },
+ {
+  "w": "can",
+  "start": 9.331,
+  "end": 9.511
+ },
+ {
+  "w": "reach",
+  "start": 9.511,
+  "end": 9.651
+ },
+ {
+  "w": "forty",
+  "start": 9.651,
+  "end": 9.881
+ },
+ {
+  "w": "percent",
+  "start": 9.881,
+  "end": 10.111
+ },
+ {
+  "w": "in",
+  "start": 10.111,
+  "end": 10.771
+ },
+ {
+  "w": "places!",
+  "start": 10.771,
+  "end": 11.031
+ },
+ {
+  "w": "Forty",
+  "start": 11.387,
+  "end": 11.557
+ },
+ {
+  "w": "percent?",
+  "start": 11.557,
+  "end": 11.727
+ },
+ {
+  "w": "That",
+  "start": 11.727,
+  "end": 12.447
+ },
+ {
+  "w": "is",
+  "start": 12.447,
+  "end": 12.607
+ },
+ {
+  "w": "saltier",
+  "start": 12.607,
+  "end": 13.167
+ },
+ {
+  "w": "than",
+  "start": 13.167,
+  "end": 13.327
+ },
+ {
+  "w": "soup!",
+  "start": 13.327,
+  "end": 13.607
+ },
+ {
+  "w": "Lake",
+  "start": 13.929,
+  "end": 14.149
+ },
+ {
+  "w": "Retba",
+  "start": 14.149,
+  "end": 14.809
+ },
+ {
+  "w": "sits",
+  "start": 14.809,
+  "end": 14.929
+ },
+ {
+  "w": "near",
+  "start": 14.929,
+  "end": 15.229
+ },
+ {
+  "w": "Dakar,",
+  "start": 15.229,
+  "end": 15.729
+ },
+ {
+  "w": "Senegal,",
+  "start": 15.729,
+  "end": 16.189
+ },
+ {
+  "w": "behind",
+  "start": 16.189,
+  "end": 16.629
+ },
+ {
+  "w": "Atlantic",
+  "start": 16.629,
+  "end": 17.149
+ },
+ {
+  "w": "dunes.",
+  "start": 17.149,
+  "end": 17.569
+ },
+ {
+  "w": "In",
+  "start": 17.742,
+  "end": 17.882
+ },
+ {
+  "w": "dry",
+  "start": 17.882,
+  "end": 18.082
+ },
+ {
+  "w": "season,",
+  "start": 18.082,
+  "end": 18.382
+ },
+ {
+  "w": "sunlight",
+  "start": 18.382,
+  "end": 18.942
+ },
+ {
+  "w": "and",
+  "start": 18.942,
+  "end": 19.142
+ },
+ {
+  "w": "salt",
+  "start": 19.142,
+  "end": 19.362
+ },
+ {
+  "w": "make",
+  "start": 19.362,
+  "end": 19.582
+ },
+ {
+  "w": "pink",
+  "start": 19.582,
+  "end": 19.822
+ },
+ {
+  "w": "strongest.",
+  "start": 19.822,
+  "end": 20.222
+ },
+ {
+  "w": "So",
+  "start": 20.56,
+  "end": 20.72
+ },
+ {
+  "w": "winter",
+  "start": 20.72,
+  "end": 21.18
+ },
+ {
+  "w": "gives",
+  "start": 21.18,
+  "end": 21.46
+ },
+ {
+  "w": "Senegal",
+  "start": 21.46,
+  "end": 21.94
+ },
+ {
+  "w": "a",
+  "start": 21.94,
+  "end": 22.2
+ },
+ {
+  "w": "strawberry",
+  "start": 22.2,
+  "end": 22.74
+ },
+ {
+  "w": "lake?",
+  "start": 22.74,
+  "end": 23.02
+ },
+ {
+  "w": "Exactly.",
+  "start": 23.385,
+  "end": 23.805
+ },
+ {
+  "w": "From",
+  "start": 24.025,
+  "end": 24.145
+ },
+ {
+  "w": "January",
+  "start": 24.145,
+  "end": 24.645
+ },
+ {
+  "w": "to",
+  "start": 24.645,
+  "end": 24.865
+ },
+ {
+  "w": "March,",
+  "start": 24.865,
+  "end": 25.245
+ },
+ {
+  "w": "colour",
+  "start": 25.445,
+  "end": 25.665
+ },
+ {
+  "w": "often",
+  "start": 25.665,
+  "end": 26.085
+ },
+ {
+  "w": "peaks.",
+  "start": 26.085,
+  "end": 26.325
+ },
+ {
+  "w": "The",
+  "start": 26.679,
+  "end": 26.859
+ },
+ {
+  "w": "algae",
+  "start": 26.859,
+  "end": 27.159
+ },
+ {
+  "w": "are",
+  "start": 27.159,
+  "end": 27.339
+ },
+ {
+  "w": "called",
+  "start": 27.339,
+  "end": 27.639
+ },
+ {
+  "w": "Dunaliella",
+  "start": 27.639,
+  "end": 28.539
+ },
+ {
+  "w": "salina.",
+  "start": 28.539,
+  "end": 29.059
+ },
+ {
+  "w": "Tiny",
+  "start": 29.241,
+  "end": 29.601
+ },
+ {
+  "w": "algae",
+  "start": 29.601,
+  "end": 30.041
+ },
+ {
+  "w": "painted",
+  "start": 30.041,
+  "end": 30.521
+ },
+ {
+  "w": "that",
+  "start": 30.521,
+  "end": 30.761
+ },
+ {
+  "w": "whole",
+  "start": 30.761,
+  "end": 31.081
+ },
+ {
+  "w": "lake?",
+  "start": 31.081,
+  "end": 31.401
+ },
+ {
+  "w": "Yes.",
+  "start": 31.773,
+  "end": 32.013
+ },
+ {
+  "w": "Their",
+  "start": 32.293,
+  "end": 32.453
+ },
+ {
+  "w": "red",
+  "start": 32.453,
+  "end": 32.753
+ },
+ {
+  "w": "pigment",
+  "start": 32.753,
+  "end": 33.033
+ },
+ {
+  "w": "shields",
+  "start": 33.033,
+  "end": 33.513
+ },
+ {
+  "w": "them",
+  "start": 33.513,
+  "end": 33.753
+ },
+ {
+  "w": "from",
+  "start": 33.753,
+  "end": 33.933
+ },
+ {
+  "w": "fierce",
+  "start": 33.933,
+  "end": 34.253
+ },
+ {
+  "w": "sun.",
+  "start": 34.253,
+  "end": 34.593
+ },
+ {
+  "w": "Like",
+  "start": 34.863,
+  "end": 35.003
+ },
+ {
+  "w": "sunglasses,",
+  "start": 35.003,
+  "end": 35.343
+ },
+ {
+  "w": "pigment",
+  "start": 35.663,
+  "end": 35.863
+ },
+ {
+  "w": "protects",
+  "start": 35.863,
+  "end": 36.163
+ },
+ {
+  "w": "each",
+  "start": 36.163,
+  "end": 36.603
+ },
+ {
+  "w": "single",
+  "start": 36.603,
+  "end": 36.883
+ },
+ {
+  "w": "cell.",
+  "start": 36.883,
+  "end": 37.083
+ },
+ {
+  "w": "And",
+  "start": 37.343,
+  "end": 37.663
+ },
+ {
+  "w": "people",
+  "start": 37.663,
+  "end": 38.083
+ },
+ {
+  "w": "can",
+  "start": 38.083,
+  "end": 38.323
+ },
+ {
+  "w": "float",
+  "start": 38.323,
+  "end": 38.723
+ },
+ {
+  "w": "like",
+  "start": 38.723,
+  "end": 39.083
+ },
+ {
+  "w": "corks?",
+  "start": 39.083,
+  "end": 39.603
+ },
+ {
+  "w": "Because",
+  "start": 39.783,
+  "end": 39.983
+ },
+ {
+  "w": "dense",
+  "start": 39.983,
+  "end": 40.363
+ },
+ {
+  "w": "brine",
+  "start": 40.363,
+  "end": 40.883
+ },
+ {
+  "w": "pushes",
+  "start": 40.883,
+  "end": 41.183
+ },
+ {
+  "w": "bodies",
+  "start": 41.183,
+  "end": 41.563
+ },
+ {
+  "w": "upward.",
+  "start": 41.563,
+  "end": 41.963
+ },
+ {
+  "w": "Harvesters",
+  "start": 42.249,
+  "end": 42.689
+ },
+ {
+  "w": "wade",
+  "start": 42.689,
+  "end": 42.909
+ },
+ {
+  "w": "waist-deep",
+  "start": 42.909,
+  "end": 43.709
+ },
+ {
+  "w": "beside",
+  "start": 43.709,
+  "end": 44.029
+ },
+ {
+  "w": "long",
+  "start": 44.029,
+  "end": 44.489
+ },
+ {
+  "w": "wooden",
+  "start": 44.489,
+  "end": 44.829
+ },
+ {
+  "w": "boats.",
+  "start": 44.829,
+  "end": 45.129
+ },
+ {
+  "w": "They",
+  "start": 45.512,
+  "end": 45.712
+ },
+ {
+  "w": "scrape",
+  "start": 45.712,
+  "end": 46.072
+ },
+ {
+  "w": "salt",
+  "start": 46.072,
+  "end": 46.332
+ },
+ {
+  "w": "crust",
+  "start": 46.332,
+  "end": 46.592
+ },
+ {
+  "w": "from",
+  "start": 46.592,
+  "end": 46.872
+ },
+ {
+  "w": "the",
+  "start": 46.872,
+  "end": 47.172
+ },
+ {
+  "w": "shallow",
+  "start": 47.172,
+  "end": 47.512
+ },
+ {
+  "w": "lakebed.",
+  "start": 47.512,
+  "end": 47.912
+ },
+ {
+  "w": "With",
+  "start": 48.156,
+  "end": 48.296
+ },
+ {
+  "w": "bare",
+  "start": 48.296,
+  "end": 48.556
+ },
+ {
+  "w": "skin",
+  "start": 48.556,
+  "end": 48.876
+ },
+ {
+  "w": "in",
+  "start": 48.876,
+  "end": 49.036
+ },
+ {
+  "w": "that",
+  "start": 49.036,
+  "end": 49.156
+ },
+ {
+  "w": "brine?",
+  "start": 49.156,
+  "end": 49.576
+ },
+ {
+  "w": "Ouch!",
+  "start": 49.716,
+  "end": 49.916
+ },
+ {
+  "w": "Shea",
+  "start": 50.414,
+  "end": 50.734
+ },
+ {
+  "w": "butter",
+  "start": 50.734,
+  "end": 50.874
+ },
+ {
+  "w": "coats",
+  "start": 50.874,
+  "end": 51.174
+ },
+ {
+  "w": "skin",
+  "start": 51.174,
+  "end": 51.494
+ },
+ {
+  "w": "against",
+  "start": 51.494,
+  "end": 51.754
+ },
+ {
+  "w": "the",
+  "start": 51.754,
+  "end": 51.934
+ },
+ {
+  "w": "stinging",
+  "start": 51.934,
+  "end": 52.314
+ },
+ {
+  "w": "salt.",
+  "start": 52.314,
+  "end": 52.594
+ },
+ {
+  "w": "About",
+  "start": 52.905,
+  "end": 53.745
+ },
+ {
+  "w": "three",
+  "start": 53.745,
+  "end": 53.898
+ },
+ {
+  "w": "thousand",
+  "start": 53.898,
+  "end": 54.052
+ },
+ {
+  "w": "collectors",
+  "start": 54.052,
+  "end": 54.205
+ },
+ {
+  "w": "work",
+  "start": 54.205,
+  "end": 54.805
+ },
+ {
+  "w": "six",
+  "start": 54.805,
+  "end": 54.832
+ },
+ {
+  "w": "or",
+  "start": 54.832,
+  "end": 54.858
+ },
+ {
+  "w": "seven",
+  "start": 54.858,
+  "end": 54.885
+ },
+ {
+  "w": "hours.",
+  "start": 54.885,
+  "end": 55.345
+ },
+ {
+  "w": "Three",
+  "start": 55.683,
+  "end": 55.813
+ },
+ {
+  "w": "thousand",
+  "start": 55.813,
+  "end": 55.943
+ },
+ {
+  "w": "people",
+  "start": 55.943,
+  "end": 56.623
+ },
+ {
+  "w": "mining",
+  "start": 56.623,
+  "end": 57.003
+ },
+ {
+  "w": "a",
+  "start": 57.003,
+  "end": 57.223
+ },
+ {
+  "w": "pink",
+  "start": 57.223,
+  "end": 57.483
+ },
+ {
+  "w": "lake?",
+  "start": 57.483,
+  "end": 57.783
+ },
+ {
+  "w": "Yes,",
+  "start": 58.128,
+  "end": 58.368
+ },
+ {
+  "w": "gathering",
+  "start": 58.628,
+  "end": 58.868
+ },
+ {
+  "w": "roughly",
+  "start": 58.868,
+  "end": 60.188
+ },
+ {
+  "w": "thirty-eight",
+  "start": 60.188,
+  "end": 60.281
+ },
+ {
+  "w": "thousand",
+  "start": 60.281,
+  "end": 60.375
+ },
+ {
+  "w": "tonnes",
+  "start": 60.375,
+  "end": 60.468
+ },
+ {
+  "w": "yearly.",
+  "start": 60.468,
+  "end": 60.668
+ },
+ {
+  "w": "Fishermen",
+  "start": 60.972,
+  "end": 61.292
+ },
+ {
+  "w": "use",
+  "start": 61.292,
+  "end": 61.472
+ },
+ {
+  "w": "salt",
+  "start": 61.472,
+  "end": 61.772
+ },
+ {
+  "w": "to",
+  "start": 61.772,
+  "end": 61.992
+ },
+ {
+  "w": "preserve",
+  "start": 61.992,
+  "end": 62.192
+ },
+ {
+  "w": "fish",
+  "start": 62.192,
+  "end": 62.532
+ },
+ {
+  "w": "for",
+  "start": 62.532,
+  "end": 62.872
+ },
+ {
+  "w": "thieboudienne.",
+  "start": 62.872,
+  "end": 63.512
+ },
+ {
+  "w": "So",
+  "start": 63.726,
+  "end": 63.906
+ },
+ {
+  "w": "pink",
+  "start": 63.906,
+  "end": 64.426
+ },
+ {
+  "w": "water",
+  "start": 64.426,
+  "end": 64.866
+ },
+ {
+  "w": "seasons",
+  "start": 65.066,
+  "end": 65.426
+ },
+ {
+  "w": "Senegal's",
+  "start": 65.926,
+  "end": 66.406
+ },
+ {
+  "w": "national",
+  "start": 66.406,
+  "end": 66.726
+ },
+ {
+  "w": "dish?",
+  "start": 66.726,
+  "end": 66.966
+ },
+ {
+  "w": "But",
+  "start": 67.23,
+  "end": 67.47
+ },
+ {
+  "w": "in",
+  "start": 67.47,
+  "end": 67.75
+ },
+ {
+  "w": "twenty",
+  "start": 67.75,
+  "end": 68.11
+ },
+ {
+  "w": "twenty-two,",
+  "start": 68.11,
+  "end": 68.47
+ },
+ {
+  "w": "floods",
+  "start": 68.47,
+  "end": 69.13
+ },
+ {
+  "w": "nearly",
+  "start": 69.13,
+  "end": 69.45
+ },
+ {
+  "w": "erased",
+  "start": 69.45,
+  "end": 69.89
+ },
+ {
+  "w": "pink.",
+  "start": 69.89,
+  "end": 70.11
+ },
+ {
+  "w": "Floodwater",
+  "start": 70.395,
+  "end": 70.775
+ },
+ {
+  "w": "rushed",
+  "start": 70.775,
+  "end": 71.075
+ },
+ {
+  "w": "in",
+  "start": 71.075,
+  "end": 71.315
+ },
+ {
+  "w": "and",
+  "start": 71.315,
+  "end": 71.575
+ },
+ {
+  "w": "diluted",
+  "start": 71.575,
+  "end": 72.055
+ },
+ {
+  "w": "the",
+  "start": 72.055,
+  "end": 72.255
+ },
+ {
+  "w": "salty",
+  "start": 72.255,
+  "end": 72.595
+ },
+ {
+  "w": "lake.",
+  "start": 72.595,
+  "end": 72.815
+ },
+ {
+  "w": "No",
+  "start": 73.12,
+  "end": 73.32
+ },
+ {
+  "w": "salt,",
+  "start": 73.32,
+  "end": 73.78
+ },
+ {
+  "w": "no",
+  "start": 73.98,
+  "end": 74.12
+ },
+ {
+  "w": "algae",
+  "start": 74.12,
+  "end": 74.54
+ },
+ {
+  "w": "colour,",
+  "start": 74.54,
+  "end": 74.88
+ },
+ {
+  "w": "no",
+  "start": 75.2,
+  "end": 75.28
+ },
+ {
+  "w": "harvest?",
+  "start": 75.28,
+  "end": 75.78
+ },
+ {
+  "w": "Exactly.",
+  "start": 75.97,
+  "end": 76.29
+ },
+ {
+  "w": "Salt",
+  "start": 76.57,
+  "end": 76.78
+ },
+ {
+  "w": "mounds",
+  "start": 76.78,
+  "end": 76.99
+ },
+ {
+  "w": "washed",
+  "start": 76.99,
+  "end": 77.29
+ },
+ {
+  "w": "away,",
+  "start": 77.29,
+  "end": 77.51
+ },
+ {
+  "w": "jobs",
+  "start": 77.79,
+  "end": 77.95
+ },
+ {
+  "w": "vanished",
+  "start": 77.95,
+  "end": 78.39
+ },
+ {
+  "w": "overnight.",
+  "start": 78.39,
+  "end": 78.71
+ },
+ {
+  "w": "Communities",
+  "start": 79.094,
+  "end": 79.494
+ },
+ {
+  "w": "raised",
+  "start": 79.494,
+  "end": 79.654
+ },
+ {
+  "w": "money,",
+  "start": 79.654,
+  "end": 80.014
+ },
+ {
+  "w": "laid",
+  "start": 80.274,
+  "end": 80.354
+ },
+ {
+  "w": "pipes,",
+  "start": 80.354,
+  "end": 80.694
+ },
+ {
+  "w": "pumped",
+  "start": 80.994,
+  "end": 81.114
+ },
+ {
+  "w": "water",
+  "start": 81.114,
+  "end": 81.434
+ },
+ {
+  "w": "seaward.",
+  "start": 81.434,
+  "end": 81.874
+ },
+ {
+  "w": "They",
+  "start": 82.054,
+  "end": 82.234
+ },
+ {
+  "w": "pumped",
+  "start": 82.234,
+  "end": 82.654
+ },
+ {
+  "w": "a",
+  "start": 82.654,
+  "end": 82.794
+ },
+ {
+  "w": "lake",
+  "start": 82.794,
+  "end": 83.054
+ },
+ {
+  "w": "back",
+  "start": 83.054,
+  "end": 83.354
+ },
+ {
+  "w": "to",
+  "start": 83.354,
+  "end": 83.534
+ },
+ {
+  "w": "pink?",
+  "start": 83.534,
+  "end": 83.774
+ },
+ {
+  "w": "Slowly,",
+  "start": 84.13,
+  "end": 84.57
+ },
+ {
+  "w": "salinity",
+  "start": 84.89,
+  "end": 85.25
+ },
+ {
+  "w": "returned,",
+  "start": 85.25,
+  "end": 85.71
+ },
+ {
+  "w": "and",
+  "start": 86.01,
+  "end": 86.27
+ },
+ {
+  "w": "rosy",
+  "start": 86.27,
+  "end": 86.81
+ },
+ {
+  "w": "colour",
+  "start": 86.81,
+  "end": 87.09
+ },
+ {
+  "w": "followed.",
+  "start": 87.09,
+  "end": 87.45
+ },
+ {
+  "w": "Subscribe,",
+  "start": 87.8,
+  "end": 88.18
+ },
+ {
+  "w": "like,",
+  "start": 88.44,
+  "end": 88.58
+ },
+ {
+  "w": "share",
+  "start": 88.8,
+  "end": 89.04
+ },
+ {
+  "w": "Senegal's",
+  "start": 89.26,
+  "end": 89.76
+ },
+ {
+  "w": "lake",
+  "start": 89.76,
+  "end": 89.98
+ },
+ {
+  "w": "that",
+  "start": 89.98,
+  "end": 90.3
+ },
+ {
+  "w": "seasons",
+  "start": 90.3,
+  "end": 90.72
+ },
+ {
+  "w": "dinner.",
+  "start": 90.72,
+  "end": 91.02
+ }
+]
