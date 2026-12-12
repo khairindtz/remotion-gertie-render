@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.70;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -172,7 +172,7 @@ const lake=new THREE.Group();scene.add(lake);
   sph(0.16,new THREE.MeshStandardMaterial({color:'#ffe8b0',emissive:'#ffb45e',emissiveIntensity:1.5}),px,2.85,-0.6,lake).castShadow=false}}
 // SET B algae petri x+40
 const algae=new THREE.Group();algae.position.x=40;scene.add(algae);const cells=[];let sunBall=null;
-{box(18,0.5,5.2,MM.sand,0,-0.25,1.2,algae);box(30,9,1.2,mat('#7a4a56',0.95),0,2.8,-5.2,algae);
+{box(18,0.5,5.2,MM.sand,0,-0.25,1.2,algae);box(30,9,1.2,mat('#a86a76',0.95),0,2.8,-5.2,algae);
  const dish=cyl(2.5,2.5,0.24,MM.glass,0.3,3.0,-3.6,algae,44);dish.rotation.x=Math.PI/2;dish.castShadow=false;
  mesh(new THREE.TorusGeometry(2.5,0.1,10,52),MM.steel2,0.3,3.0,-3.46,algae);
  const agar=cyl(2.36,2.36,0.1,mat('#c47a8a',0.5),0.3,3.0,-3.68,algae,44);agar.rotation.x=Math.PI/2;
@@ -216,7 +216,7 @@ const shovel=new THREE.Group();scene.add(shovel);
  const grip=mesh(new THREE.TorusGeometry(0.13,0.035,8,16),MM.wood2,0,1.86,0,shovel);
  const blade=box(0.44,0.62,0.05,MM.steel,0,-0.95,0,shovel);blade.rotation.x=0.18;
  const tip=mesh(new THREE.ConeGeometry(0.22,0.34,4),MM.steel,0,-1.38,0.05,shovel);tip.rotation.set(0,Math.PI/4,Math.PI);tip.scale.z=0.22;
- const heap=sph(0.3,MM.salt,0,-0.78,0.14,shovel);heap.scale.set(1.1,0.5,0.8)}
+ const heap=sph(0.22,MM.salt,0,-0.82,0.12,shovel);heap.scale.set(1.0,0.42,0.7)}
 function holdShovel(c){shovel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.42);P.y=1.02;
  shovel.scale.setScalar(0.56);shovel.position.copy(P);shovel.rotation.set(0.22,c.root.rotation.y,0.20);
