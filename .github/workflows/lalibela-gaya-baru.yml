@@ -1,0 +1,95 @@
+# Render lalibela Video 174 GAYA BARU claude-3d-animated-shorts (three.js stickrig, 1080x1920 30fps, 58.77dtk, 24 chunk 2.5dtk + stitch ffmpeg + audio-lalibela/mix.wav stereo -14 LUFS). Caption Anton bakar di canvas engine.
+name: Render Lalibela GayaBaru 1080p
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    name: Render lalibela chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: lalibela-engine/package-lock.json
+      - name: Install engine deps + ffmpeg
+        working-directory: lalibela-engine
+        run: |
+          npm ci --no-audit --no-fund
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+          which google-chrome chromium chromium-browser google-chrome-stable 2>/dev/null || true
+      - name: Render chunk
+        working-directory: lalibela-engine
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          export T0=$(awk "BEGIN{print $CHUNK * 2.5}")
+          export T1=$(awk "BEGIN{print $CHUNK * 2.5 + 2.5}")
+          if [ "$CHUNK" -eq 22 ]; then export T1=56.63; fi
+          echo "chunk $CHUNK T0=$T0 T1=$T1"
+          timeout 2700 node render.cjs out/chunk-$CHUNK.mp4 1080 1920 30
+          ls -lh out/
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: lalibela-chunk-${{ matrix.chunk }}
+          path: lalibela-engine/out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 2
+  stills:
+    name: Stills lalibela QA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: 'npm', cache-dependency-path: lalibela-engine/package-lock.json}
+      - working-directory: lalibela-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 900 node render.cjs out/stills.mp4 540 960 30 0.6 3.4 6.2 8.8 11.5 14.5 17.5 20 22 25 27.5 30 32.5 35 37.5 40 42.5 45 48 50.5 53 55.5
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with: {name: lalibela-stills, path: lalibela-engine/out/still-*.jpg, retention-days: 3}
+  stitch:
+    name: Jahit lalibela 1080p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lalibela-chunk-*
+          path: chunks
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 22); do
+            f="chunks/lalibela-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          cat concat.txt
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy stitched.mp4
+          ffmpeg -v error -y -i stitched.mp4 -i audio-lalibela/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart lalibela-1080p.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 lalibela-1080p.mp4
+      - name: Upload final
+        uses: actions/upload-artifact@v4
+        with:
+          name: lalibela-1080p
+          path: lalibela-1080p.mp4
+          retention-days: 3
