@@ -84,7 +84,7 @@ const M={sea:new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.22,meta
  cream:mat('#d8cdb2',0.85),thatch:mat('#ffffff',1,0,texThatch),weave:mat('#ffffff',0.95,0,texWeave),
  red:mat('#a8321e',0.7,0.2),teal:mat('#0e7a7a',0.65),metal:mat('#8a9298',0.4,0.75),lead:mat('#4a4e55',0.55,0.6),
  glass:new THREE.MeshStandardMaterial({color:'#bfe8f2',roughness:0.15,metalness:0.2,transparent:true,opacity:0.75}),
- leaf:mat('#2e7a3c',1),leaf2:mat('#4a9a4a',1),trunk:mat('#5a4028',1),sand:mat('#d8c08a',1),
+ leaf:mat('#2e7a3c',1),leaf2:mat('#4a9a4a',1),trunk:mat('#5a4028',1),sand:mat('#a8895c',1),
  spleen:new THREE.MeshStandardMaterial({color:'#5e1830',roughness:0.35,metalness:0.05}),
  spleen2:new THREE.MeshStandardMaterial({color:'#7a2240',roughness:0.35,metalness:0.05}),
  coralA:mat('#e56a8a',0.9),coralB:mat('#ee8a3a',0.9),coralC:mat('#9a6ad6',0.9),rock:mat('#6a7a72',1),
@@ -131,8 +131,7 @@ function palm(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,-0.5,z)
  for(let i=0;i<3;i++)sph(0.14,M.wood2,0.35+i*0.22,3.05,(i-1)*0.2,g);return g}
 function dock(parent,x0=0){for(let i=0;i<14;i++)box(0.72,0.14,3.4,M.wood,x0-4.9+i*0.76,-0.07,-0.2,parent);
  for(let i=0;i<8;i++){cyl(0.09,0.11,1.4,M.trunk,x0-4.9+i*1.4,-0.75,-1.75,parent,8);}
- box(10.4,0.09,0.12,M.wood2,x0,0.62,-1.82,parent);
- for(let i=0;i<9;i++)cyl(0.035,0.035,0.62,M.wood2,x0-4.2+i*1.2,0.31,-1.82,parent,7)}
+}
 function crate(parent,x,z,ry=0,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  box(0.78,0.58,0.58,M.wood2,0,0.29,0,g);box(0.84,0.09,0.64,M.wood,0,0.6,0,g);return g}
 function barrel(parent,x,z,col='#2a5a8e',y=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
@@ -167,7 +166,7 @@ const village=new THREE.Group();scene.add(village);
 }
 // SET B bawah air terumbu x-40
 const reef=new THREE.Group();reef.position.x=-40;scene.add(reef);
-{const back=mesh(new THREE.PlaneGeometry(70,34),new THREE.MeshBasicMaterial({color:'#14586b',fog:false}),0,7,-22,reef);back.castShadow=false;
+{const back=mesh(new THREE.PlaneGeometry(70,34),new THREE.MeshBasicMaterial({color:'#0f4a5c',fog:false}),0,7,-22,reef);back.castShadow=false;
  const fl=mesh(new THREE.CircleGeometry(19,44),M.sand,0,-0.55,-3,reef);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  for(let i=0;i<11;i++)coral(reef,-11+i*2.2+(rnd()-0.5),-6.5-rnd()*3.5,0.9+rnd()*0.8);
  coral(reef,-4.6,-2.6,1.15);coral(reef,4.8,-2.8,1.2);coral(reef,-7.5,-4,1);coral(reef,7.8,-4.2,1);
@@ -268,17 +267,17 @@ const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false);
- scene.fog.color.set('#a8c8c0');hemi.color.set('#d8ecf5')}
-function under(){scene.fog.color.set('#2a7a8d');hemi.color.set('#bfe8e8')}
+ scene.fog.color.set('#a8c8c0');hemi.color.set('#cfe0ee');hemi.intensity=2.0}
+function under(){scene.fog.color.set('#1a5a6d');hemi.color.set('#a8d8d8');hemi.intensity=1.55}
 function duo(x1,z1,x2,z2,ry1,ry2){place(jaya,x1,z1,ry1);place(bram,x2,z2,ry2)}
 function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
  look(vl(pa,pb,w),vl(ta,tb,w),44,w>0&&w<1?roll:0)}
 function swim(c,x,z,ry,t){place(c,x,z,ry,1.55+Math.sin(t*2.1+c.phase)*0.08);c.root.rotation.x=-1.22;c.blob.visible=false;c.root.updateMatrixWorld(true);idle(c,t)}
 // 1 hero low push hook: Jaya kacamata kayu, Bram tabung O2, Sari keranjang
-shot(0,t=>{hideAll();duo(-0.8,0.35,0.5,-0.95,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
- holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0,1.05,0.5);
- place(sari,1.7,0.1,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
- camMove(t,0,V(0.15,0.95,4.25),V(0.15,1.15,3.6),V(0.15,1.45,-1.8),V(0.17,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
+shot(0,t=>{hideAll();duo(-0.55,0.35,0.5,-0.7,0.3,-0.5);idle(jaya,t);idle(bram,t);face(jaya,'grin');face(bram,'wide');
+ holdProp(jaya,goggles,0,1.32,0.55);holdProp(bram,tank,0.12,0.92,0.5);
+ place(sari,1.3,-1.15,-0.45);idle(sari,t);face(sari,'grin');holdProp(sari,basket,0,1.0,0.52);
+ camMove(t,0,V(0.1,0.95,4.65),V(0.1,1.15,3.95),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['50% BIGGER SPLEEN!',286,84,'#ffe36b']});
 // 2 OTS doubter
 shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,2.4);idle(jaya,t);idle(bram,t);face(bram,'smug');face(jaya,'calm');
  holdProp(bram,tank,0,1.05,0.5);holdSpear(jaya);
