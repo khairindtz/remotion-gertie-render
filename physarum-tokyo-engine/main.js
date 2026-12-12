@@ -339,11 +339,11 @@ function holdOne(c,prop,s='Right',dx=0,dy=1.05,dz=0.5){prop.visible=true;const P
  arm(c,s,P.clone(),dirW(c,s==='Left'?1:-1,-0.5,0))}
 // ---- kamera MANDAT PERSIS SKILL ----
 let focus=V(0,1.4,0),shadowR=11,bangAt=null,cardAt=null,dofAp=0.0012;
-function look(p,tg,fov=44,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+let curRoll=0;function look(p,tg,fov=44,roll=0){curRoll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
-function whipMove(t,li,pa,pb,ta,tb){const el=t-(li===0?0:L(li)-0.08);const w=ease((el-0.95)/0.28); // whip tepat 0,28dtk + roll
+function whipMove(t,li,pa,pb,ta,tb){const el=t-(li===0?0:L(li)-0.08);const w=Math.min(1,0.14*(0.35*prog(t,li)+0.65*eio(prog(t,li)))+0.86*ease((el-0.95)/0.28)); // whip 0,28dtk TANPA hold + roll
  look(vl(pa,pb,w),vl(ta,tb,w),44,(w>0&&w<1)?0.055*Math.sin(w*Math.PI):0)}
 function snapMove(t,li,pa,pb,ta,tb){const el=t-(L(li)-0.08);const snap=ease(el/0.25),push=eio(prog(t,li));
  look(vl(pa,pb,push),vl(ta,tb,push),52-19*snap-3*push,0)} // ECU snap-zoom fov 52->30
@@ -438,8 +438,63 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
  og.font=`${sz}px Anton, sans-serif`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
+
+// ===== MANDAT 13Des 02:38 (Kondo): pembicara BESAR medium-closeup wajah/lip-sync utuh +
+// kamera bergerak terus tanpa diam sedikit pun; whip/snap TANPA hold. Lapisan akhir kamera:
+// dialog -> reframe ke pembicara (push-in/orbit/whip-orbit/snap-zoom, wajah ke kamera);
+// narator -> gerakan desain shot (crane/ECU/dolly) + drift kontinu anti-plateau.
+const CHARMAP={yuki:yuki,ren:ren},WHIPLI=[4, 10, 16],SNAPLI=[8, 11, 18];
+function applyMandate(t,li){
+ const u=prog(t,li),eu=0.35*u+0.65*eio(u),sp=SPEAKER[li];
+ if(sp!=='narr'&&CHARMAP[sp]&&CHARMAP[sp].root.visible){
+  const c=CHARMAP[sp];c.root.updateMatrixWorld(true);
+  const p=c.root.position.clone(),head=headC(c);
+  const dir=camera.position.clone().sub(p);dir.y=0;
+  if(dir.lengthSq()<0.01)dir.set(0,0,1);dir.normalize();
+  let az=Math.atan2(dir.x,dir.z);const side=(li%2?1:-1);
+  az+=side*0.10*(eu-0.5);
+  let roll=0.012*Math.sin(u*Math.PI*2+li);
+  const el=t-(li===0?0:L(li)-0.08);
+  if(WHIPLI.includes(li)){const dur=(li<21?L(li+1)-0.08:DUR)-(li===0?0:L(li)-0.08);
+   const w=ease((el-dur*0.38)/0.28);az+=side*0.85*(w-0.5);roll+=0.05*Math.sin(w*Math.PI);}
+  let D=lerp(4.15,3.75,eu),fov=lerp(44,41.5,eu);
+  if(SNAPLI.includes(li)){const s=ease(el/0.25);fov=lerp(52,39,s)-2.5*eu;D=lerp(4.35,3.85,eu);}
+  const ty=p.y+(head.y-p.y)*0.62;
+  const target=V(p.x,ty,p.z);
+  const camY=lerp(p.y+1.15,p.y+1.32,eu);
+  const pos=V(p.x+Math.sin(az)*D,camY,p.z+Math.cos(az)*D);
+  c.root.rotation.y=Math.atan2(pos.x-p.x,pos.z-p.z);c.root.updateMatrixWorld(true);
+  look(pos,target,fov,roll);
+ }else{
+  const right=V(1,0,0).applyQuaternion(camera.quaternion);right.y=0;
+  if(right.lengthSq()<0.01)right.set(1,0,0);right.normalize();
+  const drift=right.multiplyScalar(0.14*(eu-0.5));drift.y=0.05*(eu-0.5);
+  const pos=camera.position.clone().add(drift);
+  const tg=focus.clone().add(drift.clone().multiplyScalar(0.55));
+  look(pos,tg,Math.max(28,camera.fov-1.2*eu),curRoll+0.008*Math.sin(u*Math.PI*2+li));
+ }
+}
+window.__audit=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
+ SHOTS[i].fn(t);applyMandate(t,i);
+ camera.updateMatrixWorld(true);const li=i,sp=SPEAKER[li];let spk=null;
+ if(sp!=='narr'&&CHARMAP[sp]&&CHARMAP[sp].root.visible){const c=CHARMAP[sp];c.root.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(c.root),pts=[];
+  for(const x of[box.min.x,box.max.x])for(const y of[box.min.y,box.max.y])for(const z of[box.min.z,box.max.z]){
+   const v=V(x,y,z).project(camera);pts.push([(v.x+1)/2,(1-v.y)/2]);}
+  const head=headC(c),hr=0.3*c.root.scale.x;
+  const right=V(1,0,0).applyQuaternion(camera.quaternion);
+  const hp=[head.clone().addScaledVector(right,-hr),head.clone().addScaledVector(right,hr),
+   head.clone().add(V(0,hr,0)),head.clone().add(V(0,-hr,0))].map(v=>{const q=v.project(camera);return[(q.x+1)/2,(1-q.y)/2];});
+  spk={body_h:Math.max(...pts.map(p=>p[1]))-Math.min(...pts.map(p=>p[1])),
+   body_y:[Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[1]))],
+   face_w:Math.abs(hp[1][0]-hp[0][0]),
+   face_x:[Math.min(hp[0][0],hp[1][0]),Math.max(hp[0][0],hp[1][0])],
+   face_y:[Math.min(hp[2][1],hp[3][1]),Math.max(hp[2][1],hp[3][1])],
+   head_y:head.y,box_h:box.max.y-box.min.y,head_pos:head.toArray(),root_pos:c.root.position.toArray(),root_ry:c.root.rotation.y,head_dir:c.head.getWorldDirection(new THREE.Vector3()).toArray()};}
+ return{t,li,sp,pos:camera.position.toArray(),target:focus.toArray(),fov:camera.fov,roll:curRoll,spk};};
+
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);applyMandate(t,i);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='yuki'&&yuki.root.visible)face(yuki,'talk');if(sp==='ren'&&ren.root.visible)face(ren,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
