@@ -1,0 +1,842 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.23
+ },
+ {
+  "w": "brainless",
+  "start": 0.23,
+  "end": 0.75
+ },
+ {
+  "w": "yellow",
+  "start": 0.75,
+  "end": 0.95
+ },
+ {
+  "w": "blob",
+  "start": 0.95,
+  "end": 1.27
+ },
+ {
+  "w": "rebuilt",
+  "start": 1.27,
+  "end": 1.77
+ },
+ {
+  "w": "Tokyo's",
+  "start": 1.77,
+  "end": 2.39
+ },
+ {
+  "w": "rail",
+  "start": 2.39,
+  "end": 2.61
+ },
+ {
+  "w": "map!",
+  "start": 2.61,
+  "end": 2.81
+ },
+ {
+  "w": "No",
+  "start": 3.113,
+  "end": 3.413
+ },
+ {
+  "w": "brain?",
+  "start": 3.413,
+  "end": 3.693
+ },
+ {
+  "w": "Yuki,",
+  "start": 3.993,
+  "end": 4.153
+ },
+ {
+  "w": "it",
+  "start": 4.393,
+  "end": 4.533
+ },
+ {
+  "w": "cannot",
+  "start": 4.533,
+  "end": 4.793
+ },
+ {
+  "w": "even",
+  "start": 4.793,
+  "end": 5.053
+ },
+ {
+  "w": "see",
+  "start": 5.053,
+  "end": 5.293
+ },
+ {
+  "w": "Tokyo.",
+  "start": 5.293,
+  "end": 5.633
+ },
+ {
+  "w": "Because",
+  "start": 6.077,
+  "end": 6.297
+ },
+ {
+  "w": "it",
+  "start": 6.297,
+  "end": 6.457
+ },
+ {
+  "w": "followed",
+  "start": 6.457,
+  "end": 6.677
+ },
+ {
+  "w": "food,",
+  "start": 6.677,
+  "end": 6.997
+ },
+ {
+  "w": "not",
+  "start": 7.217,
+  "end": 7.337
+ },
+ {
+  "w": "a",
+  "start": 7.337,
+  "end": 7.537
+ },
+ {
+  "w": "blueprint.",
+  "start": 7.537,
+  "end": 7.777
+ },
+ {
+  "w": "In",
+  "start": 8.199,
+  "end": 8.339
+ },
+ {
+  "w": "twenty",
+  "start": 8.339,
+  "end": 8.569
+ },
+ {
+  "w": "ten,",
+  "start": 8.569,
+  "end": 8.799
+ },
+ {
+  "w": "Hokkaido",
+  "start": 8.999,
+  "end": 9.299
+ },
+ {
+  "w": "scientists",
+  "start": 9.299,
+  "end": 9.579
+ },
+ {
+  "w": "tested",
+  "start": 9.579,
+  "end": 9.899
+ },
+ {
+  "w": "one",
+  "start": 9.899,
+  "end": 10.259
+ },
+ {
+  "w": "giant",
+  "start": 10.259,
+  "end": 10.659
+ },
+ {
+  "w": "cell.",
+  "start": 10.659,
+  "end": 10.939
+ },
+ {
+  "w": "One",
+  "start": 11.163,
+  "end": 11.423
+ },
+ {
+  "w": "cell?",
+  "start": 11.423,
+  "end": 11.763
+ },
+ {
+  "w": "That",
+  "start": 11.963,
+  "end": 12.063
+ },
+ {
+  "w": "blob",
+  "start": 12.063,
+  "end": 12.303
+ },
+ {
+  "w": "has",
+  "start": 12.303,
+  "end": 12.503
+ },
+ {
+  "w": "no",
+  "start": 12.503,
+  "end": 12.823
+ },
+ {
+  "w": "nerves",
+  "start": 12.823,
+  "end": 13.123
+ },
+ {
+  "w": "at",
+  "start": 13.123,
+  "end": 13.303
+ },
+ {
+  "w": "all!",
+  "start": 13.303,
+  "end": 13.503
+ },
+ {
+  "w": "Physarum",
+  "start": 13.802,
+  "end": 14.262
+ },
+ {
+  "w": "polycephalum.",
+  "start": 14.262,
+  "end": 14.982
+ },
+ {
+  "w": "Watch",
+  "start": 15.122,
+  "end": 15.262
+ },
+ {
+  "w": "it",
+  "start": 15.262,
+  "end": 15.362
+ },
+ {
+  "w": "hunt",
+  "start": 15.362,
+  "end": 15.502
+ },
+ {
+  "w": "oat",
+  "start": 15.502,
+  "end": 15.822
+ },
+ {
+  "w": "flakes.",
+  "start": 15.822,
+  "end": 16.142
+ },
+ {
+  "w": "Thirty-six",
+  "start": 16.597,
+  "end": 16.877
+ },
+ {
+  "w": "oat",
+  "start": 16.877,
+  "end": 17.127
+ },
+ {
+  "w": "flakes",
+  "start": 17.127,
+  "end": 17.377
+ },
+ {
+  "w": "marked",
+  "start": 17.377,
+  "end": 17.597
+ },
+ {
+  "w": "cities",
+  "start": 17.597,
+  "end": 17.897
+ },
+ {
+  "w": "around",
+  "start": 17.897,
+  "end": 18.177
+ },
+ {
+  "w": "Tokyo.",
+  "start": 18.177,
+  "end": 18.497
+ },
+ {
+  "w": "And",
+  "start": 18.839,
+  "end": 19.079
+ },
+ {
+  "w": "the",
+  "start": 19.079,
+  "end": 19.279
+ },
+ {
+  "w": "blob",
+  "start": 19.279,
+  "end": 19.499
+ },
+ {
+  "w": "started",
+  "start": 19.499,
+  "end": 19.999
+ },
+ {
+  "w": "right",
+  "start": 19.999,
+  "end": 20.299
+ },
+ {
+  "w": "on",
+  "start": 20.299,
+  "end": 20.519
+ },
+ {
+  "w": "Tokyo?",
+  "start": 20.519,
+  "end": 20.779
+ },
+ {
+  "w": "Exactly.",
+  "start": 21.198,
+  "end": 21.578
+ },
+ {
+  "w": "Light",
+  "start": 21.818,
+  "end": 21.998
+ },
+ {
+  "w": "blocked",
+  "start": 22.178,
+  "end": 22.338
+ },
+ {
+  "w": "water",
+  "start": 22.338,
+  "end": 22.618
+ },
+ {
+  "w": "and",
+  "start": 22.758,
+  "end": 22.798
+ },
+ {
+  "w": "mountains",
+  "start": 22.798,
+  "end": 23.038
+ },
+ {
+  "w": "it",
+  "start": 23.338,
+  "end": 23.398
+ },
+ {
+  "w": "avoids.",
+  "start": 23.398,
+  "end": 23.698
+ },
+ {
+  "w": "First,",
+  "start": 24.0,
+  "end": 24.24
+ },
+ {
+  "w": "it",
+  "start": 24.42,
+  "end": 24.54
+ },
+ {
+  "w": "spread",
+  "start": 24.54,
+  "end": 24.68
+ },
+ {
+  "w": "everywhere,",
+  "start": 24.68,
+  "end": 25.2
+ },
+ {
+  "w": "exploring",
+  "start": 25.36,
+  "end": 25.64
+ },
+ {
+  "w": "every",
+  "start": 25.64,
+  "end": 26.08
+ },
+ {
+  "w": "possible",
+  "start": 26.08,
+  "end": 26.42
+ },
+ {
+  "w": "route.",
+  "start": 26.42,
+  "end": 26.6
+ },
+ {
+  "w": "That",
+  "start": 26.866,
+  "end": 27.046
+ },
+ {
+  "w": "messy",
+  "start": 27.046,
+  "end": 27.426
+ },
+ {
+  "w": "web",
+  "start": 27.426,
+  "end": 27.666
+ },
+ {
+  "w": "looks",
+  "start": 27.666,
+  "end": 27.866
+ },
+ {
+  "w": "nothing",
+  "start": 27.866,
+  "end": 28.326
+ },
+ {
+  "w": "like",
+  "start": 28.326,
+  "end": 28.606
+ },
+ {
+  "w": "rail",
+  "start": 28.606,
+  "end": 28.826
+ },
+ {
+  "w": "lines.",
+  "start": 28.826,
+  "end": 29.046
+ },
+ {
+  "w": "Busy",
+  "start": 29.423,
+  "end": 29.703
+ },
+ {
+  "w": "tubes",
+  "start": 29.703,
+  "end": 29.923
+ },
+ {
+  "w": "thickened.",
+  "start": 29.923,
+  "end": 30.363
+ },
+ {
+  "w": "Useless",
+  "start": 30.503,
+  "end": 30.703
+ },
+ {
+  "w": "tubes",
+  "start": 30.703,
+  "end": 31.023
+ },
+ {
+  "w": "slowly",
+  "start": 31.023,
+  "end": 31.603
+ },
+ {
+  "w": "disappeared.",
+  "start": 31.603,
+  "end": 32.023
+ },
+ {
+  "w": "After",
+  "start": 32.348,
+  "end": 32.908
+ },
+ {
+  "w": "twenty-six",
+  "start": 32.908,
+  "end": 33.058
+ },
+ {
+  "w": "hours,",
+  "start": 33.058,
+  "end": 33.208
+ },
+ {
+  "w": "a",
+  "start": 33.448,
+  "end": 33.468
+ },
+ {
+  "w": "lean",
+  "start": 33.468,
+  "end": 33.708
+ },
+ {
+  "w": "network",
+  "start": 33.708,
+  "end": 34.048
+ },
+ {
+  "w": "remained.",
+  "start": 34.048,
+  "end": 34.248
+ },
+ {
+  "w": "Wait.",
+  "start": 34.558,
+  "end": 34.738
+ },
+ {
+  "w": "That",
+  "start": 34.998,
+  "end": 35.078
+ },
+ {
+  "w": "really",
+  "start": 35.078,
+  "end": 35.458
+ },
+ {
+  "w": "resembles",
+  "start": 35.458,
+  "end": 35.958
+ },
+ {
+  "w": "Tokyo's",
+  "start": 35.958,
+  "end": 36.618
+ },
+ {
+  "w": "rail",
+  "start": 36.618,
+  "end": 36.778
+ },
+ {
+  "w": "system!",
+  "start": 36.778,
+  "end": 37.138
+ },
+ {
+  "w": "Similar",
+  "start": 37.472,
+  "end": 37.712
+ },
+ {
+  "w": "efficiency,",
+  "start": 37.712,
+  "end": 38.152
+ },
+ {
+  "w": "cost,",
+  "start": 38.472,
+  "end": 38.652
+ },
+ {
+  "w": "and",
+  "start": 38.952,
+  "end": 38.952
+ },
+ {
+  "w": "backup",
+  "start": 38.952,
+  "end": 39.292
+ },
+ {
+  "w": "routes",
+  "start": 39.292,
+  "end": 39.552
+ },
+ {
+  "w": "if",
+  "start": 39.552,
+  "end": 39.732
+ },
+ {
+  "w": "links",
+  "start": 39.732,
+  "end": 39.932
+ },
+ {
+  "w": "break.",
+  "start": 39.932,
+  "end": 40.172
+ },
+ {
+  "w": "Not",
+  "start": 40.497,
+  "end": 40.677
+ },
+ {
+  "w": "identical.",
+  "start": 40.677,
+  "end": 41.197
+ },
+ {
+  "w": "But",
+  "start": 41.477,
+  "end": 41.617
+ },
+ {
+  "w": "comparable",
+  "start": 41.617,
+  "end": 42.157
+ },
+ {
+  "w": "to",
+  "start": 42.157,
+  "end": 42.417
+ },
+ {
+  "w": "human-built",
+  "start": 42.417,
+  "end": 42.957
+ },
+ {
+  "w": "rail.",
+  "start": 42.957,
+  "end": 43.137
+ },
+ {
+  "w": "So",
+  "start": 43.428,
+  "end": 43.588
+ },
+ {
+  "w": "engineers",
+  "start": 43.588,
+  "end": 44.148
+ },
+ {
+  "w": "should",
+  "start": 44.148,
+  "end": 44.348
+ },
+ {
+  "w": "just",
+  "start": 44.348,
+  "end": 44.548
+ },
+ {
+  "w": "hire",
+  "start": 44.548,
+  "end": 44.828
+ },
+ {
+  "w": "slime",
+  "start": 44.828,
+  "end": 45.188
+ },
+ {
+  "w": "now?",
+  "start": 45.188,
+  "end": 45.468
+ },
+ {
+  "w": "No.",
+  "start": 45.694,
+  "end": 45.914
+ },
+ {
+  "w": "Its",
+  "start": 46.094,
+  "end": 46.234
+ },
+ {
+  "w": "rules",
+  "start": 46.234,
+  "end": 46.434
+ },
+ {
+  "w": "inspired",
+  "start": 46.434,
+  "end": 46.814
+ },
+ {
+  "w": "smarter",
+  "start": 46.814,
+  "end": 47.194
+ },
+ {
+  "w": "network",
+  "start": 47.194,
+  "end": 47.534
+ },
+ {
+  "w": "design.",
+  "start": 47.534,
+  "end": 47.814
+ },
+ {
+  "w": "Flow",
+  "start": 48.161,
+  "end": 48.381
+ },
+ {
+  "w": "strengthens",
+  "start": 48.381,
+  "end": 48.901
+ },
+ {
+  "w": "paths.",
+  "start": 48.901,
+  "end": 49.221
+ },
+ {
+  "w": "Starved",
+  "start": 49.501,
+  "end": 49.761
+ },
+ {
+  "w": "paths",
+  "start": 49.761,
+  "end": 50.041
+ },
+ {
+  "w": "fade",
+  "start": 50.041,
+  "end": 50.361
+ },
+ {
+  "w": "away.",
+  "start": 50.361,
+  "end": 50.581
+ },
+ {
+  "w": "No",
+  "start": 50.868,
+  "end": 51.048
+ },
+ {
+  "w": "brain,",
+  "start": 51.048,
+  "end": 51.308
+ },
+ {
+  "w": "no",
+  "start": 51.568,
+  "end": 51.648
+ },
+ {
+  "w": "map,",
+  "start": 51.648,
+  "end": 51.868
+ },
+ {
+  "w": "still",
+  "start": 52.068,
+  "end": 52.208
+ },
+ {
+  "w": "found",
+  "start": 52.208,
+  "end": 52.408
+ },
+ {
+  "w": "the",
+  "start": 52.408,
+  "end": 52.528
+ },
+ {
+  "w": "balance?",
+  "start": 52.528,
+  "end": 52.708
+ },
+ {
+  "w": "Not",
+  "start": 53.03,
+  "end": 53.21
+ },
+ {
+  "w": "magic,",
+  "start": 53.21,
+  "end": 53.55
+ },
+ {
+  "w": "Ren.",
+  "start": 53.55,
+  "end": 53.81
+ },
+ {
+  "w": "Hunger",
+  "start": 54.07,
+  "end": 54.31
+ },
+ {
+  "w": "built",
+  "start": 54.31,
+  "end": 54.59
+ },
+ {
+  "w": "the",
+  "start": 54.59,
+  "end": 54.77
+ },
+ {
+  "w": "network.",
+  "start": 54.77,
+  "end": 54.95
+ },
+ {
+  "w": "Subscribe,",
+  "start": 55.242,
+  "end": 55.562
+ },
+ {
+  "w": "like,",
+  "start": 55.782,
+  "end": 55.882
+ },
+ {
+  "w": "and",
+  "start": 56.082,
+  "end": 56.102
+ },
+ {
+  "w": "share,",
+  "start": 56.102,
+  "end": 56.342
+ },
+ {
+  "w": "the",
+  "start": 56.342,
+  "end": 56.662
+ },
+ {
+  "w": "blob",
+  "start": 56.662,
+  "end": 56.922
+ },
+ {
+  "w": "that",
+  "start": 56.922,
+  "end": 57.222
+ },
+ {
+  "w": "mapped",
+  "start": 57.222,
+  "end": 57.462
+ },
+ {
+  "w": "Tokyo.",
+  "start": 57.462,
+  "end": 57.722
+ }
+]
