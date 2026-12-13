@@ -307,7 +307,7 @@ const OFFS=[0, 0, 0, 0, 40, 40, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 80, 8
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);if(li===0)place(finn,off+2.6,-0.9,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);if(li===0)place(finn,off+3.8,-0.9,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdFruit(maya);if(li!==35)holdBottle(finn);
