@@ -1,0 +1,25 @@
+name: Probe Tarsius Stills 230
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: tarsius-sulawesi-engine/package-lock.json
+      - name: Install + stills
+        working-directory: tarsius-sulawesi-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.63 4.41 7.02 10.21 13.28 16.61 20.18 23.0 25.63 28.56 31.31 34.29 37.68 40.79 43.9 47.05 50.04 53.12 56.18 58.72 61.52 64.75 67.39 70.33 73.7 76.34 79.1 82.27 85.07 88.27 92.1 95.87 99.2 102.21 105.23 108.25
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarsius-sulawesi-stills
+          path: tarsius-sulawesi-engine/out/still-*.jpg
+          retention-days: 2
