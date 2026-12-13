@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.98;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -113,7 +113,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f0e8d8';g.fillRect(0,0,w,h);
  for(let i=0;i<3200;i++){g.strokeStyle=['#ddd2ba','#f8f2e4','#e6dcc4','#cfc2a4'][i%4];g.globalAlpha=0.55;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+14+rnd()*22);g.stroke()}g.globalAlpha=1},2,2);
-const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a86a42';g.fillRect(0,0,w,h);
+const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#96603a';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#96603a','#bc7c4e','#8a5634','#c8905c'][i%4];g.globalAlpha=0.5;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*9,2+rnd()*4)}
  for(let i=0;i<240;i++){g.strokeStyle='#7a7a3e';g.globalAlpha=0.6;g.lineWidth=2;const x=rnd()*w,y=rnd()*h;
@@ -127,14 +127,14 @@ const texBark=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7a6a58';g.fillRect(0,0,w
 const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillStyle='#f2ead2';g.fillRect(0,0,w,h);g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
  // sifaka silhouette sideways hop: white body, black face, arms up, long legs, long tail
- g.strokeStyle='#8a7a5c';g.lineWidth=26;g.lineCap='round';
+ g.strokeStyle='#5a4630';g.lineWidth=30;g.lineCap='round';
  g.beginPath();g.moveTo(w*0.42,h*0.52);g.quadraticCurveTo(w*0.2,h*0.62,w*0.12,h*0.42);g.stroke();
  g.fillStyle='#f6f0e0';g.strokeStyle='#2a1c10';g.lineWidth=7;
  g.beginPath();g.ellipse(w*0.52,h*0.44,74,104,-0.15,0,7);g.fill();g.stroke();
  g.beginPath();g.arc(w*0.56,h*0.22,52,0,7);g.fill();g.stroke();
  g.fillStyle='#17100a';g.beginPath();g.ellipse(w*0.56,h*0.235,34,40,0,0,7);g.fill();
  g.fillStyle='#f2cf2c';for(const sx of[-1,1]){g.beginPath();g.arc(w*0.56+sx*15,h*0.22,7,0,7);g.fill()}
- g.strokeStyle='#e8dfca';g.lineWidth=30;
+ g.strokeStyle='#cbbfa4';g.lineWidth=34;
  for(const sx of[-1,1]){g.beginPath();g.moveTo(w*0.52+sx*44,h*0.36);g.lineTo(w*0.52+sx*92,h*0.14);g.stroke();
   g.beginPath();g.moveTo(w*0.5+sx*30,h*0.56);g.lineTo(w*0.5+sx*52,h*0.72);g.stroke()}
  g.textAlign='center';g.font='50px Anton, sans-serif';g.fillStyle='#8a3a1e';g.fillText('DANCES SIDEWAYS',w/2,h*0.84);
@@ -229,7 +229,7 @@ function dryFloor(parent){
 // SET A x0 hero sideways hop
 const setA=new THREE.Group();scene.add(setA);
 {dryFloor(setA);
- sifaka(setA,2.7,1.72,-3.7,1.3,0.08,'hop');
+ sifaka(setA,2.35,1.66,-3.9,1.25,0.08,'hop');
  sifaka(setA,-3.0,1.35,-4.6,1.0,-0.12,'hop');
  sifaka(setA,3.1,3.0,-5.25,0.85,0.05,'cling');
  board('DANCES SIDEWAYS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'ARMS UP, HOP HOP');
@@ -241,7 +241,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  sifaka(setB,0.2,3.2,-4.5,1.2,0.45,'leap');
  sifaka(setB,3.1,2.6,-5.25,1.0,0.05,'cling');
  sifaka(setB,-3.4,3.1,-5.85,0.9,-0.1,'cling');
- for(let i=0;i<4;i++){const r=mesh(new THREE.TorusGeometry(0.5+i*0.42,0.04,8,40),MM.ring,-1.2+i*0.9,3.5-Math.abs(i-1.5)*0.28,-4.1,setB);r.rotation.y=1.25;r.castShadow=false;if(i===1)glowLayer=r}
+ for(let i=0;i<4;i++){const r=mesh(new THREE.TorusGeometry(0.34+i*0.28,0.028,8,40),MM.ring,-1.2+i*0.9,3.5-Math.abs(i-1.5)*0.28,-4.1,setB);r.rotation.y=1.25;r.castShadow=false;if(i===1)glowLayer=r}
  board('LEAPS 10 METERS!',-6.9,5.3,-4.2,0.18,0.95,setB,'POWERFUL HIND LEGS');
  board('CLINGS UPRIGHT',6.9,5.3,-4.2,-0.18,0.92,setB,'TRUNK TO TRUNK');
  board('TREE ATHLETE FIRST',0,7.9,-10.8,0,1.0,setB,'GROUND DANCER SECOND')}
@@ -253,7 +253,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  sifaka(setC,6.4,2.5,-5.4,0.85,-0.15,'sun');
  sifaka(setC,-6.2,1.3,-5.2,0.8,0.3,'hop');
  const sunBall=sph(0.85,MM.glow,-6.5,7.6,-10.5,setC);sunBall.castShadow=false;
- for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.7+i*0.4,0.04,8,40),MM.ring,2.6,2.4,-3.3,setC);r.rotation.x=0.3;r.castShadow=false;if(i===1)glowLayer=r}
+ for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.45+i*0.28,0.028,8,40),MM.ring,2.6,2.4,-3.3,setC);r.rotation.x=0.3;r.castShadow=false;if(i===1)glowLayer=r}
  for(let i=0;i<8;i++){const f=sph(0.14,i%2?MM.orange:MM.yellow,-4.5+i*1.15,0.16,-2.5,setC);f.scale.y=0.85}
  board('MORNING SUNBATH',-6.9,5.3,-4.2,0.18,0.95,setC,'BELLIES TO THE SUN');
  board('LEAVES + BARK + FRUIT',6.9,5.3,-4.2,-0.18,0.9,setC,'SEASONAL MENU');
@@ -271,8 +271,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.fillStyle='#e8a83a';g.beginPath();g.ellipse(285,470,52,150,0.18,0,7);g.fill();
   g.fillStyle='#ffffff';g.textAlign='center';g.font='52px Anton, sans-serif';g.fillText('MADAGASCAR',w/2,745);
   g.font='34px Anton, sans-serif';g.fillText('DRY WEST+SOUTH',300,480)});
- const map=mesh(new THREE.PlaneGeometry(4.4,5.3),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-4.6,4.0,-8.9,setD);map.castShadow=false;
- box(4.6,5.5,0.12,MM.wood,-4.6,4.0,-9.08,setD);
+ const map=mesh(new THREE.PlaneGeometry(4.4,5.3),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-3.8,4.0,-8.9,setD);map.castShadow=false;
+ box(4.6,5.5,0.12,MM.wood,-3.8,4.0,-9.08,setD);
  for(let i=0;i<5;i++){const sk=sph(0.42,MM.char,4.9+i*0.55,0.34,-2.7-(i%2)*0.4,setD);sk.scale.y=0.8}
  for(let i=0;i<6;i++){cyl(0.05,0.07,0.8,MM.bark,-6.4+i*0.75,0.4,-2.6,setD,8);
   const lf=sph(0.34,MM.leaf2,-6.4+i*0.75,1.05,-2.6,setD);lf.scale.y=0.75}
