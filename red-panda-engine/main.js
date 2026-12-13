@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.84;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -168,7 +168,7 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function bambooCulm(parent,x,z,h=5.2,r=0.075,lean=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.z=lean;parent.add(g);
  cyl(r*0.85,r,h,MM.bamboo,0,h/2,0,g,12);
  for(let y=0.8;y<h;y+=0.85)cyl(r*1.18,r*1.18,0.07,MM.bambooD,0,y,0,g,12);
- for(let i=0;i<5;i++){const a=i/5*6.28+lean*4,lf=sph(0.42,MM.leaf,Math.cos(a)*0.55,h-0.35-(i%3)*0.55,Math.sin(a)*0.55,g);
+ for(let i=0;i<5;i++){const a=i/5*6.28+lean*4,lf=sph(0.34,MM.leaf,Math.cos(a)*0.55,h-0.35-(i%3)*0.55,Math.sin(a)*0.55,g);
   lf.scale.set(1.5,0.32,0.7);lf.rotation.y=-a}
  return g}
 function redPanda(parent,x,z,s=1,ry=0,mode='walk',dark=false,y=0){
@@ -247,7 +247,7 @@ function forestFloor(parent){
 // SET A x0 hero grip false thumb
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- redPanda(setA,-2.0,-3.1,1.55,0.35,'grip');
+ redPanda(setA,-2.4,-3.0,1.55,0.35,'grip');
  redPanda(setA,3.3,-4.9,1.05,-0.25,'walk');
  bambooCulm(setA,4.3,-4.4,5.6,0.09,0.06);bambooCulm(setA,-4.9,-4.2,5.2,0.08,-0.05);
  board('FALSE THUMB?!',-6.9,5.2,-4.2,0.18,0.95,setA,'A WRIST BONE');
