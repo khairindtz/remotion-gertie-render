@@ -138,7 +138,7 @@ const swimmers=[],bubbles=[],snowflakes=[];let glowLayer=null;
 function bekantan(parent,x,y,z,s=1,ry=0,male=true,swim=false){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.62,MM.fur,0,0,0,g);body.scale.set(0.95,1.15,0.85);
- const belly=sph(0.5,MM.cream,0,-0.18,0.34,g);belly.scale.set(0.9,1.05,0.75); // pot belly
+ const belly=sph(0.5,MM.cream,0,-0.18,0.34,g);belly.scale.set(0.78,0.92,0.62); // pot belly
  const chest=sph(0.42,MM.grey,0,0.42,0.3,g);chest.scale.set(0.95,0.8,0.6);
  const head=sph(0.34,MM.face,0,0.98,0.08,g);head.scale.set(0.9,1.05,0.92);
  const mane=sph(0.38,MM.furD,0,1.02,-0.1,g);mane.scale.set(1.05,1.1,0.7);
@@ -183,7 +183,7 @@ function riverFloor(parent){
 // SET A x0 hero: jantan berenang + jantan di dahan + betina
 const setA=new THREE.Group();scene.add(setA);
 {riverFloor(setA);
- bekantan(setA,3.6,1.35,-4.3,1.35,0.15,true,true);
+ bekantan(setA,2.85,1.3,-4.2,1.35,0.1,true,true);
  bekantan(setA,0.6,4.15,-4.9,1.0,0.1,true,false);
  bekantan(setA,-4.2,1.5,-5.6,0.9,0.2,false,true);
  bekantan(setA,-6.3,3.4,-5.6,0.6,0.7,false,false);
