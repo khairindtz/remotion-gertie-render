@@ -14,7 +14,7 @@ let WORDS=await getJ('./film/words.json'),LINES=await getJ('./film/lines.json');
 const FL=LINES.map(l=>({start:l.start,end:l.end,text:l.text,words:[]}));
 for(const w of WORDS){let i=FL.findIndex(l=>w.start>=l.start-0.06&&w.start<l.end+0.06);if(i<0)i=FL.length-1;FL[i].words.push({w:w.w,t:w.start,e:w.end});}
 const L=i=>FL[i].start,DUR=FL[FL.length-1].end+0.25;
-const SPEAKER=['marshall','senior','marshall','marshall','senior','marshall','narr','senior','warren','narr','senior','marshall','narr','senior','marshall','narr','warren','marshall','narr','senior','marshall','narr'];
+const SPEAKER=['marshall','senior','marshall','marshall','senior','marshall','narr','senior','warren','narr','senior','marshall','narr','senior','marshall','narr','warren','marshall','narr','senior','narr','senior','marshall','warren','narr','senior','marshall','narr','senior','marshall','narr','warren','marshall','narr'];
 const talking=(li,t)=>FL[li].words.some(w=>t>=w.t&&t<w.t+Math.max(0.09,(w.e-w.t)*0.6));
 const lineAt=t=>{let i=0;FL.forEach((l,k)=>{if(t>=l.start-0.08)i=k});return i};
 const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;document.body.appendChild(canvas);
@@ -200,14 +200,14 @@ const exam=new THREE.Group();exam.position.x=-40;scene.add(exam);let medal=null;
  const rib1=box(0.24,0.85,0.04,M.red,-0.18,0.82,-0.02,medal);rib1.rotation.z=0.22;
  const rib2=box(0.24,0.85,0.04,M.teal,0.18,0.82,-0.02,medal);rib2.rotation.z=-0.22;}
 let focus=V(0,1,0),dofAp=0.004,camDist=5,shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg);window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
+function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);focus=tg.clone();camDist=p.distanceTo(tg);window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
-function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
+function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<33?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
 function camCrane(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(60,54,u))}
 function camHero(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
 function camOTS(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
-function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
+function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<33?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
 function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,camU(t,li)),vl(ta,tb,camU(t,li)),lerp(52,33,s))}
 function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,w*0.9+0.1*camU(t,li));dofAp=0.006;look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
@@ -260,11 +260,38 @@ shot(18,t=>{hideAll();trio(-1.5,0.5,1.25,0.0,-2.9,-1.0);idle(marshall,t);idle(se
  camCrane(t,18,V(0.2,2.3,6.2),V(0.3,4.3,8.6),V(0,2.0,-3.8),V(0,2.0,-4.2));shadowR=15;cardAt=['AN INFECTION!',305,100,'#7ff2e2']});
 shot(19,t=>{hideAll();trio(-1.6,-0.7,0.85,-0.25,-2.9,-1.3);idle(marshall,t);idle(senior,t);idle(warren,t);face(senior,'grin');face(marshall,'grin');
  camHero(t,19,V(0.15,1.0,4.7),V(0.02,1.12,4.1),V(0.05,1.55,-1.9),V(0.08,1.6,-2.2));shadowR=11;cardAt=['NOT JUST STRESS',300,96,'#ffffff']});
-shot(20,t=>{hideAll();place(marshall,-40.9,-0.2,0.4);place(warren,-39.2,-0.5,-0.45);idle(marshall,t);idle(warren,t);face(marshall,'grin');face(warren,'grin');wave(marshall,t);
- camHero(t,20,V(-39.9,1.0,4.4),V(-40.05,1.12,3.8),V(-40,1.75,-2.0),V(-40,1.8,-2.3));shadowR=11;cardAt=['NOBEL PRIZE 2005',295,92,'#ffe36b']});
-shot(21,t=>{hideAll();trio(-0.85,0.5,0.95,0.0,-2.2,-0.7);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'grin');face(warren,'grin');wave(marshall,t);holdBeaker(marshall,1.02);
+
+shot(20,t=>{hideAll();trio(-1.5,0.5,1.25,0.0,-2.9,-1.0);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'calm');face(senior,'smug');pointAt(senior,V(4.9,3.3,-5.2));
+ crowd.slice(0,3).forEach((c,i)=>{place(c,2.9+i*1.05,-1.8-i*0.5,-0.5);idle(c,t);face(c,'calm')});
+ camCrane(t,20,V(0.4,4.4,8.6),V(0.1,2.4,6.0),V(0,2.0,-3.6),V(0,2.05,-4));shadowR=15;cardAt=['ACID BLOCKERS + SURGERY',290,76,'#ffffff']});
+shot(21,t=>{hideAll();trio(-1.3,-0.4,0.95,-0.5,-2.4,-1.3);idle(marshall,t);idle(senior,t);idle(warren,t);face(senior,'wide');face(marshall,'calm');
+ camWhip(t,21,V(-2.7,1.5,4.0),V(2.05,1.5,3.8),V(-1.15,1.35,-1.2),V(0.7,1.35,-1.2));shadowR=10;bangAt=headC(senior).add(V(0.3,0.55,0));cardAt=['PAIN CAME BACK',300,96,'#ffe36b']});
+shot(22,t=>{hideAll();place(marshall,38.7,-0.3,0.5);place(warren,41.1,-0.8,-0.6);idle(marshall,t);idle(warren,t);face(marshall,'grin');pointAt(marshall,V(40,2.9,-3.0));
+ camSnap(t,22,V(40.6,2.4,5.4),V(40.2,2.3,4.1),V(40,2.6,-3.3),V(40,2.65,-3.6));shadowR=11;cardAt=['STILL LIVING INSIDE',292,84,'#7ff2e2']});
+shot(23,t=>{hideAll();place(warren,38.7,-0.3,0.5);place(marshall,41.1,-0.8,-0.6);idle(warren,t);idle(marshall,t);face(warren,'grin');pointAt(warren,V(40,2.9,-3.0));
+ camSnap(t,23,V(40.6,2.4,5.4),V(40.2,2.3,4.1),V(40,2.6,-3.3),V(40,2.65,-3.6));shadowR=11;cardAt=['TINY CORKSCREWS',300,96,'#7ff2e2']});
+shot(24,t=>{hideAll();place(marshall,38.8,-0.5,0.55);place(senior,40.9,-0.9,-0.7);idle(marshall,t);idle(senior,t);face(marshall,'grin');face(senior,'wide');pointAt(marshall,V(40,3.1,-2.6));
+ camCrane(t,24,V(40.4,4.4,8.6),V(40.1,2.4,6.0),V(40,2.0,-3.6),V(40,2.05,-4));shadowR=15;cardAt=['BURROW THROUGH MUCUS',290,80,'#ffffff']});
+shot(25,t=>{hideAll();trio(-1.6,-0.7,0.75,-0.2,-2.9,-1.4);idle(marshall,t);idle(senior,t);idle(warren,t);face(senior,'shout');face(marshall,'grin');holdBeaker(marshall,1.02);
+ camDollyZoom(t,25,V(1.9,1.45,2.8),V(2.4,1.6,4.2),V(0,1.3,-1.6),V(-0.1,1.35,-1.8));shadowR=9;bangAt=headC(senior).add(V(0.3,0.5,0));cardAt=['ACID COULD NOT KILL THEM?',282,72,'#ffe36b']});
+shot(26,t=>{hideAll();trio(-0.55,0.35,1.25,-0.9,-2.1,-1.1);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'wide');pointAt(marshall,V(2.35,1.9,-3.15));
+ camHero(t,26,V(0.15,1.0,4.9),V(0.02,1.12,4.3),V(0,1.7,-1.7),V(0.05,1.78,-2.0));shadowR=11;cardAt=['AMMONIA SHIELD',300,100,'#7ff2e2']});
+shot(27,t=>{hideAll();place(marshall,-40.7,0.3,0.3);place(senior,-38.9,-0.5,-0.6);idle(marshall,t);idle(senior,t);face(marshall,'grin');face(senior,'wide');wave(marshall,t);
+ camCrane(t,27,V(-39.6,4.3,8.4),V(-40,2.4,5.9),V(-40,1.9,-3.4),V(-40,1.95,-3.8));shadowR=14;cardAt=['ANTIBIOTICS HEALED IT',290,80,'#ffe36b']});
+shot(28,t=>{hideAll();trio(-1.6,-0.7,0.85,-0.25,-2.9,-1.3);idle(marshall,t);idle(senior,t);idle(warren,t);face(senior,'grin');face(marshall,'grin');
+ camDollyZoom(t,28,V(1.9,1.45,2.8),V(2.4,1.6,4.2),V(0,1.3,-1.6),V(-0.1,1.35,-1.8));shadowR=9;cardAt=['NOT CALMER NERVES',295,88,'#ffffff']});
+shot(29,t=>{hideAll();trio(-0.55,0.35,1.3,-0.9,-2.1,-1.1);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'grin');wave(marshall,t);
+ camHero(t,29,V(0.15,1.0,4.9),V(0.02,1.12,4.3),V(0,1.65,-1.7),V(0.05,1.72,-2.0));shadowR=11;cardAt=['TEST. TREAT. DONE.',300,96,'#7ff2e2']});
+shot(30,t=>{hideAll();trio(-1.5,0.5,1.25,0.0,-2.9,-1.0);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');pointAt(marshall,V(4.9,3.3,-5.2));
+ crowd.slice(0,3).forEach((c,i)=>{place(c,3.0+i*1.0,-2.0-i*0.5,-0.5);idle(c,t);face(c,'grin')});
+ camCrane(t,30,V(0.2,2.3,6.2),V(0.3,4.3,8.6),V(0,2.0,-3.8),V(0,2.0,-4.2));shadowR=15;cardAt=['RULEBOOK REWRITTEN',295,88,'#ffffff']});
+shot(31,t=>{hideAll();place(warren,-40.9,-0.2,0.4);place(marshall,-39.2,-0.5,-0.45);idle(warren,t);idle(marshall,t);face(warren,'grin');face(marshall,'grin');wave(warren,t);
+ camHero(t,31,V(-39.9,1.0,4.4),V(-40.05,1.12,3.8),V(-40,1.75,-2.0),V(-40,1.8,-2.3));shadowR=11;cardAt=['STOCKHOLM CALLED',300,96,'#ffe36b']});
+shot(32,t=>{hideAll();place(marshall,-40.9,-0.2,0.4);place(warren,-39.2,-0.5,-0.45);idle(marshall,t);idle(warren,t);face(marshall,'grin');face(warren,'grin');wave(marshall,t);
+ camHero(t,32,V(-39.9,1.0,4.4),V(-40.05,1.12,3.8),V(-40,1.75,-2.0),V(-40,1.8,-2.3));shadowR=11;cardAt=['NOBEL PRIZE 2005',295,92,'#ffe36b']});
+shot(33,t=>{hideAll();trio(-0.85,0.5,0.95,0.0,-2.2,-0.7);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'grin');face(warren,'grin');wave(marshall,t);holdBeaker(marshall,1.02);
  crowd.forEach((c,i)=>{place(c,-3.7+i*1.25,-1.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camCrane(t,21,V(0,2.0,5.8),V(0,3.6,8.2),V(0,2.0,-3.2),V(0,1.95,-4));shadowR=15;cardAt=['THE BACTERIA DRINK',295,88,'#ffe36b']});
+ camCrane(t,33,V(0,2.0,5.8),V(0,3.6,8.2),V(0,2.0,-3.2),V(0,1.95,-4));shadowR=15;cardAt=['THE BACTERIA DRINK',295,88,'#ffe36b']});
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
@@ -284,7 +311,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={marshall,senior,warren};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/((window.__amFace||0.25)*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -295,7 +322,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
-  const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
+  const upper=head.clone();upper.y-=0.30;upper.x+=(window.__amOff||0);look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
  camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
  const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
  const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
@@ -303,9 +330,68 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  window.__speaker={li,sp,faceWidthPct:+(Math.abs(bb.x-a.x)/2*100).toFixed(1),bodyHeightPct:+(Math.abs(tp.y-fp.y)/2*100).toFixed(1),
   headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],dist:+camera.position.distanceTo(head).toFixed(2),
   facingDot:+dirW(c,0,0,1).dot(toCam).toFixed(2),reframed:need}}
-window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
+window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);amStage(t,i);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
+
+// ===== ANTI-MONOTON v2 (Kondo 14 Des 2026 03:41, skill poin 15) =====
+// Tabel variasi: dialog ecu/low/ots/dutch/side/medium/benda/high;
+// narasi wide-walk/top/crane-env/side-walk/benda/low-env/orbit.
+// Aksi fisik nyata: jalan (clip walk), lompat, swap, OTS punggung, tunjuk benda.
+const AMPROPS=[beaker];
+const AMD=['ecu','low','ots','dutch','side','medium','benda','high'];
+const AMN=['wide-walk','low-env','side-walk','benda','orbit','medium'];
+const AMMODE=[];{let d=0,n=0;for(let li=0;li<FL.length;li++){
+ if(li===0)AMMODE.push('hook');else if(li===FL.length-1)AMMODE.push('payoff');
+ else if(SPEAKER[li]==='narr')AMMODE.push(AMN[n++%AMN.length]);
+ else AMMODE.push(AMD[d++%AMD.length]);}}
+function amWalk(c,t,dir){SR.clipAt(c,'walk',t*1.25+c.phase*3);
+ c.root.rotation.y='x'==='z'?0.15:(dir>0?1.22:-1.22);c.root.updateMatrixWorld(true)}
+function amStage(t,li){const mode=AMMODE[li];window.__amMode=mode;
+ window.__amFace={ecu:0.38,low:0.27,ots:0.26,dutch:0.30,side:0.22,medium:0.25,benda:0.17,high:0.20}[mode]||0.25;
+ window.__amOff=(li%2?0.38:-0.38);
+ if(mode==='hook'||mode==='payoff')return;
+ const u=eio(prog(t,li)),vis=ALL.filter(c=>c.root.visible);if(!vis.length)return;
+ const cx=vis.reduce((s,c)=>s+c.root.position.x,0)/vis.length;
+ const cz=vis.reduce((s,c)=>s+c.root.position.z,0)/vis.length;
+ const dir=li%4<2?1:-1,hideProps=()=>AMPROPS.forEach(p=>p.visible=false);
+ const walkMove=(c,k,span)=>{if('x'==='z'){c.root.position.z+=(u-0.5)*span;c.root.position.x+=(k-1)*0.35}
+   else{c.root.position.x+=(u-0.5)*dir*span;c.root.position.z+=(k-1)*0.55}amWalk(c,t+k*0.4,dir)};
+ if(['wide-walk','side-walk','crane-env','top','orbit','low-env'].includes(mode)){
+  hideProps();vis.slice(0,3).forEach((c,k)=>walkMove(c,k,2.7-k*0.55));
+  if(mode==='wide-walk')look(V(cx-dir*1.3,2.0,8.8-u*1.3),V(cx,1.45,cz-2.8),50);
+  else if(mode==='side-walk')look(V(cx+dir*4.7,1.7,cz+3.6-u*0.9),V(cx,1.4,cz-0.8),46);
+  else if(mode==='crane-env')look(V(cx-dir*2.6,5.4-u*1.7,9.6-u*1.7),V(cx,1.25,cz-3.4),52);
+  else if(mode==='top')look(V(cx+dir*1.5,8.4-u*1.1,cz+4.8),V(cx,0.5,cz-1.6),50);
+  else if(mode==='low-env')look(V(cx-dir*0.9,0.42,7.0-u*1.1),V(cx,1.95,cz-2.6),52);
+  else{const a=-0.75+u*1.5,R=4.6;look(V(cx+Math.sin(a)*R,2.7+u*0.9,cz+Math.cos(a)*R),V(cx,1.45,cz-1.4),48)}
+  shadowR=16;return}
+ let sp=vis[0];
+ if(typeof CHARMAP!=='undefined'&&CHARMAP[SPEAKER[li]]&&CHARMAP[SPEAKER[li]].root.visible)sp=CHARMAP[SPEAKER[li]];
+ else if(SPEAKER[li]===SPEAKER[1]&&ALL[1].root.visible)sp=ALL[1];else if(ALL[0].root.visible)sp=ALL[0]
+ const other=vis.find(c=>c!==sp)||sp,head=headC(sp),sx=sp.root.position.x,sz=sp.root.position.z;
+ if(mode==='ecu'){other.root.position.x+=dir*1.5;other.root.position.z-=1.3;other.root.updateMatrixWorld(true);
+  look(V(head.x+dir*0.52,head.y+0.16,sz+2.15-u*0.38),V(head.x-dir*0.24,head.y-0.30,sz-1.2),42)}
+ else if(mode==='low'){hideProps();sp.root.position.y+=Math.sin(u*Math.PI)*0.34;sp.root.updateMatrixWorld(true);wave(sp,t);
+  look(V(sx-dir*0.75,0.45,sz+3.7-u*0.55),V(sx,1.85,sz-1.6),48)}
+ else if(mode==='ots'){hideProps();other.root.position.set(cx-dir*1.08,0,cz+2.2);
+  other.root.rotation.y=Math.PI+dir*0.28;other.root.updateMatrixWorld(true);idle(other,t);
+  look(V(cx-dir*0.5,1.66,cz+4.3-u*0.55),V(head.x,head.y-0.32,sz-1.4),44)}
+ else if(mode==='dutch'){look(V(sx+dir*1.55,1.9,sz+3.4-u*0.65),V(head.x-dir*0.2,head.y-0.38,sz-1.2),44,0.13)}
+ else if(mode==='side'){hideProps();sp.root.position.x+=(u-0.5)*dir*1.8;
+  SR.clipAt(sp,'walk',t*1.25+sp.phase*3);sp.root.rotation.y=dir*0.95;sp.root.updateMatrixWorld(true);
+  look(V(cx+dir*3.5,1.62,cz+3.3-u*0.5),V(sx,1.42,sz-1.0),45)}
+ else if(mode==='medium'){const hx=vis[0].root.position.x;vis[0].root.position.x=vis[1]?vis[1].root.position.x:hx;
+  if(vis[1])vis[1].root.position.x=hx;vis.forEach(c=>c.root.updateMatrixWorld(true));
+  look(V(cx-dir*0.95,1.52,cz+4.5-u*0.75),V(cx+dir*0.25,1.48,cz-2.2),45)}
+ else if(mode==='benda'){const prop=AMPROPS.find(p=>p.visible);
+  if(prop){arm(sp,'Right',Lw(sp,-0.62,1.92,0.3),dirW(sp,-1,-0.2,0.3));
+   look(V(prop.position.x+dir*0.55,prop.position.y+0.42,prop.position.z+1.95-u*0.32),
+        V(prop.position.x-dir*0.18,prop.position.y+0.30,prop.position.z-0.9),44)}
+  else look(V(sx+dir*0.6,1.7,sz+3.2-u*0.5),V(head.x,head.y-0.35,sz-1.2),44)}
+ else if(mode==='high'){look(V(cx+dir*1.9,3.7-u*0.55,cz+4.7-u*0.6),V(cx,1.15,cz-2.4),48)}
+ shadowR=13}
+
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);amStage(t,i);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)&&CHARMAP[sp]&&CHARMAP[sp].root.visible)face(CHARMAP[sp],'talk');
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
