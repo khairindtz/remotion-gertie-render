@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.98;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.05;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -112,15 +112,15 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 235 sets ref ref-photos/: anoa hitam pekat sleek, pinggul lebih tinggi, tanduk lurus ke belakang, kaus kaki putih, anak coklat =====
-const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#241a14';g.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){g.fillStyle=['#32241a','#1c130e','#3e2c20','#2a1e16','#4a3626'][i%5];g.globalAlpha=0.6;
+const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#3d2c20';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=['#4a3828','#2e2018','#5a4432','#3d2c20','#6a5240'][i%5];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,16+rnd()*28,3+rnd()*6)}g.globalAlpha=1},2,2);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e3e2a';g.fillRect(0,0,w,h);
  for(let i=0;i<2800;i++){g.fillStyle=['#6e5a3e','#4e3e2a','#7e6a48','#3e6a34','#8a7a52'][i%5];g.globalAlpha=0.65;
   g.fillRect(rnd()*w,rnd()*h,4,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);
  g.strokeStyle='#7a4c26';g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);
- g.fillStyle='#241a14';g.beginPath();g.ellipse(220,245,150,82,0,0,7);g.fill();
+ g.fillStyle='#3d2c20';g.beginPath();g.ellipse(220,245,150,82,0,0,7);g.fill();
  g.beginPath();g.ellipse(385,215,52,62,0,0,7);g.fill();
  g.fillStyle='#f8f2e4';g.fillRect(300,300,16,52);g.fillRect(150,300,16,52);
  g.strokeStyle='#8a7a68';g.lineWidth=20;g.lineCap='round';
@@ -129,7 +129,7 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w
  g.fillStyle='#144a6a';g.font='50px Anton, sans-serif';g.textAlign='center';g.fillText('90 CM AT SHOULDER',256,58);
  g.fillStyle='#3a2e26';g.font='36px Anton, sans-serif';g.fillText('STRAIGHT HORNS, BOTH SEXES',256,352)});
 const MM={skin:mat('#ffffff',0.82,0,texSkin),skin2:mat('#2e2018',0.85),wool:mat('#4a3828',0.98),calf:mat('#7a4c2e',0.95),
- snout:mat('#1c130e',0.8),noseTip:mat('#120d0a',0.7),black:mat('#0e0a08',0.45),ivory:mat('#9a8a76',0.5),ivory2:mat('#7a6a58',0.55),
+ snout:mat('#1c130e',0.8),noseTip:mat('#120d0a',0.7),black:mat('#0e0a08',0.45),ivory:mat('#c8b89e',0.5),ivory2:mat('#7a6a58',0.55),
  ground:mat('#ffffff',0.98,0,texGround),mud:mat('#4e3a26',0.55),mud2:mat('#6e5236',0.6),water:mat('#2e6a6e',0.16,0.05),
  wood:mat('#5a3a22',0.92),wood2:mat('#7a4c28',0.9),leaf:mat('#2e7a3e',0.95),leaf2:mat('#4a9a4e',0.95),leaf3:mat('#1e5a2e',0.95),
  rock:mat('#8a8478',0.95),rock2:mat('#6e685c',0.95),fruit:mat('#e86a10',0.6),fruit2:mat('#c83a2e',0.6),yellow:mat('#f2b81c',0.6),
@@ -154,7 +154,7 @@ function anoa(parent,x,y,z,s=1,ry=0,mountain=false,calf=false){const g=new THREE
   const eye=sph(0.048,MM.black,sd*0.21,1.44,1.34,g);eye.castShadow=false;
   const ear=sph(0.13,coat,sd*0.3,1.5,1.02,g);ear.scale.set(0.45,0.85,0.7);ear.rotation.z=sd*0.5;
   const earIn=sph(0.08,MM.calf,sd*0.33,1.5,1.08,g);earIn.scale.set(0.3,0.7,0.55);earIn.castShadow=false;
-  if(!calf){const horn=cyl(0.008,0.055,mountain?0.55:0.78,mountain?MM.ivory2:MM.ivory,sd*0.14,1.78,0.92,g,8);
+  if(!calf){const horn=cyl(0.01,0.07,mountain?0.65:0.95,mountain?MM.ivory2:MM.ivory,sd*0.14,1.78,0.92,g,8);
    horn.rotation.x=-0.92;horn.rotation.z=sd*0.12;
    const hbase=cyl(0.06,0.07,0.16,MM.ivory2,sd*0.14,1.58,1.12,g,8);hbase.rotation.x=-0.9}
   else{const bud=sph(0.045,MM.ivory2,sd*0.13,1.62,1.1,g);bud.castShadow=false}
@@ -194,7 +194,7 @@ function fence(parent,x0,x1,z,gap=false){for(let x=x0;x<=x1;x+=1.6){if(gap&&x>-1
 // SET A x0 hutan dataran rendah + anoa hero besar tanduk lurus
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- anoa(setA,-3.2,0,-3.8,1.7,0.85,false);anoa(setA,3.6,0,-6.6,1.0,-0.4,false);
+ anoa(setA,-2.55,0,-3.9,1.9,0.72,false);anoa(setA,3.6,0,-6.6,1.0,-0.4,false);
  anoa(setA,-6.2,0,-8.0,0.85,0.7,false);anoa(setA,6.2,0,-9.0,0.8,-0.6,true);anoa(setA,0.4,0,-9.9,0.6,0.2,false,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.42,depthWrite:false}),-1.5,3.1,-2.6,setA);
