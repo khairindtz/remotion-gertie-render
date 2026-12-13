@@ -275,7 +275,7 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   else if(li===35){wave(nova,t);wave(leo,t+0.2);face(nova,'grin');face(leo,'grin')}
   else {pointAt(nova,V(off+0.3,2.7,-4.6));holdCup(leo)}
   if(li===34||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-2.7+i*1.15,-0.55-(i%2)*0.7,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0)camHero(t,li,V(off-0.25,1.12,3.75),V(off-0.28,1.2,3.15),V(off-0.15,1.62,-1.2),V(off-0.1,1.68,-1.5));
+  if(li===0)camHero(t,li,V(off+0.42,1.12,3.9),V(off+0.38,1.2,3.3),V(off+0.42,1.62,-1.2),V(off+0.45,1.68,-1.5));
   else if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+1.55,1.55,3.5),V(off+1.35,1.5,2.9),V(off-0.25,1.55,-1.9),V(off-0.3,1.6,-2.2));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
