@@ -1,0 +1,25 @@
+name: Probe Sifaka Stills 234
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: verreaux-sifaka-engine/package-lock.json
+      - name: Install + stills
+        working-directory: verreaux-sifaka-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.75 2.83 5.05 7.43 10.91 12.96 15.76 19.01 21.04 24.04 26.46 28.54 30.78 33.09 35.55 38.37 40.85 42.96 45.62 48.37 50.66 53.25 55.96 58.40 61.04 63.58 65.60 68.48 71.04 72.78 75.91 79.13 81.38 83.98 86.81 89.95
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verreaux-sifaka-stills
+          path: verreaux-sifaka-engine/out/still-*.jpg
+          retention-days: 2
