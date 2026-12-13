@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.63;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -108,6 +108,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 213 sets ref ref-photos/: lumpur poligon beige, batu dolomit gelap angular, alur kembar, panel es tipis =====
 const texMud=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8a87e';g.fillRect(0,0,w,h);
  for(let i=0;i<1600;i++){g.fillStyle=['#d4b48c','#b8986e','#e0c49c','#a8885e'][i%4];g.globalAlpha=0.5;g.fillRect(rnd()*w,rnd()*h,10+rnd()*26,7+rnd()*16)}
@@ -131,13 +132,13 @@ const texIce=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#dcecf2';g.fillRect(0,0,w,
 const MM={mud:mat('#ffffff',0.96,0,texMud),wetmud:mat('#ffffff',0.5,0.05,texWetMud),
  rockD:new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.95,flatShading:true,map:texRockD}),
  rockTan:new THREE.MeshStandardMaterial({color:'#b08a64',roughness:0.95,flatShading:true,map:texRockD}),
- groove:mat('#7a5c40',0.9),ridge:mat('#e2c69e',0.95),mtn:mat('#8a6a52',1),mtn2:mat('#6e5244',1),mtn3:mat('#a07a5c',1),
+ groove:mat('#7a5c40',0.9),ridge:mat('#e2c69e',0.95),mtn:mat('#7d5f4a',1),mtn2:mat('#64483a',1),mtn3:mat('#8f7057',1),
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#8a9298',0.35,0.8),black:mat('#17141a',0.6),
  white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),dark:mat('#3a2a1c',0.9),
- cream:mat('#f0e2c8',0.8),gold:mat('#c9a227',0.35,0.7),shrub:mat('#6a6e42',1),shrub2:mat('#8a844e',1),
+ cream:mat('#f0e2c8',0.8),gold:mat('#c9a227',0.35,0.7),shrub:mat('#6e6242',1),shrub2:mat('#857550',1),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
- ice:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.82,roughness:0.18,metalness:0.05,map:texIce}),
- pond:new THREE.MeshStandardMaterial({color:'#a8c4cc',transparent:true,opacity:0.55,roughness:0.08,metalness:0.25}),
+ ice:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.66,roughness:0.18,metalness:0.05,map:texIce}),
+ pond:new THREE.MeshStandardMaterial({color:'#7fa8b4',transparent:true,opacity:0.5,roughness:0.08,metalness:0.25}),
  screen:new THREE.MeshStandardMaterial({color:'#123a2a',emissive:'#2aff9a',emissiveIntensity:0.55,roughness:0.3})};
 const sliders=[],icePanels=[],windStreaks=[],spinners=[],shrubs=[];
 function rock(parent,x,z,s=0.5,tan=false,y=null){const g=new THREE.Group();g.position.set(x,y===null?s*0.42:y,z);g.rotation.y=rnd()*6.28;parent.add(g);
@@ -232,7 +233,7 @@ const gpsUnit=new THREE.Group();scene.add(gpsUnit);
  for(let i=0;i<3;i++)sph(0.035,MM.black,-0.12+i*0.12,-0.24,0.1,gpsUnit)}
 function holdGPS(c){gpsUnit.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.42);P.y=1.18;
- gpsUnit.scale.setScalar(0.72);gpsUnit.position.copy(P);gpsUnit.rotation.set(-0.12,c.root.rotation.y,0.1);
+ gpsUnit.scale.setScalar(0.48);gpsUnit.position.copy(P);gpsUnit.rotation.set(-0.12,c.root.rotation.y,0.1);
  arm(c,'Left',P.clone().add(V(0,-0.18,0.05)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar Ben
 const magnifier=new THREE.Group();scene.add(magnifier);
@@ -241,7 +242,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const handle=cyl(0.045,0.055,0.62,MM.wood,0,-0.42,0,magnifier,10)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
- magnifier.scale.setScalar(0.72);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
+ magnifier.scale.setScalar(0.58);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
  arm(c,'Right',P.clone().add(V(0,-0.3,0.06)),dirW(c,-1,-0.3,0.4))}
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.wood,0,0,0,stick,10);sph(0.075,MM.wood2,0,1.28,0,stick);cyl(0.05,0.06,0.3,MM.black,0,-1.28,0,stick,8)}
