@@ -324,7 +324,7 @@ for(let li=0;li<34;li++){
  shot(li,t=>{hideAll();const off=SETOFF[li],type=TYPES[li],sp=SPEAKER[li];
   const sway=Math.sin(t*1.7+li)*0.06;
   if(type==='crane'||type==='pullback'){
-   duo(off-1.5,0.85,off+1.35,0.35,0.3,-0.5);
+   duo(off-1.35,1.45,off+1.2,1.0,0.3,-0.5);
    place(nia,off+2.9,-0.7,-0.5);idle(nia,t);face(nia,li===33?'grin':'calm');
    crowd.slice(0,li===33?6:3).forEach((c,i)=>{place(c,off-4.1+i*1.35,-0.7-(i%2)*0.9,0.3);idle(c,t);face(c,li===33?'grin':'calm');if(li===33)wave(c,t+i*0.22)});
   }else if(type==='ots'){
@@ -334,7 +334,7 @@ for(let li=0;li<34;li++){
    duo(off-0.55,-0.4,off+0.8,-1.05,0.55,-0.7);
    place(nia,off+2.2,-0.7,-0.5);idle(nia,t);face(nia,'wide');
   }else if(type==='whip'){
-   duo(off-1.05,0.2,off+1.1,-0.4,0.55,-0.8);
+   duo(off-0.95,0.5,off+0.95,-0.05,0.55,-0.8);
    place(nia,off+2.3,-1.1,-0.5);idle(nia,t);face(nia,'wide');
   }else{
    duo(off-0.12+sway,0.55,off+1.05,-0.35,0.38,-0.55);
@@ -354,7 +354,7 @@ for(let li=0;li<34;li++){
   else if(type==='ots')camMove(t,li,V(off+1.85,1.78,3.8),V(off+1.3,1.64,3.0),V(off-0.35,1.56,-2.4),V(off-0.45,1.6,-2.8),43);
   else if(type==='ecu')camMove(t,li,V(off+1.1,2.0,4.05),V(off+0.8,1.88,3.15),V(off-0.4,1.52,-2.3),V(off-0.5,1.58,-2.7),42,0,33);
   else if(type==='crane')camMove(t,li,V(off,3.5,5.9),V(off,2.15,4.7),V(off,1.75,-3.0),V(off,1.82,-3.4),48);
-  else if(type==='whip')whipCam(t,li,V(off-2.3,1.72,3.5),V(off+1.75,1.62,3.15),V(off-0.9,1.6,-1.9),V(off+0.55,1.6,-1.9),li%2?0.05:-0.05);
+  else if(type==='whip')whipCam(t,li,V(off-2.15,1.72,3.45),V(off+1.45,1.62,3.35),V(off-0.8,1.6,-1.8),V(off+0.75,1.6,-1.7),li%2?0.05:-0.05);
   else if(type==='dolly')camMove(t,li,V(off,2.55,7.4),V(off,3.45,8.9),V(off+0.1,1.68,-3.2),V(off+0.1,1.62,-3.7),50,0.05,36);
   else camMove(t,li,V(off,2.3,6.9),V(off,3.7,9.2),V(off,1.9,-3.4),V(off,1.82,-4.2),50,0,37);
  });
