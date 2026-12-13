@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.05;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.14;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#7fb2d8');gr.addColorStop(0.55,'#c8d8dc');gr.addColorStop(1,'#f2c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e7a8e');gr.addColorStop(0.55,'#7fb8a8');gr.addColorStop(1,'#f2c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -129,8 +129,8 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
   g.fillStyle='#17100a';g.beginPath();g.ellipse(w/2+sx*105,h*0.34,42,52,0,0,7);g.fill();
   g.fillStyle='#ffffff';g.beginPath();g.arc(w/2+sx*105-26,h*0.34-34,14,0,7);g.fill()}
  g.strokeStyle='#c83a2a';g.lineWidth=12;g.beginPath();g.arc(w/2,h*0.34,205,Math.PI*1.08,Math.PI*1.92);g.stroke();
- g.textAlign='center';g.font='52px Anton, sans-serif';g.fillStyle='#1e5a2e';g.fillText('EYES LOCKED',w/2,h*0.72);
- g.font='44px Anton, sans-serif';g.fillStyle='#8a4e24';g.fillText('HEAD TURNS 180',w/2,h*0.83);});
+ g.textAlign='center';g.font='64px Anton, sans-serif';g.fillStyle='#1e5a2e';g.fillText('EYES LOCKED',w/2,h*0.72);
+ g.font='54px Anton, sans-serif';g.fillStyle='#8a4e24';g.fillText('HEAD TURNS 180',w/2,h*0.83);});
 const MM={fur:mat('#ffffff',0.9,0,texFur),furD:mat('#5e5040',0.92),cream:mat('#cbb99a',0.88),face:mat('#a89074',0.8),
  eye:new THREE.MeshStandardMaterial({color:'#a85a14',roughness:0.12,metalness:0.1,emissive:'#5a2e06',emissiveIntensity:0.35}),
  pupil:mat('#120c08',0.25),ear:mat('#c8a888',0.75),leaf:mat('#ffffff',0.95,0,texLeaf),leaf2:mat('#3e8c44',0.95),leaf3:mat('#245e2a',0.95),
@@ -149,7 +149,7 @@ function tarsier(parent,x,y,z,s=1,ry=0,leap=false){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.52,MM.fur,0,0,0,g);body.scale.set(0.88,1.12,0.8);
  const belly=sph(0.4,MM.cream,0,-0.16,0.3,g);belly.scale.set(0.72,0.92,0.55);
- const headG=new THREE.Group();headG.position.set(0,0.72,0.08);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
+ const headG=new THREE.Group();headG.position.set(0,0.72,0.08);g.add(headG);TARHEADS.push({g:headG,ph:TARHEADS.length*1.7});
  const head=sph(0.44,MM.fur,0,0,0,headG);head.scale.set(1.05,0.92,0.88);
  const muzzle=sph(0.2,MM.face,0,-0.16,0.34,headG);muzzle.scale.set(0.95,0.7,0.75);
  sph(0.055,MM.pupil,0,-0.1,0.5,headG);
@@ -210,7 +210,7 @@ function insect(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z
 // SET A x0 hero
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- tarsier(setA,2.55,2.55,-3.75,1.35,0.05,false);
+ tarsier(setA,0.15,2.75,-3.7,1.55,0.05,false);
  tarsier(setA,-3.35,2.1,-4.45,0.95,-0.1,false);
  tarsier(setA,6.0,3.1,-5.05,0.8,-0.2,false);
  insect(setA,-1.2,3.4,-4.2,1.1);insect(setA,4.9,4.3,-4.8,0.85);
@@ -220,7 +220,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 eye/neck
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forestFloor(setB);
- tarsier(setB,2.55,2.7,-3.75,1.5,0.05,false);
+ tarsier(setB,0.15,2.85,-3.7,1.6,0.05,false);
  tarsier(setB,-3.35,2.0,-4.45,0.95,0.25,false);
  for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.85+i*0.34,0.045,8,44),MM.ring,2.55,3.85,-3.3,setB);r.rotation.x=0.25;r.castShadow=false;if(i===1)glowLayer=r}
  insect(setB,-0.8,3.8,-4.0,1.0);
@@ -242,7 +242,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forestFloor(setD);
  tarsier(setD,-3.35,2.4,-4.45,1.15,0.15,false);
- tarsier(setD,2.55,2.8,-3.75,1.0,-0.1,false);
+ tarsier(setD,0.2,2.9,-3.7,1.25,-0.1,false);
  const mapTex=canvasTex(768,640,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#4c8c44';g.strokeStyle='#4c8c44';g.lineCap='round';
   // Sulawesi K-shape arms (stylised map)
@@ -376,7 +376,7 @@ function render(t){
  for(const s of swimmers){s.g.position.y=s.y+Math.sin(t*0.8+s.ph)*(s.fish?0.07:0.11);s.g.rotation.z=Math.sin(t*0.6+s.ph)*0.03}
  for(const b of bubbles){b.m.position.y=b.y+((t*0.22+b.ph)%1.6)}
  if(glowLayer)glowLayer.material.emissiveIntensity=0.6+0.3*Math.sin(t*1.8);
- for(const h of TARHEADS){h.g.rotation.y=Math.sin(t*0.55+h.ph)*1.9;h.g.rotation.z=Math.sin(t*0.8+h.ph)*0.06}
+ for(const h of TARHEADS){h.g.rotation.y=Math.sin(t*0.55+h.ph)*1.35;h.g.rotation.z=Math.sin(t*0.8+h.ph)*0.06}
  for(const lp of LEAPERS){const k=(Math.sin(t*0.9+lp.ph)+1)/2;lp.g.position.x=lp.x+(k-0.5)*1.6;lp.g.position.y=lp.y+Math.sin(k*Math.PI)*0.55;lp.g.rotation.z=(k-0.5)*-0.35}
  for(const lf of snowflakes){lf.m.position.y=lf.y-((t*0.32+lf.ph)%2.6);lf.m.position.x=lf.x+Math.sin(t*1.3+lf.ph)*0.35}
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
