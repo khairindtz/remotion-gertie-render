@@ -177,7 +177,7 @@ function saola(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x
   const ear=sph(0.09,MM.fur2,sd*0.24,1.6,0.8,g);ear.scale.set(1.05,0.42,0.62);ear.rotation.z=sd*-0.62;ear.rotation.y=sd*0.35;
   const earIn=sph(0.055,MM.cream,sd*0.26,1.6,0.84,g);earIn.scale.set(0.9,0.3,0.5);earIn.rotation.z=sd*-0.62;earIn.castShadow=false;
   // tanduk: pangkal rapat, sangat panjang, hampir sejajar (kemiringan keluar nyaris nol), miring ke belakang
-  const horn=cyl(0.004,0.042,1.55,MM.horn,sd*0.085,2.32,0.74,g,10);horn.rotation.x=-0.24;horn.rotation.z=sd*-0.018;
+  const horn=cyl(0.004,0.042,1.08,MM.horn,sd*0.085,2.1,0.8,g,10);horn.rotation.x=-0.24;horn.rotation.z=sd*-0.018;
   for(let r2=0;r2<3;r2++){const ring=cyl(0.046-r2*0.006,0.05-r2*0.006,0.05,MM.horn,sd*0.085,1.66+r2*0.09,0.9-r2*0.022,g,10);ring.rotation.x=-0.24}
   for(const fz of[0.44,-0.64]){const upper=cyl(0.062,0.045,0.58,MM.fur,sd*0.2,0.56,fz,g,10);
    const knee=sph(0.052,MM.fur2,sd*0.2,0.3,fz,g);knee.castShadow=false;
@@ -200,14 +200,14 @@ function skull(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x
  return g}
 function bigTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.rotation.y=rnd()*6.28;parent.add(g);
  const lean=(rnd()-0.5)*0.16;
- const trunk=cyl(0.1,0.24,3.6,MM.bark,0,1.8,0,g,10);trunk.rotation.z=lean;
+ const trunk=cyl(0.14,0.3,3.6,MM.bark,0,1.8,0,g,10);trunk.rotation.z=lean;
  for(let i=0;i<4;i++){const a=i/4*6.28+rnd();const root=cyl(0.03,0.09,0.85,MM.bark,Math.cos(a)*0.24,0.3,Math.sin(a)*0.24,g,7);
   root.rotation.set(Math.sin(a)*0.7,0,-Math.cos(a)*0.7)}
  const topX=-Math.sin(lean)*3.4;
  for(let i=0;i<6;i++){const a=i/6*6.28+rnd()*0.7,bx=topX+Math.cos(a)*0.85,bz=Math.sin(a)*0.7;
-  const br=cyl(0.028,0.065,1.5,MM.bark,(topX+bx)/2,3.55,bz/2,g,7);
+  const br=cyl(0.04,0.085,1.6,MM.bark,(topX+bx)/2,3.55,bz/2,g,7);
   br.rotation.set(Math.sin(a)*0.95,0,-Math.cos(a)*0.95-lean);
-  const c1=sph(0.52+rnd()*0.34,[MM.leaf,MM.leaf2,MM.leaf3][i%3],bx,3.95+rnd()*0.55,bz,g);c1.scale.set(1.35,0.42,1.1);
+  const c1=sph(0.46+rnd()*0.42,[MM.leaf,MM.leaf2,MM.leaf3][i%3],bx,3.95+rnd()*0.55,bz,g);c1.scale.set(1.55,0.4,1.15);
   const c2=sph(0.34+rnd()*0.24,[MM.leaf3,MM.leaf4,MM.leaf2][i%3],bx+(rnd()-0.5)*0.7,4.3+rnd()*0.5,bz+(rnd()-0.5)*0.6,g);c2.scale.set(1.2,0.5,1)}
  const crown=sph(0.85,MM.leaf2,topX,4.55,0,g);crown.scale.set(1.4,0.45,1.15);
  const crown2=sph(0.55,MM.leaf4,topX+0.3,4.95,0.15,g);crown2.scale.set(1.25,0.5,1);
@@ -254,7 +254,7 @@ function sapling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 // SET A x0 hutan basah + sungai + saola hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- saola(setA,1.0,0,-3.9,1.3,0.62);saola(setA,5.6,0,-7.6,0.95,-0.55);
+ saola(setA,0.45,0,-3.6,1.32,0.8);saola(setA,5.6,0,-7.6,0.95,-0.55);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.45+r*0.34,0.035,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.4,depthWrite:false}),3.9,0.16,-1.8-r*0.9,setA);
   ring.rotation.x=Math.PI/2;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
@@ -280,7 +280,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD);house(setD,-7.6,-8.8,0.25);
  snareCut(setD,-2.8,-3.7,0.4);snareCut(setD,2.2,-5.6,-0.5);snareCut(setD,5.4,-3.4,0.9);
  saola(setD,4.2,0,-6.4,1.15,-0.55);
- for(let i=0;i<6;i++)sapling(setD,-5.5+i*1.9,-1.7-(i%2)*0.8,0.85+rnd()*0.5);
+ for(let i=0;i<6;i++)sapling(setD,-6.5+i*2.2,-3.1-(i%2)*0.8,0.7+rnd()*0.4);
  board('SNARES KILL SAOLA',-6.7,3.9,-4,0.18,0.92,setD,'SET FOR OTHERS');board('REMOVE SNARES',6.8,3.9,-4,-0.18,0.92,setD,'GUARD FOREST');
  board('CRITICALLY ENDANGERED',0,6.6,-11,0,1.0,setD,'TIME ALMOST OUT')}
 
@@ -290,18 +290,18 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.44);P.y=0.86;
- panel.scale.setScalar(0.52);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.26).addScaledVector(f,0.07).add(V(0,-0.17,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,0.36);P.y=0.86;
+ panel.scale.setScalar(0.5);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.22).addScaledVector(f,0.13).add(V(0,-0.15,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Finn
 const magnifier=new THREE.Group();scene.add(magnifier);
 {const ring=mesh(new THREE.TorusGeometry(0.36,0.055,10,36),MM.gold,0,0.2,0,magnifier);
  const lens=cyl(0.32,0.32,0.03,MM.glass,0,0.18,0,magnifier,28);lens.rotation.x=Math.PI/2;lens.castShadow=false;
  const handle=cyl(0.058,0.068,0.74,MM.wood,0,-0.46,0,magnifier,10);sph(0.075,MM.wood2,0,-0.82,0,magnifier)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,-0.46);P.y=1.0;
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.02;
  magnifier.scale.setScalar(0.62);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
- arm(c,'Right',P.clone().addScaledVector(f,0.06).add(V(0,-0.3,0)),dirW(c,-1,-0.3,0.4))}
+ arm(c,'Right',P.clone().addScaledVector(f,0.09).add(V(0,-0.28,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat penunjuk peneliti ketiga
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.wood,0,0,0,stick,10);sph(0.075,MM.wood2,0,1.28,0,stick);cyl(0.05,0.06,0.3,MM.black,0,-1.28,0,stick,8)}
@@ -344,7 +344,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===3)x1+=(1-eu)*-2.6*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
-  if(li===0){duo(off-0.3,2.1,off+0.5,0.0,0.14,-0.18)}else if(li===35){duo(off-0.8,-0.5,off+0.8,-0.5,0.1,-0.1)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  if(li===0){duo(off-0.22,2.1,off+1.0,-0.9,0.14,-0.25)}else if(li===35){duo(off-0.8,-0.5,off+0.8,-0.5,0.1,-0.1)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
   const spC=sp==='mara'?mara:sp==='theo'?theo:null;
   if(spC&&li!==0&&li!==35){const pr=spC.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
    const partner=sp==='mara'?theo:mara;
@@ -369,8 +369,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
     place(guide,gp.x,gp.z,pr)}else place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);
    idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.1,-1.0,-0.3);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
-  if(li===30||li===33){const pr=mara.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
-   crowd.slice(1).forEach((c,i)=>{const cp=mara.root.position.clone().addScaledVector(fd,-2.4).addScaledVector(sdv,(i-1.5)*1.15);
+  if(li===30||li===33){const bc=spC||mara,pr=bc.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
+   crowd.slice(1).forEach((c,i)=>{const cp=bc.root.position.clone().addScaledVector(fd,-2.4).addScaledVector(sdv,(i-1.5)*1.15);
     place(c,cp.x,cp.z,pr);idle(c,t);face(c,'grin')})}
   if(li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-2.6+i*1.3,-2.0-(i%2)*0.7,0.1);idle(c,t);face(c,'grin');wave(c,t+i*0.22)})}
   if(li===35){const u2=camU(t,li);dofAp=0.003;look(vl(V(off,3.1,7.6),V(off,2.6,6.5),u2),vl(V(off,1.25,-1.6),V(off,1.2,-1.8),u2),50)}
@@ -412,7 +412,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // arah kamera: gabung arah shot + arah hadap pembicara (wajah/lip-sync terbaca, tidak profil/membelakangi)
  const camDir=cam0.clone().sub(head).normalize();
  const faceDir=dirW(c,0,0,1);faceDir.y=0.16;faceDir.normalize();
- let dir=camDir.clone().lerp(faceDir,0.62);dir.y=clamp(dir.y,0.02,0.3);dir.normalize();
+ let dir=camDir.clone().lerp(faceDir,0.7);dir.y=clamp(dir.y,0.02,0.3);dir.normalize();
  // drift orbit pelan berganti arah: kamera tidak pernah diam walau blend penuh
  const p=prog(t,li),orbit=(p-0.5)*0.16*(li%2?-1:1);
  const cs=Math.cos(orbit),sn=Math.sin(orbit);
