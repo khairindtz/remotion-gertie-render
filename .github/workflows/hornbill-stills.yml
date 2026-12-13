@@ -1,0 +1,25 @@
+name: Probe Hornbill Stills 231
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: hornbill-engine/package-lock.json
+      - name: Install + stills
+        working-directory: hornbill-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.51 4.41 7.3 10.48 13.55 16.64 19.92 22.58 24.85 27.43 29.99 32.6 35.09 37.58 40.57 43.22 45.61 48.45 51.21 53.82 56.66 59.28 61.76 64.45 67.37 70.41 73.24 76.1 79.0 82.07 84.91 87.28 89.74 92.25 95.04 98.0
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hornbill-stills
+          path: hornbill-engine/out/still-*.jpg
+          retention-days: 2
