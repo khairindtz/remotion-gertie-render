@@ -231,9 +231,9 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);kitchen(setD,tr
 // prop digenggam
 const heldSpoon=new THREE.Group();scene.add(heldSpoon);spoon(heldSpoon,0,0,0,1,true);
 function holdSpoon(c){heldSpoon.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,0.72);P.y=0.98;
- heldSpoon.scale.setScalar(0.58);heldSpoon.position.copy(P);heldSpoon.rotation.set(0.05,c.root.rotation.y-0.22,-0.3);
- const grip=P.clone().addScaledVector(sd,-0.55).addScaledVector(f,0.08);grip.y=P.y+0.17;
+ const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,0.42);P.y=1.02;
+ heldSpoon.scale.setScalar(0.52);heldSpoon.position.copy(P);heldSpoon.rotation.set(0.05,c.root.rotation.y-0.95,-0.22);
+ const grip=P.clone().addScaledVector(sd,-0.28).addScaledVector(f,-0.42);grip.y=P.y+0.13;
  arm(c,'Left',grip,dirW(c,1,-0.45,0.3));return P}
 const heldCup=new THREE.Group();scene.add(heldCup);cup(heldCup,0,0,0,0.85);
 function holdCup(c){heldCup.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
@@ -336,7 +336,7 @@ function render(t){
  for(const b of scaleBeams)b.rotation.z=-0.13+Math.sin(t*1.7)*0.03;
  for(const b of blades)b.rotation.y=t*22;
  steams.forEach((s,i)=>{s.position.y=1.75+((t*0.35+i*0.17)%1.4);s.position.x+=Math.sin(t*2+i)*0.0006});
- heldSpoon.rotation.z=-0.3+Math.sin(t*2.0)*0.025;
+ heldSpoon.rotation.z=-0.22+Math.sin(t*2.0)*0.025;
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
