@@ -21,7 +21,7 @@ const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;d
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#7a9a72');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#5e7e62');
 scene.fog=new THREE.Fog('#9ab89a',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.14;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.96;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -158,8 +158,8 @@ function devil(parent,x,y,z,s=1,ry=0,joey=false){const g=new THREE.Group();g.pos
   const ear=sph(0.15,coat,sd*0.3,1.42,0.88,g);ear.scale.set(0.55,0.95,0.75);ear.rotation.z=sd*0.35;
   const earIn=sph(0.105,MM.pink,sd*0.33,1.42,0.94,g);earIn.scale.set(0.4,0.8,0.6);earIn.castShadow=false;
   const fang=cyl(0.004,0.028,0.14,MM.ivory,sd*0.11,0.9,1.48,g,8);fang.castShadow=false;
-  for(let wi=0;wi<5;wi++){const wh=cyl(0.004,0.007,0.62,MM.white,sd*0.34,1.02+wi*0.045,1.42,g,5);
-   wh.rotation.z=sd*(1.25-wi*0.1);wh.rotation.y=sd*0.35;wh.castShadow=false}}
+  for(let wi=0;wi<5;wi++){const wh=cyl(0.0025,0.004,0.36,MM.grey,sd*0.26,1.04+wi*0.035,1.5,g,5);
+   wh.rotation.z=sd*(1.35-wi*0.08);wh.rotation.x=0.5;wh.castShadow=false}}
  for(const [lx,lz,front] of [[-0.3,0.52,1],[0.3,0.52,1],[-0.32,-0.58,0],[0.32,-0.58,0]]){
   const upper=cyl(front?0.13:0.16,0.08,0.52,coat,lx,0.48,lz,g,10);
   const lower=cyl(0.065,0.05,0.42,coat,lx,0.2,lz+(front?0.03:0.06),g,8);
@@ -199,7 +199,7 @@ function dnaProp(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
 // SET A x0 hutan eucalypt + devil hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- devil(setA,-3.1,0,-3.7,1.75,0.85);devil(setA,3.7,0,-6.4,1.05,-0.45);
+ devil(setA,-2.45,0,-4.3,1.6,0.72);devil(setA,3.7,0,-6.4,1.05,-0.45);
  devil(setA,-6.3,0,-8.0,0.9,0.7);devil(setA,6.3,0,-9.0,0.85,-0.6);devil(setA,0.5,0,-9.8,0.62,0.25,true);
  boneProp(setA,2.6,0.22,-3.2,0.9,0.5);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
@@ -224,7 +224,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 sanctuary + DNA resistensi
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD);fence(setD,-11,11,-8.4,true);dnaProp(setD,5.6,2.6,-6.8,1.15);
- devil(setD,-3.4,0,-3.9,1.7,0.75);devil(setD,-1.4,0,-5.4,0.95,0.5);devil(setD,-2.5,0,-4.7,0.58,0.55,true);
+ devil(setD,-2.6,0,-4.4,1.55,0.72);devil(setD,-1.4,0,-5.4,0.95,0.5);devil(setD,-2.5,0,-4.7,0.58,0.55,true);
  devil(setD,3.2,0,-5.6,1.0,-0.45);devil(setD,-6.2,0,-7.2,0.88,0.65);devil(setD,6.8,0,-8.0,0.85,-0.55);devil(setD,0.6,0,-7.4,0.8,0.1);
  board('RESISTANCE EMERGING',-6.7,3.9,-4,0.18,0.92,setD,'NOT GUARANTEED');board('ABOUT 17,000 IN 2020',6.8,3.9,-4,-0.18,0.92,setD,'LATEST ESTIMATE');board('STILL ENDANGERED',0,6.4,-10.6,0,1.0,setD,'PROTECT TASMANIA')}
 
