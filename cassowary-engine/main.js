@@ -155,20 +155,20 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
  const m=mesh(new THREE.TubeGeometry(curve,14,r,7),material,0,0,0,parent);return m}
 function cassowary(parent,x,y,z,s=1,ry=0,mode='stand'){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
- const body=sph(0.62,MM.feather,0,0,0,g);body.scale.set(0.92,1.02,1.28);body.rotation.x=0.18;
+ const body=sph(0.62,MM.feather,0,0,0,g);body.scale.set(0.9,0.92,1.32);body.rotation.x=0.18;
  const rump=sph(0.5,MM.featherD,0,0.16,-0.55,g);rump.scale.set(0.9,0.95,0.9);
  // wing stubs with stiff quills
  for(const sd of[-1,1]){const ws=sph(0.3,MM.featherD,sd*0.52,0.05,-0.1,g);ws.scale.set(0.35,0.85,1.15);
   for(let k=0;k<4;k++){const q=cyl(0.012,0.02,0.62,MM.black,sd*0.62,-0.28-k*0.05,-0.42+k*0.16,g,6);q.rotation.x=0.7;q.rotation.z=sd*0.25}}
  // long blue neck + head group (peck/bob)
- const neckG=new THREE.Group();neckG.position.set(0,0.42,0.52);g.add(neckG);TARHEADS.push({g:neckG,ph:rnd()*6.28,mode});
+ const neckG=new THREE.Group();neckG.position.set(0,0.42,0.52);neckG.rotation.x=0.32;g.add(neckG);TARHEADS.push({g:neckG,ph:rnd()*6.28,mode});
  limbTube(neckG,[[0,0,0],[0,0.42,0.14],[0,0.82,0.2]],0.17,MM.blue);
  const throat=sph(0.2,MM.blueD,0,0.3,0.16,neckG);throat.scale.set(0.8,1.3,0.8);
  for(const sd of[-1,1]){const wt=sph(0.09,MM.wattle,sd*0.13,0.52,0.3,neckG);wt.scale.set(0.65,2.1,0.65)}
  const headG=new THREE.Group();headG.position.set(0,0.98,0.22);neckG.add(headG);
  const head=sph(0.21,mat('#8fc4e8',0.55),0,0,0,headG);head.scale.set(0.82,0.95,1.05);
  // tall casque: flattened helmet
- const cas=sph(0.24,MM.casque,0,0.3,-0.04,headG);cas.scale.set(0.42,1.35,1.05);cas.rotation.x=-0.18;
+ const cas=sph(0.29,MM.casque,0,0.34,-0.04,headG);cas.scale.set(0.44,1.5,1.1);cas.rotation.x=-0.18;
  const casTip=sph(0.13,MM.casque,0,0.58,-0.12,headG);casTip.scale.set(0.4,1.0,0.9);
  const beak=mesh(new THREE.ConeGeometry(0.11,0.42,12),MM.beak,0,-0.06,0.34,headG);beak.rotation.x=Math.PI/2+0.35;beak.scale.x=0.75;
  for(const sd of[-1,1]){
@@ -227,8 +227,8 @@ function rainFloor(parent){
 // SET A x0 hero cassowary + huge fruit
 const setA=new THREE.Group();scene.add(setA);
 {rainFloor(setA);
- cassowary(setA,2.5,1.78,-4.1,1.28,0.32,'walk');
- cassowary(setA,-3.2,1.5,-5.0,1.05,-0.25,'peck');
+ cassowary(setA,2.0,1.89,-3.6,1.1,0.55,'walk');
+ cassowary(setA,-3.4,1.72,-5.2,1.0,-0.3,'peck');
  const bigFruit=sph(0.52,MM.fruit,0.6,0.5,-2.9,setA);bigFruit.scale.y=0.92;
  sph(0.16,MM.leaf2,0.6,1.05,-2.9,setA).scale.set(1.6,0.3,0.8);
  board('PLANTS RAINFORESTS?!',-6.9,5.2,-4.2,0.18,0.92,setA,'A FLIGHTLESS BIRD');
@@ -237,8 +237,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 casque mystery + legs/claw
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {rainFloor(setB);
- cassowary(setB,0.4,1.85,-4.3,1.38,0.18,'stand');
- cassowary(setB,-4.4,1.5,-5.6,1.0,0.5,'walk');
+ cassowary(setB,0.6,2.07,-4.6,1.2,0.4,'stand');
+ cassowary(setB,-4.4,1.72,-5.8,1.0,0.6,'walk');
  for(let i=0;i<4;i++){const r=mesh(new THREE.TorusGeometry(0.34+i*0.28,0.028,8,40),MM.ring,0.4,4.15,-3.7,setB);r.rotation.x=0.25;r.castShadow=false;if(i===1)glowLayer=r}
  board('CASQUE = HELMET?',-6.9,5.3,-4.2,0.18,0.92,setB,'STILL DEBATED');
  board('CLAW UP TO 12 CM',6.9,5.3,-4.2,-0.18,0.92,setB,'NEVER CORNER IT');
@@ -246,8 +246,8 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 seeds / gardener
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainFloor(setC);
- cassowary(setC,2.7,1.72,-4.0,1.25,-0.2,'peck');
- cassowary(setC,-3.6,1.5,-5.2,1.02,0.35,'walk');
+ cassowary(setC,2.8,1.89,-4.2,1.1,-0.35,'peck');
+ cassowary(setC,-3.8,1.72,-5.6,1.0,0.5,'walk');
  // dung mound with intact seeds + sprout (tasteful)
  const mound=sph(0.62,MM.dung,-0.6,0.22,-2.7,setC);mound.scale.set(1.25,0.5,1.0);
  for(let i=0;i<7;i++){const sd=sph(0.11,MM.seed,-1.05+rnd()*0.95,0.48,-3.0+rnd()*0.6,setC);sd.scale.set(0.8,0.65,1.25)}
@@ -261,8 +261,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 map Papua-Australia + status
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {rainFloor(setD);
- cassowary(setD,3.2,1.7,-4.4,1.22,0.25,'stand');
- cassowary(setD,-3.4,1.5,-5.4,1.02,-0.3,'walk');
+ cassowary(setD,3.2,1.98,-4.6,1.15,0.45,'stand');
+ cassowary(setD,-3.6,1.72,-5.8,1.0,-0.35,'walk');
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#5e9440';g.strokeStyle='#5e9440';g.lineCap='round';
   // New Guinea island (top) + NE Australia (bottom), stylised
