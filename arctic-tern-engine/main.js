@@ -23,16 +23,16 @@ const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;d
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#5f8296');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#46687c');
 scene.fog=new THREE.Fog('#7fa3b5',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#dfeef5','#4a5a66',1.55);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffd29a',2.7);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#dfeef5','#4a5a66',1.12);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffd29a',2.2);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.98;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.70;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -158,8 +158,8 @@ function bigGlobe(parent,x,y,z,r=2.1){const g=new THREE.Group();g.position.set(x
 // SET A Arctic Greenland x0 — hook, colony, globe route
 const setA=new THREE.Group();scene.add(setA);
 {polarDecor(setA);flock(setA,8,5.4);bigGlobe(setA,0,4.35,-8.6,2.05);
- board('ARCTIC TERN',-3.05,2.55,-4.4,0.28,0.82,setA,'TWO SUMMERS?');
- board('70,900 KM',3.05,2.5,-4.5,-0.28,0.82,setA,'TRACKED AVERAGE');}
+ board('ARCTIC TERN',-2.6,2.55,-4.4,0.28,0.72,setA,'TWO SUMMERS?');
+ board('70,900 KM',2.6,2.5,-4.5,-0.28,0.72,setA,'TRACKED AVERAGE');}
 // SET B North Atlantic pit stop x-40 — waves, krill, fish, diving terns
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {polarDecor(setB);flock(setB,10,4.6);
@@ -171,14 +171,14 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  ANIM.push(t=>{krill.forEach(k=>{k.m.position.y=0.22+Math.abs(Math.sin(t*2.4+k.ph))*0.22;k.m.rotation.y=Math.sin(t+k.ph)})});
  for(let i=0;i<8;i++){const fish=sph(0.16,M.teal,-5.5+i*1.55,0.35,-4.6-(i%2),setB);fish.scale.set(0.55,0.7,1.9);
   const tailF=mesh(new THREE.ConeGeometry(0.13,0.3,7),M.teal,fish.position.x,0.35,fish.position.z-0.42,setB);tailF.rotation.x=-Math.PI/2}
- board('PIT STOP',-3.05,2.55,-4.4,0.28,0.82,setB,'NORTH ATLANTIC');
- board('KRILL FEAST',3.05,2.5,-4.5,-0.28,0.82,setB,'WEEKS OF FOOD');}
+ board('PIT STOP',-2.6,2.55,-4.4,0.28,0.72,setB,'NORTH ATLANTIC');
+ board('KRILL FEAST',2.6,2.5,-4.5,-0.28,0.72,setB,'WEEKS OF FOOD');}
 // SET C Weddell Sea x+40 — Antarctic summer
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {polarDecor(setC);flock(setC,8,5.0);iceberg(setC,0,-13.5,1.7);
  for(let i=0;i<16;i++){const k=sph(0.1,M.krill,-6+rnd()*12,0.2,-2.8-rnd()*3,setC);k.scale.set(0.7,0.6,1.7)}
- board('WEDDELL SEA',-3.05,2.55,-4.4,0.28,0.82,setC,'ANTARCTICA');
- board('SUMMER AGAIN!',3.05,2.5,-4.5,-0.28,0.82,setC,'ENDLESS LIGHT');}
+ board('WEDDELL SEA',-2.6,2.55,-4.4,0.28,0.72,setC,'ANTARCTICA');
+ board('SUMMER AGAIN!',2.6,2.5,-4.5,-0.28,0.72,setC,'ENDLESS LIGHT');}
 // SET D route/wind lab x+80 — S route, wind arrows, moon estimate
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {polarDecor(setD);flock(setD,6,5.6);bigGlobe(setD,0,4.5,-8.8,2.2);
@@ -187,11 +187,11 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
   const hd=mesh(new THREE.ConeGeometry(0.17,0.45,10),M.route,0.78,0,0,ar);hd.rotation.z=-Math.PI/2;
   ANIM.push(t=>{ar.position.x=-4.5+i*2.2+Math.sin(t*1.6+i)*0.28})}
  const moon=sph(0.85,mat('#d8d8dc',0.95),5.6,6.4,-10,setD);moon.castShadow=false;
- board('GIANT S ROUTE',-3.05,2.55,-4.4,0.28,0.82,setD,'RIDE THE WIND');
- board('MOON x3?',3.05,2.5,-4.5,-0.28,0.82,setD,'ESTIMATE');}
+ board('GIANT S ROUTE',-2.6,2.55,-4.4,0.28,0.72,setD,'RIDE THE WIND');
+ board('MOON x3?',2.6,2.5,-4.5,-0.28,0.72,setD,'ESTIMATE');}
 // held props — mitten at prop sides (real grip)
-const ternProp=makeTern(0.92);scene.add(ternProp);ternProp.userData.hw=0.34;ternProp.rotation.y=0.5;
-ANIM.push(t=>{ternProp.userData.wings.forEach(w=>{w.wg.rotation.z=w.sd*(0.25+Math.sin(t*6)*0.4)})});
+const ternProp=makeTern(0.72);scene.add(ternProp);ternProp.userData.hw=0.34;ternProp.rotation.y=0.5;
+ANIM.push(t=>{ternProp.userData.wings.forEach(w=>{w.wg.rotation.z=w.sd*(0.12+Math.sin(t*6)*0.16)})});
 const clipboard=new THREE.Group();scene.add(clipboard);clipboard.userData.hw=0.2;
 box(0.36,0.5,0.04,M.wood2,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
@@ -201,11 +201,11 @@ const binoculars=new THREE.Group();scene.add(binoculars);binoculars.userData.hw=
   const lens=mesh(new THREE.CircleGeometry(0.09,18),M.glass,dx,0,0.24,binoculars);lens.castShadow=false;
   cyl(0.07,0.08,0.1,M.dark,dx,0,-0.24,binoculars,12).rotation.x=Math.PI/2}
  box(0.16,0.09,0.2,M.dark,0,0.02,0,binoculars);cyl(0.045,0.045,0.07,M.metal,0,0.1,0,binoculars,10)}
-const phone=new THREE.Group();scene.add(phone);phone.userData.hw=0.17;
+const phone=new THREE.Group();scene.add(phone);phone.userData.hw=0.14;phone.scale.setScalar(0.78);
 {box(0.32,0.62,0.045,M.black,0,0,0,phone);
  const scr=box(0.27,0.54,0.012,new THREE.MeshBasicMaterial({color:'#7fd4f2'}),0,0,0.03,phone);scr.castShadow=false;
  box(0.2,0.07,0.014,M.white,0,0.16,0.04,phone);box(0.2,0.07,0.014,M.orange,0,0.02,0.04,phone);box(0.2,0.07,0.014,M.teal,0,-0.12,0.04,phone)}
-const ropeS=new THREE.Group();scene.add(ropeS);ropeS.userData.hw=0.3;
+const ropeS=new THREE.Group();scene.add(ropeS);ropeS.userData.hw=0.2;ropeS.scale.setScalar(0.62);
 {tube([V(-0.1,0.55,0),V(0.32,0.28,0.03),V(-0.32,0,0.05),V(0.3,-0.3,0.03),V(-0.08,-0.58,0)],0.045,M.route,ropeS);
  sph(0.08,M.red,-0.1,0.58,0,ropeS);sph(0.08,M.red,-0.08,-0.6,0,ropeS)}
 const globeProp=new THREE.Group();scene.add(globeProp);globeProp.userData.hw=0.34;
