@@ -139,11 +139,14 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w
  g.fillStyle='#ffffff';g.beginPath();g.ellipse(256,336,44,13,0,0,7);g.fill();
  g.fillStyle='#144a3a';g.font='50px Anton, sans-serif';g.textAlign='center';g.fillText('PARALLEL HORNS',256,54);
  g.fillStyle='#3a2e26';g.font='38px Anton, sans-serif';g.fillText('WHITE FACE MARKS',256,368)});
+const texLeaf=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+ for(let i=0;i<1600;i++){g.fillStyle=['#cfe8c8','#9ac890','#e8f4dc','#7ab070'][i%4];g.globalAlpha=0.7;
+  g.beginPath();g.ellipse(rnd()*w,rnd()*h,3+rnd()*6,2+rnd()*3,rnd()*3,0,7);g.fill()}g.globalAlpha=1},2,2);
 const MM={fur:mat('#ffffff',0.96,0,texFur),fur2:mat('#6a4630',0.96),belly:mat('#8a6a4c',0.96),cream:mat('#f4efe2',0.92),dark:mat('#241a12',0.9),
  nose:mat('#2c1c12',0.5),black:mat('#14100c',0.4),horn:mat('#33261c',0.55),
  ground:mat('#ffffff',0.98,0,texGround),rock:mat('#ffffff',0.95,0,texRock),rock2:mat('#7a7c6e',0.95),
  peak:mat('#3e7a5c',0.98),peak2:mat('#4e8a66',0.98),wood:mat('#6a4c30',0.92),wood2:mat('#8a6a44',0.9),
- leaf:mat('#256b3a',0.98),leaf2:mat('#35854a',0.98),leaf3:mat('#57a85e',0.98),leaf4:mat('#7cc47a',0.98),fern:mat('#4ea85e',0.98),bark:mat('#4e3826',0.98),
+ leaf:mat('#2a7a42',0.98,0,texLeaf),leaf2:mat('#3e9a54',0.98,0,texLeaf),leaf3:mat('#63b868',0.98,0,texLeaf),leaf4:mat('#8ad484',0.98,0,texLeaf),fern:mat('#4ea85e',0.98,0,texLeaf),bark:mat('#4e3826',0.98),
  white:mat('#f2ecdc',0.85),stone:mat('#9a8e7a',0.95),roof:mat('#8a5a34',0.95),bone:mat('#e8e0cc',0.85),
  gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),red:mat('#c83a2e',0.6),wire:mat('#8a9298',0.35,0.85),
  water:new THREE.MeshStandardMaterial({color:'#3e8a9a',transparent:true,opacity:0.78,roughness:0.12,metalness:0.05}),
@@ -204,9 +207,9 @@ function bigTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
  for(let i=0;i<6;i++){const a=i/6*6.28+rnd()*0.7,bx=topX+Math.cos(a)*0.85,bz=Math.sin(a)*0.7;
   const br=cyl(0.028,0.065,1.5,MM.bark,(topX+bx)/2,3.55,bz/2,g,7);
   br.rotation.set(Math.sin(a)*0.95,0,-Math.cos(a)*0.95-lean);
-  const c1=sph(0.52+rnd()*0.34,[MM.leaf,MM.leaf2,MM.leaf3][i%3],bx,3.95+rnd()*0.55,bz,g);c1.scale.set(1.25,0.52,1.05);
+  const c1=sph(0.52+rnd()*0.34,[MM.leaf,MM.leaf2,MM.leaf3][i%3],bx,3.95+rnd()*0.55,bz,g);c1.scale.set(1.35,0.42,1.1);
   const c2=sph(0.34+rnd()*0.24,[MM.leaf3,MM.leaf4,MM.leaf2][i%3],bx+(rnd()-0.5)*0.7,4.3+rnd()*0.5,bz+(rnd()-0.5)*0.6,g);c2.scale.set(1.2,0.5,1)}
- const crown=sph(0.85,MM.leaf2,topX,4.55,0,g);crown.scale.set(1.3,0.55,1.1);
+ const crown=sph(0.85,MM.leaf2,topX,4.55,0,g);crown.scale.set(1.4,0.45,1.15);
  const crown2=sph(0.55,MM.leaf4,topX+0.3,4.95,0.15,g);crown2.scale.set(1.25,0.5,1);
  for(let i=0;i<4;i++){const v=cyl(0.014,0.022,1.3+rnd()*0.9,MM.leaf2,topX+(rnd()-0.5)*1.9,3.1,(rnd()-0.5)*1.4,g,6)}
  return g}
@@ -251,7 +254,7 @@ function sapling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 // SET A x0 hutan basah + sungai + saola hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- saola(setA,1.15,0,-3.9,1.3,0.62);saola(setA,5.6,0,-7.6,0.95,-0.55);
+ saola(setA,1.0,0,-3.9,1.3,0.62);saola(setA,5.6,0,-7.6,0.95,-0.55);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.45+r*0.34,0.035,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.4,depthWrite:false}),3.9,0.16,-1.8-r*0.9,setA);
   ring.rotation.x=Math.PI/2;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
@@ -287,18 +290,18 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.62);P.y=0.92;
- panel.scale.setScalar(0.6);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.3).addScaledVector(f,0.07).add(V(0,-0.2,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.44);P.y=0.86;
+ panel.scale.setScalar(0.52);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.26).addScaledVector(f,0.07).add(V(0,-0.17,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Finn
 const magnifier=new THREE.Group();scene.add(magnifier);
 {const ring=mesh(new THREE.TorusGeometry(0.36,0.055,10,36),MM.gold,0,0.2,0,magnifier);
  const lens=cyl(0.32,0.32,0.03,MM.glass,0,0.18,0,magnifier,28);lens.rotation.x=Math.PI/2;lens.castShadow=false;
  const handle=cyl(0.058,0.068,0.74,MM.wood,0,-0.46,0,magnifier,10);sph(0.075,MM.wood2,0,-0.82,0,magnifier)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
- magnifier.scale.setScalar(0.88);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
- arm(c,'Right',P.clone().addScaledVector(f,0.06).add(V(0,-0.42,0)),dirW(c,-1,-0.3,0.4))}
+ const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,-0.46);P.y=1.0;
+ magnifier.scale.setScalar(0.62);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
+ arm(c,'Right',P.clone().addScaledVector(f,0.06).add(V(0,-0.3,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat penunjuk peneliti ketiga
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.wood,0,0,0,stick,10);sph(0.075,MM.wood2,0,1.28,0,stick);cyl(0.05,0.06,0.3,MM.black,0,-1.28,0,stick,8)}
@@ -341,7 +344,12 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===3)x1+=(1-eu)*-2.6*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
-  if(li===0){x1=-0.95;z1=1.5;x2=1.35;z2=0.05;duo(x1,z1,x2,z2,0.14,-0.18)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  if(li===0){duo(off-0.3,2.1,off+0.5,0.0,0.14,-0.18)}else if(li===35){duo(off-0.8,-0.5,off+0.8,-0.5,0.1,-0.1)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  const spC=sp==='mara'?mara:sp==='theo'?theo:null;
+  if(spC&&li!==0&&li!==35){const pr=spC.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
+   const partner=sp==='mara'?theo:mara;
+   const pp=spC.root.position.clone().addScaledVector(fd,-(0.85+0.15*(li%3))).addScaledVector(sdv,(li%2?-1:1)*1.3);
+   place(partner,pp.x,pp.z,pr+(li%2?0.35:-0.35));}
   idle(mara,t);idle(theo,t);
   if(ak===3)SR.clipAt(mara,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(theo,'run',t*1.8);
@@ -356,15 +364,22 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else pointAt(mara,V(off+mx*0.4,2.2,-4.5));
   if(ak!==1&&li!==35)holdPanel(mara);
   if(li!==35&&ak!==6)holdMagnifier(theo);
-  if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
-  if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){const u2=camU(t,li);dofAp=0.006;look(vl(V(0.25,1.42,5.55),V(0.02,1.36,5.05),u2),vl(V(-0.3,1.42,-2.6),V(-0.22,1.38,-2.8),u2),42)}
+  if(off===120||off===80||li%4===1){if(spC&&li!==35){const pr=spC.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
+    const gp=spC.root.position.clone().addScaledVector(fd,-1.7).addScaledVector(sdv,(li%2?1:-1)*1.8);
+    place(guide,gp.x,gp.z,pr)}else place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);
+   idle(guide,t);face(guide,'calm');holdStick(guide)}
+  else if(li===35){place(guide,off+2.1,-1.0,-0.3);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  if(li===30||li===33){const pr=mara.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
+   crowd.slice(1).forEach((c,i)=>{const cp=mara.root.position.clone().addScaledVector(fd,-2.4).addScaledVector(sdv,(i-1.5)*1.15);
+    place(c,cp.x,cp.z,pr);idle(c,t);face(c,'grin')})}
+  if(li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-2.6+i*1.3,-2.0-(i%2)*0.7,0.1);idle(c,t);face(c,'grin');wave(c,t+i*0.22)})}
+  if(li===35){const u2=camU(t,li);dofAp=0.003;look(vl(V(off,3.1,7.6),V(off,2.6,6.5),u2),vl(V(off,1.25,-1.6),V(off,1.2,-1.8),u2),50)}
+  else if(li===0){const u2=camU(t,li);dofAp=0.006;look(vl(V(0.12,1.28,5.45),V(0.02,1.22,5.05),u2),vl(V(-0.12,1.08,-2.6),V(-0.08,1.05,-2.8),u2),42)}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.7,1.4),V(off-mx*0.9,1.45,0.2),V(off-mx*2.7,1.25,-4.2),V(off-mx*2.8,1.2,-4.4));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,5.4),V(off-mx*0.12,1.08,4.7),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
-  else if(type==='crane')camCrane(t,li,V(off+mx*0.5,4.2,8.2),V(off+mx*0.1,2.7,6.1),V(off+mx*0.3,1.65,-3.2),V(off+mx*0.4,1.6,-3.6));
+  else if(type==='crane')camCrane(t,li,V(off+mx*0.5,3.5,7.0),V(off+mx*0.1,2.5,5.6),V(off+mx*0.3,1.45,-3.0),V(off+mx*0.4,1.4,-3.4));
   else if(type==='whip')camWhip(t,li,V(off-mx*2.7,1.6,4.1),V(off+mx*2.1,1.6,3.9),V(off-mx*1.1,1.5,-1.4),V(off+mx*0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+mx*1.9,1.45,2.9),V(off+mx*2.5,1.6,4.4),V(off,1.4,-1.6),V(off-mx*0.1,1.45,-1.8));
   shadowR=type==='crane'?16:11;
@@ -389,11 +404,11 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 // Gerbang dialog 02:38: pembicara medium-closeup, wajah utuh margin aman.
 const CHARMAP={mara,theo};
-function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible||li===0)return;
+function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible||li===0||li===35)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov0=camera.fov;
  const type=TYPES[li];
- const dWant=li===35?4.7:(type==='snap'||type==='dolly')?3.15:type==='crane'?3.75:3.5;
- const fovWant=li===35?46:42;
+ const dWant=(type==='snap'||type==='dolly')?3.0:type==='crane'?3.4:3.25;
+ const fovWant=42;
  // arah kamera: gabung arah shot + arah hadap pembicara (wajah/lip-sync terbaca, tidak profil/membelakangi)
  const camDir=cam0.clone().sub(head).normalize();
  const faceDir=dirW(c,0,0,1);faceDir.y=0.16;faceDir.normalize();
@@ -404,7 +419,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  dir=V(dir.x*cs+dir.z*sn,dir.y,-dir.x*sn+dir.z*cs).normalize();
  const pos=head.clone().addScaledVector(dir,dWant);pos.y=head.y+0.28+0.1*Math.sin(p*Math.PI);
  const right=V(-dir.z,0,dir.x).normalize(); // kanan kamera (forward=-dir)
- const side=(li%2?-1:1)*0.3; // pembicara bergeser kiri/kanan bergantian, ruang untuk prop/hewan
+ const side=(li%2?-1:1)*0.22; // pembicara bergeser kiri/kanan bergantian, ruang untuk prop/hewan
  const target=head.clone().addScaledVector(right,side);target.y=head.y-0.5;
  const w=0.97*eio(clamp(p/0.16));
  look(vl(cam0,pos,w),vl(focus,target,w),lerp(fov0,fovWant,w),(window.__cam&&window.__cam.roll)||0);
