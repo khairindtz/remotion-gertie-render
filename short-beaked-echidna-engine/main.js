@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.95;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -183,11 +183,11 @@ function echidna(parent,x,z,s=1,ry=0,mode='walk'){
   for(let cI=-1;cI<=1;cI++){const cl=mesh(new THREE.ConeGeometry(0.032,0.2,7),MM.claw,lx+cI*0.075,0.05,lz+0.26,g);
    cl.rotation.x=Math.PI/2+0.35}}
  if(mode==='tongue'){ // long sticky tongue flicking forward-down to ants
-  limbTube(g,[[0,0.24,1.18],[0.06,0.14,1.62],[-0.04,0.07,2.05],[0.05,0.05,2.42]],0.045,MM.tongue);
-  sph(0.07,MM.tongue,0.05,0.05,2.46,g)}
+  limbTube(g,[[0,0.24,1.18],[0.05,0.15,1.5],[-0.03,0.08,1.82],[0.04,0.06,2.08]],0.032,MM.tongue);
+  sph(0.05,MM.tongue,0.04,0.06,2.12,g)}
  if(mode==='pouch'){ // egg tucked at belly front + puggle beside
   const egg=sph(0.21,MM.egg,0,0.3,0.72,g);egg.scale.set(0.85,1.1,0.85);
-  const pg=new THREE.Group();pg.position.set(0.85,0,0.75);g.add(pg);
+  const pg=new THREE.Group();pg.position.set(0.95,0,0.85);pg.scale.setScalar(1.35);g.add(pg);
   const pb=sph(0.3,MM.puggle,0,0.26,0,pg);pb.scale.set(0.9,0.78,1.1);
   const ps=cyl(0.03,0.07,0.34,MM.snout,0,0.2,0.36,pg,10);ps.rotation.x=Math.PI/2-0.3;
   for(const sd of[-1,1])sph(0.03,MM.pupil,sd*0.13,0.36,0.2,pg);
@@ -199,7 +199,7 @@ function gumTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
  for(let i=0;i<5;i++){const a=i/5*6.28,br=cyl(0.06,0.13,2.6,MM.bark,Math.cos(a)*0.95,6.1,Math.sin(a)*0.95,g,9);
   br.rotation.z=Math.cos(a)*0.8;br.rotation.x=-Math.sin(a)*0.8;
   const lf=sph(0.95,MM.leaf,Math.cos(a)*1.8,6.95,Math.sin(a)*1.8,g);lf.scale.y=0.55}
- const top=sph(1.15,MM.leaf,0,7.5,0,g);top.scale.y=0.55;return g}
+ const top=sph(1.15,MM.leaf,0,7.5,0,g);top.scale.y=0.55;for(let i=0;i<3;i++){const lf=sph(0.8,MM.leaf,(i-1)*1.15,5.15+(i%2)*0.5,(i%2?0.4:-0.4),g);lf.scale.y=0.5}return g}
 function termiteMound(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const m1=mesh(new THREE.ConeGeometry(0.95,2.3,14),MM.mound,0,1.12,0,g);m1.scale.z=0.85;
  const m2=mesh(new THREE.ConeGeometry(0.55,1.5,12),MM.mound2,0.75,0.72,0.25,g);
@@ -225,10 +225,10 @@ function bushFloor(parent){
 // SET A x0 hero echidna + egg
 const setA=new THREE.Group();scene.add(setA);
 {bushFloor(setA);
- echidna(setA,2.45,-3.7,1.45,0.1,'walk');
+ echidna(setA,1.55,-3.15,1.6,0.1,'walk');
  echidna(setA,-2.9,-4.8,1.05,-0.15,'walk');
- const egg=sph(0.34,MM.egg,4.35,0.36,-2.85,setA);egg.scale.set(0.85,1.12,0.85);
- const nest=mesh(new THREE.TorusGeometry(0.52,0.14,10,26),MM.grass,4.35,0.1,-2.85,setA);nest.rotation.x=Math.PI/2;
+ const egg=sph(0.38,MM.egg,3.35,0.4,-2.6,setA);egg.scale.set(0.85,1.12,0.85);
+ const nest=mesh(new THREE.TorusGeometry(0.52,0.14,10,26),MM.grass,3.35,0.1,-2.6,setA);nest.rotation.x=Math.PI/2;
  termiteMound(setA,6.9,-5.6,0.9);
  board('LAYS EGGS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'A MAMMAL, REALLY');
  board('NOT A HEDGEHOG',7.0,5.2,-4.2,-0.18,0.95,setA,'NOT A PORCUPINE');
@@ -251,7 +251,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  const sunBall=sph(0.85,MM.glow,-6.5,7.6,-10.5,setC);sunBall.castShadow=false;
  for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.45+i*0.28,0.028,8,40),MM.ring,2.2,1.5,-3.1,setC);r.rotation.x=0.3;r.castShadow=false;if(i===1)glowLayer=r}
  // thermometer prop: cool body
- const th=new THREE.Group();th.position.set(-5.6,0,-3.2);setC.add(th);
+ const th=new THREE.Group();th.position.set(-4.3,0,-3.0);setC.add(th);
  cyl(0.09,0.09,2.5,MM.glass,0,1.45,0,th,12);sph(0.24,MM.red,0,0.28,0,th);
  cyl(0.05,0.05,1.15,MM.red,0,0.95,0,th,10);box(0.62,2.9,0.08,MM.white,0,1.5,-0.14,th);
  board('ONE EGG, ONE POUCH',-6.9,5.3,-4.2,0.18,0.95,setC,'HATCHES: A PUGGLE');
@@ -265,7 +265,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#c89058';g.strokeStyle='#c89058';g.lineCap='round';
   // Australia stylised + New Guinea blob NE
-  g.beginPath();g.moveTo(90,330);g.quadraticCurveTo(110,220,240,215);g.quadraticCurveTo(330,150,420,205);
+  g.beginPath();g.moveTo(90,330);g.quadraticCurveTo(110,220,240,215);g.quadraticCurveTo(330,165,400,190);g.lineTo(478,88);g.lineTo(512,205);
   g.quadraticCurveTo(540,230,545,360);g.quadraticCurveTo(520,520,420,545);g.quadraticCurveTo(300,585,190,545);
   g.quadraticCurveTo(95,505,90,330);g.fill();
   g.fillStyle='#5e9440';g.beginPath();g.ellipse(500,120,105,48,-0.35,0,7);g.fill();
