@@ -209,7 +209,7 @@ function goldPan(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
 // SET A x0 tepi sungai Amazon + keluarga otter hero periscoping
 const setA=new THREE.Group();scene.add(setA);
 {riverForest(setA);
- otter(setA,-3.5,0.12,-4.7,1.55,0.95);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
+ otter(setA,-2.9,0.12,-4.2,1.6,0.85);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
  otter(setA,-6.1,-0.28,-7.2,0.95,0.65);otter(setA,6.2,-0.28,-8.2,0.9,-0.6);otter(setA,0.3,0,-8.9,0.62,0.2,true);
  fishProp(setA,1.9,0.35,-4.6,0.9,0.7);fishProp(setA,-5.2,0.3,-5.6,0.7,-0.5);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.7+r*0.5,0.045,8,36),
@@ -229,7 +229,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 throat patch + panggilan + sarang tepi sungai
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {riverForest(setC);denProp(setC,4.6,-5.2,1.15);
- otter(setC,-3.5,0.1,-4.6,1.55,0.95);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
+ otter(setC,-2.9,0.1,-4.2,1.6,0.85);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
  otter(setC,-6.4,-0.28,-7.6,0.9,0.62);otter(setC,6.6,0,-7.8,0.85,-0.55);otter(setC,-0.6,0,-8.6,0.62,0.25,true);otter(setC,1.2,0,-8.2,0.58,-0.2,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.5+r*0.42,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.45,depthWrite:false}),-1.6,3.2,-2.8,setC);
@@ -239,7 +239,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {riverForest(setD);fence(setD,-11,11,-9.6,true);goldPan(setD,5.4,0.55,-4.6,1.25);
  const plume=box(7,0.1,2.6,mat('#8a7a5e',0.6),5.2,0.14,-7.2,setD);plume.castShadow=false;
- otter(setD,-3.5,0.12,-4.7,1.55,0.95);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
+ otter(setD,-2.9,0.12,-4.2,1.6,0.85);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
  otter(setD,3.0,-0.28,-6.6,1.0,-0.45);otter(setD,-6.3,-0.28,-7.4,0.88,0.62);otter(setD,6.8,-0.28,-8.4,0.85,-0.55);otter(setD,0.4,0,-8.8,0.8,0.1);
  board('MERCURY POISONS FISH',-6.7,3.9,-4,0.18,0.92,setD,'GOLD MINING THREAT');board('NOT PETS, WILD',6.8,3.9,-4,-0.18,0.92,setD,'WATCH FROM AFAR');board('ENDANGERED',0,6.4,-11.2,0,1.0,setD,'PROTECT THE RIVERS')}
 
@@ -288,7 +288,7 @@ const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 8
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "hero", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "hero", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(mara,t);idle(theo,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.68,0.45,off+0.82,-0.35,0.1,-0.16);idle(mara,t);idle(theo,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(mara,sp==='mara'?'grin':'wide');face(theo,sp==='theo'?'wide':'calm');
   if(li===35){wave(mara,t);face(mara,'grin');face(theo,'grin')}else{pointAt(mara,V(off+0.4,2.2,-4.5));}
   holdPanel(mara);if(li!==35)holdMagnifier(theo);
