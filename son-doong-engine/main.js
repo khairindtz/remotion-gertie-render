@@ -285,7 +285,7 @@ function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0
 // Shot plan: types cycle hero/OTS/ECU-snap/crane/whip/dolly-Dutch per mandat; sets A0 B-40 C40 D80
 const SETOFF=[0, 0, 0, 0, 0, -40, -40, -40, -40, -40, -40, -40, 0, 0, 0, 0, 0, 0, 40, 40, 40, -40, -40, -40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 80];
 const CARDS=[["JUNGLE + CLOUDS INSIDE!", 64, "#7fe8a8"], ["CLOUDS UNDERGROUND?!", 66, "#ffffff"], ["BECAUSE: ROOF COLLAPSED!", 58, "#ffe36b"], ["HANG SON DOONG", 82, "#7fe8a8"], ["HOW LARGE?!", 88, "#ffffff"], ["9 KM LONG, 200M HIGH", 62, "#ffe36b"], ["40-STOREY BUILDING!", 62, "#7fe8a8"], ["SKYSCRAPER IN A CAVE?!", 58, "#ffffff"], ["A BOEING 747?!", 80, "#ffe36b"], ["RIVERS CARVED IT", 76, "#7fe8a8"], ["RIVERS DID THAT?", 76, "#ffffff"], ["TWO RIVERS INSIDE", 72, "#ffe36b"], ["TWO GIANT SKYLIGHTS", 64, "#7fe8a8"], ["JUNGLE MOVED IN?", 74, "#ffffff"], ["TREES 30 METRES TALL", 62, "#ffe36b"], ["WATCH OUT FOR DINOSAURS", 54, "#7fe8a8"], ["DINOSAURS?!", 90, "#ffffff"], ["NO DINOSAURS. MIST + SWIFTS", 52, "#ffe36b"], ["GARDEN OF EDAM", 80, "#7fe8a8"], ["CAVES MAKE WEATHER?!", 60, "#ffffff"], ["CLOUDS NEAR THE CEILING", 58, "#ffe36b"], ["80M STALAGMITES", 74, "#7fe8a8"], ["DRIPPING STONE?!", 78, "#ffffff"], ["HAND OF DOG", 88, "#ffe36b"], ["90M CALCITE WALL", 74, "#7fe8a8"], ["A WALL IN A CAVE?", 72, "#ffffff"], ["GREAT WALL OF VIETNAM", 58, "#ffe36b"], ["FOUND 1990, THEN LOST", 60, "#7fe8a8"], ["LOST THE BIGGEST CAVE?!", 54, "#ffffff"], ["ENTERED IN 2009", 78, "#ffe36b"], ["FOSSILS + BLIND FISH", 64, "#7fe8a8"], ["A WORLD UNDERGROUND?", 60, "#ffffff"], ["A WORLD INSIDE A MOUNTAIN", 52, "#ffe36b"], ["THE CAVE WITH CLOUDS", 62, "#7fe8a8"]];
-const TYPES=["hero", "ots", "ecu", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "ecu", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "dolly", "hero", "ots", "ecu", "whip", "hero", "ots", "crane", "whip", "hero", "ots", "ecu", "crane", "whip", "pullback"];
+const TYPES=["hero", "ots", "ecu", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "ecu", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "dolly", "hero", "ots", "ecu", "whip", "hero", "ots", "hero", "whip", "hero", "ots", "ecu", "whip", "hero", "pullback"];
 const PROPPLAN=[[lantern,clipboard],
  [clipboard,lantern],
  [lantern,tape],
@@ -324,7 +324,7 @@ for(let li=0;li<34;li++){
  shot(li,t=>{hideAll();const off=SETOFF[li],type=TYPES[li],sp=SPEAKER[li];
   const sway=Math.sin(t*1.7+li)*0.06;
   if(type==='crane'||type==='pullback'){
-   duo(off-1.35,1.45,off+1.2,1.0,0.3,-0.5);
+   duo(off-1.1,0.9,off+1.05,0.55,0.3,-0.5);
    place(nia,off+2.9,-0.7,-0.5);idle(nia,t);face(nia,li===33?'grin':'calm');
    crowd.slice(0,li===33?6:3).forEach((c,i)=>{place(c,off-4.1+i*1.35,-0.7-(i%2)*0.9,0.3);idle(c,t);face(c,li===33?'grin':'calm');if(li===33)wave(c,t+i*0.22)});
   }else if(type==='ots'){
