@@ -88,7 +88,7 @@ const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometr
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
 {const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e7a8e');gr.addColorStop(0.55,'#7fb8a8');gr.addColorStop(1,'#f2c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
- for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
+ for(let i=0;i<16;i++){const cl=new THREE.Group();cl.position.set(-25+rnd()*175,10+rnd()*7,-34-rnd()*22);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#7a4c26';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
   g.fillStyle='#144a6a';g.textAlign='center';g.textBaseline='middle';let fs=88;g.font=`${fs}px Anton, sans-serif`;while(g.measureText(text).width>w-50&&fs>28){fs-=6;g.font=`${fs}px Anton, sans-serif`}
@@ -194,39 +194,41 @@ function bird(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
  const tl=sph(0.2,MM.bird2,0,0.02,-0.42,g);tl.scale.set(0.7,0.25,1.1);
  LEAPERS.push({g,x,y,ph:rnd()*6.28});return g}
 function serval(parent,x,z,s=1,ry=0,mode='listen',y=0){
- const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.order='YXZ';g.rotation.y=ry;parent.add(g);
  const pounce=mode==='pounce',leap=mode==='leap';
  if(pounce)g.rotation.x=0.42; if(leap)g.rotation.x=-0.5;
  // slender elongated body high on longest legs
- const body=sph(0.52,MM.coat,0,1.42,-0.1,g);body.scale.set(0.72,0.72,1.35);
- const chest=sph(0.42,MM.coat,0,1.44,0.48,g);chest.scale.set(0.74,0.8,0.85);
- const belly=sph(0.4,MM.cream,0,1.3,0.02,g);belly.scale.set(0.58,0.44,1.1);
- const rump=sph(0.44,MM.coat,0,1.46,-0.66,g);rump.scale.set(0.74,0.78,0.8);
+ const body=sph(0.52,MM.coat,0,1.34,-0.12,g);body.scale.set(0.7,0.68,1.5);
+ const chest=sph(0.42,MM.coat,0,1.36,0.52,g);chest.scale.set(0.72,0.78,0.9);
+ for(const sd of[-1,1]){const sh=sph(0.24,MM.coat,sd*0.24,1.3,0.5,g);sh.scale.set(0.62,1.05,0.95);const hp=sph(0.27,MM.coat,sd*0.26,1.34,-0.62,g);hp.scale.set(0.66,1.1,1.0)}
+ const belly=sph(0.4,MM.cream,0,1.22,0.02,g);belly.scale.set(0.56,0.42,1.2);
+ const rump=sph(0.44,MM.coat,0,1.38,-0.7,g);rump.scale.set(0.72,0.76,0.85);
  // short banded tail black tip
- for(let i=0;i<6;i++){const t=i/5,seg=sph(0.11-t*0.025,i>=4?MM.dark:(i%2?MM.cream:MM.coat),
-   Math.sin(t*1.6)*0.16,1.42-t*0.52,-1.02-t*0.42,g);seg.scale.set(0.85,1.1,0.85)}
+ for(let i=0;i<6;i++){const t=i/5,seg=sph(0.125-t*0.03,i>=4?MM.dark:(i%2?MM.cream:MM.coat),
+   Math.sin(t*1.6)*0.14,1.36-t*0.62,-1.06-t*0.4,g);seg.scale.set(0.95,1.15,0.95)}
  // long neck + small head + GIANT ears
- const neck=cyl(0.15,0.21,0.72,MM.coat,0,1.86,0.72,g,12);neck.rotation.x=-0.42;
- const headG=new THREE.Group();headG.position.set(0,2.18,0.94);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
+ const neck=cyl(0.16,0.23,0.55,MM.coat,0,1.66,0.78,g,12);neck.rotation.x=-0.55;
+ const headG=new THREE.Group();headG.position.set(0,1.92,1.02);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
  const head=sph(0.27,MM.coat,0,0,0,headG);head.scale.set(0.88,0.85,0.95);
  const muzzle=sph(0.15,MM.cream,0,-0.11,0.2,headG);muzzle.scale.set(0.9,0.7,0.9);
  sph(0.05,MM.nose,0,-0.05,0.36,headG);
  for(const sd of[-1,1]){
-  const earB=sph(0.21,MM.dark,sd*0.17,0.34,-0.05,headG);earB.scale.set(0.78,1.35,0.42);earB.rotation.z=-sd*0.14;
-  const spot=sph(0.075,MM.faceW,sd*0.17,0.44,-0.13,headG);spot.scale.set(0.9,1.25,0.35);
-  const earF=sph(0.17,MM.buff,sd*0.17,0.32,0.03,headG);earF.scale.set(0.72,1.28,0.36);earF.rotation.z=-sd*0.14;
-  const earIn=sph(0.11,MM.cream,sd*0.17,0.3,0.09,headG);earIn.scale.set(0.66,1.2,0.3);
+  const earB=sph(0.22,MM.dark,sd*0.19,0.3,-0.06,headG);earB.scale.set(0.95,1.22,0.4);earB.rotation.z=-sd*0.3;
+  const spot=sph(0.075,MM.faceW,sd*0.23,0.4,-0.14,headG);spot.scale.set(0.95,1.2,0.35);
+  const earF=sph(0.18,MM.buff,sd*0.19,0.29,0.03,headG);earF.scale.set(0.9,1.16,0.34);earF.rotation.z=-sd*0.3;
+  const earIn=sph(0.115,MM.cream,sd*0.19,0.27,0.09,headG);earIn.scale.set(0.8,1.1,0.3);earIn.rotation.z=-sd*0.3;
   sph(0.042,MM.pupil,sd*0.11,0.03,0.23,headG);
   const hi=sph(0.014,MM.white,sd*0.11-0.014,0.06,0.265,headG);hi.castShadow=false;
   const stripe=sph(0.05,MM.dark,sd*0.14,-0.1,0.2,headG);stripe.scale.set(0.5,1.6,0.4);stripe.rotation.z=sd*0.2}
  // four VERY long slender legs + paws + curved claws
- const legPos=[[-0.26,0.5],[0.26,0.5],[-0.3,-0.58],[0.3,-0.58]];
+ const legPos=[[-0.24,0.52],[0.24,0.52],[-0.28,-0.62],[0.28,-0.62]];
  legPos.forEach(([lx,lz],li)=>{
-  const front=li<2;let topY=1.32,footY=0.07,footZ=lz+(front?0.05:0.02);
+  const front=li<2;let topY=1.26,footY=0.07,footZ=lz+(front?0.05:0.02);
   if(pounce&&front){footY=0.1;footZ=lz+0.55}
   if(leap&&front){footY=1.95;footZ=lz+0.42}
   if(mode==='hook'&&li===1){footY=0.32;footZ=lz+0.62}
-  limbTube(g,[[lx,topY,lz],[lx*1.06,(topY+footY)/2,(lz+footZ)/2+(front?0.05:-0.09)],[lx,footY+0.12,footZ]],front?0.075:0.09,MM.coat);
+  if(!front){const th=sph(0.2,MM.coat,lx,0.98,lz-0.04,g);th.scale.set(0.62,1.5,0.95);th.rotation.x=0.18}
+  limbTube(g,[[lx,topY,lz],[lx*1.05,(topY+footY)/2,(lz+footZ)/2+(front?0.04:-0.12)],[lx,footY+0.12,footZ]],front?0.07:0.08,MM.coat);
   const foot=sph(0.11,MM.buff,lx,footY,footZ+0.05,g);foot.scale.set(0.85,0.5,1.35);
   for(let cI=-1;cI<=1;cI++){const cl=mesh(new THREE.ConeGeometry(0.024,0.15,7),MM.claw,lx+cI*0.055,footY-0.01,footZ+0.2,g);
    cl.rotation.x=Math.PI/2+0.55}});
@@ -253,6 +255,7 @@ function savanna(parent,wet=false){
   const m1=mesh(new THREE.ConeGeometry(0.95*ms,2.3*ms,13),MM.mound,mx,1.05*ms,mz,parent);
   const m2=mesh(new THREE.ConeGeometry(0.55*ms,1.5*ms,11),MM.mound2,mx+0.75*ms,0.68*ms,mz+0.3,parent)}
  acacia(parent,-4.6,-11.5,1.1);acacia(parent,5.8,-12,1.2);acacia(parent,-11,-10.5,0.85);acacia(parent,11.2,-11,0.9);
+ for(let i=0;i<9;i++){const hx=-12+i*3+(rnd()-0.5),hl=sph(1.6+rnd(),i%2?MM.leaf3:MM.leaf2,hx,1.1+rnd()*0.5,-14.5-rnd()*1.5,parent);hl.scale.set(1.5,0.62,0.8);hl.castShadow=false}
  for(const [bx,bz] of [[-6.4,-3.4],[6.6,-3.6],[-9,-6.8],[9.1,-7]]){
   const b=sph(0.72,MM.leaf3,bx,0.52,bz,parent);b.scale.y=0.72;
   const b2=sph(0.5,MM.leaf2,bx+0.55,0.72,bz+0.2,parent);b2.scale.y=0.7}
@@ -272,8 +275,8 @@ function savanna(parent,wet=false){
 // SET A x0 hero giant ears listen rodent
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA,false);
- serval(setA,-2.5,-3.1,1.08,0.32,'listen');
- serval(setA,3.5,-5.0,0.82,-0.25,'listen');
+ serval(setA,-2.6,-3.2,1.08,1.18,'listen');
+ serval(setA,3.6,-5.1,0.82,-1.05,'listen');
  rodent(setA,-0.6,-2.2,1.05,0.5);rodent(setA,4.9,-3.8,0.85,-0.4);
  const hole=sph(0.5,MM.dark,-0.6,0.04,-1.55,setA);hole.scale.set(1.25,0.2,0.9);
  board('GIANT EARS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'HEARS UNDERGROUND');
@@ -282,8 +285,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 longest legs + pounce
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {savanna(setB,false);
- serval(setB,-1.5,-2.7,1.05,0.28,'pounce',0,0.85);
- serval(setB,3.8,-5.2,0.85,-0.3,'listen');
+ serval(setB,-1.6,-2.8,1.05,1.22,'pounce',0,0.85);
+ serval(setB,3.9,-5.3,0.85,-1.08,'listen');
  rodent(setB,-0.9,-2.0,1.1,0.3);rodent(setB,5.4,-3.9,0.8,-0.5);
  board('LONGEST LEGS',-6.9,5.3,-4.2,0.18,0.92,setB,'FOR ITS SIZE');
  board('LISTEN + POUNCE',6.9,5.3,-4.2,-0.18,0.92,setB,'FOREFEET FIRST');
@@ -291,9 +294,9 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 bird leap + half success + diet
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {savanna(setC,true);
- serval(setC,-2.3,-3.4,1.02,0.3,'leap',0,0.55);
+ serval(setC,-2.4,-3.5,1.02,1.15,'leap',0,0.55);
  bird(setC,-1.1,4.6,-3.2,1.05);bird(setC,4.6,5.2,-5.4,0.8);
- serval(setC,3.4,-4.4,0.88,-0.28,'hook');
+ serval(setC,3.5,-4.5,0.88,-1.1,'hook');
  rodent(setC,0.8,-2.1,1.0,0.45);
  board('NINE-FOOT LEAP?',-6.9,5.3,-4.2,0.18,0.9,setC,'REPORTS VARY');
  board('HALF SUCCEED!',6.9,5.3,-4.2,-0.18,0.92,setC,'SMALL PREY');
@@ -301,8 +304,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 wetland map + Least Concern local pressure
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {savanna(setD,true);
- serval(setD,3.0,-4.3,1.05,0.05,'listen');
- serval(setD,-3.4,-5.2,0.8,-0.1,'listen');
+ serval(setD,3.1,-4.4,1.05,-1.15,'listen');
+ serval(setD,-3.5,-5.3,0.8,1.02,'listen');
  rodent(setD,4.7,-2.6,0.9,0.4);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#c8a85e';g.beginPath();
@@ -356,7 +359,7 @@ function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);c
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<35?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
-function camCrane(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(60,54,u))}
+function camCrane(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(56,50,u))}
 function camHero(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
 function camOTS(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
 function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<35?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
@@ -378,12 +381,13 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
-  else if(type==='crane')camCrane(t,li,V(off+0.5,4.2,8.2),V(off+0.1,2.7,6.1),V(off+0.3,1.65,-3.2),V(off+0.4,1.6,-3.6));
+  else if(type==='crane'&&li===15)camCrane(t,li,V(off+0.35,2.6,5.2),V(off-0.15,1.85,4.15),V(off+0.05,1.5,-1.2),V(off-0.05,1.45,-1.5));
+  else if(type==='crane')camCrane(t,li,V(off+0.45,3.5,6.6),V(off+0.05,2.35,5.1),V(off+0.1,1.55,-1.7),V(off+0.2,1.5,-2.0));
   else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
   shadowR=type==='crane'?16:11;
   if(sp==='finn')bangAt=headC(finn).add(V(0.32,0.55,0));
-  cardAt=CARDS[li];});}
+  cardAt=li===35?null:CARDS[li];});}
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
