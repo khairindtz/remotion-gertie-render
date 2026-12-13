@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.78;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.12;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -125,7 +125,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='50px Anton, sans-serif';g.fillStyle='#1e5a2e';g.fillText('LEAF FERMENTER',w/2,h*0.80);
  g.font='40px Anton, sans-serif';g.fillStyle='#8a4e24';g.fillText('CHAMBERED STOMACH',w/2,h*0.89);});
 const MM={fur:mat('#ffffff',0.85,0,texFur),furD:mat('#7a4520',0.9),cream:mat('#e8d8b8',0.85),face:mat('#d89a6a',0.75),
- nose:mat('#c47c52',0.65),grey:mat('#9a948c',0.9),leaf:mat('#ffffff',0.95,0,texLeaf),leaf2:mat('#4c8c44',0.95),leaf3:mat('#2e662e',0.95),
+ nose:mat('#a85a34',0.6),grey:mat('#9a948c',0.9),leaf:mat('#ffffff',0.95,0,texLeaf),leaf2:mat('#4c8c44',0.95),leaf3:mat('#2e662e',0.95),
  plank:mat('#a8895e',0.9,0,texPlank),wood:mat('#6e4a26',0.9),wood2:mat('#8a5e30',0.9),bark:mat('#5a4028',0.95),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),orange:mat('#e86a10',0.65),teal:mat('#0e7a6e',0.6),
@@ -144,7 +144,7 @@ function bekantan(parent,x,y,z,s=1,ry=0,male=true,swim=false){
  const mane=sph(0.38,MM.furD,0,1.02,-0.1,g);mane.scale.set(1.05,1.1,0.7);
  for(const sd of[-1,1]){const eye=sph(0.05,MM.black,sd*0.13,1.06,0.36,g);eye.castShadow=false;
   const ear=sph(0.09,MM.face,sd*0.32,1.02,0.02,g);ear.scale.set(0.45,1,0.8)}
- if(male){const nose=sph(0.17,MM.nose,0,0.82,0.42,g);nose.scale.set(0.95,2.1,0.9);nose.rotation.x=0.18;
+ if(male){const nose=sph(0.2,MM.nose,0,0.8,0.44,g);nose.scale.set(1.05,2.3,0.95);nose.rotation.x=0.18;
   const tip=sph(0.15,MM.nose,0,0.52,0.5,g);tip.scale.set(1.05,0.8,0.9)}
  else{const nose=sph(0.11,MM.nose,0,0.95,0.4,g);nose.scale.set(0.9,1.0,0.85);nose.rotation.x=-0.5}
  const mouth=box(0.16,0.03,0.04,MM.furD,0,0.68,0.38,g);
@@ -183,9 +183,9 @@ function riverFloor(parent){
 // SET A x0 hero: jantan berenang + jantan di dahan + betina
 const setA=new THREE.Group();scene.add(setA);
 {riverFloor(setA);
- bekantan(setA,3.9,1.15,-4.6,1.25,Math.PI+0.55,true,true);
- bekantan(setA,1.2,4.35,-4.9,0.95,0.25,true,false);
- bekantan(setA,-4.4,1.5,-6.2,0.85,0.5,false,true);
+ bekantan(setA,3.6,1.35,-4.3,1.35,0.15,true,true);
+ bekantan(setA,0.6,4.15,-4.9,1.0,0.1,true,false);
+ bekantan(setA,-4.2,1.5,-5.6,0.9,0.2,false,true);
  bekantan(setA,-6.3,3.4,-5.6,0.6,0.7,false,false);
  board('HEARD BY HIS NOSE?!',-6.9,5.2,-4.0,0.18,0.95,setA,'NOT A JOKE');
  board('WEBBED TOES!',7.0,5.2,-4.0,-0.18,0.95,setA,'STRONG SWIMMER');
@@ -193,17 +193,17 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 sinyal honk
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {riverFloor(setB);
- bekantan(setB,-2.6,2.2,-5.2,1.15,0.35,true,false);
- bekantan(setB,3.4,1.7,-5.6,0.9,-0.4,false,false);
- bekantan(setB,6.1,2.5,-6.4,0.8,-0.7,false,false);
- for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.55+i*0.5,0.045,8,40),MM.ring,-1.7,3.15,-4.55,setB);r.rotation.y=0.5;r.castShadow=false}
+ bekantan(setB,-2.4,2.0,-4.6,1.3,0.1,true,false);
+ bekantan(setB,3.4,1.7,-5.0,0.95,-0.15,false,false);
+ bekantan(setB,6.0,2.4,-5.8,0.85,-0.2,false,false);
+ for(let i=0;i<3;i++){const r=mesh(new THREE.TorusGeometry(0.4+i*0.38,0.04,8,40),MM.ring,-2.35,3.05,-3.95,setB);r.rotation.y=0.5;r.castShadow=false}
  board('STATUS SIGNAL',-6.9,5.2,-4.0,0.18,0.95,setB,'VISUAL + ACOUSTIC');
  board('HONKS CARRY FAR',6.9,5.2,-4.0,-0.18,0.92,setB,'THROUGH DENSE FOREST');
  board('NOT A SNORKEL',0,7.6,-10.6,0,1.0,setB,'RESEARCH SUPPORTED')}
 // SET C x+80 lambung fermentasi
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {riverFloor(setC);
- bekantan(setC,3.8,2.0,-5.0,1.2,-0.3,true,false);
+ bekantan(setC,3.7,1.9,-4.5,1.3,-0.1,true,false);
  const cs=new THREE.Group();cs.position.set(-4.2,2.6,-5.2);setC.add(cs);
  const cols=[0x7ab648,0xa8c85a,0xd8b84a,0xb06a34];
  for(let i=0;i<4;i++){const m=new THREE.MeshStandardMaterial({color:cols[i],roughness:0.55,emissive:cols[i],emissiveIntensity:0.12});
@@ -219,8 +219,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 peta Borneo + habitat
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {riverFloor(setD);
- bekantan(setD,-3.6,1.9,-5.2,1.1,0.4,true,true);
- bekantan(setD,5.6,2.4,-5.8,0.85,-0.5,false,false);
+ bekantan(setD,-3.5,1.8,-4.6,1.25,0.15,true,true);
+ bekantan(setD,5.8,2.3,-5.4,0.9,-0.15,false,false);
  const mapTex=canvasTex(768,640,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#4c8c44';g.beginPath();g.moveTo(150,470);g.quadraticCurveTo(180,190,400,130);g.quadraticCurveTo(640,110,650,330);
   g.quadraticCurveTo(630,540,400,560);g.quadraticCurveTo(190,570,150,470);g.closePath();g.fill();
