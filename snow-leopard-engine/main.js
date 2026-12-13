@@ -117,8 +117,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5ac9c';g.fillRect(0,0,w,h);
  for(let i=0;i<2400;i++){g.fillStyle=['#d8d2c2','#b8b0a0','#e4ded0','#a89e8c'][i%4];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*4,8+rnd()*16)}g.globalAlpha=1;
- for(let i=0;i<130;i++){const x=rnd()*w,y=rnd()*h,r=11+rnd()*15;g.strokeStyle='#45403a';g.lineWidth=3.5;g.globalAlpha=0.6;
-  g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.fillStyle='#3a362f';g.globalAlpha=0.75;g.beginPath();g.ellipse(x+r*0.45,y-r*0.3,r*0.32,r*0.22,rnd()*3,0,7);g.fill();g.globalAlpha=0.6;
+ for(let i=0;i<130;i++){const x=rnd()*w,y=rnd()*h,r=11+rnd()*15;g.strokeStyle='#55504a';g.lineWidth=3;g.globalAlpha=0.38;
+  g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.fillStyle='#45413a';g.globalAlpha=0.55;g.beginPath();g.ellipse(x+r*0.45,y-r*0.3,r*0.32,r*0.22,rnd()*3,0,7);g.fill();g.globalAlpha=0.6;
   g.fillStyle='#4a4238';g.beginPath();g.arc(x+(rnd()-0.5)*r,y+(rnd()-0.5)*r,2.5+rnd()*3,0,7);g.fill()}g.globalAlpha=1},1,1);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#776c5c';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#877b68','#6a6052','#968a76','#5e6a52','#a29884'][i%5];g.globalAlpha=0.6;
@@ -163,10 +163,10 @@ function snowLeopard(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position
  const nose=sph(0.045,MM.nose,0,1.38,0.73,g);nose.scale.set(1.3,0.7,0.55);nose.castShadow=false;
  const mouth=mesh(new THREE.TorusGeometry(0.07,0.012,8,20,Math.PI*0.8),MM.dark,0,1.27,0.76,g);
  mouth.rotation.z=Math.PI*1.1;mouth.castShadow=false;
- for(const sd of[-1,1]){const eye=sph(0.055,MM.eye,sd*0.15,1.5,0.62,g);eye.castShadow=false;
-  const pup=sph(0.03,MM.black,sd*0.15,1.5,0.66,g);pup.scale.set(0.65,1.25,0.5);pup.castShadow=false;
-  const ear=sph(0.085,MM.fur2,sd*0.26,1.68,0.24,g);ear.scale.set(0.9,0.75,0.45);ear.rotation.z=sd*0.3;
-  const earBack=sph(0.065,MM.dark,sd*0.26,1.71,0.3,g);earBack.scale.set(0.8,0.85,0.35);earBack.castShadow=false;
+ for(const sd of[-1,1]){const eye=sph(0.04,MM.eye,sd*0.15,1.5,0.58,g);eye.scale.z=0.55;eye.castShadow=false;
+  const pup=sph(0.024,MM.black,sd*0.15,1.5,0.605,g);pup.scale.set(0.65,1.25,0.5);pup.castShadow=false;
+  const ear=sph(0.085,MM.fur2,sd*0.22,1.63,0.26,g);ear.scale.set(0.9,0.75,0.45);ear.rotation.z=sd*0.3;
+  const earBack=sph(0.06,MM.dark,sd*0.23,1.64,0.31,g);earBack.scale.set(0.8,0.85,0.35);earBack.castShadow=false;
   const leg=cyl(0.11,0.13,0.78,MM.fur,sd*0.24,0.4,0.42,g,12);
   const paw=sph(0.16,MM.cream,sd*0.24,0.08,0.56,g);paw.scale.set(1.05,0.55,1.35);
   for(let toe=0;toe<3;toe++){const t=sph(0.035,MM.fur2,sd*0.24+(toe-1)*0.08,0.06,0.76,g);t.scale.z=1.5;t.castShadow=false}
