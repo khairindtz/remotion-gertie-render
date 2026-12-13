@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.78;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.60;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#7aa8c4');gr.addColorStop(0.55,'#c8d4d8');gr.addColorStop(1,'#e0c090');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5e8aa8');gr.addColorStop(0.55,'#a8b8bc');gr.addColorStop(1,'#c8a878');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<7;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -147,13 +147,13 @@ function welwitschia(parent,x,z,s=1,ry=0,female=true){const g=new THREE.Group();
  const groove=mesh(new THREE.TorusGeometry(0.92,0.07,8,36),MM.dark,0,0.66,0,g);groove.rotation.x=Math.PI/2;groove.scale.z=0.82;
  // DUA daun sejati berlawanan, masing-masing terbelah jadi pita menjalar
  for(const dir of[-1,1])for(let k=0;k<8;k++){const spread=(k/7-0.5)*1.5,strip=new THREE.Group();g.add(strip);
-  const len=3.1+rnd()*1.3,wdt=0.34+rnd()*0.16;
+  const len=3.9+rnd()*1.4,wdt=0.52+rnd()*0.2;
   for(let seg=0;seg<6;seg++){const u=seg/5,px=dir*(0.75+u*len)*Math.cos(spread),pz=(0.75+u*len)*Math.sin(spread)*0.9,
-   py=0.62-u*0.52+Math.sin(u*5.2+k)*0.09;
+   py=0.85-u*0.68+Math.sin(u*5.2+k)*0.13;
    const piece=box(len/5.2,0.045,wdt*(1-u*0.35),u>0.72?MM.leafDry:MM.leaf,px,Math.max(0.07,py),pz,strip);
    piece.rotation.y=-dir*spread+(rnd()-0.5)*0.14;piece.rotation.z=dir*(-0.1+u*0.16)+Math.sin(u*4+k)*0.06}
   leafStrips.push({strip,ph:rnd()*6.28})}
- for(let i=0;i<14;i++){const a=i/14*6.28;cone(g,Math.cos(a)*0.88,0.78,Math.sin(a)*0.7,0.75+rnd()*0.5,female)}
+ for(let i=0;i<14;i++){const a=i/14*6.28;cone(g,Math.cos(a)*0.88,0.78,Math.sin(a)*0.7,0.48+rnd()*0.28,female)}
  const shadow=mesh(new THREE.CircleGeometry(3.4,30),new THREE.MeshBasicMaterial({color:'#3a2a16',transparent:true,opacity:0.3,depthWrite:false}),0,0.035,0,g);
  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.25,0.72,1);shadow.castShadow=false;
  return g}
@@ -173,19 +173,19 @@ function desert(parent){box(34,0.5,18,MM.gravel,0,-0.25,-2,parent);
  welwitschia(parent,-9.6,-7.6,0.55,0.7,false);welwitschia(parent,10.2,-8.2,0.62,-0.5,true)}
 // SET A x0 dataran kerikil + tanaman hero
 const setA=new THREE.Group();scene.add(setA);
-{desert(setA);welwitschia(setA,0.3,-4.7,1.12,0.1,true);
+{desert(setA);welwitschia(setA,0.3,-3.5,1.35,0.1,true);
  board('ONLY TWO LEAVES',-6.9,3.8,-3.8,0.2,0.95,setA,'FOR CENTURIES');board('WELWITSCHIA',7.1,3.8,-3.8,-0.2,0.95,setA,'NAMIB DESERT');
  board('LOOKS LIKE FIFTY!',0,6.1,-10,0,1.05,setA,'SPLIT INTO RIBBONS')}
 // SET B x+40 conveyor daun
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
-{desert(setB);welwitschia(setB,-0.4,-4.9,1.05,-0.15,true);
+{desert(setB);welwitschia(setB,-0.4,-3.7,1.28,-0.15,true);
  const ruler=box(5.6,0.34,0.12,MM.cream,0,1.05,-7.6,setB);
  for(let i=0;i<=14;i++)box(0.05,i%5===0?0.3:0.18,0.05,MM.dark,-2.7+i*0.386,1.05,-7.52,setB);
  board('BASE GROWS',-6.6,3.7,-4.2,0.18,0.9,setB,'NEW TISSUE');board('TIPS FRAY',6.7,3.7,-4.2,-0.18,0.9,setB,'OLDEST TISSUE');
  board('8-15 CM A YEAR',0,6.2,-10.5,0,1.0,setB,'LEAF CONVEYOR')}
 // SET C x+80 kabut + penampang akar
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{desert(setC);welwitschia(setC,-3.9,-5.4,0.85,0.3,true);
+{desert(setC);welwitschia(setC,-3.9,-4.2,1.05,0.3,true);
  box(8.6,2.5,0.8,MM.soil,3.1,-0.55,-6.2,setC);
  for(let i=0;i<9;i++){const pts=[V(1.2+i*0.48,0.65,-5.75),V(0.9+i*0.55,-0.3,-5.7),V(0.6+i*0.62,-1.35,-5.72)];
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,0.045,7),MM.wood2,0,0,0,setC)}
@@ -196,7 +196,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  board('STILL DEBATED',0,6.4,-10.2,0,1.0,setC,'HOW MUCH FOG?')}
 // SET D x+120 jantan vs betina + umur
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
-{desert(setD);welwitschia(setD,-4.3,-5.2,0.82,0.25,false);welwitschia(setD,4.3,-5.2,0.88,-0.25,true);
+{desert(setD);welwitschia(setD,-4.3,-4.0,1.02,0.25,false);welwitschia(setD,4.3,-4.0,1.08,-0.25,true);
  for(let i=0;i<8;i++){const fl=sph(0.07,MM.black,-4+rnd()*8,1.7+rnd()*1.1,-4.4+rnd()*1.4,setD);
   const wing=box(0.2,0.02,0.1,MM.white,0,0.07,0,fl);wing.castShadow=false;flies.push({fl,ph:rnd()*6.28,y:fl.position.y})}
  board('MALE PLANT',-6.7,4.2,-4.2,0.15,0.9,setD,'SALMON CONES');board('FEMALE PLANT',6.9,4.2,-4.2,-0.15,0.9,setD,'LARGER CONES');
