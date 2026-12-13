@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -107,8 +107,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 221 sets ref ref-photos/: narwhal mottled stocky, melon tumpul, no dorsal fin, fluke, tusk spiral kiri =====
-const texMottle=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#cfd4d2';g.fillRect(0,0,w,h);
- for(let i=0;i<900;i++){g.fillStyle=['#5a6468','#7a868a','#3e4a4e','#9aa6a8'][i%4];g.globalAlpha=0.5;
+const texMottle=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#e9edeb';g.fillRect(0,0,w,h);
+ for(let i=0;i<420;i++){g.fillStyle=['#5a6468','#7a868a','#3e4a4e','#9aa6a8'][i%4];g.globalAlpha=0.38;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*30,4+rnd()*16,rnd()*3,0,7);g.fill()}g.globalAlpha=1},2,1);
 const texIce=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b9ccd6';g.fillRect(0,0,w,h);
  for(let i=0;i<1400;i++){g.fillStyle=['#d4e4ec','#9fb8c6','#e8f2f6','#8aa6b8'][i%4];g.globalAlpha=0.5;g.fillRect(rnd()*w,rnd()*h,10+rnd()*40,3+rnd()*8)}
@@ -127,7 +127,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillText('CEMENTUM-DENTINE-PULP',w/2,h*0.90);});
 const MM={mottle:mat('#ffffff',0.55,0,texMottle),belly:mat('#eef0ea',0.6),darkskin:mat('#4a565c',0.6),
  ice:mat('#ffffff',0.85,0,texIce),ice2:mat('#a9c2d2',0.9),snow:mat('#e6eef2',0.95),
- plank:mat('#ffffff',0.9,0,texPlank),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
+ plank:mat('#c49a6e',0.9,0,texPlank),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),gold:mat('#c9a227',0.35,0.7),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),cream:mat('#f0e6c8',0.8),dark:mat('#2a2018',0.9),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),orange:mat('#e86a10',0.65),teal:mat('#0e7a8e',0.6),
@@ -147,15 +147,15 @@ function narwhal(parent,x,y,z,s=1,ry=0,tusks=1,tuskLen=2.9){
  const belly=sph(1,MM.belly,0.15,-0.24,0,g);belly.scale.set(1.8,0.5,0.58);
  const melon=sph(0.54,MM.mottle,1.62,0.14,0,g);melon.scale.set(1.05,0.92,0.9);
  const snout=sph(0.4,MM.belly,2.02,-0.08,0,g);snout.scale.set(0.85,0.72,0.85);
- for(const sd of[-1,1]){const eye=sph(0.055,MM.black,1.86,0.16,sd*0.42,g);eye.castShadow=false;
+ for(const sd of[-1,1]){const eye=sph(0.085,MM.black,1.86,0.16,sd*0.44,g);eye.castShadow=false;
   const flip=sph(0.42,MM.darkskin,0.72,-0.42,sd*0.66,g);flip.scale.set(1.15,0.16,0.5);flip.rotation.x=sd*0.5;flip.rotation.y=-sd*0.35;
   const fluke=sph(0.55,MM.darkskin,-2.42,0.02,sd*0.48,g);fluke.scale.set(0.75,0.13,0.95);fluke.rotation.y=sd*0.55}
  const ridge=box(1.15,0.13,0.12,MM.darkskin,-0.55,0.64,0,g);ridge.rotation.z=0.05;
  const stock=cyl(0.16,0.34,0.95,MM.mottle,-2.05,0,0,g,14);stock.rotation.z=Math.PI/2;
  const mouth=box(0.34,0.035,0.05,MM.dark,2.3,-0.24,0.2,g);mouth.rotation.y=0.5;
  if(tusks>=1){const tg=new THREE.Group();tg.position.set(2.18,0.02,-0.14);g.add(tg);
-  const cone=cyl(0.012,0.095,tuskLen,MM.ivory,tuskLen/2,0,0,tg,18);cone.rotation.z=-Math.PI/2;
-  helixTube(tg,0.03,0,0,tuskLen-0.06,0.092,5.2,-1,MM.ivory2,0.02);
+  const cone=cyl(0.02,0.15,tuskLen,MM.ivory,tuskLen/2,0,0,tg,18);cone.rotation.z=-Math.PI/2;
+  helixTube(tg,0.03,0,0,tuskLen-0.06,0.145,5.2,-1,MM.ivory2,0.035);
   const lip=sph(0.13,MM.belly,0,0,0,tg);lip.scale.set(0.7,0.8,0.8)}
  if(tusks>=2){const tg=new THREE.Group();tg.position.set(2.18,0.02,0.16);g.add(tg);
   const cone=cyl(0.012,0.08,tuskLen*0.82,MM.ivory,tuskLen*0.41,0,0,tg,16);cone.rotation.z=-Math.PI/2;
@@ -167,8 +167,9 @@ function cod(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y
  for(const sd of[-1,1]){const e=sph(0.05,MM.black,0.52,0.1,sd*0.2,g);e.castShadow=false}
  swimmers.push({g,y,ph:rnd()*6.28,fish:true});return g}
 function iceberg(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
- const a=mesh(new THREE.ConeGeometry(2.4,4.6,7),MM.ice,0,1.5,0,g);a.scale.z=0.7;
- const b=mesh(new THREE.ConeGeometry(1.5,3.0,6),MM.ice2,1.6,0.9,0.4,g);b.scale.z=0.75;
+ const a=sph(2.3,MM.ice,0,1.2,0,g);a.scale.set(1.15,1.25,0.7);
+ const b=sph(1.5,MM.ice2,1.7,0.7,0.4,g);b.scale.set(1.1,1.0,0.75);
+ const d=sph(1.2,MM.snow,-1.5,0.9,-0.2,g);d.scale.set(1,1.15,0.7);
  const c=sph(1.7,MM.snow,-1.2,0.1,0.6,g);c.scale.y=0.42;return g}
 function arcticFloor(parent){
  const water=box(34,0.3,13,MM.water,0,-0.72,-6.2,parent);water.castShadow=false;
@@ -188,7 +189,7 @@ function arcticFloor(parent){
 // SET A x0 hero narwhal + betina tanpa tusk + anak
 const setA=new THREE.Group();scene.add(setA);
 {arcticFloor(setA);
- narwhal(setA,2.7,2.15,-5.4,1.02,Math.PI+0.1,1,3.0);
+ narwhal(setA,2.9,2.35,-4.7,1.18,Math.PI-0.32,1,3.0);
  narwhal(setA,-4.6,1.05,-6.8,0.78,Math.PI-0.18,0);
  narwhal(setA,-1.8,0.55,-5.9,0.45,Math.PI+0.22,0);
  cod(setA,4.9,0.7,-4.6,0.8,2.7);cod(setA,5.8,1.15,-5.2,0.65,2.9);
@@ -209,7 +210,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 sensor penampang + tangki salinitas + heart monitor
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {arcticFloor(setC);
- narwhal(setC,3.4,2.7,-6.0,0.95,Math.PI+0.08,1,3.0);
+ narwhal(setC,3.4,2.7,-5.2,1.05,Math.PI-0.25,1,3.0);
  // model penampang tusk raksasa kiri
  const cs=new THREE.Group();cs.position.set(-4.4,2.5,-5.2);setC.add(cs);
  for(const [r,m] of [[1.25,MM.ivory2],[1.0,MM.ivory],[0.68,mat('#e8b8a0',0.6)],[0.36,MM.pulp]]){
@@ -228,7 +229,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 spiral berlawanan + peta Arktik + Inuit
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {arcticFloor(setD);
- narwhal(setD,-3.8,1.5,-6.4,0.85,Math.PI-0.1,1,2.9);
+ narwhal(setD,-3.8,1.5,-5.6,0.95,Math.PI-0.3,1,2.9);
  // model dua spiral berlawanan
  const sp=new THREE.Group();sp.position.set(3.9,2.9,-5.6);sp.rotation.z=0.12;setD.add(sp);
  const core=cyl(0.09,0.3,4.6,MM.ivory,0,0,0,sp,20);core.rotation.z=-Math.PI/2;
@@ -253,7 +254,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.44);P.y=0.98;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.34);P.y=0.98;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // probe salinitas digenggam Noah
@@ -264,7 +265,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const grip=cyl(0.115,0.125,0.32,MM.orange,0,-0.3,0,magnifier,16);
  box(0.3,0.2,0.06,MM.teal,0,0.18,0.1,magnifier)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.42);P.y=1.05;
+ const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.33);P.y=1.05;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.2,c.root.rotation.y,-0.12);
  arm(c,'Right',P.clone().add(V(0,-0.15,0)),dirW(c,-1,-0.3,0.4))}
 // penggaris ukur 3m pemandu ketiga
