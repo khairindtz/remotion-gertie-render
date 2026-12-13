@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.64;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.56;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -108,7 +108,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 214 sets ref ref-photos/: prosoma kubah tapal kuda cokelat-zaitun, opisthosoma berengsel+duri marginal, telson spike, pantai pasir-kerikil+laut, lab LAL botol biru =====
-const texShell=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e5238';g.fillRect(0,0,w,h);
+const texShell=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6042';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.fillStyle=['#6e6042','#4c422c','#7e7050','#3e3626'][i%4];g.globalAlpha=0.55;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*30,5+rnd()*16,rnd()*3,0,7);g.fill()}
  for(let i=0;i<500;i++){g.fillStyle='#8a7c5a';g.globalAlpha=0.35;g.fillRect(rnd()*w,rnd()*h,3,3)}g.globalAlpha=1},2,2);
@@ -124,7 +124,7 @@ const texTile=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b8c4c2';g.fillRect(0,0,w
 const MM={shell:mat('#ffffff',0.55,0.05,texShell),shell2:mat('#6b5c3e',0.6),shellDark:mat('#453a28',0.65),
  sand:mat('#ffffff',0.97,0,texSandWet),blue:mat('#ffffff',0.25,0.05,texBlue),blueSolid:mat('#1478c8',0.3),
  blueLight:mat('#6ec8f2',0.35),tile:mat('#ffffff',0.85,0,texTile),wall:mat('#9db8b4',0.92),wall2:mat('#7e9a96',0.92),
- wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#5a646c',0.35,0.8),steel2:mat('#8a949c',0.3,0.85),
+ wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#5a646c',0.35,0.8),steel2:mat('#aeb8c0',0.28,0.85),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),
  dark:mat('#3a2a1c',0.9),cream:mat('#f0e2c8',0.8),gold:mat('#c9a227',0.35,0.7),
  sea:mat('#1e6e96',0.22,0.08),sea2:mat('#2e8ab4',0.25,0.08),foam:mat('#f4fbfc',0.9),
@@ -134,7 +134,7 @@ const MM={shell:mat('#ffffff',0.55,0.05,texShell),shell2:mat('#6b5c3e',0.6),shel
 const crabs=[],foams=[],bubbles=[],gelTops=[];
 function crab(parent,x,z,s=1,ry=0,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  // prosoma kubah tapal kuda (ref-1/3)
- const pro=sph(1,MM.shell,0,0.40,0.25,g);pro.scale.set(1.38,0.50,1.08);
+ const pro=sph(1,MM.shell,0,0.48,0.25,g);pro.scale.set(1.38,0.64,1.08);
  const rim=mesh(new THREE.TorusGeometry(1.06,0.09,10,40),MM.shell2,0,0.30,0.25,g);rim.rotation.x=Math.PI/2;rim.scale.set(1.28,1.0,0.55);
  const ridge=sph(0.5,MM.shell2,0,0.78,0.25,g);ridge.scale.set(0.42,0.30,1.65);
  for(const sd of[-1,1]){const eyeRidge=sph(0.34,MM.shell2,sd*0.78,0.72,0.42,g);eyeRidge.scale.set(0.55,0.32,1.25);eyeRidge.rotation.y=sd*0.35;
@@ -211,8 +211,8 @@ function lab(parent){box(36,0.5,18,MM.tile,0,-0.25,-2,parent);
 }
 // SET A x0 pantai hero
 const setA=new THREE.Group();scene.add(setA);
-{beach(setA);crab(setA,0.5,-3.9,1.55,0.12);
- box(1.7,1.0,1.7,MM.wood,3.6,0.5,-3.3,setA);flaskBlue(setA,3.6,1.0,-3.3,1.25);
+{beach(setA);crab(setA,1.7,-3.4,1.7,-0.62);
+ box(1.5,0.9,1.5,MM.wood,-3.5,0.45,-3.1,setA);flaskBlue(setA,-3.5,0.9,-3.1,1.15);
  vial(setA,2.55,0,-2.2,1.15);vial(setA,-3.1,0,-2.4,1.0,MM.cream);
  board('BLUE BLOOD',-6.9,3.9,-4.0,0.2,0.95,setA,'MEDICINE BORROWS IT');board('NOT A TRUE CRAB',7.1,3.9,-4.0,-0.2,0.95,setA,'SPIDER RELATIVE');
  board('COPPER, NOT IRON',0,6.3,-10.2,0,1.05,setA,'HEMOCYANIN')}
@@ -225,7 +225,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('1 PER TRILLION',0,6.9,-10.0,0,1.0,setB,'LESS THAN THAT')}
 // SET C x+80 pelepasan
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{beach(setC);crab(setC,-1.2,-4.6,1.25,-0.25);crab(setC,2.8,-6.1,0.95,0.3);crab(setC,-4.6,-6.3,0.8,0.15);
+{beach(setC);crab(setC,-0.6,-4.4,1.4,-0.7);crab(setC,3.1,-6.2,1.0,0.65);crab(setC,-4.8,-6.4,0.85,-0.5);
  // crate pelepasan
  const crate=new THREE.Group();crate.position.set(4.9,0,-3.4);crate.rotation.y=-0.3;setC.add(crate);
  for(let i=0;i<4;i++){box(2.2,0.16,0.1,MM.wood,0,0.25+i*0.34,0.85,crate);box(2.2,0.16,0.1,MM.wood,0,0.25+i*0.34,-0.85,crate);
@@ -244,7 +244,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {lab(setD);
  // fermenter baja rFC
  const tank=cyl(1.55,1.55,3.9,MM.steel2,2.9,2.35,-7.0,setD,30);
- const dome=sph(1.55,MM.steel,2.9,4.3,-7.0,setD);dome.scale.y=0.42;
+ const dome=sph(1.55,MM.steel2,2.9,4.3,-7.0,setD);dome.scale.y=0.42;
  cyl(0.22,0.22,1.1,MM.steel,2.9,5.25,-7.0,setD,14);
  for(const lx of[-1.1,1.1])cyl(0.11,0.13,0.85,MM.steel,2.9+lx,0.42,-7.0,setD,10);
  const gauge=cyl(0.42,0.42,0.12,MM.white,2.9,3.35,-5.42,setD,24);gauge.rotation.x=Math.PI/2;
@@ -298,7 +298,7 @@ function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;
 function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(bram,x2,z2,ry2)}
 const CARDS=[["BLUE BLOOD?!", 285, 92, "#7fd0f2"], ["ARMORED CRAB?!", 285, 72, "#ffffff"], ["COPPER, NOT IRON", 285, 72, "#ffe36b"], ["LIMULUS POLYPHEMUS", 285, 64, "#7ff2e2"], ["CRAB HELMET?", 300, 92, "#ffffff"], ["NOT A TRUE CRAB", 285, 72, "#ffe36b"], ["CHELICERATES", 300, 92, "#7ff2e2"], ["SPIDER RELATIVE?!", 285, 72, "#ffffff"], ["CELLS SENSE ENDOTOXIN", 285, 64, "#7fd0f2"], ["FEVER FRAGMENT", 300, 92, "#ffe36b"], ["SPOIL A DRUG?", 300, 92, "#ffffff"], ["CLOTTING FACTORS", 285, 72, "#7ff2e2"], ["LAL EXTRACT", 300, 104, "#7fd0f2"], ["BLUE GEL = DANGER?", 285, 72, "#ffe36b"], ["GELS AROUND IT", 300, 92, "#ffffff"], ["1 PER TRILLION", 300, 92, "#7fd0f2"], ["IMPOSSIBLY SENSITIVE?!", 285, 64, "#ffffff"], ["SCREENS MANY PRODUCTS", 285, 64, "#7ff2e2"], ["ACCEPTED IN 1977", 285, 72, "#ffe36b"], ["EVERY VACCINE?", 300, 92, "#ffffff"], ["NO. ALTERNATIVES EXIST", 285, 64, "#7ff2e2"], ["LAL OR rFC", 300, 104, "#7fd0f2"], ["WHY CATCH WILD ONES?", 285, 64, "#ffffff"], ["BLED, THEN RELEASED", 285, 72, "#ffe36b"], ["ABOUT A THIRD", 300, 92, "#7fd0f2"], ["NOBODY HARMED?", 300, 92, "#ffffff"], ["SOME DIE AFTER", 300, 92, "#ffe36b"], ["ROUGHLY 15%", 300, 104, "#7ff2e2"], ["HIGHER ESTIMATES?", 285, 72, "#ffffff"], ["SPAWNING CAN DROP", 285, 72, "#ffe36b"], ["LISTED VULNERABLE", 285, 72, "#7ff2e2"], ["A REAL COST", 300, 104, "#ffe36b"], ["rFC WITHOUT CRABS", 285, 72, "#7fd0f2"], ["VALIDATION TAKES TIME", 285, 64, "#ffffff"], ["BLUE BLOOD GUARDIAN", 285, 72, "#7ff2e2"], ["BLUE BLOOD GUARDIAN", 285, 72, "#ffe36b"]];
 const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 80, 80, 80, 120, 120, 120, 0, 0]
-const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
+const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "crane", "whip", "ots", "crane", "hero", "snap", "crane", "whip", "hero", "crane", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "crane", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
   duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(mara,t);idle(bram,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
