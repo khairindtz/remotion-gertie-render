@@ -125,7 +125,7 @@ const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0
   g.fillRect(rnd()*w,rnd()*h,3,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texBark=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0,w,h);
  for(let i=0;i<700;i++){g.fillStyle=['#6e5638','#463420','#82704a'][i%3];g.globalAlpha=0.6;g.fillRect(rnd()*w,0,3+rnd()*6,h)}g.globalAlpha=1},2,3);
-const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#232026',0.88),belly:mat('#f2a18e',0.92),scale2:mat('#17141a',0.9),scale3:mat('#35303a',0.86),snout:mat('#1e1a20',0.88),crest:mat('#2e2830',0.5),parietal:mat('#f2c81c',0.55),egg:mat('#f0e2c4',0.6),frost:mat('#7a94a8',0.6),bill:mat('#f0a878',0.5),throatM:mat('#f6c8b4',0.9),throatF:mat('#ffffff',0.92),mud:mat('#d9b878',0.98),fig:mat('#e8862a',0.6),sand:mat('#e2c288',0.98),sand2:mat('#c8a468',0.98),steam:mat('#ffffff',0.4),chick:mat('#6e5a44',0.92),tongue:mat('#e86a8a',0.45),mound:mat('#9a6a3c',0.98),mound2:mat('#7a5028',0.98),ant:mat('#2a1a10',0.7),claw:mat('#d8d0b8',0.55),
+const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#232026',0.88),belly:mat('#f2a18e',0.92),scale2:mat('#17141a',0.9),scale3:mat('#35303a',0.86),snout:mat('#1e1a20',0.88),crest:mat('#2e2830',0.5),parietal:mat('#f2c81c',0.55),egg:mat('#f0e2c4',0.6),frost:mat('#7a94a8',0.6),bill:mat('#f0a878',0.5),throatM:mat('#f6c8b4',0.9),throatF:mat('#ffffff',0.92),mud:mat('#a87f4a',0.98),fig:mat('#e8862a',0.6),sand:mat('#b98d54',0.98),sand2:mat('#9a7440',0.98),steam:mat('#ffffff',0.4),chick:mat('#6e5a44',0.92),tongue:mat('#e86a8a',0.45),mound:mat('#9a6a3c',0.98),mound2:mat('#7a5028',0.98),ant:mat('#2a1a10',0.7),claw:mat('#d8d0b8',0.55),
  face:mat('#d8c090',0.9),beak:mat('#e8e0c8',0.55),beakTip:mat('#9aa0a4',0.5),black:mat('#17141a',0.5),
  ground:mat('#ffffff',0.98,0,texGround),bark:mat('#ffffff',0.95,0,texBark),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  leaf:mat('#3e7a34',0.95),leaf2:mat('#5e9a44',0.95),leaf3:mat('#2e5c28',0.95),fern:mat('#4e9440',0.95),
@@ -143,8 +143,8 @@ function maleo(parent,x,y,z,s=1,ry=0,mode='adult'){const g=new THREE.Group();g.p
  // badan hitam membulat miring ke depan (burung tanah 55-60cm)
  const body=sph(0.56,bodyM,0,0.78,-0.1,g);body.scale.set(0.84,0.92,1.22);body.rotation.x=0.32;
  // perut salmon pink / putih
- const belly=sph(0.44,chick?MM.throatM:MM.throatF,0,0.62,0.22,g);belly.scale.set(0.72,0.82,0.95);
- const breast=sph(0.36,MM.belly,0,0.4,0.34,g);breast.scale.set(0.66,0.7,0.8);
+ const belly=sph(0.4,chick?MM.throatM:MM.throatF,0,0.66,0.16,g);belly.scale.set(0.68,0.78,0.85);
+ const breast=sph(0.3,MM.belly,0,0.48,0.26,g);breast.scale.set(0.62,0.66,0.72);
  // sayap terlipat hitam (atau terbentang saat fly)
  for(const sd of[-1,1]){const wing=sph(0.5,wingM,sd*(fly?0.85:0.44),fly?1.05:0.88,fly?-0.05:-0.28,g);
   wing.scale.set(fly?1.25:0.4,fly?0.22:0.8,fly?0.75:1.3);wing.rotation.z=fly?sd*0.35:0;wing.rotation.x=fly?0:0.3;
@@ -157,11 +157,11 @@ function maleo(parent,x,y,z,s=1,ry=0,mode='adult'){const g=new THREE.Group();g.p
  const head=sph(0.32,MM.snout,0,1.58,0.5,g);head.scale.set(0.85,0.92,1.05);
  const casque=sph(0.24,MM.frost,0,1.88,0.34,g);casque.scale.set(0.72,0.8,0.95);
  const casqueTop=sph(0.17,MM.crest,0,1.97,0.3,g);casqueTop.scale.set(0.68,0.6,0.9);
- for(const sd of[-1,1]){const face=sph(0.16,MM.parietal,sd*0.2,1.58,0.66,g);face.scale.set(0.55,0.95,0.8);
+ for(const sd of[-1,1]){const face=sph(0.13,MM.parietal,sd*0.19,1.6,0.68,g);face.scale.set(0.5,0.85,0.7);
   const eye=sph(0.065,MM.black,sd*0.23,1.64,0.72,g);eye.scale.set(0.7,1,1);
   sph(0.022,MM.white,sd*0.26,1.69,0.78,g)}
- const bill=mesh(new THREE.ConeGeometry(0.16,0.62,14),MM.bill,0,1.5,1.0,g);bill.rotation.x=Math.PI/2.1;bill.scale.set(0.85,1,0.9);
- const billLow=mesh(new THREE.ConeGeometry(0.11,0.48,12),MM.fig,0,1.4,0.94,g);billLow.rotation.x=Math.PI/2.05;billLow.scale.set(0.75,1,0.8);
+ const bill=mesh(new THREE.ConeGeometry(0.12,0.5,14),MM.bill,0,1.52,0.95,g);bill.rotation.x=Math.PI/2.1;bill.scale.set(0.85,1,0.9);
+ const billLow=mesh(new THREE.ConeGeometry(0.085,0.38,12),MM.fig,0,1.44,0.9,g);billLow.rotation.x=Math.PI/2.05;billLow.scale.set(0.75,1,0.8);
  // kaki abu-biru besar + 4 cakar panjang menapak pasir
  for(const sd of[-1,1]){cyl(0.075,0.09,0.52,MM.frost,sd*0.26,0.28,0.08,g,10);
   const thigh=sph(0.2,bodyM,sd*0.28,0.52,0.02,g);thigh.scale.set(0.8,1.05,0.9);
@@ -191,11 +191,11 @@ function sandPit(parent,x,z,s=1,mode='egg'){const g=new THREE.Group();g.position
   for(const sd of[-1,1]){const shell=sph(0.5,MM.egg,sd*0.55,0.42,0.25,g);shell.scale.set(0.8,0.55,0.8);shell.rotation.z=sd*0.9}
   for(let i=0;i<9;i++){const a=i*0.7;box(0.16,0.05,0.12,MM.egg,Math.cos(a)*0.85,0.1,Math.sin(a)*0.7+0.2,g)}}
  // uap geotermal lembut naik
- for(let i=0;i<7;i++){const st=sph(0.22+i*0.05,MM.steam,-0.9+i*0.3,0.7+i*0.34,-0.7,g);
-  st.material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.4,transparent:true,opacity:0.34});st.castShadow=false}
+ for(let i=0;i<6;i++){const st=sph(0.11+i*0.025,MM.steam,-1.1+i*0.16,0.65+i*0.3,-0.95,g);
+  st.material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.4,transparent:true,opacity:0.16});st.castShadow=false}
  // termometer tanah panel kecil
  cyl(0.035,0.035,1.15,MM.steel,-1.55,0.58,0.5,g,8);
- const dial=cyl(0.3,0.3,0.09,MM.white,-1.55,1.32,0.5,g,20);dial.rotation.x=Math.PI/2;
+ const dial=cyl(0.21,0.21,0.09,MM.white,-1.55,1.25,0.5,g,20);dial.rotation.x=Math.PI/2;
  const needle=box(0.045,0.24,0.03,MM.crest,-1.48,1.4,0.56,g);needle.rotation.z=-0.7;
  sph(0.07,MM.fig,-1.55,1.32,0.57,g);
  return g}
@@ -240,7 +240,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 pantai pasir panas + lubang telur raksasa + maleo hero
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA,true);sandField(setA);sandPit(setA,2.9,-3.4,1.25,'egg');maleo(setA,-2.9,0.08,-3.2,1.5,0.55,'adult');
+{forest(setA,true);sandField(setA);sandPit(setA,2.6,-3.8,1.2,'egg');maleo(setA,-2.0,0.08,-3.4,1.3,0.55,'adult');
  maleo(setA,-6.4,0.08,-6.4,0.95,0.5,'adult');maleo(setA,6.6,0.08,-6.6,0.9,-0.5,'adult');sandPit(setA,-5.8,-5.6,0.8,'buried');
  board('BURIED IN HOT SAND!',-6.9,3.9,-3.8,0.2,0.95,setA,'THEN THEY WALK AWAY');board('GIANT EGG 5-6x!',7.1,3.9,-3.8,-0.2,0.95,setA,'CHICKEN EGG SIZE');
  board('SULAWESI MALEO',0,6.4,-10.6,0,1.05,setA,'MACROCEPHALON MALEO')}
