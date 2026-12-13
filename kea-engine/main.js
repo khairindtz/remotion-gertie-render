@@ -113,6 +113,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 249 sets ref ref-photos/: kea olive scalloped, paruh atas panjang melengkung,
 // bawah sayap oranye-merah, ekor biru-hijau ujung hitam, kaki abu zygodactyl =====
 const texOlive=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6a3a';g.fillRect(0,0,w,h);
@@ -376,9 +377,9 @@ const OFFS=[0,0,0,0,0,0,0,0,0,40,40,40,40,40,40,40,40,40,80,80,80,80,80,80,80,80
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  const LY=[[ -0.95,0.45,1.1,-0.35,0.1,-0.16],[-1.7,-0.5,0.6,0.55,0.42,-0.3],[-0.35,0.75,1.75,-0.7,-0.12,-0.5],[-2.1,0.1,1.35,0.2,0.55,-0.2],[-0.7,-0.85,1.0,0.65,0.05,-0.42],[-1.45,0.65,2.05,-0.45,0.3,-0.62]][li%6];duo(off+LY[0],LY[1],off+LY[2],LY[3],LY[4],LY[5]);idle(maya,t);idle(finn,t);if(off===120||off===80||li%4===3){place(guide,off-3.4+(li%3)*0.7,0.25-(li%2)*0.8,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
-  if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
+  if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+[-2.6,3.2,-0.4,2.4,-3.4,0.8][li%6],1.6+(li%3)*0.7,-4.5));if(li%3===1)pointAt(finn,V(off+[2.8,-2.8,3.6,-1.2,1.4,-3.2][li%6],2.0,-4.2),'Left');}
   holdPanel(maya);if(li!==35)holdMagnifier(finn);
   if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
