@@ -108,7 +108,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 214 sets ref ref-photos/: prosoma kubah tapal kuda cokelat-zaitun, opisthosoma berengsel+duri marginal, telson spike, pantai pasir-kerikil+laut, lab LAL botol biru =====
-const texShell=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6042';g.fillRect(0,0,w,h);
+const texShell=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7e7050';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.fillStyle=['#6e6042','#4c422c','#7e7050','#3e3626'][i%4];g.globalAlpha=0.55;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*30,5+rnd()*16,rnd()*3,0,7);g.fill()}
  for(let i=0;i<500;i++){g.fillStyle='#8a7c5a';g.globalAlpha=0.35;g.fillRect(rnd()*w,rnd()*h,3,3)}g.globalAlpha=1},2,2);
@@ -146,7 +146,7 @@ function crab(parent,x,z,s=1,ry=0,y=0){const g=new THREE.Group();g.position.set(
  for(const sd of[-1,1])for(let i=0;i<6;i++){const sp=mesh(new THREE.ConeGeometry(0.07,0.42,8),MM.shellDark,sd*(0.88-i*0.045),0.34,-0.62-i*0.17,g);
   sp.rotation.z=sd*1.85;sp.rotation.y=-sd*0.35}
  // telson spike panjang ke belakang
- const tel=mesh(new THREE.ConeGeometry(0.09,2.5,10),MM.shellDark,0,0.30,-2.55,g);tel.rotation.x=-Math.PI/2+0.10;
+ const tel=mesh(new THREE.ConeGeometry(0.13,3.1,10),MM.shellDark,0,0.34,-2.85,g);tel.rotation.x=-Math.PI/2+0.10;
  // kaki jalan di bawah tepi prosoma
  for(const sd of[-1,1])for(let i=0;i<5;i++){const leg=cyl(0.045,0.06,0.72,MM.shellDark,sd*(0.85-i*0.08),0.16,0.95-i*0.34,g,8);
   leg.rotation.z=sd*0.95;leg.rotation.x=(i-2)*0.22;
@@ -243,7 +243,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {lab(setD);
  // fermenter baja rFC
- const tank=cyl(1.55,1.55,3.9,MM.steel2,2.9,2.35,-7.0,setD,30);
+ const tank=cyl(1.55,1.55,3.9,MM.cream,2.9,2.35,-7.0,setD,30);for(const by of[1.2,2.35,3.5]){const band=mesh(new THREE.TorusGeometry(1.57,0.07,8,36),MM.steel,2.9,by,-7.0,setD);band.rotation.x=Math.PI/2}
  const dome=sph(1.55,MM.steel2,2.9,4.3,-7.0,setD);dome.scale.y=0.42;
  cyl(0.22,0.22,1.1,MM.steel,2.9,5.25,-7.0,setD,14);
  for(const lx of[-1.1,1.1])cyl(0.11,0.13,0.85,MM.steel,2.9+lx,0.42,-7.0,setD,10);
