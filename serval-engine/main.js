@@ -89,7 +89,7 @@ const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),mate
 {const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e7a8e');gr.addColorStop(0.55,'#7fb8a8');gr.addColorStop(1,'#f2c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<16;i++){const cl=new THREE.Group();cl.position.set(-25+rnd()*175,10+rnd()*7,-34-rnd()*22);scene.add(cl);
-  for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
+  for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,new THREE.MeshBasicMaterial({color:'#eef4f2',fog:false}),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#7a4c26';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
   g.fillStyle='#144a6a';g.textAlign='center';g.textBaseline='middle';let fs=88;g.font=`${fs}px Anton, sans-serif`;while(g.measureText(text).width>w-50&&fs>28){fs-=6;g.font=`${fs}px Anton, sans-serif`}
   g.fillText(text,w/2,sub?h/2-34:h/2);if(sub){g.fillStyle='#3a2e26';g.font='42px Anton, sans-serif';g.fillText(sub,w/2,h/2+58);}});
@@ -117,7 +117,7 @@ const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c89858';g.fillRect(0,0,w
  for(let i=0;i<2400;i++){g.strokeStyle=['#b88448','#dcb070','#a87438','#e8c888'][i%4];g.globalAlpha=0.5;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+12+rnd()*20);g.stroke()}
  g.globalAlpha=0.92;g.fillStyle='#241a12';
- for(let i=0;i<80;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,7+rnd()*13,5+rnd()*9,rnd()*3,0,7);g.fill()}
+ for(let i=0;i<170;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,9+rnd()*16,6+rnd()*11,rnd()*3,0,7);g.fill()}
  for(let i=0;i<12;i++){g.save();g.translate(rnd()*w,rnd()*h);g.rotate((rnd()-0.5)*0.7);g.fillRect(-4,-34-rnd()*30,8,68+rnd()*60);g.restore()}
  g.globalAlpha=1},2,2);
 const texSoil=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a8a4e';g.fillRect(0,0,w,h);
@@ -275,7 +275,7 @@ function savanna(parent,wet=false){
 // SET A x0 hero giant ears listen rodent
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA,false);
- serval(setA,-2.6,-3.2,1.08,1.18,'listen');
+ serval(setA,-2.6,-3.2,0.94,1.18,'listen');
  serval(setA,3.6,-5.1,0.82,-1.05,'listen');
  rodent(setA,-0.6,-2.2,1.05,0.5);rodent(setA,4.9,-3.8,0.85,-0.4);
  const hole=sph(0.5,MM.dark,-0.6,0.04,-1.55,setA);hole.scale.set(1.25,0.2,0.9);
@@ -285,7 +285,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 longest legs + pounce
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {savanna(setB,false);
- serval(setB,-1.6,-2.8,1.05,1.22,'pounce',0,0.85);
+ serval(setB,-1.6,-2.8,0.94,1.22,'pounce',0,0.85);
  serval(setB,3.9,-5.3,0.85,-1.08,'listen');
  rodent(setB,-0.9,-2.0,1.1,0.3);rodent(setB,5.4,-3.9,0.8,-0.5);
  board('LONGEST LEGS',-6.9,5.3,-4.2,0.18,0.92,setB,'FOR ITS SIZE');
@@ -294,7 +294,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 bird leap + half success + diet
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {savanna(setC,true);
- serval(setC,-2.4,-3.5,1.02,1.15,'leap',0,0.55);
+ serval(setC,-2.4,-3.5,0.92,1.15,'leap',0,0.55);
  bird(setC,-1.1,4.6,-3.2,1.05);bird(setC,4.6,5.2,-5.4,0.8);
  serval(setC,3.5,-4.5,0.88,-1.1,'hook');
  rodent(setC,0.8,-2.1,1.0,0.45);
@@ -304,7 +304,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 wetland map + Least Concern local pressure
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {savanna(setD,true);
- serval(setD,3.1,-4.4,1.05,-1.15,'listen');
+ serval(setD,3.1,-4.4,0.94,-1.15,'listen');
  serval(setD,-3.5,-5.3,0.8,1.02,'listen');
  rodent(setD,4.7,-2.6,0.9,0.4);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
@@ -373,7 +373,7 @@ const OFFS=[0,0,0,0,0,0,0,0,0,40,40,40,40,40,40,40,40,40,80,80,80,80,80,80,80,80
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "crane", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdPanel(maya);if(li!==35)holdMagnifier(finn);
@@ -381,7 +381,7 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
-  else if(type==='crane'&&li===15)camCrane(t,li,V(off+0.35,2.6,5.2),V(off-0.15,1.85,4.15),V(off+0.05,1.5,-1.2),V(off-0.05,1.45,-1.5));
+  else if(type==='crane'&&li===15)camCrane(t,li,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
   else if(type==='crane')camCrane(t,li,V(off+0.45,3.5,6.6),V(off+0.05,2.35,5.1),V(off+0.1,1.55,-1.7),V(off+0.2,1.5,-2.0));
   else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
