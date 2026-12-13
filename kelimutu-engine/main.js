@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.92;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -144,10 +144,10 @@ function forestRow(parent,n,x0,x1,z0,z1,s0=0.8,s1=1.5){for(let i=0;i<n;i++)tree(
 // SET A danau kembar timur x0
 const twin=new THREE.Group();scene.add(twin);
 {box(26,0.5,7,MM.path,0,-0.25,1.6,twin);box(38,0.4,22,MM.forest,0,-0.45,-12,twin);
- craterLake(twin,-3.7,-0.15,-6.4,3.5,2.5,MM.turq,1.35);craterLake(twin,3.9,-0.15,-6.6,3.3,2.4,MM.redL,1.35);
- const ridge=box(1.15,1.7,5.6,MM.rock,0.1,0.35,-6.5,twin);ridge.rotation.z=0.05;
+ craterLake(twin,-3.6,0.25,-5.6,3.7,2.6,MM.turq,1.5);craterLake(twin,3.8,0.25,-5.8,3.5,2.5,MM.redL,1.5);
+ const ridge=box(1.0,1.9,5.2,MM.rock,0.1,0.55,-5.7,twin);ridge.rotation.z=0.05;
  for(let i=0;i<10;i++){const lump=sph(0.2+rnd()*0.3,MM.rock,(rnd()-0.5)*0.9,1.25+rnd()*0.25,-8.8+i*0.55,twin);lump.scale.y=0.6}
- fence(twin);forestRow(twin,16,-13,13,-13.5,-10.5,1.0,1.8);forestRow(twin,6,-12,-8.5,-5,-2.5,0.8,1.2);forestRow(twin,6,8.5,12,-5,-2.5,0.8,1.2);
+ fence(twin);forestRow(twin,14,-13,13,-14.5,-12,0.55,0.9);forestRow(twin,4,-12.5,-10,-6,-3.5,0.5,0.75);forestRow(twin,4,10,12.5,-6,-3.5,0.5,0.75);
  board('KELIMUTU',-6.9,3.5,-3.4,0.2,0.95,twin,'FLORES');board('3 LAKES',7.1,3.5,-3.4,-0.2,0.95,twin,'CHANGE COLOUR');
  board('ONE VOLCANO',0,5.6,-13.5,0,1.05,twin,'THREE COLOURS');
  const hill=sph(9,MM.forest,-15,-1.6,-24,twin);hill.scale.set(1.5,0.5,0.7);hill.castShadow=false;
@@ -155,30 +155,30 @@ const twin=new THREE.Group();scene.add(twin);
 // SET B danau barat x+40
 const west=new THREE.Group();west.position.x=40;scene.add(west);
 {box(26,0.5,7,MM.path,0,-0.25,1.6,west);box(38,0.4,22,MM.forest,0,-0.45,-12,west);
- craterLake(west,-0.6,-0.15,-7.0,4.6,3.0,MM.darkL,1.5);
+ craterLake(west,-0.6,0.25,-6.2,4.8,3.1,MM.darkL,1.6);
  craterLake(west,8.6,-0.3,-11.5,2.4,1.6,MM.greenL,1.0);
- fence(west);forestRow(west,22,-13,13,-14,-10.8,1.1,1.9);forestRow(west,8,-12,-8,-6,-2.5,0.9,1.4);forestRow(west,8,8,12,-6,-2.5,0.9,1.4);
+ fence(west);forestRow(west,18,-13,13,-14.5,-12,0.55,0.95);forestRow(west,4,-12.5,-10,-6,-3.5,0.5,0.8);forestRow(west,4,10,12.5,-6,-3.5,0.5,0.8);
  board('TIWU ATA MBUPU',-5.8,3.6,-3.6,0.15,0.9,west,'LAKE OF OLD PEOPLE');board('WESTERN LAKE',6.2,3.6,-3.6,-0.15,0.9,west,'SITS APART');
  board('DARK BLUE?',0,5.8,-13.8,0,1.0,west,'OR BLACK');}
 // SET C penampang kimia x+80
 const chem=new THREE.Group();chem.position.x=80;scene.add(chem);let magmaBall=null;
 {box(24,0.5,7,MM.path,0,-0.25,1.6,chem);
  box(17,3.4,1.5,MM.rock,0,1.35,-5.2,chem);
- magmaBall=sph(2.4,MM.magma,0,0.35,-4.35,chem);magmaBall.scale.set(2.1,0.42,0.4);magmaBall.castShadow=false;
+ magmaBall=sph(2.4,MM.magma,0,0.05,-4.7,chem);magmaBall.scale.set(1.7,0.28,0.35);magmaBall.castShadow=false;
  const lakeMats=[MM.turq,MM.greenL,MM.redL];
  [-5.2,0,5.2].forEach((px,i)=>{craterLake(chem,px,2.55,-5.0,2.15,1.15,lakeMats[i],0.85);
   const pts=[V(px,0.65,-4.25),V(px+(i-1)*0.5,1.7,-4.25),V(px,2.9,-4.4)];
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.13,10),MM.goo,0,0,0,chem);
   for(let k=0;k<4;k++){const b=sph(0.09+k*0.02,MM.goo,px+(rnd()-0.5)*0.3,1.0+k*0.5,-4.15,chem);b.castShadow=false;bubbles.push({b,ph:rnd()*6.28,y:1.0+k*0.5})}});
- fence(chem);forestRow(chem,10,-12,12,-11,-9,1.0,1.6);
+ fence(chem);forestRow(chem,8,-12,12,-12,-10.5,0.5,0.85);
  board('FUMAROLES',-6.2,5.1,-4.6,0.15,0.9,chem,'GAS FROM BELOW');board('IRON + OXYGEN',6.3,5.1,-4.6,-0.15,0.9,chem,'= COLOUR FLIP');
  board('ACIDIC WATER',0,6.7,-6.4,0,1.0,chem,'DO NOT SWIM');}
 // SET D nama Lio + sunrise x+120
 const lio=new THREE.Group();lio.position.x=120;scene.add(lio);let sunDisc=null;
 {box(26,0.5,7,MM.path,0,-0.25,1.6,lio);box(38,0.4,22,MM.forest,0,-0.45,-12,lio);
- craterLake(lio,-6.2,-0.2,-7.2,2.9,2.0,MM.darkL,1.15);craterLake(lio,0,-0.2,-8.2,3.1,2.1,MM.turq,1.2);craterLake(lio,6.2,-0.2,-7.2,2.9,2.0,MM.redL,1.15);
+ craterLake(lio,-6.2,0.2,-6.6,3.0,2.1,MM.darkL,1.3);craterLake(lio,0,0.2,-7.4,3.2,2.2,MM.turq,1.35);craterLake(lio,6.2,0.2,-6.6,3.0,2.1,MM.redL,1.3);
  sunDisc=sph(1.5,new THREE.MeshBasicMaterial({color:'#ffd98a',fog:false}),0,7.6,-26,lio);sunDisc.castShadow=false;
- fence(lio);forestRow(lio,18,-13,13,-14,-11,1.1,1.9);
+ fence(lio);forestRow(lio,16,-13,13,-14.5,-12,0.55,0.95);
  // penanda batu sakral sederhana (hormat, bukan properti lelucon)
  box(0.7,1.25,0.5,MM.rock,-4.9,0.62,-2.3,lio);box(0.9,0.22,0.65,MM.rock,-4.9,1.35,-2.3,lio);
  board('ATA MBUPU',-6.2,3.3,-4.2,0.12,0.82,lio,'OLD PEOPLE');board('NUWA MURI',0,3.6,-4.8,0,0.82,lio,'YOUNG MEN + MAIDENS');
@@ -194,7 +194,7 @@ const tubes=new THREE.Group();scene.add(tubes);
   sph(0.035,MM.white,x-0.04,0.12,0.09,tubes)});}
 function holdTubes(c){tubes.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.34);P.y=1.12;
- tubes.scale.setScalar(0.72);tubes.position.copy(P);tubes.rotation.set(0.06,c.root.rotation.y,0.05);
+ tubes.scale.setScalar(0.6);tubes.position.copy(P);tubes.rotation.set(0.06,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.05,0)),dirW(c,1,-0.4,0.3))}
 // peta satelit digenggam Leo (3 elips warna di papan)
 const mapBoard=new THREE.Group();scene.add(mapBoard);
@@ -207,7 +207,7 @@ const mapBoard=new THREE.Group();scene.add(mapBoard);
  box(1.12,0.86,0.05,MM.wood,0,0,-0.04,mapBoard);}
 function holdMap(c){mapBoard.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.54).addScaledVector(sd,-0.3);P.y=1.08;
- mapBoard.scale.setScalar(0.78);mapBoard.position.copy(P);mapBoard.rotation.set(-0.08,c.root.rotation.y,-0.06);
+ mapBoard.scale.setScalar(0.66);mapBoard.position.copy(P);mapBoard.rotation.set(-0.08,c.root.rotation.y,-0.06);
  arm(c,'Right',P.clone().add(V(0,-0.1,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat pemandu Lio
 const stick=new THREE.Group();scene.add(stick);
@@ -236,7 +236,7 @@ const OFFS=[0,0,0,0,0,0,0,0,80,40,40,0,0,0,0,0,80,80,80,80,80,80,80,80,80,80,80,
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.3,-0.55);idle(saba,t);idle(finn,t);if(off===120){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(saba,t);idle(finn,t);if(off===120){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(saba,sp==='saba'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(saba,t);face(saba,'grin');face(finn,'grin')}else{pointAt(saba,V(off+0.4,2.2,-4.5));}
   holdTubes(saba);if(li!==35)holdMap(finn);
@@ -297,7 +297,7 @@ function render(t){
  texTurq.offset.set((t*0.008)%1,(t*0.005)%1);texRedLake.offset.set((t*0.006)%1,0);texDarkLake.offset.set((t*0.005)%1,0);
  for(const b of bubbles){const p=1+Math.sin(t*4.2+b.ph)*0.35;b.b.scale.set(p,0.7+0.3*Math.sin(t*4.2+b.ph),p);b.b.position.y=b.y+Math.max(0,Math.sin(t*2.1+b.ph))*0.05}
  for(const s of steams){s.s.position.y=s.y+Math.sin(t*0.9+s.ph)*0.16;const sc=1+Math.sin(t*1.3+s.ph)*0.12;s.s.scale.set(sc,1.35*sc,sc)}
- if(magmaBall)magmaBall.scale.set(2.1,0.42+Math.sin(t*2.0)*0.03,0.4);
+ if(magmaBall)magmaBall.scale.set(1.7,0.28+Math.sin(t*2.0)*0.02,0.35);
  if(sunDisc)sunDisc.position.y=7.6+Math.sin(t*0.7)*0.12;
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
