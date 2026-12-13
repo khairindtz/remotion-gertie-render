@@ -231,9 +231,9 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);kitchen(setD,tr
 // prop digenggam
 const heldSpoon=new THREE.Group();scene.add(heldSpoon);spoon(heldSpoon,0,0,0,1,true);
 function holdSpoon(c){heldSpoon.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,0.66);P.y=1.14;
+ const P=c.root.position.clone().addScaledVector(f,0.55).addScaledVector(sd,0.72);P.y=0.98;
  heldSpoon.scale.setScalar(0.58);heldSpoon.position.copy(P);heldSpoon.rotation.set(0.05,c.root.rotation.y-0.22,-0.3);
- const grip=P.clone().addScaledVector(sd,-0.52).add(V(0,-0.03,0));
+ const grip=P.clone().addScaledVector(sd,-0.55).addScaledVector(f,0.08);grip.y=P.y+0.17;
  arm(c,'Left',grip,dirW(c,1,-0.45,0.3));return P}
 const heldCup=new THREE.Group();scene.add(heldCup);cup(heldCup,0,0,0,0.85);
 function holdCup(c){heldCup.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
