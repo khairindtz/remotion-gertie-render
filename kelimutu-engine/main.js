@@ -124,7 +124,7 @@ const MM={turq:mat('#ffffff',0.16,0.05,texTurq),greenL:mat('#ffffff',0.18,0.05,t
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),dark:mat('#3a2a1c',0.9),
  magma:new THREE.MeshStandardMaterial({color:'#c84a16',emissive:'#8e2a06',emissiveIntensity:0.6,roughness:0.35}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.32,roughness:0.08}),
- steam:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.3,roughness:1,depthWrite:false}),
+ steam:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.16,roughness:1,depthWrite:false}),
  turqSolid:mat('#19b8c4',0.25),greenSolid:mat('#2e8e62',0.25),redSolid:mat('#8e2430',0.25),
  goo:new THREE.MeshStandardMaterial({color:'#bfeef2',emissive:'#3a8e9e',emissiveIntensity:0.35,roughness:0.25})};
 const bubbles=[],steams=[];
@@ -135,7 +135,7 @@ function craterLake(parent,x,y,z,rx,rz,material,wallH=1.15){const g=new THREE.Gr
  const rim=mesh(new THREE.TorusGeometry(1.1,0.07,9,44),MM.rock,0,wallH-0.52,0,g);rim.rotation.x=Math.PI/2;rim.scale.set(rx,rz,1);
  for(let i=0;i<14;i++){const a=rnd()*6.28;const lump=sph(0.14+rnd()*0.22,MM.rock,Math.cos(a)*rx*1.16,wallH-0.5+rnd()*0.16,Math.sin(a)*rz*1.16,g);lump.scale.y=0.6}
  for(let i=0;i<7;i++){const a=rnd()*6.28,rr=Math.sqrt(rnd())*0.72;const b=sph(0.06+rnd()*0.08,MM.goo,Math.cos(a)*rr*rx,wallH-0.5,Math.sin(a)*rr*rz,g);b.castShadow=false;bubbles.push({b,ph:rnd()*6.28,y:wallH-0.5})}
- for(let i=0;i<3;i++){const st=sph(0.26+rnd()*0.26,MM.steam,(rnd()-0.5)*rx,wallH+0.15,(rnd()-0.5)*rz*0.7,g);st.castShadow=false;st.scale.y=1.4;steams.push({s:st,ph:rnd()*6.28,y:wallH+0.15})}
+ for(let i=0;i<3;i++){const st=sph(0.15+rnd()*0.14,MM.steam,(rnd()-0.5)*rx,wallH+0.15,(rnd()-0.5)*rz*0.7,g);st.castShadow=false;st.scale.y=1.4;steams.push({s:st,ph:rnd()*6.28,y:wallH+0.15})}
  return g}
 function fence(parent){for(let x=-7;x<=7;x+=1.75)cyl(0.035,0.045,0.95,MM.wood,x,0.47,-1.55,parent,8);
  const pts=[];for(let x=-7;x<=7;x+=0.7)pts.push(V(x,0.92-Math.abs(Math.sin(x*1.8))*0.09,-1.55));
