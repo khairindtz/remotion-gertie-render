@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.95;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -232,7 +232,7 @@ function forestFloor(parent){
  for(const bx of[-9.5,-8.2,-6.8,6.9,8.3,9.6,-4.6,4.8])for(let k=0;k<3;k++)
   bambooCulm(parent,bx+(rnd()-0.5)*0.9,-5.6-rnd()*3.2,4.6+rnd()*1.8,0.07,(rnd()-0.5)*0.14);
  for(const bx of[-11,11])for(let k=0;k<3;k++)bambooCulm(parent,bx+(rnd()-0.5)*0.8,-3.4-rnd()*2,5.4,0.08,(rnd()-0.5)*0.12);
- firTree(parent,-3.9,-11,1.5);firTree(parent,5.4,-11.5,1.65);firTree(parent,-10.5,-10,1.15);firTree(parent,11,-10.4,1.2);
+ firTree(parent,-3.9,-11.5,1.12);firTree(parent,5.4,-12,1.22);firTree(parent,-10.5,-10.5,0.9);firTree(parent,11,-11,0.95);
  // rhododendron bushes pink blooms
  for(const [bx,bz] of [[-6.2,-3.2],[6.4,-3.4],[-8.8,-6.5],[8.9,-6.8]]){
   const b=sph(0.75,MM.leaf3,bx,0.55,bz,parent);b.scale.y=0.72;
@@ -247,8 +247,8 @@ function forestFloor(parent){
 // SET A x0 hero grip false thumb
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- redPanda(setA,2.0,-3.3,1.55,0.12,'grip');
- redPanda(setA,-3.1,-4.9,1.05,-0.18,'walk');
+ redPanda(setA,-2.0,-3.1,1.55,0.35,'grip');
+ redPanda(setA,3.3,-4.9,1.05,-0.25,'walk');
  bambooCulm(setA,4.3,-4.4,5.6,0.09,0.06);bambooCulm(setA,-4.9,-4.2,5.2,0.08,-0.05);
  board('FALSE THUMB?!',-6.9,5.2,-4.2,0.18,0.95,setA,'A WRIST BONE');
  board('NOT A BEAR',7.0,5.2,-4.2,-0.18,0.95,setA,'NOT A RACCOON');
@@ -269,7 +269,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  const trunk=cyl(0.42,0.55,7.5,MM.bark,2.7,3.4,-4.9,setC,16);
  for(let i=0;i<6;i++){const br=cyl(0.05,0.1,2.2,MM.bark,2.7+(i%2?1.1:-1.1),5.6+i*0.32,-4.9,setC,8);br.rotation.z=(i%2?-1:1)*1.05;
   const lf=sph(0.85,MM.leaf,2.7+(i%2?2.1:-2.1),6.1+i*0.32,-4.9,setC);lf.scale.y=0.5}
- redPanda(setC,2.7,-4.15,1.35,0,'descend',false,3.1);
+ redPanda(setC,2.7,-4.0,1.45,0,'descend',false,3.2);
  redPanda(setC,-2.6,-4.2,1.25,0.25,'blanket');
  redPanda(setC,-5.2,-5.6,0.95,-0.15,'walk',true);
  const snowP=sph(1.1,MM.snow,-2.6,0.08,-4.0,setC);snowP.scale.set(1.4,0.18,1.1);
@@ -412,7 +412,7 @@ function render(t){
  if(glowLayer)glowLayer.material.emissiveIntensity=0.6+0.3*Math.sin(t*1.8);
  for(const h of TARHEADS){h.g.rotation.y=Math.sin(t*0.55+h.ph)*0.3;h.g.rotation.z=Math.sin(t*0.8+h.ph)*0.06}
  for(const lp of LEAPERS){const k=(Math.sin(t*0.9+lp.ph)+1)/2;lp.g.position.x=lp.x+(k-0.5)*2.2;lp.g.position.y=lp.y+Math.sin(k*Math.PI)*0.6;lp.g.rotation.z=(k-0.5)*-0.4}
- for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.22;hp.g.position.y=Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
+ for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.22;hp.g.position.y=hp.y+Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
  for(const lf of snowflakes){lf.m.position.y=lf.y-((t*0.32+lf.ph)%2.6);lf.m.position.x=lf.x+Math.sin(t*1.3+lf.ph)*0.35}
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
