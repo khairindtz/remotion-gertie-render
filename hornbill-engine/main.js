@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.03;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.09;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -179,13 +179,14 @@ function nestTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z
  // lubang sarang tersegel lumpur + celah vertikal sempit + kepala betina di celah
  const cavity=sph(0.62,MM.black,0,3.6,0.92,g);cavity.scale.set(0.85,1.25,0.4);
  const wall=sph(0.58,MM.mud,0,3.6,1.0,g);wall.scale.set(0.8,1.18,0.32);
- for(let i=0;i<22;i++){const a=rnd()*6.28;sph(0.09+rnd()*0.07,i%2?MM.mud:MM.tan,Math.cos(a)*0.42,3.6+Math.sin(a)*0.62,1.14,g)}
+ for(let i=0;i<16;i++){const a=rnd()*6.28;sph(0.06+rnd()*0.04,i%2?MM.mud:MM.tan,Math.cos(a)*0.46,3.6+Math.sin(a)*0.66,1.12,g)}
  box(0.16,1.05,0.12,MM.black,0,3.62,1.16,g);
- const fhead=sph(0.3,MM.snout,0,3.95,1.18,g);fhead.scale.set(0.85,0.9,1.0);
- const fcas=sph(0.3,MM.crest,0,4.2,1.34,g);fcas.scale.set(0.7,0.75,1.2);
- const fbill=mesh(new THREE.ConeGeometry(0.16,0.95,14),MM.bill,0,3.86,1.72,g);fbill.rotation.x=Math.PI/2.15;fbill.scale.set(0.78,1,0.9);
- const fthr=sph(0.22,MM.throatF,0,3.58,1.2,g);fthr.scale.set(0.8,1.0,0.75);
- for(const sd of[-1,1])sph(0.06,MM.black,sd*0.21,4.0,1.38,g);
+ const fh=new THREE.Group();fh.position.set(0,3.9,1.22);fh.rotation.y=0.75;g.add(fh);
+ const fhead=sph(0.3,MM.snout,0,0.05,0,fh);fhead.scale.set(0.85,0.9,1.0);
+ const fcas=sph(0.3,MM.crest,0,0.3,0.16,fh);fcas.scale.set(0.7,0.75,1.2);
+ const fbill=mesh(new THREE.ConeGeometry(0.16,0.95,14),MM.bill,0,-0.04,0.55,fh);fbill.rotation.x=Math.PI/2.15;fbill.scale.set(0.78,1,0.9);
+ const fthr=sph(0.22,MM.throatF,0,-0.32,0.05,fh);fthr.scale.set(0.8,1.0,0.75);
+ for(const sd of[-1,1])sph(0.06,MM.black,sd*0.21,0.1,0.2,fh);
  // dahan pijakan jantan di bawah lubang
  const perch=cyl(0.11,0.14,2.6,MM.bark,0,2.72,1.25,g,12);perch.rotation.z=Math.PI/2;
  return g}
@@ -225,7 +226,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan hujan + pohon sarang tersegel + rangkong hero
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA,true);nestTree(setA,-2.6,-5.2,0.92);hornbill(setA,2.7,1.55,-3.6,1.35,-0.45,'male');
+{forest(setA,true);nestTree(setA,-2.6,-5.2,0.92);hornbill(setA,3.0,1.3,-3.1,1.55,-0.55,'male');
  hornbill(setA,-6.2,2.2,-7.6,0.85,0.5,'male');hornbill(setA,6.4,2.4,-7.8,0.8,-0.5,'female');
  board('SEALED IN A TREE!',-6.9,3.9,-3.8,0.2,0.95,setA,'FIVE MONTHS INSIDE');board('SOLID HELMET!',7.1,3.9,-3.8,-0.2,0.95,setA,'HELMETED HORNBILL');
  board('BORNEO + SUMATRA RAINFOREST',0,6.4,-10.6,0,1.05,setA,'RHINOPLAX VIGIL')}
