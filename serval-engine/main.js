@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.78;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.66;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -117,8 +117,8 @@ const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c89858';g.fillRect(0,0,w
  for(let i=0;i<2400;i++){g.strokeStyle=['#b88448','#dcb070','#a87438','#e8c888'][i%4];g.globalAlpha=0.5;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+12+rnd()*20);g.stroke()}
  g.globalAlpha=0.92;g.fillStyle='#241a12';
- for(let i=0;i<150;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,7+rnd()*13,5+rnd()*9,rnd()*3,0,7);g.fill()}
- for(let i=0;i<26;i++){g.save();g.translate(rnd()*w,rnd()*h);g.rotate((rnd()-0.5)*0.7);g.fillRect(-4,-34-rnd()*30,8,68+rnd()*60);g.restore()}
+ for(let i=0;i<80;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,7+rnd()*13,5+rnd()*9,rnd()*3,0,7);g.fill()}
+ for(let i=0;i<12;i++){g.save();g.translate(rnd()*w,rnd()*h);g.rotate((rnd()-0.5)*0.7);g.fillRect(-4,-34-rnd()*30,8,68+rnd()*60);g.restore()}
  g.globalAlpha=1},2,2);
 const texSoil=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a8a4e';g.fillRect(0,0,w,h);
  for(let i=0;i<2800;i++){g.fillStyle=['#8a8a4e','#9a9a5c','#767640','#aaaa6a','#6e7e42'][i%5];g.globalAlpha=0.5;
@@ -181,7 +181,7 @@ function rodent(parent,x,z,s=1,ry=0,y=0){const g=new THREE.Group();g.position.se
  const b=sph(0.3,MM.rodent,0,0.26,0,g);b.scale.set(0.85,0.72,1.25);
  const hd=sph(0.19,MM.rodent2,0,0.34,0.34,g);hd.scale.set(0.85,0.8,1.05);
  sph(0.045,MM.nose,0,0.3,0.55,g);
- for(const sd of[-1,1]){const e=sph(0.09,MM.rodent,sd*0.13,0.52,0.26,g);e.scale.set(1,1,0.45);
+ for(const sd of[-1,1]){const e=sph(0.065,MM.rodent,sd*0.13,0.5,0.26,g);e.scale.set(1,1,0.45);
   sph(0.04,MM.pupil,sd*0.11,0.4,0.47,g);
   cyl(0.045,0.055,0.24,MM.rodent,sd*0.18,0.12,0.2,g,8);cyl(0.05,0.06,0.24,MM.rodent,sd*0.2,0.12,-0.24,g,8)}
  limbTube(g,[[0,0.22,-0.36],[0.24,0.1,-0.72],[0.55,0.06,-0.95]],0.028,MM.rodent2);
@@ -200,7 +200,7 @@ function serval(parent,x,z,s=1,ry=0,mode='listen',y=0){
  // slender elongated body high on longest legs
  const body=sph(0.52,MM.coat,0,1.42,-0.1,g);body.scale.set(0.72,0.72,1.35);
  const chest=sph(0.42,MM.coat,0,1.44,0.48,g);chest.scale.set(0.74,0.8,0.85);
- const belly=sph(0.42,MM.cream,0,1.24,0.02,g);belly.scale.set(0.62,0.52,1.15);
+ const belly=sph(0.4,MM.cream,0,1.3,0.02,g);belly.scale.set(0.58,0.44,1.1);
  const rump=sph(0.44,MM.coat,0,1.46,-0.66,g);rump.scale.set(0.74,0.78,0.8);
  // short banded tail black tip
  for(let i=0;i<6;i++){const t=i/5,seg=sph(0.11-t*0.025,i>=4?MM.dark:(i%2?MM.cream:MM.coat),
@@ -272,8 +272,8 @@ function savanna(parent,wet=false){
 // SET A x0 hero giant ears listen rodent
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA,false);
- serval(setA,-2.5,-3.1,1.5,0.32,'listen');
- serval(setA,3.5,-5.0,1.0,-0.25,'listen');
+ serval(setA,-2.5,-3.1,1.08,0.32,'listen');
+ serval(setA,3.5,-5.0,0.82,-0.25,'listen');
  rodent(setA,-0.6,-2.2,1.05,0.5);rodent(setA,4.9,-3.8,0.85,-0.4);
  const hole=sph(0.5,MM.dark,-0.6,0.04,-1.55,setA);hole.scale.set(1.25,0.2,0.9);
  board('GIANT EARS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'HEARS UNDERGROUND');
@@ -282,8 +282,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 longest legs + pounce
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {savanna(setB,false);
- serval(setB,-2.2,-3.6,1.45,0.28,'pounce',0,1.15);
- serval(setB,3.8,-5.2,1.05,-0.3,'listen');
+ serval(setB,-1.5,-2.7,1.05,0.28,'pounce',0,0.85);
+ serval(setB,3.8,-5.2,0.85,-0.3,'listen');
  rodent(setB,-0.9,-2.0,1.1,0.3);rodent(setB,5.4,-3.9,0.8,-0.5);
  board('LONGEST LEGS',-6.9,5.3,-4.2,0.18,0.92,setB,'FOR ITS SIZE');
  board('LISTEN + POUNCE',6.9,5.3,-4.2,-0.18,0.92,setB,'FOREFEET FIRST');
@@ -291,9 +291,9 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 bird leap + half success + diet
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {savanna(setC,true);
- serval(setC,-2.3,-3.4,1.42,0.3,'leap',0,0.9);
+ serval(setC,-2.3,-3.4,1.02,0.3,'leap',0,0.55);
  bird(setC,-1.1,4.6,-3.2,1.05);bird(setC,4.6,5.2,-5.4,0.8);
- serval(setC,3.4,-4.4,1.1,-0.28,'hook');
+ serval(setC,3.4,-4.4,0.88,-0.28,'hook');
  rodent(setC,0.8,-2.1,1.0,0.45);
  board('NINE-FOOT LEAP?',-6.9,5.3,-4.2,0.18,0.9,setC,'REPORTS VARY');
  board('HALF SUCCEED!',6.9,5.3,-4.2,-0.18,0.92,setC,'SMALL PREY');
@@ -301,8 +301,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 wetland map + Least Concern local pressure
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {savanna(setD,true);
- serval(setD,3.0,-4.3,1.4,0.05,'listen');
- serval(setD,-3.4,-5.2,0.95,-0.1,'listen');
+ serval(setD,3.0,-4.3,1.05,0.05,'listen');
+ serval(setD,-3.4,-5.2,0.8,-0.1,'listen');
  rodent(setD,4.7,-2.6,0.9,0.4);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#c8a85e';g.beginPath();
@@ -313,8 +313,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.fillStyle='#c83a2a';for(let i=0;i<16;i++){g.beginPath();g.arc(200+rnd()*260,260+rnd()*330,13,0,7);g.fill()}
   g.fillStyle='#ffffff';g.textAlign='center';g.font='50px Anton, sans-serif';g.fillText('SUB-SAHARAN',w/2,712);
   g.font='42px Anton, sans-serif';g.fillText('AFRICA',w/2,756-14)});
- const map=mesh(new THREE.PlaneGeometry(4.4,5.3),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-3.8,4.0,-8.9,setD);map.castShadow=false;
- box(4.6,5.5,0.12,MM.wood,-3.8,4.0,-9.08,setD);
+ const map=mesh(new THREE.PlaneGeometry(3.5,4.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-3.8,4.0,-8.9,setD);map.castShadow=false;
+ box(3.7,4.4,0.12,MM.wood,-3.8,3.8,-9.08,setD);
  for(let i=0;i<5;i++){const st=cyl(0.09,0.12,0.9,MM.bark,5.0+i*0.7,0.45,-2.5,setD,9);st.rotation.z=(i%2?0.16:-0.12)}
  board('LEAST CONCERN',-6.9,5.6,-4.2,0.15,0.9,setD,'IUCN GLOBAL');
  board('LOCAL PRESSURE',7.0,5.6,-4.2,-0.15,0.9,setD,'WETLAND LOSS');
