@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.94;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -125,7 +125,7 @@ const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7aa844',0.92),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  scent:new THREE.MeshStandardMaterial({color:'#ffe8a8',transparent:true,opacity:0.32,roughness:1,emissive:'#cc9a20',emissiveIntensity:0.5}),
  lantern:new THREE.MeshStandardMaterial({color:'#ffd98a',roughness:0.4,emissive:'#ff9a20',emissiveIntensity:1.4}),
- coat:mat('#4a2114',0.82),coat2:mat('#5e2c18',0.85),faceW:mat('#e8e2d4',0.9),muzzle:mat('#8a7a6e',0.85),stripe:mat('#f6efe0',0.88),tongue:mat('#3a3a5e',0.55),hoof:mat('#1c1614',0.6),giraffe:mat('#d8a84e',0.9),spot:mat('#8a5a28',0.9),moon:new THREE.MeshStandardMaterial({color:'#fdf6d8',roughness:0.6,emissive:'#e8d898',emissiveIntensity:0.9})};
+ coat:mat('#4a2114',0.82),coat2:mat('#5e2c18',0.85),faceW:mat('#e8e2d4',0.9),muzzle:mat('#8a7a6e',0.85),stripe:mat('#f6efe0',0.88),tongue:mat('#5a4a9a',0.5),hoof:mat('#1c1614',0.6),giraffe:mat('#d8a84e',0.9),spot:mat('#8a5a28',0.9),moon:new THREE.MeshStandardMaterial({color:'#fdf6d8',roughness:0.6,emissive:'#e8d898',emissiveIntensity:0.9})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function kakapo(parent,x,y,z,s=1,ry=0,chick=false){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.62,MM.feather,0,0.62,0,g);body.scale.set(0.92,1.05,0.88);
@@ -160,7 +160,7 @@ function rimu(parent,x,z,s=1,fruit=false){const g=new THREE.Group();g.position.s
   if(fruit)for(let f=0;f<9;f++)sph(0.09,f%2?MM.red:MM.orange,Math.cos(a)*2.5+(rnd()-0.5)*2,y-0.9-rnd()*0.7,Math.sin(a)*2.5+(rnd()-0.5)*2,g)}
  const top=sph(1.7,MM.leaf3,0,9.6,0,g);top.scale.set(1.2,0.65,1.2);return g}
 function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
- const path=box(5.4,0.06,15,mat('#8a7a4c',0.98),0,0.02,-2.5,parent);path.rotation.y=0.06;
+ const path=box(5.4,0.06,15,mat('#66582e',0.98),0,0.02,-2.5,parent);path.rotation.y=0.06;
  for(let i=0;i<10;i++)rimu(parent,-16+i*3.6,-12.5-(i%3)*2,0.95+rnd()*0.4,fruit);
  rimu(parent,-9.5,-7.5,0.8,fruit);rimu(parent,9.8,-7.8,0.85,fruit);
  fern(parent,-6.8,-2.6,1.5);fern(parent,7,-3,1.6);fern(parent,-8.6,-6,1.9);fern(parent,8.8,-6.4,1.8);
@@ -201,7 +201,7 @@ function okapi(parent,x,y,z,s=1,ry=0,tongueMode='eye'){const g=new THREE.Group()
   if(tongueMode==='eye')pts=[V(2.28,2.22,0.12),V(2.48,2.42,0.3),V(2.22,2.66,0.36),V(1.95,2.56,0.27)];
   else if(tongueMode==='ear')pts=[V(2.28,2.22,0.1),V(2.42,2.55,0.38),V(2.0,2.88,0.44),V(1.58,2.82,0.38)];
   else pts=[V(2.28,2.22,0),V(2.75,2.05,0.15),V(3.05,2.3,0.3),V(2.9,2.62,0.35)];
-  const tube=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.045,8),MM.tongue,0,0,0,g);tube.castShadow=true}
+  const tube=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.068,8),MM.tongue,0,0,0,g);tube.castShadow=true}
  const sh=mesh(new THREE.CircleGeometry(1.35,28),new THREE.MeshBasicMaterial({color:'#14240e',transparent:true,opacity:0.42,depthWrite:false}),0,0.02,0,g);
  sh.rotation.x=-Math.PI/2;sh.scale.set(1.35,0.62,1);sh.castShadow=false;
  bobLeaves.push({g,y,ph:rnd()*6.28});return g}
@@ -220,13 +220,13 @@ function branch(parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);pa
  return g}
 // SET A x0 hutan Ituri + okapi hero lidah ke mata
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);okapi(setA,-2.9,0,-4.1,1.55,0.28,'eye');okapi(setA,4.9,0,-7.2,0.92,-0.5,'ear');okapi(setA,-6.2,0,-8.6,0.78,0.45,'none');
+{forest(setA);okapi(setA,-2.4,0,-5.6,1.08,0.42,'eye');okapi(setA,4.9,0,-7.2,0.92,-0.5,'ear');okapi(setA,-6.2,0,-8.6,0.78,0.45,'none');
  branch(setA,3.4,2.5,-5.4);
  board('ZEBRA LEGS?!',-6.9,3.9,-3.8,0.2,0.95,setA,'TONGUE CLEANS EYES');board('FOREST GIRAFFE',7.1,3.9,-3.8,-0.2,0.95,setA,'OF CONGO');
  board('ITURI RAINFOREST',0,6.4,-10.6,0,1.05,setA,'DENSE + SHADY')}
 // SET B x+40 lidah tangan + o'api 1901 kulit/tengkorak
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
-{forest(setB);okapi(setB,-3.1,0,-4.4,1.45,0.3,'branch');branch(setB,-0.2,3.15,-4.2);okapi(setB,4.8,0,-7.4,0.9,-0.5,'eye');
+{forest(setB);okapi(setB,-2.7,0,-5.5,1.02,0.38,'branch');branch(setB,-0.1,2.6,-5.1);okapi(setB,4.8,0,-7.4,0.9,-0.5,'eye');
  // tengkorak pucat di alas kayu
  box(1.5,0.18,0.9,MM.wood,3.9,0.75,-4.6,setB);cyl(0.07,0.09,0.75,MM.wood,3.35,0.37,-4.6,setB,8);cyl(0.07,0.09,0.75,MM.wood,4.45,0.37,-4.6,setB,8);
  const skull=sph(0.42,MM.white,3.9,1.22,-4.6,setB);skull.scale.set(1.45,0.85,0.72);
@@ -237,13 +237,13 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('NOT A HORSE!',0,6.4,-10.6,0,1.0,setB,'GIRAFFE FAMILY')}
 // SET C x+80 keluarga jerapah + kamuflase + DRC
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{forest(setC);okapi(setC,-3.4,0,-4.6,1.4,0.3,'eye');giraffe(setC,4.3,-7.6,1.05);okapi(setC,1.2,0,-8.8,0.72,-0.2,'none');
+{forest(setC);okapi(setC,-2.8,0,-5.6,1.0,0.38,'eye');giraffe(setC,4.0,-8.2,0.9);okapi(setC,1.2,0,-8.8,0.72,-0.2,'none');
  for(let i=0;i<7;i++){const shaft=box(0.34,7,0.05,new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.2,depthWrite:false}),-6+i*2,3.4,-6.5,setC);shaft.rotation.z=0.32;shaft.castShadow=false}
  board('NOT ZEBRA / HORSE',-6.7,3.9,-4,0.18,0.92,setC,'NOT ANTELOPE');board('GIRAFFE FAMILY',6.8,3.9,-4,-0.18,0.92,setC,'ONLY SURVIVORS');
  board('ONLY IN NE DR CONGO',0,6.4,-10.6,0,1.0,setC,'ITURI FOREST')}
 // SET D x+120 Endangered + ranger patrol kamera
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
-{forest(setD);okapi(setD,-3.2,0,-4.5,1.45,0.3,'ear');okapi(setD,4.6,0,-7.2,0.85,-0.5,'none');okapi(setD,0.8,0,-9,0.66,0.15,'none');
+{forest(setD);okapi(setD,-2.7,0,-5.5,1.02,0.38,'ear');okapi(setD,4.6,0,-7.2,0.85,-0.5,'none');okapi(setD,0.8,0,-9,0.66,0.15,'none');
  box(0.55,0.42,0.3,MM.black,4.7,0.95,-4.1,setD);cyl(0.05,0.06,0.95,MM.steel,4.7,0.48,-4.1,setD,8);
  const lens=cyl(0.13,0.13,0.12,MM.glass,4.7,0.98,-3.9,setD,16);lens.rotation.x=Math.PI/2;
  // tanda peringatan jerat (tanpa grafis): lingkaran kawat di tanah + papan silang
