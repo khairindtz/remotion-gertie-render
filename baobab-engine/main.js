@@ -264,7 +264,7 @@ const fruitProp=new THREE.Group();scene.add(fruitProp);
  // jari mitten putih MENUTUP tangkai penuh: kluster jari+ jempol mengelilingi stem di y0.48,
  // stem lewat tengah genggaman (depan tertutup jari, bukan mitten melayang di samping tangkai)
  const gripM=mat('#ffffff',0.55);
- for(const [gx,gz,gr] of [[0,0.085,0.095],[0.08,0.03,0.085],[-0.08,0.03,0.085],[0.045,-0.07,0.08],[-0.045,-0.07,0.08],[0,0.02,0.105]]){
+ for(const [gx,gz,gr] of [[0,0.05,0.058],[0.048,0.018,0.052],[-0.048,0.018,0.052],[0.028,-0.042,0.05],[-0.028,-0.042,0.05],[0,0.01,0.064]]){
   const fg=sph(gr,gripM,gx,0.48,gz,fruitProp);fg.scale.set(1,1.25,1)}}
 function holdFruit(c){fruitProp.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  // buah ditarik DALAM jangkauan lengan noodle (sd0.62->0.38,f0.5->0.42): target tangan lama
@@ -307,7 +307,7 @@ const OFFS=[0, 0, 0, 0, 40, 40, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 80, 8
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);if(li===0)place(finn,off+2.6,-0.9,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdFruit(maya);if(li!==35)holdBottle(finn);
@@ -315,7 +315,7 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   // HOOK li0 (0-2,94dtk) framing khusus gerbang 60-70%: kamera hero jauh lebih dekat ke Noro
   // (dz 5,4->4,65 push-in 4,25, target setinggi dada) => karakter ~61%->68% tinggi frame,
   // topi di bawah kartu, wajah utuh, dua kaki+sepatu tetap di dalam frame di atas tepi bawah.
-  if(li===0)camHero(t,li,V(off-0.55,1.02,4.65),V(off-0.58,1.08,4.25),V(off-0.62,1.12,-1),V(off-0.64,1.16,-1));
+  if(li===0){camHero(t,li,V(off-0.80,1.02,4.45),V(off-0.82,1.08,4.05),V(off-0.88,1.14,0),V(off-0.90,1.18,0));dofAp=0.0032}
   else if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
