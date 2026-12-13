@@ -164,7 +164,7 @@ const west=new THREE.Group();west.position.x=40;scene.add(west);
 const chem=new THREE.Group();chem.position.x=80;scene.add(chem);let magmaBall=null;
 {box(24,0.5,7,MM.path,0,-0.25,1.6,chem);
  box(17,3.4,1.5,MM.rock,0,1.35,-5.2,chem);
- magmaBall=sph(2.4,MM.magma,0,0.05,-4.7,chem);magmaBall.scale.set(1.7,0.28,0.35);magmaBall.castShadow=false;
+ magmaBall=sph(2.4,MM.magma,0,-0.25,-4.85,chem);magmaBall.scale.set(1.25,0.2,0.3);magmaBall.castShadow=false;
  const lakeMats=[MM.turq,MM.greenL,MM.redL];
  [-5.2,0,5.2].forEach((px,i)=>{craterLake(chem,px,2.55,-5.0,2.15,1.15,lakeMats[i],0.85);
   const pts=[V(px,0.65,-4.25),V(px+(i-1)*0.5,1.7,-4.25),V(px,2.9,-4.4)];
@@ -297,7 +297,7 @@ function render(t){
  texTurq.offset.set((t*0.008)%1,(t*0.005)%1);texRedLake.offset.set((t*0.006)%1,0);texDarkLake.offset.set((t*0.005)%1,0);
  for(const b of bubbles){const p=1+Math.sin(t*4.2+b.ph)*0.35;b.b.scale.set(p,0.7+0.3*Math.sin(t*4.2+b.ph),p);b.b.position.y=b.y+Math.max(0,Math.sin(t*2.1+b.ph))*0.05}
  for(const s of steams){s.s.position.y=s.y+Math.sin(t*0.9+s.ph)*0.16;const sc=1+Math.sin(t*1.3+s.ph)*0.12;s.s.scale.set(sc,1.35*sc,sc)}
- if(magmaBall)magmaBall.scale.set(1.7,0.28+Math.sin(t*2.0)*0.02,0.35);
+ if(magmaBall)magmaBall.scale.set(1.25,0.2+Math.sin(t*2.0)*0.015,0.3);
  if(sunDisc)sunDisc.position.y=7.6+Math.sin(t*0.7)*0.12;
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
