@@ -33,7 +33,7 @@ const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
 {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.5;}
 await post.addAO({aoRadius:1.1,distanceFalloff:0.9,intensity:2.4,color:new THREE.Color('#2a2018')});
-renderer.toneMappingExposure=0.52;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.47;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -228,11 +228,11 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  for(let i=0;i<36;i++){const st=sph(0.06,MM.white,-15+rnd()*30,5.5+rnd()*5.5,-14.1,setC);st.castShadow=false}
  baobab(setC,-7.8,-7.2,1.15,false);baobab(setC,8.2,-7.4,1.1,false);baobab(setC,0,-10.5,1.3,false);
  baobab(setC,-12.5,-10,1.1,false);baobab(setC,12.8,-10.2,1.05,false);
- flower(setC,-3.4,4.3,-4.6,1.25);flower(setC,3.6,4.6,-4.8,1.35);flower(setC,0.2,5.6,-6.4,1.15);
- flower(setC,-6.2,5.0,-6.0,1.0);flower(setC,6.4,5.2,-6.2,1.05);
- bat(setC,-2.2,4.7,-3.9,0.95);bat(setC,2.6,5.0,-4.1,0.85);bat(setC,5.4,6.0,-5.6,0.75);
- moth(setC,-4.6,4.0,-4.0);moth(setC,4.8,4.2,-4.2);lemur(setC,-5.6,3.1,-4.4);
- const perch=cyl(0.09,0.13,2.6,MM.branch,-5.6,2.95,-4.4,setC,10);perch.rotation.z=Math.PI/2.15;
+ flower(setC,-2.9,3.5,-3.6,1.5);flower(setC,3.1,3.7,-3.8,1.6);flower(setC,0.2,4.6,-5.2,1.35);
+ flower(setC,-5.4,4.2,-5.0,1.2);flower(setC,5.6,4.4,-5.2,1.25);
+ bat(setC,-1.9,3.9,-3.2,1.15);bat(setC,2.3,4.1,-3.4,1.05);bat(setC,4.8,5.2,-4.8,0.9);
+ moth(setC,-4.6,4.0,-4.0);moth(setC,4.8,4.2,-4.2);{const lm=lemur(setC,-4.7,2.55,-3.7);lm.scale.setScalar(1.35)}
+ const perch=cyl(0.09,0.13,2.6,MM.branch,-4.7,2.45,-3.7,setC,10);perch.rotation.z=Math.PI/2.15;
  board('NIGHT SHIFT',-6.9,3.9,-3.4,0.18,0.95,setC,'BATS + MOTHS');board('ONE NIGHT ONLY',7.0,3.9,-3.4,-0.18,0.95,setC,'FLOWERS OPEN AT DUSK');
  board('POLLEN ON FACES',0,7.6,-11.8,0,1.0,setC,'NECTAR DRINKERS')}
 // SET D x+120 berongga tua+kolaps
@@ -242,14 +242,14 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  for(let i=0;i<6;i++){const a=i*1.047+0.35;
   const stem=cyl(0.52,0.68,5.2,MM.bark,Math.cos(a)*1.35,2.6,Math.sin(a)*1.35,hollow,18);
   stem.rotation.z=Math.cos(a)*0.06;stem.rotation.x=-Math.sin(a)*0.06}
- const cavity=cyl(1.05,1.15,4.6,MM.black,0,2.3,-0.25,hollow,24);cavity.scale.z=0.8;
+ const cavity=cyl(1.05,1.15,4.6,MM.black,0,2.3,0.55,hollow,24);cavity.scale.z=0.8;
  const arch=mesh(new THREE.TorusGeometry(1.35,0.34,12,24),MM.bark2,0,5.15,0,hollow);arch.rotation.x=Math.PI/2;arch.scale.y=0.55;
  for(let i=0;i<6;i++){const a=i*1.05+0.2,len=1.8+rnd()*0.6;
   const br=cyl(0.11,0.26,len,MM.branch,Math.cos(a)*1.5,5.5+len*0.28,Math.sin(a)*1.2,hollow,11);
   br.rotation.z=Math.cos(a)*0.8;br.rotation.x=-Math.sin(a)*0.65;
   const c=sph(0.66,[MM.leaf,MM.leaf2][i%2],Math.cos(a)*2.6,6.7,Math.sin(a)*2.0,hollow);c.scale.y=0.5}
- const fallen=cyl(0.55,0.75,4.6,MM.bark2,4.9,0.62,-3.4,setD,20);fallen.rotation.z=Math.PI/2.12;fallen.rotation.y=0.35;
- const fallenEnd=cyl(0.56,0.56,0.12,MM.sponge,2.85,0.66,-2.75,setD,20);fallenEnd.rotation.z=Math.PI/2.12;fallenEnd.rotation.y=0.35;
+ const fallen=cyl(0.55,0.75,4.6,MM.bark2,-4.6,0.62,-2.9,setD,20);fallen.rotation.z=Math.PI/2.12;fallen.rotation.y=0.35;
+ const fallenEnd=cyl(0.56,0.56,0.12,MM.sponge,-6.6,0.66,-2.3,setD,20);fallenEnd.rotation.z=Math.PI/2.12;fallenEnd.rotation.y=0.35;
  for(let i=0;i<8;i++){const chunk=sph(0.22+rnd()*0.25,MM.sponge,3.2+rnd()*3.4,0.18,-2.4-rnd()*1.6,setD);chunk.scale.y=0.6}
  const sprout=new THREE.Group();sprout.position.set(-3.6,0,-3.2);setD.add(sprout);
  cyl(0.07,0.11,1.1,MM.bark2,0,0.55,0,sprout,10);palmate(sprout,0,1.35,0,1.15);palmate(sprout,0.35,1.15,0.2,0.9);
