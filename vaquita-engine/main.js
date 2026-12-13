@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.72;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.66;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -118,8 +118,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7e8a92';g.fillRect(0,0,w,h);
  for(let i=0;i<2200;i++){g.fillStyle=['#8e9aa2','#6e7c86','#9aa6ac','#5e6e78'][i%4];g.globalAlpha=0.5;
   g.fillRect(rnd()*w,rnd()*h,10+rnd()*26,3+rnd()*6)}g.globalAlpha=1},2,2);
-const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8a878';g.fillRect(0,0,w,h);
- for(let i=0;i<3000;i++){g.fillStyle=['#d8ba8a','#b89464','#e6cc9c','#a8845a'][i%4];g.globalAlpha=0.6;
+const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#96754e';g.fillRect(0,0,w,h);
+ for(let i=0;i<3000;i++){g.fillStyle=['#a8845c','#85643f','#b89468','#755631'][i%4];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,4+rnd()*9,3+rnd()*7)}g.globalAlpha=1},8,8);
 const texSea=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#2e6e7e';g.fillRect(0,0,w,h);
  for(let i=0;i<1100;i++){g.fillStyle=['#3e8696','#245a6a','#9fd0d4','#e2f2ec'][i%4];g.globalAlpha=i%4>=2?0.45:0.4;
@@ -145,7 +145,7 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#eaf4f2';g.fillRect(0,0,w
 const MM={skin:mat('#ffffff',0.55,0,texSkin),skin2:mat('#6e7c86',0.55),belly:mat('#dfe6e6',0.6),dark:mat('#22262a',0.7),
  black:mat('#10141a',0.35),sand:mat('#ffffff',0.98,0,texSand),sea:mat('#ffffff',0.22,0.05,texSea),
  rock:mat('#9a7a5c',0.95),rock2:mat('#7e6248',0.95),hill:mat('#8a6a4c',0.98),hill2:mat('#75563c',0.98),
- wood:mat('#7a5a38',0.92),wood2:mat('#9a7448',0.9),white:mat('#f4f0e6',0.6),teal:mat('#14707e',0.6),red:mat('#c83a2e',0.6),
+ wood:mat('#5e4026',0.92),wood2:mat('#755231',0.9),white:mat('#f4f0e6',0.6),teal:mat('#14707e',0.6),red:mat('#c83a2e',0.6),
  orange:mat('#e86a10',0.65),yellow:mat('#f2cf2c',0.65),steel:mat('#4a5258',0.4,0.75),gold:mat('#c9a227',0.35,0.7),
  cactus:mat('#2e7a4e',0.9),leaf:mat('#3e7a44',0.95),fish:mat('#aebac0',0.45,0.25),fish2:mat('#7e929c',0.5,0.2),
  net:new THREE.MeshStandardMaterial({map:texNet,transparent:true,opacity:0.85,roughness:0.8,side:THREE.DoubleSide,alphaTest:0.05}),
