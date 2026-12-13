@@ -112,6 +112,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 249 sets ref ref-photos/: kea olive scalloped, paruh atas panjang melengkung,
 // bawah sayap oranye-merah, ekor biru-hijau ujung hitam, kaki abu zygodactyl =====
 const texOlive=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6a3a';g.fillRect(0,0,w,h);
@@ -175,9 +176,9 @@ function kea(parent,x,z,s=1,ry=0,mode='walk',y=0){
  for(const sd of[-1,1]){
   const raised=(mode==='flash'&&sd===1)||mode==='fly';
   const wg=new THREE.Group();wg.position.set(sd*0.4,0.92,0.12);g.add(wg);
-  if(raised)wg.rotation.z=sd*-2.25;else wg.rotation.z=sd*0.18;
+  if(raised)wg.rotation.z=sd*-2.65;else wg.rotation.z=sd*0.18;
   const w1=sph(0.42,MM.wing,sd*0.16,-0.18,-0.28,wg);w1.scale.set(0.42,0.95,1.25);w1.rotation.x=0.35;
-  const under=sph(0.36,MM.orange,sd*0.1,-0.22,-0.2,wg);under.scale.set(0.3,0.85,1.1);under.rotation.x=0.35;
+  const under=sph(0.42,MM.orange,sd*0.16,-0.22,-0.2,wg);under.scale.set(0.42,0.95,1.2);under.rotation.x=0.35;
   const under2=sph(0.28,MM.orangeR,sd*0.08,-0.3,-0.42,wg);under2.scale.set(0.28,0.7,0.9);
   const tip=sph(0.3,MM.tailTip,sd*0.14,-0.52,-0.62,wg);tip.scale.set(0.36,0.7,0.9);tip.rotation.x=0.4;}
  // tail blue-green black tip + orange rump hint
@@ -259,9 +260,9 @@ function hatchback(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0
 // SET A x0 car park alpine kea di mobil
 const setA=new THREE.Group();scene.add(setA);
 {alpineFloor(setA);
- hatchback(setA,2.6,-4.6,-0.32);
- kea(setA,3.6,-3.55,1.5,-0.5,'car',2.1);
- kea(setA,-3.4,-4.6,1.15,0.4,'walk');
+ hatchback(setA,2.3,-4.4,-0.32);
+ kea(setA,3.2,-3.4,1.55,-0.5,'car',2.1);
+ kea(setA,-2.5,-3.3,1.4,0.45,'walk');
  board('UNSCREWS CARS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'WIPERS + SEALS');
  board('ALPINE PARROT',7.0,5.2,-4.2,-0.18,0.95,setA,'WORLDS ONLY ONE');
  board('SOUTH ISLAND AOTEAROA',0,8.0,-11.0,0,1.02,setA,'ENDEMIC KEA')}
