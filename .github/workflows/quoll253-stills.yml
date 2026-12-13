@@ -1,0 +1,25 @@
+name: Probe Quoll253 Stills 253
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: quoll253-engine/package-lock.json
+      - name: Install + stills
+        working-directory: quoll253-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.11 3.40 5.56 8.95 12.76 15.66 19.93 24.05 26.61 30.02 33.34 35.66 39.19 42.71 45.03 48.44 51.82 54.08 57.15 60.25 62.60 65.95 69.32 71.94 76.01 80.00 82.52 86.57 90.67 93.60 98.19 102.21 105.47 109.48 112.55
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quoll253-stills
+          path: quoll253-engine/out/still-*.jpg
+          retention-days: 2
