@@ -154,7 +154,7 @@ function otter(parent,x,y,z,s=1,ry=0,pup=false){const g=new THREE.Group();g.posi
   const eye=sph(0.042,MM.black,sd*0.2,1.12,1.52,g);eye.castShadow=false;
   const ear=sph(0.1,coat,sd*0.27,1.22,1.18,g);ear.scale.set(0.5,0.85,0.7);ear.rotation.z=sd*0.3;
   const earIn=sph(0.06,MM.cream,sd*0.29,1.22,1.23,g);earIn.scale.set(0.35,0.7,0.55);earIn.castShadow=false;
-  const fang=cyl(0.004,0.024,0.12,MM.ivory,sd*0.09,0.8,1.66,g,8);fang.castShadow=false;
+  const fang=cyl(0.003,0.016,0.07,MM.ivory,sd*0.09,0.82,1.66,g,8);fang.castShadow=false;
   for(let wi=0;wi<5;wi++){const wh=cyl(0.0025,0.004,0.34,MM.grey,sd*0.24,0.92+wi*0.03,1.68,g,5);
    wh.rotation.z=sd*(1.35-wi*0.08);wh.rotation.x=0.5;wh.castShadow=false}}
  for(const [lx,lz,front] of [[-0.26,0.62,1],[0.26,0.62,1],[-0.28,-0.72,0],[0.28,-0.72,0]]){
@@ -182,7 +182,7 @@ function riverForest(parent,waterZ=-6.8){box(40,0.3,24,MM.ground,0,-0.16,-4,pare
  const log=cyl(0.22,0.28,5.5,MM.wood2,-3.4,0.3,waterZ+2.2,parent,12);log.rotation.z=Math.PI/2;log.rotation.y=0.25;
  for(let i=0;i<7;i++)rainTree(parent,-13+i*4.4+(rnd()-0.5)*1.6,-12.5-(i%2)*2.2,1.05+rnd()*0.5);
  rainTree(parent,-10.5,-7.5,0.95);rainTree(parent,10.8,-8,1.0);rainTree(parent,-12,-3,0.8);rainTree(parent,12.2,-3.5,0.85);
- for(let i=0;i<44;i++)fern(parent,-12+rnd()*24,1.0-rnd()*9,0.55+rnd()*0.6);
+ for(let i=0;i<44;i++)fern(parent,-12+rnd()*24,-0.6-rnd()*8,0.45+rnd()*0.5);
  for(let i=0;i<14;i++){const r=sph(0.2+rnd()*0.4,i%2?MM.rock:MM.rock2,-11+rnd()*22,0.12,-1-rnd()*8,parent);r.scale.y=0.6}
  for(let i=0;i<16;i++){const fr=sph(0.1+rnd()*0.07,i%3===0?MM.yellow:i%2?MM.fruit:MM.fruit2,-9+rnd()*18,0.2,-2-rnd()*6,parent);fr.castShadow=false}
  for(let i=0;i<6;i++){const hb=sph(0.35+rnd()*0.4,MM.mist,-8+rnd()*16,2.4+rnd()*2.2,-9-rnd()*4,parent);hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}}
@@ -209,7 +209,7 @@ function goldPan(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
 // SET A x0 tepi sungai Amazon + keluarga otter hero periscoping
 const setA=new THREE.Group();scene.add(setA);
 {riverForest(setA);
- otter(setA,-2.7,0.12,-3.9,1.55,0.78);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
+ otter(setA,-3.5,0.12,-4.7,1.55,0.95);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
  otter(setA,-6.1,-0.28,-7.2,0.95,0.65);otter(setA,6.2,-0.28,-8.2,0.9,-0.6);otter(setA,0.3,0,-8.9,0.62,0.2,true);
  fishProp(setA,1.9,0.35,-4.6,0.9,0.7);fishProp(setA,-5.2,0.3,-5.6,0.7,-0.5);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.7+r*0.5,0.045,8,36),
@@ -229,7 +229,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 throat patch + panggilan + sarang tepi sungai
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {riverForest(setC);denProp(setC,4.6,-5.2,1.15);
- otter(setC,-2.9,0.1,-3.9,1.55,0.8);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
+ otter(setC,-3.5,0.1,-4.6,1.55,0.95);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
  otter(setC,-6.4,-0.28,-7.6,0.9,0.62);otter(setC,6.6,0,-7.8,0.85,-0.55);otter(setC,-0.6,0,-8.6,0.62,0.25,true);otter(setC,1.2,0,-8.2,0.58,-0.2,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.5+r*0.42,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.45,depthWrite:false}),-1.6,3.2,-2.8,setC);
@@ -239,7 +239,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {riverForest(setD);fence(setD,-11,11,-9.6,true);goldPan(setD,5.4,0.55,-4.6,1.25);
  const plume=box(7,0.1,2.6,mat('#8a7a5e',0.6),5.2,0.14,-7.2,setD);plume.castShadow=false;
- otter(setD,-2.8,0.12,-3.9,1.55,0.78);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
+ otter(setD,-3.5,0.12,-4.7,1.55,0.95);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
  otter(setD,3.0,-0.28,-6.6,1.0,-0.45);otter(setD,-6.3,-0.28,-7.4,0.88,0.62);otter(setD,6.8,-0.28,-8.4,0.85,-0.55);otter(setD,0.4,0,-8.8,0.8,0.1);
  board('MERCURY POISONS FISH',-6.7,3.9,-4,0.18,0.92,setD,'GOLD MINING THREAT');board('NOT PETS, WILD',6.8,3.9,-4,-0.18,0.92,setD,'WATCH FROM AFAR');board('ENDANGERED',0,6.4,-11.2,0,1.0,setD,'PROTECT THE RIVERS')}
 
@@ -293,7 +293,7 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   if(li===35){wave(mara,t);face(mara,'grin');face(theo,'grin')}else{pointAt(mara,V(off+0.4,2.2,-4.5));}
   holdPanel(mara);if(li!==35)holdMagnifier(theo);
   if(li===30||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
+  if(type==='hero')camHero(t,li,V(off-0.1,0.95,6.4),V(off-0.12,1.08,5.6),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
   else if(type==='crane')camCrane(t,li,V(off+0.5,4.2,8.2),V(off+0.1,2.7,6.1),V(off+0.3,1.65,-3.2),V(off+0.4,1.6,-3.6));
@@ -349,7 +349,7 @@ function render(t){
  for(const b of bobLeaves)b.g.position.y=b.y+Math.sin(t*1.25+b.ph)*0.045;
  for(const b of beetles){b.g.position.x=b.x+Math.sin(t*1.7+b.ph)*0.34;b.g.position.y=b.y+Math.sin(t*6.5+b.ph)*0.09;b.g.position.z=b.z+Math.cos(t*1.35+b.ph)*0.22;b.g.rotation.y=Math.sin(t*1.7+b.ph)*0.65;b.g.rotation.z=Math.sin(t*6.5+b.ph)*0.08}
  for(const r of ripples){const k=1+0.05*Math.sin(t*1.6+r.ph);r.rip.scale.set(k,k,1);r.rip.material.opacity=0.26+0.14*Math.sin(t*1.6+r.ph)}
- for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.4}
+ for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.16}
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
