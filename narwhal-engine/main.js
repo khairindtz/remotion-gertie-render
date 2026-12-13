@@ -127,7 +127,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillText('CEMENTUM-DENTINE-PULP',w/2,h*0.90);});
 const MM={mottle:mat('#ffffff',0.55,0,texMottle),belly:mat('#eef0ea',0.6),darkskin:mat('#4a565c',0.6),
  ice:mat('#ffffff',0.85,0,texIce),ice2:mat('#a9c2d2',0.9),snow:mat('#e6eef2',0.95),
- plank:mat('#c49a6e',0.9,0,texPlank),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
+ plank:mat('#a8895e',0.9,0,texPlank),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),gold:mat('#c9a227',0.35,0.7),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),cream:mat('#f0e6c8',0.8),dark:mat('#2a2018',0.9),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),orange:mat('#e86a10',0.65),teal:mat('#0e7a8e',0.6),
@@ -189,7 +189,7 @@ function arcticFloor(parent){
 // SET A x0 hero narwhal + betina tanpa tusk + anak
 const setA=new THREE.Group();scene.add(setA);
 {arcticFloor(setA);
- narwhal(setA,2.9,2.35,-4.7,1.18,Math.PI-0.32,1,3.0);
+ narwhal(setA,3.8,2.15,-4.7,1.18,Math.PI-0.32,1,3.0);
  narwhal(setA,-4.6,1.05,-6.8,0.78,Math.PI-0.18,0);
  narwhal(setA,-1.8,0.55,-5.9,0.45,Math.PI+0.22,0);
  cod(setA,4.9,0.7,-4.6,0.8,2.7);cod(setA,5.8,1.15,-5.2,0.65,2.9);
