@@ -260,11 +260,18 @@ const fruitProp=new THREE.Group();scene.add(fruitProp);
 {const fr=sph(0.24,MM.fruit,0,0,0,fruitProp);fr.scale.set(0.82,1.5,0.82);
  for(let i=0;i<14;i++){const a=rnd()*6.28,y=(rnd()-0.5)*0.55;
   const dot=sph(0.035,MM.fruit2,Math.cos(a)*0.18,y,Math.sin(a)*0.18,fruitProp);dot.castShadow=false}
- cyl(0.025,0.035,0.42,MM.branch,0,0.52,0,fruitProp,8);sph(0.05,MM.branch,0,0.74,0,fruitProp)}
+ cyl(0.025,0.035,0.42,MM.branch,0,0.52,0,fruitProp,8);sph(0.05,MM.branch,0,0.74,0,fruitProp);
+ // jari mitten putih MENUTUP tangkai penuh: kluster jari+ jempol mengelilingi stem di y0.48,
+ // stem lewat tengah genggaman (depan tertutup jari, bukan mitten melayang di samping tangkai)
+ const gripM=mat('#ffffff',0.55);
+ for(const [gx,gz,gr] of [[0,0.085,0.095],[0.08,0.03,0.085],[-0.08,0.03,0.085],[0.045,-0.07,0.08],[-0.045,-0.07,0.08],[0,0.02,0.105]]){
+  const fg=sph(gr,gripM,gx,0.48,gz,fruitProp);fg.scale.set(1,1.25,1)}}
 function holdFruit(c){fruitProp.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.62);P.y=1.02;
+ // buah ditarik DALAM jangkauan lengan noodle (sd0.62->0.38,f0.5->0.42): target tangan lama
+ // di luar reach IK sehingga mitten berhenti sebelum tangkai; kini target = tengah stem persis
+ const P=c.root.position.clone().addScaledVector(f,0.42).addScaledVector(sd,0.38);P.y=1.04;
  fruitProp.scale.setScalar(0.62);fruitProp.position.copy(P);fruitProp.rotation.set(0.08,c.root.rotation.y,0.14);
- arm(c,'Left',P.clone().add(V(0,0.34,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().add(V(0,0.30,0)),dirW(c,1,-0.4,0.3))}
 // botol air digenggam Leo
 const bottle=new THREE.Group();scene.add(bottle);
 {cyl(0.16,0.18,0.62,MM.glass,0,0,0,bottle,18);cyl(0.14,0.16,0.42,MM.waterCore,0,-0.07,0,bottle,18);
@@ -305,7 +312,11 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdFruit(maya);if(li!==35)holdBottle(finn);
   if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
+  // HOOK li0 (0-2,94dtk) framing khusus gerbang 60-70%: kamera hero jauh lebih dekat ke Noro
+  // (dz 5,4->4,65 push-in 4,25, target setinggi dada) => karakter ~61%->68% tinggi frame,
+  // topi di bawah kartu, wajah utuh, dua kaki+sepatu tetap di dalam frame di atas tepi bawah.
+  if(li===0)camHero(t,li,V(off-0.55,1.02,4.65),V(off-0.58,1.08,4.25),V(off-0.62,1.12,-1),V(off-0.64,1.16,-1));
+  else if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
   else if(type==='crane')camCrane(t,li,V(off+0.5,4.2,8.2),V(off+0.1,2.7,6.1),V(off+0.3,1.65,-3.2),V(off+0.4,1.6,-3.6));
@@ -341,7 +352,9 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ // li0 hook: framing authored 60-70% di shot; dialogue blend dimatikan agar tidak menarik
+ // target ke kepala dan mengecilkan/menggeser karakter keluar gerbang hook.
+ const w=li===0?0:eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
