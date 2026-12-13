@@ -25,13 +25,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#2a4a3a');
 scene.fog=new THREE.Fog('#3a5a48',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#d8e6f2','#8a7258',2.7);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#d8e6f2','#8a7258',2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffd29a',2.8);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.42;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.1;U.uSat.value=1.04;U.uCon.value=1.24;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -106,8 +106,8 @@ const texLime=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b8a888';g.fillRect(0,0,w
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,20+rnd()*70,14+rnd()*44,rnd()*3,0,7);g.fill()}
  for(let x=0;x<w;x+=14){g.fillStyle=`rgba(90,72,48,${0.12+rnd()*0.25})`;g.fillRect(x+rnd()*6,0,3+rnd()*5,h)}
  for(let i=0;i<1400;i++){g.fillStyle=['rgba(255,244,214,.5)','rgba(60,48,32,.5)','rgba(120,140,80,.4)'][i%3];g.fillRect(rnd()*w,rnd()*h,3,2)}},6,3);
-const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a7a3a';g.fillRect(0,0,w,h);
- for(let i=0;i<320;i++){g.fillStyle=['#5c9448','#3a662e','#6ea854','#2e5426','#8ab85e'][i%5];
+const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#38602e';g.fillRect(0,0,w,h);
+ for(let i=0;i<320;i++){g.fillStyle=['#477a38','#2e5426','#548a42','#24441e','#679c4c'][i%5];
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,12+rnd()*40,8+rnd()*24,rnd()*3,0,7);g.fill()}
  for(let i=0;i<2200;i++){g.strokeStyle=['rgba(160,220,120,.7)','rgba(30,70,26,.7)'][i%2];g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+3,y-9);g.stroke()}},10,10);
@@ -116,7 +116,7 @@ const texCalcite=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#d8c096';g.fillRect(0,
  for(let i=0;i<1000;i++){g.fillStyle='rgba(120,90,50,.35)';g.fillRect(rnd()*w,rnd()*h,4,3)}},4,2);
 M.lime=mat('#ffffff',1,0,texLime);M.moss=mat('#ffffff',1,0,texMoss);M.calcite=mat('#ffffff',0.85,0.05,texCalcite);
 M.limeDark=mat('#7a6c52',1);M.calciteCream=mat('#e8d4a8',0.8);M.calciteGold=mat('#c8a05c',0.75,0.1);
-M.leafA=mat('#2e7a3a',1);M.leafB=mat('#4a9a48',1);M.leafC=mat('#6eb854',1);M.fern=mat('#3a8a52',1);
+M.leafA=mat('#245c2e',1);M.leafB=mat('#35703a',1);M.leafC=mat('#4c8a44',1);M.fern=mat('#2c6e42',1);
 M.cloud=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,transparent:true,opacity:0.82,emissive:'#fff2d8',emissiveIntensity:0.35});
 M.river=new THREE.MeshStandardMaterial({color:'#2a9ab8',emissive:'#147a9a',emissiveIntensity:0.55,roughness:0.25,metalness:0.2});
 M.foam=mat('#eef8f4',0.6);M.rope=mat('#e07a1e',0.85);M.pearl=mat('#f0e2c4',0.35,0.25);
@@ -138,21 +138,22 @@ function caveArch(parent,x,z,s=1,ry=0){const g=new THREE.Group();g.position.set(
   const rock=mesh(new THREE.IcosahedronGeometry(1.7,0),M.limeDark,sd*6.4,0.8,0.6,g);rock.scale.y=0.75}
  for(let i=0;i<9;i++){const a=0.25+i*0.34,px=Math.cos(a)*7.4,py=Math.sin(a)*8.2+0.2;
   const st=mesh(new THREE.ConeGeometry(0.32+rnd()*0.25,1.6+rnd()*1.6,8),M.calciteCream,px,py-0.8,-0.3,g);st.rotation.x=Math.PI}
- const back=box(17,11,0.8,M.lime,0,4.4,-3.4,g);back.castShadow=false;return g}
+ const back=box(17,11,0.8,M.limeDark,0,4.4,-3.4,g);back.castShadow=false;
+ const opening=sph(3.4,M.caveDark,0,3.1,-3.0,g);opening.scale.set(1.25,1.3,0.3);opening.castShadow=false;return g}
 function tree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
- const tr=cyl(0.13,0.2,2.4,M.trunk,0,1.2,0,g,8);tr.rotation.z=(rnd()-0.5)*0.14;
+ const tr=cyl(0.11,0.17,3.0,M.trunk,0,1.5,0,g,8);tr.rotation.z=(rnd()-0.5)*0.14;
  const cols=[M.leafA,M.leafB,M.leafC];
- for(let i=0;i<5;i++){const b=sph(0.85+rnd()*0.5,cols[i%3],(rnd()-0.5)*1.3,2.7+rnd()*1.1,(rnd()-0.5)*1.1,g);b.scale.y=0.82}
- for(let i=0;i<6;i++){const a=i/6*6.28;const f=mesh(new THREE.ConeGeometry(0.34,1.15,7),M.fern,Math.cos(a)*0.75,0.42,Math.sin(a)*0.75,g);
+ for(let i=0;i<5;i++){const b=sph(0.55+rnd()*0.34,cols[i%3],(rnd()-0.5)*1.0,3.3+rnd()*0.9,(rnd()-0.5)*0.9,g);b.scale.y=0.82}
+ for(let i=0;i<6;i++){const a=i/6*6.28;const f=mesh(new THREE.ConeGeometry(0.26,0.85,7),M.fern,Math.cos(a)*0.6,0.32,Math.sin(a)*0.6,g);
   f.rotation.z=Math.cos(a)*0.65;f.rotation.x=-Math.sin(a)*0.65}
  return g}
 function forest(parent,n=11,zBase=-5.2){for(let i=0;i<n;i++){const x=-8.5+i*(17/Math.max(1,n-1))+(rnd()-0.5)*1.2;
   tree(parent,x,zBase-rnd()*2.6,0.85+rnd()*0.85)}
  for(let i=0;i<16;i++){const x=-8+rnd()*16,z=-1.8-rnd()*3.4;
-  const f=mesh(new THREE.ConeGeometry(0.42,1.0+rnd()*0.6,7),i%2?M.fern:M.leafB,x,0.45,z,parent);f.rotation.z=(rnd()-0.5)*0.5;
+  const f=mesh(new THREE.ConeGeometry(0.3,0.75+rnd()*0.45,7),i%2?M.fern:M.leafB,x,0.34,z,parent);f.rotation.z=(rnd()-0.5)*0.5;
   if(i%3===0){const r=mesh(new THREE.IcosahedronGeometry(0.4+rnd()*0.4,0),M.limeDark,x+0.7,0.24,z+0.4,parent);r.scale.y=0.62}}}
 function cloudPuff(parent,x,y,z,s=1,phase=0){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
- for(let i=0;i<6;i++){const p=sph(0.55+rnd()*0.45,M.cloud,(i-2.5)*0.62,(rnd()-0.5)*0.35,(rnd()-0.5)*0.6,g);
+ for(let i=0;i<6;i++){const p=sph(0.72+rnd()*0.55,M.cloud,(i-2.5)*0.8,(rnd()-0.5)*0.35,(rnd()-0.5)*0.6,g);
   p.scale.y=0.58;p.castShadow=false}
  ANIM.push(t=>{g.position.x=x+Math.sin(t*0.32+phase)*0.85;g.position.y=y+Math.sin(t*0.5+phase*2)*0.14});
  return g}
@@ -183,8 +184,8 @@ const setA=new THREE.Group();scene.add(setA);
  cloudPuff(setA,-2.4,5.6,-6.2,1.25,0.4);cloudPuff(setA,2.8,6.4,-7.0,1.0,2.1);cloudPuff(setA,0.2,4.7,-5.2,0.8,4.0);
  sunbeam(setA,-1.2,-6.0,0.42);stalagmite(setA,-4.9,-4.6,3.2,1);stalagmite(setA,5.4,-5.2,2.4,0.85);
  swifts(setA,0.3);
- board('HANG SON DOONG',-2.65,2.85,-3.9,0.32,0.8,setA,'JUNGLE + CLOUDS?');
- board('DOLINE 1',2.65,2.8,-4.0,-0.3,0.8,setA,'WATCH OUT FOR DINOSAURS');}
+ board('HANG SON DOONG',-2.3,2.85,-3.9,0.32,0.72,setA,'JUNGLE + CLOUDS?');
+ board('DOLINE 1',2.3,2.8,-4.0,-0.3,0.72,setA,'WATCH OUT FOR DINOSAURS');}
 // SET B giant passage x-40 — building + 747 scale, Hand of Dog, cave pearls
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {groundMoss(setB);caveArch(setB,0,-9.0,1.18);forest(setB,7,-6.4);
@@ -241,13 +242,13 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  board('1990: FOUND + LOST',-2.65,2.85,-3.9,0.32,0.8,setD,'HO KHANH');
  board('2009: ENTERED',2.65,2.8,-4.0,-0.3,0.8,setD,'LARGEST PASSAGE');}
 // held props — mitten at prop sides (real grip)
-const lantern=new THREE.Group();scene.add(lantern);lantern.userData.hw=0.2;
+const lantern=new THREE.Group();scene.add(lantern);lantern.userData.hw=0.13;lantern.scale.setScalar(0.58);
 {cyl(0.2,0.23,0.09,M.steel,0,-0.3,0,lantern,14);
  const gl=cyl(0.155,0.17,0.42,M.lanternGlow,0,-0.03,0,lantern,14);gl.castShadow=false;
  cyl(0.2,0.16,0.14,M.red,0,0.25,0,lantern,14);
  const hd=mesh(new THREE.TorusGeometry(0.17,0.028,7,20,Math.PI),M.steel,0,0.32,0,lantern);
  for(let i=0;i<4;i++){const a=i/4*6.28;cyl(0.018,0.018,0.5,M.steel,Math.cos(a)*0.2,-0.03,Math.sin(a)*0.2,lantern,6)}}
-const ropeCoil=new THREE.Group();scene.add(ropeCoil);ropeCoil.userData.hw=0.26;
+const ropeCoil=new THREE.Group();scene.add(ropeCoil);ropeCoil.userData.hw=0.19;ropeCoil.scale.setScalar(0.72);
 {for(let i=0;i<3;i++){const t=mesh(new THREE.TorusGeometry(0.26-i*0.035,0.062,8,26),M.rope,0,-0.14+i*0.14,0,ropeCoil);t.rotation.x=Math.PI/2}
  tube([V(0.24,0.16,0),V(0.48,-0.05,0.1),V(0.4,-0.42,0.16)],0.045,M.rope,ropeCoil);
  const carb=mesh(new THREE.TorusGeometry(0.11,0.03,7,18),M.metal,-0.3,0.28,0.05,ropeCoil);carb.scale.y=1.45}
@@ -259,7 +260,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.2
 {const ring=mesh(new THREE.TorusGeometry(0.23,0.035,9,30),M.gold,0,0.14,0,magnifier);
  const lens=mesh(new THREE.CircleGeometry(0.22,28),M.glass,0,0.14,0,magnifier);lens.castShadow=false;
  cyl(0.04,0.05,0.42,M.wood,0,-0.32,0,magnifier,9);}
-const stalModel=new THREE.Group();scene.add(stalModel);stalModel.userData.hw=0.24;
+const stalModel=new THREE.Group();scene.add(stalModel);stalModel.userData.hw=0.19;stalModel.scale.setScalar(0.8);
 {cyl(0.3,0.36,0.09,M.limeDark,0,-0.42,0,stalModel,14);
  let y=-0.38,r=0.27;for(let i=0;i<5;i++){cyl(r*0.72,r,0.24,i%2?M.calciteCream:M.calciteGold,0,y+0.12,0,stalModel,11);y+=0.2;r*=0.8}
  sph(0.11,M.calciteCream,0,y+0.08,0,stalModel)}
@@ -352,8 +353,8 @@ for(let li=0;li<34;li++){
   if(type==='hero')camMove(t,li,V(off+0.1,0.98,4.65),V(off+0.1,1.16,3.95),V(off+0.1,1.5,-2.1),V(off+0.12,1.56,-2.4),46);
   else if(type==='ots')camMove(t,li,V(off+1.85,1.78,3.8),V(off+1.3,1.64,3.0),V(off-0.35,1.56,-2.4),V(off-0.45,1.6,-2.8),43);
   else if(type==='ecu')camMove(t,li,V(off+1.1,2.0,4.05),V(off+0.8,1.88,3.15),V(off-0.4,1.52,-2.3),V(off-0.5,1.58,-2.7),42,0,33);
-  else if(type==='crane')camMove(t,li,V(off,3.9,6.6),V(off,2.3,5.1),V(off,1.85,-3.2),V(off,1.9,-3.7),48);
-  else if(type==='whip')whipCam(t,li,V(off-2.55,1.72,3.65),V(off+2.15,1.62,3.3),V(off-1.0,1.6,-2.0),V(off+0.8,1.6,-2.1),li%2?0.05:-0.05);
+  else if(type==='crane')camMove(t,li,V(off,3.5,5.9),V(off,2.15,4.7),V(off,1.75,-3.0),V(off,1.82,-3.4),48);
+  else if(type==='whip')whipCam(t,li,V(off-2.3,1.72,3.5),V(off+1.75,1.62,3.15),V(off-0.9,1.6,-1.9),V(off+0.55,1.6,-1.9),li%2?0.05:-0.05);
   else if(type==='dolly')camMove(t,li,V(off,2.55,7.4),V(off,3.45,8.9),V(off+0.1,1.68,-3.2),V(off+0.1,1.62,-3.7),50,0.05,36);
   else camMove(t,li,V(off,2.3,6.9),V(off,3.7,9.2),V(off,1.9,-3.4),V(off,1.82,-4.2),50,0,37);
  });
