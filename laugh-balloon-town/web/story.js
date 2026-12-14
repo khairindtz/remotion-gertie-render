@@ -71,17 +71,53 @@ function camRaw(S, f) {
     fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.7,
     shadowAt: F };
 }
+export const TRANS = 16;
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
+  // Repair 314 (15Des): koridor whip POLAR mengelilingi fokus set baru.
+  // Akar cacat lama: lerp posisi lurus (chord) memotong fokus -> radius runtuh,
+  // kamera menembus karakter/belakang bangunan/ruang kosong langit terang &
+  // tanah gelap (luma jump 47,6 dtk21/24/25). Polar: radius tak pernah di
+  // bawah min(rPrev,rCur), sudut jalan terpendek, look selalu ke fokus set
+  // baru -> koridor selalu terisi set+karakter, exposure stabil.
   if (i > 0 && f - S.a < TRANS) {
     const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
-    const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
-    const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
-    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
-      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
+    const relP = p.pos.map((v, j) => v - pF[j]), relC = c.pos.map((v, j) => v - F[j]);
+    const rP = Math.hypot(relP[0], relP[2]), rC = Math.hypot(relC[0], relC[2]);
+    const aP = Math.atan2(relP[0], relP[2]), aC = Math.atan2(relC[0], relC[2]);
+    let dA = aC - aP; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI;
+    const ang = aP + dA * t;
+    const r = lerp(rP, rC, t) + Math.sin(t * Math.PI) * 0.35;
+    const h = lerp(p.pos[1], c.pos[1], t) + Math.sin(t * Math.PI) * 0.15;
+    const pos = [F[0] + Math.sin(ang) * r, h, F[2] + Math.cos(ang) * r];
+    const lookP = p.look.map((v, j) => v - pF[j] + F[j]);
+    return { pos, look: lerp3(lookP, c.look, t), fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 3,
+      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 2, shadowAt: F, whip: Math.sin(t * Math.PI) };
   }
   return c;
+};
+// Exposure matching antar-set: lighting di-blend selama koridor TRANS yang
+// sama (bukan switch instan di batas shot) -> tak ada lompatan exposure.
+const hexLerp = (a, b, t) => {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], t)).toString(16).padStart(2, '0')).join('');
+};
+export const lightAt = (f) => {
+  const S = shotAt(f), i = SHOTS.indexOf(S), cur = lightFor(S);
+  if (i === 0 || f - S.a >= TRANS) return cur;
+  const prev = lightFor(SHOTS[i - 1]);
+  if (SHOTS[i - 1].light === S.light) return cur;
+  const t = smooth((f - S.a + 1) / TRANS), out = { ...cur };
+  for (const k of Object.keys(cur)) {
+    const a = prev[k], b = cur[k];
+    if (typeof b === 'number' && typeof a === 'number') {
+      let d = b - a; if (k === 'az') { while (d > 180) d -= 360; while (d < -180) d += 360; }
+      out[k] = a + d * t;
+    } else if (typeof b === 'string' && b[0] === '#' && typeof a === 'string' && a[0] === '#') out[k] = hexLerp(a, b, t);
+  }
+  if (prev.sunDisc && !cur.sunDisc) { out.sunDisc = prev.sunDisc; out.sunSize = (prev.sunSize || 0) * (1 - t); }
+  return out;
 };
 export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
   return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
