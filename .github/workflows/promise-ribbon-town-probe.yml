@@ -1,0 +1,32 @@
+name: Probe stills promise-ribbon-town
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: promise-ribbon-town
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: promise-ribbon-town
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,44,146,247,343,445,542,633,725,821,918,1004,1091,1182,1269,1350,1432,1513,1600,1691,1778,1859,1941,2027,2114,2201,2287,2374,2460,2547,2638,2730,2821,2913,2999,3086,3172"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promise-ribbon-town-stills
+          path: |
+            promise-ribbon-town/stills
+            promise-ribbon-town/seq
+          retention-days: 3
