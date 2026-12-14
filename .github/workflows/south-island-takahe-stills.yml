@@ -1,0 +1,25 @@
+name: Probe South Island Takahe Stills 258
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: south-island-takahe-engine/package-lock.json
+      - name: Install + stills
+        working-directory: south-island-takahe-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.46 3.87 6.11 9.78 13.32 15.66 19.7 23.59 26.0 29.3 32.43 34.73 38.9 42.94 45.52 49.3 52.81 55.96 59.83 62.66 64.81 68.61 72.08 74.19 77.73 81.29 83.92 87.86 91.3 93.85 97.74 101.57 104.55 108.41 112.02 114.93
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: south-island-takahe-stills
+          path: south-island-takahe-engine/out/still-*.jpg
+          retention-days: 2
