@@ -26,15 +26,15 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#2e2118');
 scene.fog=new THREE.Fog('#3a2a1e',30,90);
 const camera=new THREE.PerspectiveCamera(44,WW/HH,0.03,300);
-const hemi=new THREE.HemisphereLight('#cfe0f2','#6b4a30',1.05);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#cfe0f2','#6b4a30',0.9);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffd29a',3.0);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.8,0.5).normalize();
 const fridgeLight=new THREE.PointLight('#7fc4ff',18,9,1.8);scene.add(fridgeLight);
 const warmLight=new THREE.PointLight('#ffb36b',10,10,1.8);scene.add(warmLight);
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.55;U.uTeal.value=0.05;
+renderer.toneMappingExposure=0.74;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.55;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.95;post.bloomPass.strength=0.25;
 
 // ---------- faces (big expressive, SENDOK AJAIB ref) ----------
@@ -124,7 +124,7 @@ function makeOnion(r=0.17,cold=false){
    h.rotation.set(Math.sin(a)*0.7,0,-Math.cos(a)*0.7)}
  cyl(r*0.34,r*0.42,r*0.16,mat('#e0c090',0.95),0,r*0.18,0,g,14);
  if(cold){ // frost sparkles + pale cold sheen
-   const frost=mat('#dff2ff',0.25);frost.transparent=true;frost.opacity=0.5;
+   const frost=mat('#dff2ff',0.25);frost.transparent=true;frost.opacity=0.22;
    const sh=sph(r*1.03,frost,0,r*0.92,0,g);sh.scale.set(1,0.92,1);sh.castShadow=false;
    for(let i=0;i<16;i++){const a=rnd()*6.28,b=rnd()*2.4-0.4;const s=sph(0.012+rnd()*0.014,mat('#ffffff',0.2),Math.cos(a)*Math.cos(b)*r*1.02,r*0.92+Math.sin(b)*r*0.92,Math.sin(a)*Math.cos(b)*r*1.02,g);s.castShadow=false}
  }
@@ -135,7 +135,7 @@ function makeOnionHalf(r=0.17,cold=false){
  const cut=mesh(new THREE.CircleGeometry(r*0.94,30),M.onionCut,0,r*0.82,r*0.72,g);cut.scale.y=0.9;
  const rim=mesh(new THREE.TorusGeometry(r*0.94,r*0.07,8,34),mat('#a82a5c',0.5),0,r*0.82,r*0.71,g);rim.scale.y=0.9;
  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const h=cyl(0.004,0.007,r*0.3,mat('#c9a868',1),Math.cos(a)*r*0.28,r*0.08,Math.sin(a)*r*0.2,g,5);h.rotation.set(Math.sin(a)*0.6,0,-Math.cos(a)*0.6)}
- if(cold){const f=mat('#dff2ff',0.25);f.transparent=true;f.opacity=0.4;const sh=sph(r*1.03,f,0,r*0.8,0,g);sh.scale.set(1,0.85,0.72);sh.castShadow=false}
+ if(cold){const f=mat('#dff2ff',0.25);f.transparent=true;f.opacity=0.2;const sh=sph(r*1.03,f,0,r*0.8,0,g);sh.scale.set(1,0.85,0.72);sh.castShadow=false}
  return g}
 function makeSlice(r=0.15){
  const g=new THREE.Group();
@@ -186,8 +186,8 @@ function makeSliceSet(cold){
  return g}
 function animSliceSet(g,t,active=1){
  const u=g.userData,ph=(t*1.55)%1,rock=Math.sin(ph*Math.PI*2);
- u.knife.position.set(0.1+rock*0.035,0.24-Math.max(0,Math.sin(ph*Math.PI*2))*0.085,0.02);
- u.knife.rotation.set(0,-0.32,-0.32+rock*0.14);
+ u.knife.scale.setScalar(0.86);u.knife.position.set(0.04+rock*0.03,0.25-Math.max(0,Math.sin(ph*Math.PI*2))*0.08,0.03);
+ u.knife.rotation.set(0,-0.18,-0.3+rock*0.13);
  u.claw.position.y=Math.sin(t*3.1)*0.006;
  u.slices.forEach((s,i)=>{const k=clamp(active*1.4-i*0.14);s.visible=k>0.05;s.scale.setScalar(Math.max(0.01,k));
    s.position.y=0.065+i*0.004+Math.max(0,Math.sin(t*3.1+i))*0.004});
@@ -288,7 +288,7 @@ function fridgeUnit(parent,x,z,ry=0,open=true){
  box(1.25,2.55,0.95,bodyM,0,1.28,-0.15,g);
  // interior cavity (front face recessed look: pale blue box + shelves)
  box(1.08,2.3,0.06,mat('#cfe8f8',0.4),0,1.3,0.34,g);
- const glow=box(1.0,2.18,0.03,new THREE.MeshBasicMaterial({color:'#a8dcff'}),0,1.3,0.36,g);glow.castShadow=false;
+ const glow=box(1.0,2.18,0.03,new THREE.MeshBasicMaterial({color:'#6fb6e0'}),0,1.3,0.36,g);glow.castShadow=false;
  for(let s=0;s<4;s++){const y=0.55+s*0.52;const sh=box(1.02,0.035,0.42,M.glass,0,y,0.5,g);sh.castShadow=false;
    // food on shelf
    if(s===0){for(let i=0;i<4;i++)tomato(-0.36+i*0.24,y+0.02,0.5,g,0.085);herbPot(0.38,y+0.02,0.48,g,0.85)}
@@ -419,7 +419,8 @@ herbPot(1.5,0.99,-1.05,zoneD,1);
 // split divider (hook) — glowing bar between the two boards
 const divider=box(0.045,2.5,0.045,new THREE.MeshBasicMaterial({color:'#ffe14d'}),0,1.25,0.72,scene);
 divider.castShadow=false;
-const splitCounterL=island(scene,-1.05,0.55,1.25);const splitCounterR=island(scene,1.05,0.55,1.25);
+const splitCounterL=new THREE.Group();splitCounterL.position.set(-1.28,0,0.55);scene.add(splitCounterL);box(0.85,0.92,0.9,M.cabinet,0,0.46,0,splitCounterL);box(0.98,0.08,1.02,M.marble,0,0.95,0,splitCounterL);
+const splitCounterR=new THREE.Group();splitCounterR.position.set(1.28,0,0.55);scene.add(splitCounterR);box(0.85,0.92,0.9,M.cabinet2,0,0.46,0,splitCounterR);box(0.98,0.08,1.02,M.marble,0,0.95,0,splitCounterR);
 splitCounterL.visible=splitCounterR.visible=false;
 
 // counters under slice sets (feet stay visible beside them)
@@ -481,7 +482,7 @@ function doAct(c,act,t,off,isSpeaker){
    const set=act==='sliceCold'?sliceCold:sliceWarm;
    set.visible=true;set.position.set(ax+0.18,0.99,az+0.58);set.rotation.y=c.root.rotation.y-0.12;
    set.updateMatrixWorld(true);animSliceSet(set,t,1);
-   const knifeHand=set.localToWorld(V(-0.04,0.27,0.03));
+   const knifeHand=set.localToWorld(V(-0.1,0.28,0.04));
    const clawHand=set.localToWorld(V(-0.08,0.33,0.15));
    arm(c,'Right',knifeHand,dirW(c,-0.6,-0.7,0.2));
    arm(c,'Left',clawHand,dirW(c,0.7,-0.6,0.3));
@@ -495,11 +496,11 @@ function doAct(c,act,t,off,isSpeaker){
    const P=V(off+0.6,1.62,-1.85);on.position.copy(P).add(V(0,-0.16,0));on.rotation.y=0.4;
    pointAt(c,P,'Right');arm(c,'Left',Lw(c,0.42,0.95,0.25),dirW(c,0.8,-0.6,0));
  }else if(act==='timer'){
-   timerProp.visible=true;const P=Lw(c,0,1.22,0.5);timerProp.position.copy(P);timerProp.rotation.set(0.5,c.root.rotation.y,0);
+   timerProp.visible=true;const P=Lw(c,0,1.22,0.5);timerProp.position.copy(P);timerProp.rotation.set(0.95,c.root.rotation.y,0);
    arm(c,'Left',P.clone().add(dirW(c,0.15,-0.06,0)),dirW(c,0.6,-0.8,0.2));
    arm(c,'Right',P.clone().add(dirW(c,-0.15,-0.06,0)),dirW(c,-0.6,-0.8,0.2));
  }else if(act==='goggles'){
-   goggles.visible=true;const P=Lw(c,0,1.45,0.48);goggles.position.copy(P);goggles.rotation.y=c.root.rotation.y;
+   goggles.visible=true;const P=Lw(c,0,1.66,0.48);goggles.scale.setScalar(1.3);goggles.position.copy(P);goggles.rotation.y=c.root.rotation.y;
    arm(c,'Left',P.clone().add(dirW(c,0.24,0,0)),dirW(c,0.7,-0.4,0.2));
    arm(c,'Right',P.clone().add(dirW(c,-0.24,0,0)),dirW(c,-0.7,-0.4,0.2));
  }else if(act==='present'){
@@ -530,7 +531,7 @@ function stage(li){return t=>{
  let pa=[-0.25,1.0,4.15],pb=[-0.3,1.12,3.45],ta=[-0.35,1.28,-0.8],tb=[-0.38,1.3,-0.9],fov=43,fovB=null,roll=0;
  post.bokeh.enabled=false;
  if(mode==='split'){sx=0.62;sz=0.05;sry=-0.22;ox=-0.62;oz=0.05;ory=0.22;
-   pa=[0,1.55,4.35];pb=[0,1.42,3.8];ta=[0,1.22,-0.6];tb=[0,1.24,-0.7];fov=44;
+   pa=[0,1.5,3.55];pb=[0,1.4,3.05];ta=[0,1.3,-0.5];tb=[0,1.32,-0.6];fov=44;
    divider.visible=true;splitCounterL.visible=splitCounterR.visible=true;
  }else if(mode==='heroR'){sx=0.62;sry=-0.32;ox=-1.05;oz=-0.8;ory=0.55;pa=[0.3,0.95,4.15];pb=[0.34,1.08,3.45];ta=[0.42,1.3,-0.8];tb=[0.45,1.32,-0.9];
  }else if(mode==='whip'){sx=-0.62;ox=0.95;oz=-0.55;const w=clamp((u-0.42)/0.16),we=eio(w);
@@ -538,26 +539,26 @@ function stage(li){return t=>{
    roll=Math.sin(Math.PI*we)*0.05;fov=44;
  }else if(mode==='ecu'){sx=0.35;sz=0.3;sry=-0.25;ox=-1.5;oz=-1.45;ory=0.65;
    pa=[1.0,1.85,3.1];pb=[0.78,1.72,2.5];ta=[0.42,1.22,-0.2];tb=[0.44,1.24,-0.3];fov=52;fovB=40;
- }else if(mode==='ots'){ox=1.0;oz=1.65;ory=2.95;sx=-0.62;sz=-0.85;sry=0.35;
-   pa=[0.5,1.85,4.0];pb=[0.34,1.74,3.35];ta=[-0.58,1.3,-1.2];tb=[-0.62,1.32,-1.35];fov=42;
+ }else if(mode==='ots'){ox=1.05;oz=1.7;ory=2.95;sx=-0.62;sz=0.1;sry=0.35;
+   pa=[0.5,1.8,3.7];pb=[0.34,1.7,3.05];ta=[-0.58,1.32,-0.6];tb=[-0.62,1.34,-0.7];fov=42;
  }else if(mode==='crane'){sx=-1.55;sz=-1.35;sry=0.5;ox=1.45;oz=-1.9;ory=-0.55;
-   pa=[0,5.2,7.6];pb=[0,3.1,5.6];ta=[0,1.05,-2.4];tb=[0,1.15,-2.6];fov=50;fovB=45;
+   pa=[0,4.6,6.4];pb=[0,2.7,4.7];ta=[0,1.1,-2.0];tb=[0,1.2,-2.2];fov=50;fovB=45;
  }else if(mode==='dutch'){sx=0.9;sz=0.32;sry=-0.36;ox=-1.5;oz=-1.2;ory=0.65;
    pa=[0.3,1.5,4.05];pb=[0.44,1.36,3.35];ta=[0.58,1.3,-0.8];tb=[0.62,1.32,-0.9];fov=42;roll=0.1;
  }else if(mode==='profile'){sx=-1.85+u*2.2;sz=-0.5;sry=1.3;ox=-3.0+u*2.2;oz=-1.55;ory=1.3;
-   pa=[-1.6+u*2.2,1.45,4.55];pb=[-1.42+u*2.2,1.38,4.05];ta=[sx+0.2,1.28,-0.9];tb=[sx+0.35,1.3,-1.0];fov=44;
+   pa=[-1.6+u*2.2,1.45,3.95];pb=[-1.42+u*2.2,1.38,3.5];ta=[sx+0.2,1.28,-0.9];tb=[sx+0.35,1.3,-1.0];fov=44;
  }else if(mode==='insert'){sx=-1.0;sz=-0.2;sry=0.75;ox=1.35;oz=-0.65;ory=-0.85;
-   pa=[0.75,1.5,3.8];pb=[0.58,1.4,3.1];ta=[0.1,1.18,-1.9];tb=[0.05,1.15,-2.1];fov=44;
+   pa=[0.35,1.62,3.5];pb=[0.2,1.52,2.9];ta=[-0.72,1.25,-0.6];tb=[-0.76,1.27,-0.7];fov=44;
  }else if(mode==='orbit'){sx=0;sz=-0.75;sry=0.18;ox=1.9;oz=-2.0;ory=-0.85;
    const a=lerp(-0.72,0.58,eu);pa=[Math.sin(a)*4.3,1.95,Math.cos(a)*4.3-0.7];pb=pa;ta=[0,1.28,-1.1];tb=ta;fov=44;
  }else if(mode==='close2'){sx=-0.55;sz=0.5;sry=0.45;ox=0.62;oz=0.38;ory=-0.52;
    pa=[0,1.68,3.95];pb=[0,1.6,3.3];ta=[0,1.32,-0.4];tb=[0,1.34,-0.55];fov=44;
  }else if(mode==='work'){sx=-0.85;sz=-0.3;sry=0.42;ox=1.15;oz=-0.9;ory=-0.62;
-   pa=[-2.0,0.95,3.6];pb=[-1.65,1.05,3.0];ta=[-0.5,1.05,-0.8];tb=[-0.54,1.08,-0.95];fov=44;
+   pa=[-1.85,1.35,3.35];pb=[-1.55,1.42,2.85];ta=[-0.62,1.22,-0.6];tb=[-0.66,1.24,-0.72];fov=44;
  }else if(mode==='dolly'){sx=-0.55;sz=0.35;sry=0.3;ox=1.35;oz=-1.3;ory=-0.7;
    pa=[-0.35,1.45,3.1];pb=[-0.4,1.55,4.35];ta=[-0.38,1.32,-0.8];tb=[-0.4,1.34,-0.9];fov=54;fovB=37;roll=lerp(0,0.06,eu);
  }else if(mode==='payoff'){sx=-0.62;sz=0.4;sry=0.25;ox=0.88;oz=-0.15;ory=-0.45;
-   pa=[0,1.9,5.2];pb=[0,2.5,6.4];ta=[0,1.3,-1.8];tb=[0,1.28,-2.2];fov=48;fovB=44;
+   pa=[0,1.85,4.35];pb=[0,2.3,5.3];ta=[0,1.3,-1.4];tb=[0,1.28,-1.8];fov=48;fovB=44;
  }
  if(actS==='fridgePut'){sx=-0.55;sz=-0.55;sry=0.45}
  if(actO==='fridgePut'){ox=-0.55;oz=-0.55;ory=0.45}
@@ -573,7 +574,7 @@ function stage(li){return t=>{
  animMist(off+0.55,1.9,-1.75,t,mistOn);
  fridgeLight.position.set(off+0.55,1.9,-1.6);fridgeLight.intensity=mistOn?20:5;
  warmLight.position.set(off,2.7,0.6);
- EXP=off===40?0.96:off===80?0.94:0.92;HEMI=1.05;
+ EXP=off===40?0.78:off===80?0.76:0.74;HEMI=0.9;
  const C=a=>V(off+a[0],a[1]+Math.sin(t*1.4+li)*0.012,a[2]);
  look(vl(C(pa),C(pb),eu),vl(C(ta),C(tb),eu),fovB===null?fov:lerp(fov,fovB,eu),roll);
  if(['hero','heroR','ecu','ots','insert','split'].includes(mode)){
