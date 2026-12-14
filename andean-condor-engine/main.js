@@ -22,15 +22,15 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBu
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc0d8');
-scene.fog=new THREE.Fog('#a8c8a0',38,125);
+scene.fog=new THREE.Fog('#c4d8c2',42,135);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#fff0d4','#6a7a54',2.25);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.68;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.79;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.2;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -120,38 +120,44 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 256 sets ref ref-photos/: hitam, sayap lebar panel perak-putih, primer jari
 // terpisah, ruff leher putih, kepala botak pink-coklat, karunkel jantan, paruh ujung gading =====
-const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a8905c';g.fillRect(0,0,w,h);
- for(let i=0;i<4200;i++){g.strokeStyle=['#cbb06a','#a8873f','#dcc07e','#8f7a3a','#c2a15c'][i%5];g.globalAlpha=0.6;g.lineWidth=2;
+const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8f8a54';g.fillRect(0,0,w,h);
+ for(let i=0;i<4200;i++){g.strokeStyle=['#cbb06a','#7a8a42','#dcc07e','#5f7a38','#a8a05c'][i%5];g.globalAlpha=0.6;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*18);g.stroke()}g.globalAlpha=1},7,7);
 const texBlackFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1c1a20';g.fillRect(0,0,w,h);
  for(let rI=0;rI<12;rI++)for(let cI=0;cI<9;cI++){const x=cI*58+(rI%2)*29,y=rI*44;
   g.fillStyle=['#26242c','#141218','#322e38','#1e1c24'][(rI+cI)%4];
   g.beginPath();g.ellipse(x,y,32,26,0,0,7);g.fill();
   g.strokeStyle='#454050';g.lineWidth=3;g.beginPath();g.ellipse(x,y,32,26,0,0.15,2.9);g.stroke()}},3,3);
-const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a7a62';g.fillRect(0,0,w,h);
- for(let rI=0;rI<9;rI++){g.fillStyle=['#9a8870','#7a6a52','#a89478','#6a5a44'][rI%4];g.globalAlpha=0.85;
-  g.fillRect(0,rI*h/9,w,h/9-4)}
- for(let i=0;i<700;i++){g.fillStyle=['#5c4e3a','#b09a7c','#847257'][i%3];g.globalAlpha=0.45;
-  g.beginPath();g.ellipse(rnd()*w,rnd()*h,5+rnd()*22,3+rnd()*9,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,3);
+const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d7466';g.fillRect(0,0,w,h);
+ for(let i=0;i<260;i++){g.fillStyle=['#8d8272','#6b6052','#9a8f7c','#5d5346','#87755e'][i%5];g.globalAlpha=0.5;
+  g.beginPath();g.ellipse(rnd()*w,rnd()*h,14+rnd()*52,8+rnd()*26,rnd()*3,0,7);g.fill()}
+ g.globalAlpha=0.55;g.strokeStyle='#4e463a';g.lineWidth=3;
+ for(let i=0;i<26;i++){const y0=rnd()*h;g.beginPath();g.moveTo(-20,y0);
+  g.lineTo(w*0.35,y0+(rnd()-0.5)*70);g.lineTo(w*0.7,y0+(rnd()-0.5)*90);g.lineTo(w+20,y0+(rnd()-0.5)*60);g.stroke()}
+ g.globalAlpha=0.7;g.strokeStyle='#3f382e';g.lineWidth=2;
+ for(let i=0;i<40;i++){let x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);
+  for(let k=0;k<4;k++){x+=(rnd()-0.5)*36;y+=18+rnd()*30;g.lineTo(x,y)}g.stroke()}
+ for(let i=0;i<420;i++){g.fillStyle=['#5f7a38','#7a8a42','#4e6a30'][i%3];g.globalAlpha=0.55;
+  g.beginPath();g.ellipse(rnd()*w,rnd()*h,3+rnd()*9,2+rnd()*5,0,0,7);g.fill()}g.globalAlpha=1},3,3);
 const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
- // soaring condor front: huge spread wings, white panels, finger primaries
+ // soaring condor PROFILE: long body, broad raised wing, finger primaries, wedge tail
  g.fillStyle='#17141a';
- for(const sd of[-1,1]){
-  g.beginPath();g.moveTo(w*0.5,300);g.quadraticCurveTo(w*0.5+sd*150,238,w*0.5+sd*238,262);
-  g.quadraticCurveTo(w*0.5+sd*160,318,w*0.5,340);g.closePath();g.fill();
-  g.fillStyle='#e8ecec';g.beginPath();g.ellipse(w*0.5+sd*118,292,74,26,sd*0.18,0,7);g.fill();
-  g.fillStyle='#17141a';
-  for(let f=0;f<5;f++){g.save();g.translate(w*0.5+sd*(222+f*4),262+f*9);g.rotate(sd*(0.5-f*0.22));
-   g.fillRect(sd>0?0:-52,-7,52,14);g.restore()}}
- g.beginPath();g.ellipse(w*0.5,322,58,86,0,0,7);g.fill();
- g.fillStyle='#ffffff';g.beginPath();g.ellipse(w*0.5,252,52,34,0,0,7);g.fill();
- g.fillStyle='#a86a58';g.beginPath();g.ellipse(w*0.5,218,34,40,0,0,7);g.fill();
- g.fillStyle='#7a2e22';g.beginPath();g.ellipse(w*0.5,184,30,18,0,0,7);g.fill();
- g.fillStyle='#e8dcc0';g.beginPath();g.moveTo(w*0.5-15,228);g.quadraticCurveTo(w*0.5,218,w*0.5+15,228);
- g.quadraticCurveTo(w*0.5+10,262,w*0.5,278);g.quadraticCurveTo(w*0.5-10,262,w*0.5-15,228);g.fill();
- for(const sd of[-1,1]){g.fillStyle='#4a2c14';g.beginPath();g.arc(w*0.5+sd*20,214,8,0,7);g.fill()}
- g.fillStyle='#17141a';g.beginPath();g.moveTo(w*0.5-44,398);g.lineTo(w*0.5+44,398);g.lineTo(w*0.5,452);g.closePath();g.fill();
+ g.beginPath();g.moveTo(70,330);g.quadraticCurveTo(210,290,360,300);g.quadraticCurveTo(430,308,452,330);
+ g.quadraticCurveTo(430,366,340,378);g.quadraticCurveTo(200,388,86,362);g.closePath();g.fill();
+ g.beginPath();g.moveTo(84,338);g.lineTo(26,306);g.lineTo(44,352);g.lineTo(24,384);g.lineTo(92,366);g.closePath();g.fill();
+ g.beginPath();g.moveTo(190,318);g.quadraticCurveTo(250,150,392,86);g.quadraticCurveTo(430,72,446,84);
+ g.quadraticCurveTo(380,190,320,300);g.quadraticCurveTo(260,352,190,318);g.closePath();g.fill();
+ g.fillStyle='#e8ecec';g.beginPath();g.ellipse(300,214,86,34,-0.72,0,7);g.fill();
+ g.fillStyle='#17141a';
+ for(let f=0;f<6;f++){g.save();g.translate(414+f*7,96+f*16);g.rotate(-0.95+f*0.24);
+  g.fillRect(0,-8,86,16);g.restore()}
+ g.fillStyle='#ffffff';g.beginPath();g.ellipse(404,322,30,42,0.25,0,7);g.fill();
+ g.fillStyle='#8a5a4a';g.beginPath();g.ellipse(446,306,30,26,0.2,0,7);g.fill();
+ g.fillStyle='#5c241c';g.beginPath();g.ellipse(438,280,26,13,-0.25,0,7);g.fill();
+ g.fillStyle='#e8dcc0';g.beginPath();g.moveTo(462,296);g.quadraticCurveTo(492,306,488,332);
+ g.quadraticCurveTo(484,352,466,344);g.quadraticCurveTo(474,326,458,316);g.closePath();g.fill();
+ g.fillStyle='#4a2c14';g.beginPath();g.arc(452,300,7,0,7);g.fill();
  g.textAlign='center';g.font='54px Anton, sans-serif';g.fillStyle='#7a4c10';g.fillText('ANDEAN CONDOR',w/2,h*0.90);
  g.font='48px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('5 HOURS NO FLAP?!',w/2,h*0.97);});
 const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85),blackSoft:mat('#26222a',0.95),
@@ -159,10 +165,10 @@ const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85
  caruncle:mat('#5c241c',0.65),beak:mat('#e8dcc0',0.45),beakBase:mat('#6a5a4a',0.5),
  eyeBrown:mat('#4a2c14',0.25),eyeRed:mat('#a8121e',0.25),eye:mat('#1a120c',0.25),
  legGrey:mat('#8a9298',0.7),claw:mat('#3a3430',0.5),chick:mat('#9a9290',0.98),egg:mat('#eef2ea',0.55),
- puna:mat('#ffffff',1,0,texPuna),rock:mat('#ffffff',0.95,0,texRock),rockD:mat('#6a5a44',0.95),
- snow:mat('#f4f8fa',0.85),peak:mat('#7a8a9a',0.95),dry:mat('#cbb06a',0.98),ichu:mat('#d8bc72',0.98),
+ puna:mat('#ffffff',1,0,texPuna),rock:mat('#ffffff',0.95,0,texRock),rockD:mat('#7a6f5e',0.95),
+ snow:mat('#f4f8fa',0.85),peak:mat('#8a97a4',0.95),dry:mat('#cbb06a',0.98),ichu:mat('#d8bc72',0.98),
  leaf:mat('#6a7a34',0.98),leaf2:mat('#7f9040',0.98),wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),
- soil:mat('#9a7a4a',0.98),soilD:mat('#7d5f36',0.98),adobe:mat('#c8a878',0.95),tile:mat('#a84e2e',0.85),
+ soil:mat('#8a7a52',0.98),soilD:mat('#6f7a44',0.98),adobe:mat('#c8a878',0.95),tile:mat('#a84e2e',0.85),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),red:mat('#c83a2a',0.6),
  yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),wool:mat('#e8dcc0',0.98),wool2:mat('#a87a52',0.98),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
@@ -171,55 +177,61 @@ const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,16,r,7),material,0,0,0,parent);return m}
+function wingPlan(sd,material,scale=1){const sh=new THREE.Shape();
+ sh.moveTo(0,0.58);sh.quadraticCurveTo(sd*1.5,0.62,sd*2.75,0.34);sh.quadraticCurveTo(sd*3.05,0.26,sd*3.02,0.02);
+ sh.quadraticCurveTo(sd*2.5,-0.34,sd*1.9,-0.52);sh.quadraticCurveTo(sd*1.2,-0.78,sd*0.45,-0.8);
+ sh.quadraticCurveTo(sd*0.08,-0.62,0,-0.2);sh.closePath();
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:0.07,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.04,bevelSegments:1,curveSegments:10});
+ const m=new THREE.Mesh(geo,material);m.castShadow=true;m.receiveShadow=true;
+ m.rotation.x=-Math.PI/2;m.scale.setScalar(scale);return m}
 function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const soaring=(mode==='soar'||mode==='fly');
  const bodyY=soaring?0:(mode==='nest'?0.82:0.98);
- if(soaring)g.rotation.x=0.06;
- const body=sph(0.55,MM.feather,0,bodyY,0,g);body.scale.set(0.82,0.74,1.4);
- const breast=sph(0.42,MM.blackSoft,0,bodyY-0.12,0.36,g);breast.scale.set(0.66,0.82,0.78);
- // wings
+ if(soaring){g.rotation.x=0.05;g.rotation.z=0.07}
+ const body=sph(0.52,MM.feather,0,bodyY,0,g);body.scale.set(0.72,0.68,1.72);
+ const breast=sph(0.4,MM.blackSoft,0,bodyY-0.1,0.42,g);breast.scale.set(0.6,0.78,0.85);
+ const back=sph(0.42,MM.feather,0,bodyY+0.16,-0.18,g);back.scale.set(0.66,0.55,1.35);
  for(const sd of[-1,1]){
-  const wg=new THREE.Group();wg.position.set(sd*0.34,bodyY+0.22,0.18);g.add(wg);
+  const wg=new THREE.Group();wg.position.set(sd*0.26,bodyY+0.2,0.22);g.add(wg);
   if(soaring){
-   wg.rotation.z=sd*0.10;
-   const inner=sph(0.62,MM.feather,sd*0.78,0,-0.1,wg);inner.scale.set(1.55,0.24,0.98);
-   const panel=sph(0.5,MM.silver,sd*0.72,0.07,-0.28,wg);panel.scale.set(1.35,0.18,0.66);
-   const outer=sph(0.5,MM.feather,sd*1.72,0.05,-0.16,wg);outer.scale.set(1.25,0.22,0.8);
-   for(let f=0;f<6;f++){const prim=box(0.88,0.06,0.19,MM.black,sd*(2.42+f*0.05),0.06+f*0.012,-0.42+f*0.17,wg);
-    prim.rotation.y=sd*(-0.42+f*0.17)}
+   wg.rotation.z=sd*0.13;
+   const wing=wingPlan(sd,MM.feather);wg.add(wing);
+   const panel=wingPlan(sd,MM.silver,0.62);panel.position.set(sd*0.18,0.075,-0.3);wg.add(panel);
+   for(let f=0;f<6;f++){const prim=box(1.02,0.045,0.17,MM.black,sd*(3.28+f*0.045),0.05+f*0.014,-0.34+f*0.19,wg);
+    prim.rotation.y=sd*(-0.55+f*0.21)}
   }else{
-   const cov=sph(0.5,MM.feather,sd*0.3,-0.3,-0.36,wg);cov.scale.set(0.42,0.95,1.4);cov.rotation.x=0.3;
-   const panel=sph(0.38,MM.silver,sd*0.42,-0.34,-0.5,wg);panel.scale.set(0.3,0.8,1.1);panel.rotation.x=0.3;
-   for(let f=0;f<4;f++){const prim=box(0.11,0.04,0.85,MM.black,sd*(0.3+f*0.07),-0.66-f*0.05,-0.82-f*0.06,wg);prim.rotation.x=0.42}}}
- // wedge tail
- for(let i=-2;i<=2;i++){const tf=box(0.2,0.045,0.72,MM.black,i*0.16,bodyY+(soaring?0:-0.2),-0.92,g);
-  tf.rotation.y=i*0.14;if(!soaring)tf.rotation.x=0.45}
- // white ruff: fluffy ring at neck base
- const ruffY=bodyY+(soaring?0.18:0.42),ruffZ=soaring?0.62:0.5;
- for(let i=0;i<10;i++){const a=i/10*6.28;
-  const fl=sph(0.10,MM.white,Math.cos(a)*0.22,ruffY+Math.sin(a)*0.19,ruffZ,g);fl.scale.set(0.9,0.9,0.7)}
- const ruffCore=sph(0.26,MM.white,0,ruffY,ruffZ-0.06,g);ruffCore.scale.set(0.95,0.95,0.72);
- // bare head + neck
- limbTube(g,[[0,bodyY+0.2,0.44],[0,ruffY+0.12,ruffZ+0.08],[0,ruffY+0.3,ruffZ+0.16]],0.14,MM.skin2);
- const headG=new THREE.Group();headG.position.set(0,ruffY+0.42,ruffZ+0.2);headG.scale.setScalar(0.95);g.add(headG);
+   const cov=sph(0.5,MM.feather,sd*0.34,-0.32,-0.42,wg);cov.scale.set(0.34,0.92,1.5);cov.rotation.x=0.34;
+   const panel=sph(0.38,MM.silver,sd*0.46,-0.36,-0.56,wg);panel.scale.set(0.22,0.78,1.18);panel.rotation.x=0.34;
+   for(let f=0;f<4;f++){const prim=box(0.1,0.04,0.95,MM.black,sd*(0.32+f*0.07),-0.72-f*0.05,-0.95-f*0.06,wg);prim.rotation.x=0.46}}}
+ // short wedge tail
+ for(let i=-2;i<=2;i++){const tf=box(0.19,0.04,0.66,MM.black,i*0.15,bodyY+(soaring?0.02:-0.24),-1.06,g);
+  tf.rotation.y=i*0.13;if(!soaring)tf.rotation.x=0.5}
+ // white ruff: flattened torus collar + small fluff, proportional to neck
+ const ruffY=bodyY+(soaring?0.14:0.4),ruffZ=soaring?0.72:0.56;
+ const ruff=mesh(new THREE.TorusGeometry(0.23,0.115,10,22),MM.white,0,ruffY,ruffZ,g);
+ ruff.scale.set(0.92,1.08,0.8);
+ for(let i=0;i<8;i++){const a=i/8*6.28;
+  const fl=sph(0.068,MM.white,Math.cos(a)*0.24,ruffY+Math.sin(a)*0.26,ruffZ-0.02,g);fl.scale.set(0.9,0.9,0.7)}
+ // bare neck + small bald head, held low/forward when soaring
+ limbTube(g,[[0,bodyY+0.16,0.5],[0,ruffY+0.08,ruffZ+0.1],[0,ruffY+(soaring?0.16:0.3),ruffZ+0.22]],0.105,MM.skin2);
+ const headG=new THREE.Group();headG.position.set(0,ruffY+(soaring?0.2:0.42),ruffZ+0.3);headG.scale.setScalar(0.82);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
- const head=sph(0.25,MM.skin,0,0,0,headG);head.scale.set(0.8,0.95,1.02);
- const cheek=sph(0.18,MM.skin2,0,-0.08,0.08,headG);cheek.scale.set(0.78,0.85,0.8);
+ const head=sph(0.23,MM.skin,0,0,0,headG);head.scale.set(0.72,0.92,1.12);
+ const cheek=sph(0.17,MM.skin2,0,-0.09,0.1,headG);cheek.scale.set(0.7,0.85,0.85);
  if(sex==='male'){
-  const car=sph(0.17,MM.caruncle,0,0.19,0.02,headG);car.scale.set(0.55,0.62,1.05);
-  const car2=sph(0.14,MM.caruncle,0,0.3,-0.08,headG);car2.scale.set(0.5,0.6,0.9);
-  limbTube(headG,[[0,-0.14,0.14],[0,-0.3,0.18],[0,-0.42,0.1]],0.07,MM.caruncle);
+  const car=sph(0.19,MM.caruncle,0,0.2,0.03,headG);car.scale.set(0.24,0.62,1.18);
+  const car2=sph(0.15,MM.caruncle,0,0.3,-0.1,headG);car2.scale.set(0.22,0.55,0.95);
+  limbTube(headG,[[0,-0.16,0.16],[0,-0.3,0.2],[0,-0.4,0.12]],0.055,MM.caruncle);
  }else{
-  const crown=sph(0.19,MM.skin2,0,0.14,-0.02,headG);crown.scale.set(0.72,0.6,1.0)}
- limbTube(headG,[[0,0.08,0.2],[0,0.0,0.38],[0,-0.14,0.42],[0,-0.28,0.34]],0.065,MM.beak);
- const btip=mesh(new THREE.ConeGeometry(0.065,0.22,10),MM.beak,0,-0.34,0.32,headG);btip.rotation.x=2.85;
- limbTube(headG,[[0,-0.14,0.22],[0,-0.22,0.34],[0,-0.26,0.32]],0.045,MM.beakBase);
+  const crown=sph(0.18,MM.skin2,0,0.15,-0.03,headG);crown.scale.set(0.66,0.58,1.02)}
+ limbTube(headG,[[0,0.1,0.2],[0,0.03,0.42],[0,-0.12,0.48],[0,-0.27,0.4]],0.062,MM.beak);
+ const btip=mesh(new THREE.ConeGeometry(0.062,0.24,10),MM.beak,0,-0.34,0.38,headG);btip.rotation.x=2.9;
+ limbTube(headG,[[0,-0.15,0.24],[0,-0.24,0.38],[0,-0.28,0.36]],0.042,MM.beakBase);
  for(const sd of[-1,1]){
-  sph(0.05,sex==='male'?MM.eyeBrown:MM.eyeRed,sd*0.145,0.06,0.17,headG);
-  sph(0.028,MM.eye,sd*0.15,0.06,0.205,headG);
-  const hi=sph(0.011,MM.white,sd*0.15-0.014,0.09,0.23,headG);hi.castShadow=false}
- // legs: grey walking feet, blunt toes (not grasping talons)
+  sph(0.047,sex==='male'?MM.eyeBrown:MM.eyeRed,sd*0.135,0.07,0.18,headG);
+  sph(0.026,MM.eye,sd*0.145,0.07,0.215,headG);
+  const hi=sph(0.01,MM.white,sd*0.145-0.012,0.1,0.24,headG);hi.castShadow=false}
  if(!soaring)for(const sd of[-1,1]){
   const thigh=sph(0.2,MM.blackSoft,sd*0.22,bodyY-0.42,0.05,g);thigh.scale.set(0.78,1.2,0.92);
   limbTube(g,[[sd*0.22,bodyY-0.6,0.08],[sd*0.23,0.3,0.1],[sd*0.23,0.06,0.12]],0.05,MM.legGrey);
@@ -229,13 +241,14 @@ function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
    const cl=mesh(new THREE.ConeGeometry(0.03,0.12,7),MM.claw,sd*0.23+tx*1.8,0.04,0.12+tz*1.7,g);
    cl.rotation.x=Math.PI/2+(tz>0?0.5:-0.5+Math.PI)}}
  if(mode==='nest'){
-  const chick=new THREE.Group();chick.position.set(0.95,0,0.5);g.add(chick);
+  const chick=new THREE.Group();chick.position.set(1.0,0,0.62);chick.scale.setScalar(1.4);g.add(chick);
   const cb=sph(0.34,MM.chick,0,0.4,0,chick);cb.scale.set(0.88,0.92,1.08);
   sph(0.2,MM.chick,0,0.78,0.22,chick);
   const cr=sph(0.24,MM.wool2,0,0.62,0.1,chick);cr.scale.set(0.95,0.7,0.8);
-  limbTube(chick,[[0,0.76,0.4],[0,0.66,0.54],[0,0.54,0.5]],0.05,MM.beakBase);
-  for(const sd of[-1,1])sph(0.034,MM.eye,sd*0.11,0.84,0.36,chick);
-  const egg=sph(0.2,MM.egg,-0.85,0.18,0.55,g);egg.scale.set(0.82,1.05,0.82)}
+  for(const sd of[-1,1]){const cw=sph(0.24,MM.chick,sd*0.3,0.42,-0.05,chick);cw.scale.set(0.4,0.8,1.1)}
+  limbTube(chick,[[0,0.76,0.4],[0,0.66,0.56],[0,0.52,0.52]],0.055,MM.beakBase);
+  for(const sd of[-1,1])sph(0.038,MM.eye,sd*0.11,0.84,0.36,chick);
+  const egg=sph(0.24,MM.egg,-0.9,0.2,0.6,g);egg.scale.set(0.82,1.05,0.82)}
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
  return g}
 function alpaca(parent,x,z,s=1,ry=0,wool=MM.wool){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
@@ -261,15 +274,24 @@ function andes(parent,village=false){
   const tu=mesh(new THREE.ConeGeometry(0.24+rnd()*0.2,0.5+rnd()*0.55,7),i%3?MM.ichu:MM.dry,tx,0.24,tz,parent);
   tu.rotation.z=(rnd()-0.5)*0.4}
  for(let i=0;i<18;i++){const r=sph(0.16+rnd()*0.42,i%2?MM.rock:MM.rockD,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
- // canyon cliff strata background
- for(let i=0;i<6;i++){const cl=box(7.5,4.4+i*0.55,2.2,MM.rock,-14+i*5.6,1.7+i*0.24,-14.2-(i%2)*1.6,parent);
-  cl.rotation.y=(rnd()-0.5)*0.22;cl.rotation.z=(rnd()-0.5)*0.06}
- for(let i=0;i<5;i++){const pk=mesh(new THREE.ConeGeometry(4.6+i*0.8,7.5+i*1.1,7),MM.peak,-18+i*9.5,3.2,-20-i*1.4,parent);
+ // Andes canyon: tapered rock spires + tilted strata ledges + vegetation + snow + clouds
+ for(let i=0;i<7;i++){const cx=-15+i*5.0,cz=-13.5-(i%2)*1.8,ch=5.2+((i*37)%3)*1.1;
+  const sp=mesh(new THREE.CylinderGeometry(1.1+((i*13)%3)*0.35,2.9,ch,7),MM.rock,cx,ch/2-0.4,cz,parent);
+  sp.rotation.y=i*0.7;sp.rotation.z=(i%2?1:-1)*0.05;sp.scale.z=0.72;
+  for(let lI=0;lI<3;lI++){const led=box(2.6-lI*0.5,0.34,1.15,lI%2?MM.rockD:MM.rock,
+    cx+(lI-1)*0.55,1.3+lI*1.55,cz+1.15-lI*0.22,parent);
+   led.rotation.y=(lI-1)*0.24;led.rotation.z=(lI%2?1:-1)*0.07;
+   const veg=sph(0.62-lI*0.1,lI%2?MM.leaf:MM.leaf2,cx+(lI-1)*0.7,1.62+lI*1.55,cz+1.25-lI*0.22,parent);
+   veg.scale.set(1.5,0.42,0.8)}}
+ for(let i=0;i<5;i++){const pk=mesh(new THREE.ConeGeometry(4.6+i*0.8,8.5+i*1.2,7),MM.peak,-18+i*9.5,3.6,-21-i*1.4,parent);
   pk.castShadow=false;
-  const cap=mesh(new THREE.ConeGeometry(1.7+i*0.3,2.8+i*0.4,7),MM.snow,-18+i*9.5,6.4+i*0.95,-20-i*1.4,parent);cap.castShadow=false}
+  const cap=mesh(new THREE.ConeGeometry(1.9+i*0.3,3.2+i*0.4,7),MM.snow,-18+i*9.5,7.1+i*1.05,-21-i*1.4,parent);cap.castShadow=false}
+ for(let i=0;i<4;i++){const cl=new THREE.Group();cl.position.set(-11+i*7.2,7.6+(i%2)*1.3,-15.5-i*1.2);parent.add(cl);
+  for(let k=0;k<5;k++){const pu=sph(0.85+((k*29)%3)*0.3,MM.snow,k*0.95-1.9,((k*17)%3)*0.22,0,cl);
+   pu.scale.set(1.35,0.48,0.8);pu.castShadow=false}}
  // dry stone wall + terraces
- for(let i=0;i<11;i++){const st=box(1.05,0.52,0.5,i%2?MM.rock:MM.rockD,-8.6+i*1.08,0.26,-6.4,parent);st.rotation.y=(rnd()-0.5)*0.1}
- for(let tI=0;tI<3;tI++){box(7.5-tI*1.3,0.42,1.5,tI%2?MM.soil:MM.soilD,8.6,0.21+tI*0.42,-8.6-tI*0.9,parent);
+ for(let i=0;i<13;i++){const st=sph(0.34+((i*23)%3)*0.1,i%2?MM.rock:MM.rockD,-8.8+i*0.92,0.24,-6.4,parent);st.scale.set(1.25,0.72,0.8);st.rotation.y=i*0.6}
+ for(let tI=0;tI<3;tI++){box(7.5-tI*1.3,0.42,1.5,tI%2?MM.soilD:MM.leaf,8.6,0.21+tI*0.42,-8.6-tI*0.9,parent);
   for(let i=0;i<7;i++){const tu=mesh(new THREE.ConeGeometry(0.2,0.5,7),MM.leaf2,5.6+i*0.95,0.66+tI*0.42,-8.6-tI*0.9,parent)}}
  const shrub=(x,z,s)=>{for(let i=0;i<4;i++){const c=sph(0.42*s,i%2?MM.leaf:MM.leaf2,x+(rnd()-0.5)*0.7,0.36*s,z+(rnd()-0.5)*0.5,parent);c.scale.y=0.66}};
  shrub(-7.8,-5.2,1.1);shrub(7.4,-4.8,0.95);shrub(-10.5,-8,1.3);shrub(11,-7.6,1.2);
@@ -287,8 +309,8 @@ function andes(parent,village=false){
 const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
- condor(setA,0.5,-3.8,1.22,-0.3,'soar',3.35,'male');
- condor(setA,-4.9,-6.6,0.92,0.5,'stand',0,'female');
+ condor(setA,0.35,-4.7,1.02,1.12,'soar',3.95,'male');
+ condor(setA,-3.7,-4.9,1.02,1.08,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
  board('ANDEAN CONDOR',7.0,5.4,-4.2,-0.18,0.95,setA,'WINGS ABOUT 3 METRES');
@@ -297,8 +319,8 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {andes(setB);
  thermal(setB,-3.4,-6.4,1.0);
- condor(setB,-0.5,-3.6,1.3,0.3,'soar',2.9,'female');
- condor(setB,-5.4,-5.2,0.95,0.55,'stand',0,'male');
+ condor(setB,-0.4,-4.4,1.08,-1.08,'soar',3.3,'female');
+ condor(setB,-3.8,-4.8,1.02,-1.05,'stand',0,'male');
  const gaugeTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
   g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
   g.strokeStyle='#7a4c10';g.lineWidth=16;g.beginPath();g.arc(w/2,300,170,Math.PI,0);g.stroke();
@@ -331,19 +353,21 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 cliff nest, male vs female
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {andes(setC);
- const ledge=box(5.6,0.7,3.0,MM.rock,1.6,2.55,-6.2,setC);ledge.rotation.z=0.03;
- box(5.0,2.6,2.4,MM.rockD,1.6,1.15,-6.6,setC);
- condor(setC,0.4,-5.7,1.3,-0.25,'nest',2.9,'female');
- condor(setC,3.6,-5.2,1.0,0.35,'stand',0,'male');
- condor(setC,-4.6,-6.8,0.85,0.55,'stand',0,'female');
+ const ledge=box(6.4,0.75,3.4,MM.rock,0.7,2.35,-5.0,setC);ledge.rotation.z=0.03;
+ const ledgeBase=mesh(new THREE.CylinderGeometry(2.2,3.1,2.4,7),MM.rockD,0.7,1.05,-5.5,setC);ledgeBase.scale.z=0.75;
+ for(let i=0;i<14;i++){const tw=cyl(0.035,0.045,1.5,i%2?MM.wood:MM.wood2,0.1+((i*31)%10)*0.22-0.6,2.78,-4.55+((i*17)%5)*0.16,setC,6);
+  tw.rotation.z=Math.PI/2;tw.rotation.y=i*0.45}
+ condor(setC,-0.5,-4.75,1.42,1.08,'nest',2.72,'female');
+ condor(setC,3.9,-4.6,1.05,-1.02,'stand',0,'male');
+ condor(setC,-4.0,-5.2,0.98,1.1,'stand',0,'female');
  board('MALE: CARUNCLE',-6.9,5.5,-4.2,0.18,0.92,setC,'BROWN EYES');
  board('FEMALE: RED EYES',6.9,5.5,-4.2,-0.18,0.92,setC,'NO COMB');
  board('ONE CHICK, TWO YEARS',0,8.6,-11.0,0,1.0,setC,'WHITE RUFF, BARE HEAD')}
 // SET D x+120 village, poison/lead warning, protection
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {andes(setD,true);
- condor(setD,0.6,-3.7,1.3,-0.28,'soar',2.95,'male');
- condor(setD,-4.8,-5.4,0.95,0.5,'stand',0,'female');
+ condor(setD,0.4,-4.5,1.08,1.18,'soar',3.35,'male');
+ condor(setD,-3.7,-4.9,1.02,1.05,'stand',0,'female');
  alpaca(setD,5.8,-6.4,0.85,-0.4,MM.wool2);
  const warnTex=canvasTex(512,640,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
   g.strokeStyle='#c83a10';g.lineWidth=16;g.strokeRect(8,8,w-16,h-16);
@@ -363,11 +387,11 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 {panelFace=mesh(new THREE.PlaneGeometry(1.0,1.25),new THREE.MeshStandardMaterial({map:layerTex,roughness:0.8,side:THREE.DoubleSide}),0,0,0,panel);
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
- for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
+ for(const sx of[-0.53,0.53]){const hd=cyl(0.045,0.045,0.62,MM.wood2,sx,-0.42,0.1,panel,10)}}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.4);P.y=1.0;
- panel.scale.setScalar(0.62);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.27).add(V(0,-0.48,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,0.34);P.y=1.0;
+ panel.scale.setScalar(0.5);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.22).add(V(0,-0.4,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Leo (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -429,7 +453,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
-  if(li===0){place(maya,-0.48,1.25,0.08);finn.root.visible=false}
+  if(li===0){place(maya,-0.38,1.32,0.08);finn.root.visible=false}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -443,12 +467,12 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(ak===0||ak===5)pointAt(maya,V(off-mx*2.6,1.3,-4.2));
   else pointAt(maya,V(off+mx*0.4,2.2,-4.5));
   if(ak!==1&&li!==35)holdPanel(maya);
-  if(li!==35&&ak!==6)holdMagnifier(finn);
+  if(li!==35&&li!==0&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0)camHero(t,li,V(-0.15,1.45,5.3),V(-0.05,1.58,4.75),V(0.05,1.95,-2),V(0.08,2.0,-2.2));
-  else if(excursion)camSnap(t,li,V(off-mx*0.4,2.1,5.2),V(off-mx*0.6,1.95,4.3),V(off-mx*1.4,1.7,-3.4),V(off-mx*1.5,1.65,-3.6));
+  if(li===0)camHero(t,li,V(-0.1,1.4,5.3),V(0,1.5,4.85),V(0,1.1,-2),V(0.02,1.17,-2.2));
+  else if(excursion)camSnap(t,li,V(off-mx*0.3,2.35,5.6),V(off-mx*0.5,2.2,4.7),V(off-mx*0.7,2.15,-3.8),V(off-mx*0.8,2.1,-4.0));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
@@ -487,10 +511,11 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- let w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*[0.5,0.9,0.3,1,0.68][li%5];
+ let w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*[0.65,0.95,0.55,1,0.8][li%5];
  if(li===0)w=0;
- if(li%3===2)w*=0.3;
- if(TYPES[li]==='crane')w*=0.45;
+ if(li%3===2)w=Math.max(w*0.45,0.35);
+ if(TYPES[li]==='crane')w=Math.max(w*0.45,0.4);
+ if(Math.abs(hn0.x)>0.72)w=Math.max(w,0.88); // speaker terpotong tepi wajib ditarik utuh
  const need=w>0.02;
  if(need){const distK=[1.12,0.92,1.3,0.85,1.05][li%5];
   const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed)*distK);pos.y=Math.max(pos.y,head.y-0.55);
