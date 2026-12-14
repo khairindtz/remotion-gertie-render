@@ -288,7 +288,7 @@ function fridgeUnit(parent,x,z,ry=0,open=true){
  box(1.25,2.55,0.95,bodyM,0,1.28,-0.15,g);
  // interior cavity (front face recessed look: pale blue box + shelves)
  box(1.08,2.3,0.06,mat('#cfe8f8',0.4),0,1.3,0.34,g);
- const glow=box(1.0,2.18,0.03,new THREE.MeshBasicMaterial({color:'#6fb6e0'}),0,1.3,0.36,g);glow.castShadow=false;
+ const glow=box(1.0,2.18,0.03,new THREE.MeshBasicMaterial({color:'#4f96c4'}),0,1.3,0.36,g);glow.castShadow=false;
  for(let s=0;s<4;s++){const y=0.55+s*0.52;const sh=box(1.02,0.035,0.42,M.glass,0,y,0.5,g);sh.castShadow=false;
    // food on shelf
    if(s===0){for(let i=0;i<4;i++)tomato(-0.36+i*0.24,y+0.02,0.5,g,0.085);herbPot(0.38,y+0.02,0.48,g,0.85)}
@@ -530,7 +530,7 @@ function stage(li){return t=>{
  let sx=-0.58,sz=0.35,sry=0.3,ox=1.0,oz=-0.75,ory=-0.5;
  let pa=[-0.25,1.0,4.15],pb=[-0.3,1.12,3.45],ta=[-0.35,1.28,-0.8],tb=[-0.38,1.3,-0.9],fov=43,fovB=null,roll=0;
  post.bokeh.enabled=false;
- if(mode==='split'){sx=0.62;sz=0.05;sry=-0.22;ox=-0.62;oz=0.05;ory=0.22;
+ if(mode==='split'){sx=0.54;sz=0.05;sry=-0.22;ox=-0.54;oz=0.05;ory=0.22;
    pa=[0,1.5,3.55];pb=[0,1.4,3.05];ta=[0,1.3,-0.5];tb=[0,1.32,-0.6];fov=44;
    divider.visible=true;splitCounterL.visible=splitCounterR.visible=true;
  }else if(mode==='heroR'){sx=0.62;sry=-0.32;ox=-1.05;oz=-0.8;ory=0.55;pa=[0.3,0.95,4.15];pb=[0.34,1.08,3.45];ta=[0.42,1.3,-0.8];tb=[0.45,1.32,-0.9];
@@ -572,9 +572,9 @@ function stage(li){return t=>{
  animTears(doubt,t,doubtCry&&doubt.root.visible);
  const mistOn=(off===40);
  animMist(off+0.55,1.9,-1.75,t,mistOn);
- fridgeLight.position.set(off+0.55,1.9,-1.6);fridgeLight.intensity=mistOn?20:5;
+ fridgeLight.position.set(off+0.55,1.9,-1.6);fridgeLight.intensity=mistOn?12:4;
  warmLight.position.set(off,2.7,0.6);
- EXP=off===40?0.78:off===80?0.76:0.74;HEMI=0.9;
+ EXP=off===40?0.70:off===80?0.76:0.74;HEMI=0.9;
  const C=a=>V(off+a[0],a[1]+Math.sin(t*1.4+li)*0.012,a[2]);
  look(vl(C(pa),C(pb),eu),vl(C(ta),C(tb),eu),fovB===null?fov:lerp(fov,fovB,eu),roll);
  if(['hero','heroR','ecu','ots','insert','split'].includes(mode)){
