@@ -153,10 +153,15 @@ function mountains(g, seed = 1, snowCap = true, zBase = -26) {
     add(new THREE.ConeGeometry(rad, h, 7), M.mount, x, h / 2 - 0.5, zBase - r() * 10, g, { cast: false });
     if (snowCap) add(new THREE.ConeGeometry(rad * 0.36, h * 0.36, 7), M.snow, x, h * 0.82 - 0.5, zBase - r() * 10, g, { cast: false }); } }
 function interior(g, wallMat, floorMat, w = 17, hgt = 6.4) {
-  ground(g, texM(P.dirt(41), 14, 14, '#9a7a52'), 61, 42, -0.055);
+  ground(g, texM(P.dirt(41), 14, 14, '#c9ab7d'), 61, 42, -0.055);
   const apron = add(box(4.2, 0.05, 26), texM(P.stone(43), 3, 10, '#b8a888'), 0, -0.02, 6, g, { cast: false });
-  tree(g, -13.5, -6, 1.25, false, 51); tree(g, 13.5, -7, 1.35, true, 52); tree(g, -15, 2, 1.1, true, 53); tree(g, 15, 3, 1.15, false, 54);
-  bush(g, -11, 4.6, 1.3); bush(g, 11.2, 4.8, 1.25); house(g, -16.5, -9.5, 4.6, 4.4, '#f2e2c4', '#b8563a', 55); house(g, 16.5, -10, 4.8, 4.6, '#e8d8f0', '#5c6ab8', 56);
+  tree(g, -13.5, -7.5, 1.25, false, 51); tree(g, 13.5, -8, 1.35, true, 52); tree(g, -21, -7, 1.2, true, 53); tree(g, 21, -7.5, 1.25, false, 54);
+  bush(g, -11, 7.2, 1.3); bush(g, 11.2, 7.4, 1.25); bush(g, -19, 6.8, 1.1); bush(g, 19, 7.0, 1.15);
+  house(g, -16.5, -10, 4.6, 4.4, '#f2e2c4', '#b8563a', 55); house(g, 16.5, -10.5, 4.8, 4.6, '#e8d8f0', '#5c6ab8', 56);
+  house(g, -24.5, -9.5, 4.4, 4.2, '#d8ecd8', '#3f7a5c', 57); house(g, 24.5, -10, 4.4, 4.3, '#f8e0d0', '#c86a2e', 58);
+  const road2 = add(box(61, 0.045, 3.6), texM(P.stone(47), 16, 2, '#c4b294'), 0, -0.01, 3.1, g, { cast: false });
+  lampPost(g, -14, 1.2, true); lampPost(g, 14, 1.2, true); fence(g, -27, -20, -3.4, M.white); fence(g, 20, 27, -3.4, M.white);
+  grassTufts(g, 110, 71, 27, 1.5);
   const fl = add(new THREE.PlaneGeometry(w, 15), floorMat, 0, -0.01, -1, g, { cast: false }); fl.rotation.x = -Math.PI / 2;
   add(tbox(w, hgt, 0.3, 2.4), wallMat, 0, hgt / 2, -4.6, g, { cast: false });
   add(tbox(0.3, hgt, 7.2, 2.4), wallMat, -w / 2, hgt / 2, -1.1, g, { cast: false });
@@ -239,7 +244,7 @@ function house(g,x,z,w=3.4,h=3.2,wall='#f2e2c4',roofCol='#b8563a',seed=1){const 
  add(box(0.4,1.0,0.4),M.stone,w*0.3,h+0.9,-0.4,hs);
  return hs;}
 function villageBase(name,seed,signLines){
- const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#9a7a52'),61,42,-0.02-(seed%7)*0.004);
+ const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#c9ab7d'),61,42,-0.02-(seed%7)*0.004);
  const path=add(box(3.4,0.05,26),texM(P.stone(seed+2),3,10,'#b8a888'),0,0.02,-2,g,{cast:false});
  const r=P.rng(seed*7+1);
  house(g,-5.2,-4.9,4.4,4.2,'#f2e2c4','#b8563a',seed+1);
@@ -250,6 +255,14 @@ function villageBase(name,seed,signLines){
  for(let i=0;i<7;i++){bush(g,-10+i*3.3+(r()-0.5)*1.4,-4.9-r()*1.6,0.85+r()*0.7);
   rock(g,-9+i*3+(r()-0.5),3.1+r()*1.5,0.55+r()*0.7);}
  grassTufts(g,90,seed*11,11,-1);
+ const road=add(box(61,0.045,3.6),texM(P.stone(seed+5),16,2,'#c4b294'),0,0.005,3.1,g,{cast:false});
+ for(const hx of[-25,-18.5,18.5,25])house(g,hx,-9.5-(Math.abs(hx)%3),4.4,4.2,['#f2e2c4','#d8ecd8','#f8e0d0','#e8d8f0'][(seed+Math.abs(hx))%4],['#b8563a','#3f7a5c','#c86a2e','#5c6ab8'][(seed+Math.abs(hx)+1)%4],seed+Math.abs(hx));
+ for(let i=0;i<8;i++){const tx=-26+i*7.4+(r()-0.5)*1.6;tree(g,tx,-6.8-r()*2.2,1.05+r()*0.5,i%3===1,seed+40+i);
+  bush(g,tx+2.6,6.4+r()*1.6,1.0+r()*0.5);rock(g,tx-2.2,5.6+r()*1.4,0.6+r()*0.6);}
+ stall(g,-16,-3.4,'#7a3a8c');stall(g,16.5,-3.6,'#e8762b');
+ lampPost(g,-14,1.2,true);lampPost(g,14,1.2,true);lampPost(g,-22,1.2,true);lampPost(g,22,1.2,true);
+ fence(g,-27,-20,-3.4,M.white);fence(g,20,27,-3.4,M.white);
+ grassTufts(g,120,seed*13+3,27,1.5);
  fence(g,-9,-3.4,-3.4,M.white);fence(g,3.6,9.2,-3.4,M.white);
  lampPost(g,-3.9,-2.6,true);lampPost(g,4.1,-2.6,true);
  stall(g,-4.6,-1.9,'#c22e2e');stall(g,4.8,-2.1,'#2e7a8c');

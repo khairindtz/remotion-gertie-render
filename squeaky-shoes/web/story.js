@@ -16,6 +16,7 @@ export const LIGHTS={
  indoor:{az:120,el:55,sky:'#ffe6c4',ground:'#6a5a42',hemi:0.94,sun:'#ffe2b8',sunI:1.8,fog:'#e2d4ba',fogNear:42,fogFar:340,skyTop:'#6f87b4',skyHor:'#e6d2ac',sat:1.08,vig:0.29,shadowExt:11,rimI:0.95,bounceI:0.55,gainN:0.86},
  night:{az:200,el:40,sky:'#7a8ac8',ground:'#2e3a34',hemi:1.12,sun:'#b8c8ff',sunI:1.95,fog:'#4a5a8a',fogNear:38,fogFar:320,skyTop:'#243060',skyHor:'#6a7ab8',sat:1.16,vig:0.3,shadowExt:14,rimI:1.35,rim:'#9ad5ff',bounceI:0.4,bounce:'#ffb46c'},
 };
+LIGHTS.museum={...LIGHTS.indoor,gainN:0.77};
 export const lightFor=S=>({...LIGHTS[S.light]});
 export const TRANS=20;
 const hexRgb=h=>{h=(h||'#000000').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16));};
@@ -66,8 +67,8 @@ export const SHOTS=[
  SH('cheered',85.07,87.887,'party','golden',[0,1.25,0.4],{r:[6.4, 5.5],ang:[24, -12],h:[1.95, 1.65],fov:[44, 42]},{dof:6}),
  SH('parties',87.887,90.141,'party','day',[0,1.25,0.4],{r:[3.3, 3.0],ang:[-16, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
  SH('interest',90.141,92.394,'bakery2','day',[0,1.25,0.4],{r:[6.2, 5.3],ang:[18, -10],h:[1.95, 1.65],fov:[44, 42]},{dof:6}),
- SH('museum',92.394,95.493,'museum','indoor',[0,1.25,0.4],{r:[3.4, 3.0],ang:[-14, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
- SH('honesty',95.493,98.592,'museum','indoor',[0,1.25,0.4],{r:[5.8, 5.0],ang:[20, -12],h:[1.85, 1.6],fov:[43, 41]},{dof:6}),
+ SH('museum',92.394,95.493,'museum','museum',[0,1.25,0.4],{r:[3.4, 3.0],ang:[-14, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
+ SH('honesty',95.493,98.592,'museum','museum',[0,1.25,0.4],{r:[5.8, 5.0],ang:[20, -12],h:[1.85, 1.6],fov:[43, 41]},{dof:6}),
  SH('honest',98.592,100.845,'callback','golden',[0,1.25,0.4],{r:[3.3, 3.0],ang:[-16, 12],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
  SH('cta',100.845,103.38,'callback','day',[0,1.25,0.4],{r:[5.8, 6.6],ang:[-16, 10],h:[1.7, 1.9],fov:[42, 44]},{dof:6}),
 ];
@@ -82,8 +83,8 @@ function camRaw(S,f){const t=smooth(clamp((f-S.a)/Math.max(1,S.b-S.a)));const F=
 export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);
  if(i>0&&f-S.a<TRANS){const P=SHOTS[i-1],p=camRaw(P,P.b),t=smooth((f-S.a+1)/TRANS),bow=Math.sin(t*Math.PI);
   const cross=P.set!==S.set,arcPos=lerp3(p.pos,c.pos,t);
-  arcPos[1]+=bow*(cross?3.1:1.1);arcPos[2]+=bow*(cross?7.5:1.2);
-  const arcLook=lerp3(p.look,c.look,t);arcLook[1]+=bow*0.55;
+  arcPos[1]+=bow*(cross?2.6:1.1);arcPos[2]+=bow*(cross?5.0:1.2);
+  const arcLook=lerp3(p.look,c.look,t);arcLook[1]+=bow*0.55;if(cross)arcLook[0]+=bow*11;
   return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+bow*(cross?8:4),roll:lerp(p.roll,c.roll,t)+bow*2,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:bow};}
  return c;};
 export const dofAt=f=>{const S=shotAt(f),C=camAt(f),F=focusOf(S);
