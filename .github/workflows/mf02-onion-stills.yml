@@ -1,0 +1,26 @@
+name: Probe MF02 Onion Stills
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mf02-engine/package-lock.json
+      - name: Install + stills
+        working-directory: mf02-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0 0.6 1.27 3.86 6.19 8.99 12.04 14.58 16.94 19.52 22.38 25.1 27.46 29.87 32.51 35.21 38.17 41.08 43.73 46.74 49.93 52.8 55.6 58.17 60.85 63.64 66.64 69.79 72.54 75.44 78.32 80.63 83.02 85.94 88.8 91.01
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mf02-onion-stills
+          path: mf02-engine/out/still-*.jpg
+          retention-days: 2
