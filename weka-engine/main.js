@@ -177,8 +177,8 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='76px Anton, sans-serif';g.fillStyle='#4e3420';g.fillText('WEKA',w/2,h*0.90);
  g.font='46px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('STOLE MY SPOON?!',w/2,h*0.97);});
 const MM={feather:mat('#ffffff',0.95,0,texFeather),featherD:mat('#c8b096',0.95,0,texFeather),featherL:mat('#e8dcc8',0.95,0,texFeather),brown:mat('#6e4a2c',0.95),brownD:mat('#4e3420',0.95),
- brownL:mat('#8a653e',0.95),cream:mat('#d8c8a8',0.9),bill:mat('#8a4a38',0.5),billD:mat('#7d4030',0.5),
- leg:mat('#8a4a38',0.6),eye:mat('#1a120c',0.25),white:mat('#ffffff',0.85),black:mat('#22262a',0.8),
+ brownL:mat('#8a653e',0.95),cream:mat('#d8c8a8',0.9),bill:mat('#6e3a2c',0.5),billD:mat('#5d3024',0.5),
+ leg:mat('#6e3f30',0.6),eye:mat('#1a120c',0.25),white:mat('#ffffff',0.85),black:mat('#22262a',0.8),
  claw:mat('#3a2a24',0.5),chick:mat('#7d6a4e',0.98),chickD:mat('#5d4e38',0.98),
  grass:mat('#ffffff',1,0,texGrassW),litter:mat('#ffffff',1,0,texLitter),bark:mat('#ffffff',0.95,0,texBarkW),barkD:mat('#3e2c1c',0.95),
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
@@ -209,8 +209,7 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
  for(const sd of[-1,1]){
   const wg=new THREE.Group();wg.position.set(sd*0.34,bodyY+0.3,0.22);g.add(wg);wg.rotation.z=sd*0.1;
   const cov=sph(0.34,FD,sd*0.04,-0.22,-0.34,wg);cov.scale.set(0.2,0.52,1.15);cov.rotation.x=0.32;
-  for(let f=0;f<4;f++){const prim=box(0.05,0.02,0.58,f%2?MM.brownD:MM.brown,sd*(0.06+f*0.03),-0.42-f*0.035,-0.58-f*0.04,wg);
-   prim.rotation.x=0.42;prim.rotation.y=sd*f*0.05}}
+}
  // short pointed tail, slightly cocked
  const tail=mesh(new THREE.ConeGeometry(0.17,0.5,10),FD,0,bodyY+0.2,-1.02,g);
  tail.rotation.x=-1.28;tail.scale.set(0.8,1,0.5);
@@ -224,15 +223,15 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const crown=sph(0.16,FD,0,0.11,-0.06,headG);crown.scale.set(0.68,0.5,1.15);
  const cheek=sph(0.13,FL2,0,-0.07,0.08,headG);cheek.scale.set(0.66,0.62,1.05);
  for(const sd of[-1,1]){ // pale brow stripe + dark eye, profile-readable
-  const brow=box(0.025,0.035,0.3,MM.cream,sd*0.125,0.1,0.05,headG);brow.rotation.x=-0.1;
+  const brow=box(0.018,0.024,0.2,MM.cream,sd*0.12,0.09,0.02,headG);brow.rotation.x=-0.1;
   sph(0.034,MM.eye,sd*0.125,0.045,0.13,headG);
   const hi=sph(0.011,MM.white,sd*0.125-0.01,0.07,0.16,headG);hi.castShadow=false}
  // strong narrow pointed bill ~5cm, slightly downcurved (NOT wide duck bill)
- const upper=mesh(new THREE.ConeGeometry(0.062,0.56,12),chick?MM.chickD:MM.bill,0,0.015,0.42,headG);
+ const upper=mesh(new THREE.ConeGeometry(0.06,0.48,12),chick?MM.chickD:MM.bill,0,0.015,0.38,headG);
  upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.52,1,1);
  const ridge=box(0.03,0.045,0.34,MM.billD,0,0.075,0.3,headG);ridge.rotation.x=0.1;
- limbTube(headG,[[0,-0.075,0.16],[0,-0.1,0.38],[0,-0.13,0.58]],0.034,chick?MM.chickD:MM.billD);
- if(mode==='spoon'){const sp=spoon(headG,0,-0.05,0.55,0.35,1.3);sp.rotation.x=-0.6;sp.rotation.z=0.15}
+ limbTube(headG,[[0,-0.07,0.14],[0,-0.09,0.32],[0,-0.11,0.48]],0.028,chick?MM.chickD:MM.billD);
+ if(mode==='spoon'){const sp=spoon(headG,0,-0.05,0.5,0.35,1.05);sp.rotation.x=-0.95;sp.rotation.z=0.15}
  if(mode==='keys'){const ring=mesh(new THREE.TorusGeometry(0.1,0.022,8,20),MM.alu,0,-0.18,0.58,headG);
   box(0.045,0.18,0.02,MM.yellow,0.06,-0.33,0.58,headG);box(0.045,0.15,0.02,MM.alu,-0.06,-0.31,0.58,headG)}
  // sturdy reddish-brown legs, long toes planted
@@ -242,7 +241,7 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
   const thigh=sph(0.18,F,sd*0.22,hipY-0.02,stride*0.4,g);thigh.scale.set(0.62,1.0,0.85);
   limbTube(g,[[sd*0.22,hipY-0.14,stride*0.5],[sd*0.23,(hipY+footY)/2,footZ*0.75],[sd*0.23,footY+0.04,footZ]],0.048,chick?MM.chickD:MM.leg);
   for(const [tx,tz,ta] of [[-0.12,0.2,0.5],[0,0.27,0],[0.12,0.19,-0.5],[0,-0.15,3.14]]){
-   const toe=cyl(0.024,0.034,0.4,chick?MM.chickD:MM.leg,sd*0.23+tx,footY+0.025,footZ+tz,g,8);
+   const toe=cyl(0.022,0.03,0.34,chick?MM.chickD:MM.leg,sd*0.23+tx,footY+0.025,footZ+tz,g,8);
    toe.rotation.x=Math.PI/2;toe.rotation.y=ta;
    const cl=mesh(new THREE.ConeGeometry(0.024,0.12,7),MM.claw,sd*0.23+tx*1.95,footY+0.025,footZ+tz*1.85,g);
    cl.rotation.x=Math.PI/2+(tz>0?0.45:-0.45+Math.PI)}}
@@ -343,7 +342,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 campsite forest edge hook: weka bawa sendok
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- weka(setA,1.05,-3.9,1.18,1.22,'spoon',0);
+ weka(setA,0.55,-3.6,1.1,1.22,'spoon',0);
  weka(setA,-5.0,-6.2,1.0,-1.2,'walk',0);
  weka(setA,5.8,-6.6,0.9,1.15,'feed',0);
  picnic(setA,-3.4,-4.6,0.35);tent(setA,6.8,-7.6,-0.4);
