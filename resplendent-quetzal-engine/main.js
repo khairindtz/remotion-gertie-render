@@ -246,7 +246,7 @@ function quetzal(parent,x,z,s=1,ry=0,mode='male',y=0){
  // upright perched trogon body (ref: breast forward, back diagonal) -- profile/diagonal, never frontal
  const body=sph(0.46,E,0,0.58,-0.02,bodyG);body.scale.set(0.72,1.12,0.86);body.rotation.x=-0.16;
  const back=sph(0.42,ET,0,0.78,-0.2,bodyG);back.scale.set(0.68,0.95,0.62);back.rotation.x=-0.3;
- const belly=sph(0.38,female?QZ.bellyF:QZ.crimson,0,0.46,0.18,bodyG);belly.scale.set(0.72,1.05,0.58);belly.rotation.x=-0.12;
+ const belly=sph(0.38,female?QZ.bellyF:QZ.crimson,0,0.5,0.13,bodyG);belly.scale.set(0.74,1.08,0.52);belly.rotation.x=-0.12;
  if(female){const redLow=sph(0.3,QZ.crimsonD,0,0.22,0.26,bodyG);redLow.scale.set(0.6,0.55,0.5)}
  const chest=sph(0.36,E,0,0.84,0.16,bodyG);chest.scale.set(0.68,0.72,0.55);
  // wings: smooth elongated coverts with pointed tips along flank (ref), black flight feathers behind
@@ -263,9 +263,9 @@ function quetzal(parent,x,z,s=1,ry=0,mode='male',y=0){
   rect.scale.set(0.34,1.55,0.24);rect.rotation.x=0.4}
  // ELONGATED UPPER-TAIL COVERTS: flowing ribbons, much longer than body (male breeding)
  const covLen=female?1.05:2.85;
- for(let i=0;i<(female?2:4);i++){const dx=(i-(female?0.5:1.5))*0.09,sway=(i%2?0.16:-0.12);
+ for(let i=0;i<(female?2:4);i++){const dx=(i-(female?0.5:1.5))*0.1,sway=(i%2?0.42:-0.3);
   ribbon(bodyG,[[dx,0.32,-0.38],[dx+sway*0.4,-covLen*0.34,-0.62],[dx+sway,-covLen*0.68,-0.78],[dx+sway*0.5,-covLen,-0.7]],
-   female?0.07:0.12,i%2?QZ.teal:QZ.emerald)}
+   female?0.075:0.145,i%2?QZ.teal:QZ.emerald)}
  // head + bristly crest + short bill (yellow male / grey female)
  const headG=new THREE.Group();headG.position.set(0,1.24,0.2);bodyG.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
@@ -586,9 +586,9 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak!==1&&li!==35)holdPanel(maya);
   if(li!==35&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  else if(li===35){place(guide,off+3.5,-1.1,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.48,3.2,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.2,-3.8));panel.visible=false;camHero(t,li,V(0.0,1.05,7.7),V(0.05,1.12,7.05),V(0.3,1.55,-2.2),V(0.35,1.6,-2.4))}
+  if(li===0){place(maya,-0.55,4.1,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.2,-3.8));panel.visible=false;camHero(t,li,V(0.0,1.1,8.0),V(0.05,1.16,7.35),V(0.3,1.6,-2.2),V(0.35,1.65,-2.4))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,2.0,2.9),V(off-mx*0.9,1.85,2.15),V(off-mx*2.1,1.7,-3.6),V(off-mx*2.2,1.65,-3.8));
