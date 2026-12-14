@@ -214,18 +214,18 @@ function hornedLizard(g,x,y,z,ry=0,s=1,opts={}){
  const legs=[];
  for(const [lx,lz] of [[0.72,0.72],[0.72,-0.72],[-0.72,0.72],[-0.72,-0.72]]){
   const leg=grp(w,lx,0.30,lz); const sd=Math.sign(lz);
-  const upper=add(cyl(0.11,0.085,0.55,10),lizMat,0,-0.10,sd*0.16,leg); upper.rotation.x=sd*0.85;
-  const foot=add(sph(0.13,12,8),lizDark,(lx>0?0.14:-0.10),-0.27,sd*0.38,leg); foot.scale.set(1.5,0.45,1.1);
+  const upper=add(cyl(0.085,0.065,0.48,10),lizMat,0,-0.10,sd*0.16,leg); upper.rotation.x=sd*0.85;
+  const foot=add(sph(0.105,12,8),lizDark,(lx>0?0.14:-0.10),-0.27,sd*0.38,leg); foot.scale.set(1.5,0.45,1.1);
   for(let tI=0;tI<4;tI++){const toe=add(cyl(0.018,0.012,0.20,6),lizDark,(lx>0?0.30:-0.24),-0.29,sd*0.38+(tI-1.5)*0.07,leg,{cast:false});
    toe.rotation.z=Math.PI/2.2*(lx>0?1:-1);}
   legs.push(leg);}
  // blood jets from eye corners (visible on jet shots)
  const jets=grp(w,0,0,0);
  for(const sd of[-1,1]){const pts=[new THREE.Vector3(1.22,0.56,sd*0.28),new THREE.Vector3(2.0,0.78,sd*0.55),new THREE.Vector3(2.9,0.62,sd*0.85),new THREE.Vector3(3.7,0.30,sd*1.05)];
-  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.030,8),bloodMat,0,0,0,jets,{cast:false});
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.052,8),bloodMat,0,0,0,jets,{cast:false});
   const rr=P.rng(400+sd);
   for(let i=0;i<22;i++){const t=0.25+rr()*0.75;const p=new THREE.CatmullRomCurve3(pts).getPoint(t);
-   add(sph(0.025+rr()*0.035,8,6),bloodMat,p.x+(rr()-0.5)*0.22,p.y+(rr()-0.5)*0.22,p.z+(rr()-0.5)*0.22,jets,{cast:false});}}
+   add(sph(0.045+rr()*0.05,8,6),bloodMat,p.x+(rr()-0.5)*0.22,p.y+(rr()-0.5)*0.22,p.z+(rr()-0.5)*0.22,jets,{cast:false});}}
  jets.visible=!!opts.jet;
  anim((W2,f)=>{const jetOn=['hook','jet','foul','quit','callback','antpower'].includes(W2.shot);
    jets.visible=jetOn||!!opts.jet&&W2.shot==='hook';
@@ -282,7 +282,7 @@ function mesquite(g,x,z,s=1,seed=1){const t=grp(g,x,0,z);t.scale.setScalar(s);co
  const trunk=add(cyl(0.16,0.28,1.9,9),M.trunk,0,0.95,0,t);trunk.rotation.z=0.14;
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2+r()*0.5;
   const br=add(cyl(0.05,0.10,1.7,7),M.trunk,Math.cos(a)*0.65,2.25,Math.sin(a)*0.65,t);br.rotation.z=Math.cos(a)*0.85;br.rotation.x=-Math.sin(a)*0.85;
-  const can=add(sph(0.95,14,10),i%2?M.leaf:M.leaf2,Math.cos(a)*1.35,2.85+r()*0.3,Math.sin(a)*1.35,t);can.scale.set(1.35,0.5,1.15);}
+  const can=add(sph(0.68,14,10),i%2?toon({color:'#7a8a3c'}):toon({color:'#93a04a'}),Math.cos(a)*1.35,2.85+r()*0.3,Math.sin(a)*1.35,t);can.scale.set(1.35,0.5,1.15);}
  anim((W2,f)=>{t.rotation.z=Math.sin(f*0.02+seed*2)*0.010;});return t;}
 function dryGrass(g,n,seed,area=10){const r=P.rng(seed);const geo=new THREE.ConeGeometry(0.07,0.55,5);
  const mat=toon({color:'#c8a84e'}),mat2=toon({color:'#a8883c'});
@@ -306,15 +306,15 @@ function desertBase(name,seed,signLines){
  return g;
 }
 function buildDesert(){const g=desertBase('desert',11,['TEXAS HORNED','LIZARD']);
- hornedLizard(g,0.3,0.02,-1.15,-0.35,1.25,{jet:true});coyote(g,4.3,0,-1.5,2.75,0.95);}
+ hornedLizard(g,0.9,0.02,-1.35,-0.55,0.82,{jet:true});coyote(g,3.7,0,-1.7,2.8,0.9);}
 function buildScrub(){const g=desertBase('scrub',22,['NOT A TOAD','A LIZARD!']);
- hornedLizard(g,-0.4,0.02,-0.9,0.30,1.15,{});harvesterAnt(g,2.5,0.02,-0.6,-0.6,0.85);harvesterAnt(g,3.2,0.02,-1.3,-1.1,0.7);}
+ hornedLizard(g,-0.4,0.02,-0.9,0.30,0.78,{});harvesterAnt(g,2.5,0.02,-0.6,-0.6,0.85);harvesterAnt(g,3.2,0.02,-1.3,-1.1,0.7);}
 function buildCrown(){const g=desertBase('crown',33,['CROWN OF','HORNS']);
- hornedLizard(g,-0.5,0.30,-0.8,0.18,1.6,{sinus:true});rock(g,2.6,-1.2,1.4);}
+ hornedLizard(g,-0.5,0.30,-0.8,0.18,1.09,{sinus:true});rock(g,2.6,-1.2,1.4);}
 function buildPuff(){const g=desertBase('puff',44,['PUFF UP!','JAB HORNS']);
- hornedLizard(g,-0.3,0.02,-0.85,0.22,1.35,{});coyote(g,4.0,0,-1.7,2.85,0.85);}
+ hornedLizard(g,-0.3,0.02,-0.85,0.22,0.92,{});coyote(g,4.0,0,-1.7,2.85,0.85);}
 function buildCoyote(){const g=desertBase('coyote',55,['COYOTE','COMING!']);
- hornedLizard(g,-1.3,0.02,-0.8,-0.15,1.2,{jet:true});coyote(g,2.9,0,-1.1,2.95,1.05);}
+ hornedLizard(g,-1.3,0.02,-0.8,-0.15,0.82,{jet:true});coyote(g,2.9,0,-1.1,2.95,1.05);}
 function buildSinus(){const g=setGroup('sinus');interior(g,texM(P.plaster(14),3,3,'#f4e8d8'),texM(P.planks(2),8,8),18,6.8);
  table(g,0,-1.5,5.4,1.8,0.92);chair(g,-2.3,-0.1,0.4);chair(g,2.4,-0.2,-0.4);
  // eye-sinus diagram board
@@ -331,7 +331,7 @@ function buildSinus(){const g=setGroup('sinus');interior(g,texM(P.plaster(14),3,
  hornedLizard(g,0.1,0.98,-1.35,0.25,0.55,{jet:true,sinus:true});
  sign(g,['NO MUSIC','VOICE + SFX'],2.2,0.95,4.4,3.5,-4.35,{bg:'#ffe9b0',fg:'#5c3a12'});}
 function buildJet(){const g=desertBase('jet',66,['BLOOD JET','5 FEET!']);
- hornedLizard(g,-1.6,0.02,-0.85,-0.10,1.3,{jet:true});coyote(g,3.4,0,-1.25,3.0,1.0);}
+ hornedLizard(g,-1.6,0.02,-0.85,-0.10,0.88,{jet:true});coyote(g,3.4,0,-1.25,3.0,1.0);}
 function buildMap(){const g=setGroup('map');ground(g,sandMat,56,40);
  for(let i=0;i<5;i++)mesquite(g,-11+i*5.5,-8-(i%3),1.25,70+i);
  dryGrass(g,90,77,11);pricklyPear(g,-5,3.9,1.2,71);pricklyPear(g,5.3,4.2,1.05,72);
@@ -342,25 +342,25 @@ function buildMap(){const g=setGroup('map');ground(g,sandMat,56,40);
  const mex=add(sph(0.95,18,12),toon({color:'#3fa86a'}),-1.7,1.70,0.16,board,{cast:false});mex.scale.set(1.6,0.8,0.16);
  sign(board,['NORTHERN MEXICO'],2.5,0.48,-1.7,1.70,0.36,{bg:'#ffffff',fg:'#24222a',border:null});
  sign(board,['8+ SPECIES','SQUIRT BLOOD'],2.9,1.25,2.35,2.65,0.14,{bg:'#e8e2f8',fg:'#3a2a6a'});
- hornedLizard(g,-2.6,0.02,0.9,0.4,0.95,{});harvesterAnt(g,2.9,0.02,0.7,-0.7,0.8);}
+ hornedLizard(g,-2.6,0.02,0.9,0.4,0.65,{});harvesterAnt(g,2.9,0.02,0.7,-0.7,0.8);}
 function buildAnts(){const g=desertBase('ants',88,['HARVESTER','ANT DINNER']);
  // ant mound with crater
  const mound=add(new THREE.ConeGeometry(1.9,1.05,22),sandDark,2.7,0.5,-1.9,g);mound.scale.z=0.8;
  add(cyl(0.42,0.55,0.18,16),toon({color:'#5c4026'}),2.7,1.02,-1.9,g,{cast:false});
- hornedLizard(g,-1.2,0.02,-0.75,0.28,1.25,{});
+ hornedLizard(g,-1.2,0.02,-0.75,0.28,0.85,{});
  const rr=P.rng(55);for(let i=0;i<7;i++)harvesterAnt(g,0.7+rr()*3.4,0.02,-0.4-rr()*2.0,-0.5-rr(),0.62+rr()*0.4);
  // fire ant warning sign
  sign(g,['FIRE ANTS','DESTROY COLONIES'],2.7,1.1,3.6,2.1,-3.1,{bg:'#ffe2c4',fg:'#6a2e12'});
  add(box(0.12,1.6,0.12),M.woodD,3.6,0.8,-3.15,g);}
 function buildStatus(){const g=desertBase('status',99,['PROTECT','THE LIZARD']);
- hornedLizard(g,-0.4,0.02,-1.0,0.15,1.2,{});
+ hornedLizard(g,-0.4,0.02,-1.0,0.15,0.82,{});
  sign(g,['TEXAS:','THREATENED'],2.6,1.15,-3.3,2.3,-2.9,{bg:'#ffe2c4',fg:'#6a2e12'});
  sign(g,['IUCN: LEAST','CONCERN'],2.6,1.15,3.4,2.3,-2.9,{bg:'#e8f4e4',fg:'#1e4a2e'});
  add(box(0.12,1.7,0.12),M.woodD,-3.3,0.85,-2.95,g);add(box(0.12,1.7,0.12),M.woodD,3.4,0.85,-2.95,g);
  sign(g,['NEVER COLLECT','OR KEEP ONE'],2.8,1.05,0,3.15,-3.6,{bg:'#fdfaf2',fg:'#8e1616'});
  add(box(0.12,2.2,0.12),M.woodD,0,1.1,-3.65,g);}
 function buildCallback(){const g=desertBase('callback',111,['ANT-POWERED','EYE BLOOD?!']);
- hornedLizard(g,-0.7,0.02,-0.95,-0.20,1.3,{jet:true});coyote(g,3.9,0,-1.4,2.9,0.95);
+ hornedLizard(g,-0.7,0.02,-0.95,-0.20,0.88,{jet:true});coyote(g,3.9,0,-1.4,2.9,0.95);
  harvesterAnt(g,1.9,0.02,0.5,-0.8,0.9);harvesterAnt(g,-2.9,0.02,0.4,0.6,0.75);}
 buildDesert();buildScrub();buildCrown();buildPuff();buildCoyote();buildSinus();buildJet();buildMap();buildAnts();buildStatus();buildCallback();
 

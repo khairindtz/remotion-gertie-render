@@ -102,7 +102,7 @@ const gest=(f,a,b,speed=0.16,ph=0)=>({a,b,t:q(0.5+0.5*Math.sin(f*speed+ph),1)});
 const SPEAKER={"hook": "hero", "realq": "skep", "toad": "hero", "because": "hero", "cannons": "skep", "meet": "hero", "home": "doc", "freeze": "hero", "dragon": "skep", "flat": "hero", "puff": "hero", "bite": "skep", "jab": "hero", "closer": "skep", "sinus": "hero", "jet": "hero", "fivefeet": "skep", "metres": "hero", "autohem": "hero", "deliberate": "skep", "canids": "doc", "foul": "hero", "quit": "skep", "survival": "hero", "notevery": "hero", "some": "skep", "eight": "hero", "ants": "hero", "daily": "skep", "seventy": "hero", "plasma": "doc", "fireants": "hero", "losing": "skep", "threatened": "hero", "leastconcern": "skep", "respect": "hero", "antpower": "skep", "cta": "hero"};
 function castAt(S,f){const A=[];const sp=SPEAKER[S.id]||'hero';
  const push=(kind,dx,dz,o={})=>A.push([kind,dx,dz,o]);
- const close=S.cam.r[0]<=3.7;
+ const close=S.cam.r[0]<=4.6;
  if(close){push(sp,-0.42,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
    push(sp==='hero'?'skep':'hero',sp==='hero'?1.15:-1.15,0.1,{expr:'shock',L:'mouth',s:0.9,look:sp==='hero'?-0.5:0.5});}
  else{push('hero',-0.85,0.55,{expr:'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.45});
