@@ -131,16 +131,24 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
  for(let i=0;i<5200;i++){g.strokeStyle=['#a8b06a','#7a8a48','#c2bc7e','#5e7a3e','#d8ce96'][i%5];g.globalAlpha=0.65;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*14,y-12-rnd()*22);g.stroke()}g.globalAlpha=1},7,7);
-const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1c2a6e';g.fillRect(0,0,w,h);
- for(let rI=0;rI<12;rI++)for(let cI=0;cI<9;cI++){const x=cI*58+(rI%2)*29,y=rI*44;
-  g.fillStyle=['#24347e','#16225c','#2a5a8e','#1e6e6e','#3a7a4e'][(rI+cI)%5];
-  g.beginPath();g.ellipse(x,y,32,26,0,0,7);g.fill();
-  g.strokeStyle='#101a44';g.lineWidth=3;g.beginPath();g.ellipse(x,y,32,26,0,0.15,2.9);g.stroke()}},3,3);
+const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1a2560';g.fillRect(0,0,w,h);
+ for(let rI=0;rI<16;rI++)for(let cI=0;cI<12;cI++){const x=cI*44+(rI%2)*22,y=rI*33;
+  g.fillStyle=['#202e6e','#182258','#26387e','#1e3a7a'][(rI+cI)%4];
+  g.beginPath();g.ellipse(x,y,25,19,0,0,7);g.fill();
+  g.strokeStyle='#101840';g.lineWidth=2;g.beginPath();g.ellipse(x,y,25,19,0,0.2,2.9);g.stroke()}},3,3);
+const texWing=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#3d6b34';g.fillRect(0,0,w,h);
+ for(let rI=0;rI<13;rI++)for(let cI=0;cI<9;cI++){const x=cI*60+(rI%2)*30,y=rI*41;
+  g.fillStyle=['#4a7a3e','#2e7a6e','#5c8a42','#1e6e6e','#6a9448'][(rI*2+cI)%5];
+  g.beginPath();g.ellipse(x,y,34,25,0,0,7);g.fill();
+  g.strokeStyle='#1e4028';g.lineWidth=3;g.beginPath();g.ellipse(x,y,34,25,0,0.15,2.95);g.stroke();
+  g.strokeStyle='#2a4a2e';g.lineWidth=2;g.beginPath();g.moveTo(x,y-18);g.lineTo(x,y+20);g.stroke()}},2,2);
 const texBarkS=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e3a28';g.fillRect(0,0,w,h);
  for(let i=0;i<800;i++){g.fillStyle=['#3e2c1c','#5f4830','#6e5a3c','#2e2014'][i%4];g.globalAlpha=0.5;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*24,3+rnd()*11,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,3);
@@ -159,11 +167,11 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.strokeStyle='#c83a2a';g.lineWidth=16;g.lineCap='round';
  for(const dx of[-52,44]){g.beginPath();g.moveTo(w*0.46+dx,428);g.lineTo(w*0.46+dx,502);g.stroke();
   g.lineWidth=9;for(const tx of[-26,0,26]){g.beginPath();g.moveTo(w*0.46+dx,502);g.lineTo(w*0.46+dx+tx,528);g.stroke()}g.lineWidth=16}
- g.textAlign='center';g.font='62px Anton, sans-serif';g.fillStyle='#1c2a6e';g.fillText('TAKAHE',w/2,h*0.90);
+ g.textAlign='center';g.font='62px Anton, sans-serif';g.fillStyle='#1c2a6e';g.fillText('TAKAHĒ',w/2,h*0.90);
  g.font='48px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('EXTINCT 50 YEARS?!',w/2,h*0.97);});
-const MM={feather:mat('#ffffff',0.95,0,texFeather),navy:mat('#1c2a6e',0.95),royal:mat('#24347e',0.9),
+const MM={feather:mat('#ffffff',0.95,0,texFeather),wingTex:mat('#ffffff',0.95,0,texWing),navy:mat('#1c2a6e',0.95),royal:mat('#24347e',0.9),
  peacock:mat('#1e5a9e',0.9),teal:mat('#1e7a7a',0.9),olive:mat('#4a7a3e',0.95),oliveD:mat('#365e2e',0.95),
- red:mat('#c83a2a',0.55),redD:mat('#9e2a1e',0.55),beakTip:mat('#e88a6a',0.5),eye:mat('#1a120c',0.25),
+ red:mat('#c83a2a',0.55),redD:mat('#9e2a1e',0.55),beakTip:mat('#e88a6a',0.5),eye:mat('#6e1a10',0.25),
  white:mat('#ffffff',0.85),claw:mat('#3a2a24',0.5),chick:mat('#6e6252',0.98),chickD:mat('#544a3c',0.98),
  tuss:mat('#ffffff',1,0,texTuss),bark:mat('#ffffff',0.95,0,texBarkS),barkD:mat('#3e2c1c',0.95),
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
@@ -176,52 +184,70 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),navy:mat('#1c2a6e',0.95),roya
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,16,r,7),material,0,0,0,parent);return m}
+function beakMesh(parent,pts,thick,material,xOff){
+ const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++){const p=pts[i];
+  if(p.length===4)sh.quadraticCurveTo(p[0],p[1],p[2],p[3]);else sh.lineTo(p[0],p[1])}
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:thick,bevelEnabled:true,bevelThickness:0.045,bevelSize:0.04,bevelSegments:2,steps:1});
+ const m=mesh(geo,material,xOff,0,0,parent);m.rotation.y=-Math.PI/2;return m}
 function takahe(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const chick=mode==='chick', bodyY=chick?0.42:0.78;
- const body=sph(0.62,chick?MM.chick:MM.feather,0,bodyY,0,g);body.scale.set(0.78,0.82,1.18);body.rotation.x=0.1;
- const breast=sph(0.48,chick?MM.chickD:MM.royal,0,bodyY-0.1,0.34,g);breast.scale.set(0.68,0.9,0.72);
- const back=sph(0.55,chick?MM.chickD:MM.olive,0,bodyY+0.26,-0.14,g);back.scale.set(0.72,0.55,1.05);back.rotation.x=0.22;
- // wings folded (display = spread): teal/olive layered feathers
+ // heavy rail body: deep royal breast front, navy flank, olive saddle back (ref-3/ref-4)
+ const body=sph(0.62,chick?MM.chick:MM.feather,0,bodyY,0,g);body.scale.set(0.74,0.8,1.22);body.rotation.x=0.08;
+ const breast=sph(0.5,chick?MM.chickD:MM.royal,0,bodyY-0.08,0.36,g);breast.scale.set(0.66,0.92,0.7);
+ const saddle=sph(0.56,chick?MM.chickD:MM.wingTex,0,bodyY+0.3,-0.2,g);saddle.scale.set(0.68,0.46,1.08);saddle.rotation.x=0.2;
+ // WING berlapis bulu (bukan blob): 3 baris covert plates + 5 primary tapered ke belakang-bawah
  for(const sd of[-1,1]){
   const spread=(mode==='display');
-  const wg=new THREE.Group();wg.position.set(sd*0.42,bodyY+0.28,0.18);g.add(wg);
-  wg.rotation.z=spread?sd*-0.95:sd*0.1; if(spread)wg.rotation.y=sd*-0.25;
-  const cov=sph(0.4,chick?MM.chickD:MM.teal,sd*0.08,-0.2,-0.3,wg);cov.scale.set(0.3,0.72,1.15);cov.rotation.x=0.3;
-  for(let f=0;f<5;f++){const prim=box(0.16,0.04,0.95,f%2?MM.olive:MM.oliveD,sd*(0.13+f*0.07),-0.48-f*0.05,-0.62-f*0.06,wg);
-   prim.rotation.x=0.42;prim.rotation.y=sd*f*0.09}}
- // short tail + white undertail
- const tail=sph(0.3,chick?MM.chickD:MM.oliveD,0,bodyY+0.12,-0.78,g);tail.scale.set(0.7,0.5,0.8);tail.rotation.x=-0.5;
- const under=sph(0.22,MM.white,0,bodyY-0.22,-0.72,g);under.scale.set(0.65,0.45,0.7);
- // thick neck + head (feed = head down to tussock)
+  const wg=new THREE.Group();wg.position.set(sd*0.4,bodyY+0.34,0.3);g.add(wg);
+  wg.rotation.z=spread?sd*-1.0:sd*0.06; if(spread)wg.rotation.y=sd*-0.3;
+  const rowCol=[MM.teal,MM.olive,MM.oliveD];
+  for(let rI=0;rI<3;rI++)for(let f=0;f<6;f++){
+   const plate=sph(0.17,chick?MM.chickD:rowCol[rI],sd*(0.05+rI*0.045),-0.1-rI*0.17-f*0.028,-0.08-f*0.17+rI*0.05,wg);
+   plate.scale.set(0.2,0.62,1.45);plate.rotation.x=0.5;plate.rotation.y=sd*0.1}
+  for(let f=0;f<5;f++){
+   const prim=mesh(new THREE.ConeGeometry(0.085,0.95,8),chick?MM.chickD:(f%2?MM.oliveD:MM.teal),
+     sd*(0.1+f*0.05),-0.52-f*0.045,-0.98-f*0.05,wg);
+   prim.scale.set(0.38,1,1);prim.rotation.x=-Math.PI/2-0.38;prim.rotation.z=sd*f*0.05;
+   limbTube(wg,[[sd*(0.12+f*0.05),-0.38-f*0.04,-0.62-f*0.04],[sd*(0.12+f*0.05),-0.62-f*0.05,-1.28-f*0.06]],0.014,MM.oliveD)}}
+ // short tail fan + white undertail (terlihat dari belakang ref-4)
+ const tail=mesh(new THREE.ConeGeometry(0.3,0.62,10),chick?MM.chickD:MM.oliveD,0,bodyY+0.2,-0.86,g);
+ tail.scale.set(1.05,1,0.42);tail.rotation.x=-Math.PI/2+0.55;
+ const under=sph(0.2,MM.white,0,bodyY-0.2,-0.74,g);under.scale.set(0.72,0.42,0.75);
+ // thick short royal neck + head
  const feed=(mode==='feed');
- limbTube(g,[[0,bodyY+0.2,0.42],[0,bodyY+(feed?0.26:0.44),0.56],[0,bodyY+(feed?0.05:0.58),feed?0.84:0.62]],0.23,chick?MM.chick:MM.royal);
- const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?0.02:0.66),feed?0.9:0.66);headG.scale.setScalar(1.18);g.add(headG);
+ limbTube(g,[[0,bodyY+0.18,0.44],[0,bodyY+(feed?0.24:0.42),0.58],[0,bodyY+(feed?0.04:0.56),feed?0.86:0.64]],0.21,chick?MM.chick:MM.royal);
+ const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?0.0:0.64),feed?0.92:0.68);headG.scale.setScalar(1.08);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(feed)headG.rotation.x=0.55;
- const head=sph(0.26,chick?MM.chick:MM.navy,0,0.02,-0.03,headG);head.scale.set(0.8,0.92,1.15);
- const crown=sph(0.21,chick?MM.chickD:MM.royal,0,0.14,-0.09,headG);crown.scale.set(0.76,0.6,1.05);
- // frontal shield + huge red beak (chick: dull dark)
- const shield=sph(0.16,chick?MM.chickD:MM.red,0,0.13,0.2,headG);shield.scale.set(0.72,1.0,0.55);
- const upper=mesh(new THREE.ConeGeometry(0.18,0.42,14),chick?MM.chickD:MM.red,0,-0.02,0.42,headG);
- upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.8,1,1);
- const tip=mesh(new THREE.ConeGeometry(0.1,0.3,12),chick?MM.chickD:MM.beakTip,0,-0.13,0.6,headG);tip.rotation.x=2.35;
- limbTube(headG,[[0,-0.16,0.22],[0,-0.22,0.42],[0,-0.24,0.54]],0.07,chick?MM.chickD:MM.redD);
+ const head=sph(0.25,chick?MM.chick:MM.royal,0,0.02,-0.04,headG);head.scale.set(0.78,0.9,1.12);
+ const crown=sph(0.2,chick?MM.chickD:MM.navy,0,0.15,-0.1,headG);crown.scale.set(0.74,0.58,1.02);
+ // BEAK+SHIELD merah besar melengkung (extrude profil samping, bukan kerucut dodo):
+ // shield naik ke dahi antar mata, culmen melengkung turun, ujung hook pucat, rahang bawah pendek
+ const beakMat=chick?MM.chickD:MM.red;
+ beakMesh(headG,[[-0.1,-0.16],[0.02,0.3,0.14,0.3],[0.3,0.24,0.44,0.08],[0.54,-0.08,0.5,-0.17],
+  [0.4,-0.2,0.3,-0.13],[0.14,-0.12,0.02,-0.18],[-0.1,-0.16]],0.17,beakMat,0.085);
+ beakMesh(headG,[[0.0,-0.2],[0.2,-0.16,0.36,-0.2],[0.42,-0.26,0.3,-0.3],[0.08,-0.3,-0.02,-0.26],[0.0,-0.2]],
+  0.13,chick?MM.chickD:MM.redD,0.065);
+ const shield=sph(0.15,beakMat,0,0.17,0.13,headG);shield.scale.set(0.62,1.15,0.5);
+ const tip=sph(0.075,chick?MM.chickD:MM.beakTip,0,-0.15,0.5,headG);tip.scale.set(0.72,1.15,1.25);tip.rotation.x=0.5;
  for(const sd of[-1,1]){
-  sph(0.045,MM.eye,sd*0.17,0.09,0.17,headG);
-  const hi=sph(0.015,MM.white,sd*0.17-0.015,0.12,0.21,headG);hi.castShadow=false}
+  const ring=mesh(new THREE.TorusGeometry(0.055,0.016,7,14),beakMat,sd*0.175,0.1,0.13,headG);ring.rotation.y=sd*1.25;
+  sph(0.042,MM.eye,sd*0.185,0.1,0.14,headG);
+  const hi=sph(0.014,MM.white,sd*0.2,0.13,0.17,headG);hi.castShadow=false}
  // stout red legs + long toes (feed: one foot raised holding tussock stem)
  for(const sd of[-1,1]){
   const stride=(mode==='walk'?sd*0.3:0), holding=(feed&&sd===1);
   const hipY=bodyY-0.38, footY=holding?0.42:0.04, footZ=holding?0.72:stride;
   const thigh=sph(0.22,chick?MM.chick:MM.navy,sd*0.26,hipY-0.05,stride*0.4,g);thigh.scale.set(0.72,1.05,0.9);
-  limbTube(g,[[sd*0.26,hipY-0.18,stride*0.5],[sd*0.27,(hipY+footY)/2,footZ*0.75],[sd*0.27,footY+0.05,footZ]],0.062,chick?MM.chickD:MM.red);
-  for(const [tx,tz,ta] of [[-0.13,0.2,0.5],[0,0.26,0],[0.13,0.19,-0.5],[0,-0.16,3.14]]){
-   const toe=cyl(0.035,0.045,0.34,chick?MM.chickD:MM.red,sd*0.27+tx,footY+0.03,footZ+tz,g,8);
+  limbTube(g,[[sd*0.26,hipY-0.18,stride*0.5],[sd*0.27,(hipY+footY)/2,footZ*0.75],[sd*0.27,footY+0.05,footZ]],0.075,chick?MM.chickD:MM.red);
+  for(const [tx,tz,ta] of [[-0.14,0.21,0.5],[0,0.27,0],[0.14,0.2,-0.5],[0,-0.16,3.14]]){
+   const toe=cyl(0.038,0.048,0.36,chick?MM.chickD:MM.red,sd*0.27+tx,footY+0.03,footZ+tz,g,8);
    toe.rotation.x=Math.PI/2;toe.rotation.y=ta;
-   const cl=mesh(new THREE.ConeGeometry(0.032,0.15,7),MM.claw,sd*0.27+tx*1.9,footY+0.03,footZ+tz*1.75,g);
+   const cl=mesh(new THREE.ConeGeometry(0.034,0.16,7),MM.claw,sd*0.27+tx*1.9,footY+0.03,footZ+tz*1.75,g);
    cl.rotation.x=Math.PI/2+(tz>0?0.45:-0.45+Math.PI)}}
- if(feed){ // tussock stem bundle gripped under raised foot, pale base at beak
+ if(feed){
   for(let i=0;i<7;i++){const a=(i-3)*0.16;
    limbTube(g,[[0.27+Math.sin(a)*0.08,0.4,0.78],[0.27+Math.sin(a)*0.2,0.72,0.92],[0.27+Math.sin(a)*0.34,1.05,0.98]],0.022,i%2?MM.dry:MM.leaf3)}
   const base=sph(0.09,MM.dry,0.14,0.62,0.94,g);base.scale.set(0.7,1.3,0.7);base.rotation.z=0.5}
@@ -259,10 +285,31 @@ function valley(parent,island=false){
  for(let i=0;i<16;i++){const r=sph(0.18+rnd()*0.42,i%2?MM.rock:MM.rockD,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
  for(let i=0;i<8;i++)fern(parent,(i<4?-11+i*2.2:4.5+(i-4)*2.2)+(rnd()-0.5),-8.4-rnd()*2.0,0.65+rnd()*0.35);
  beech(parent,-9.4,-9.2,1.1);beech(parent,10.0,-9.6,1.25);beech(parent,-13.2,-6.2,0.9);beech(parent,13.6,-6.6,0.95);
- // Fiordland peaks with snow + alpine lake strip
- for(let i=0;i<5;i++){const px=-20+i*10,ph=6+((i*53)%3);
-  const peak=mesh(new THREE.ConeGeometry(5.6,ph,7),MM.rockD,px,ph/2-1.4,-23-i*1.2,parent);peak.castShadow=false;
-  const cap=mesh(new THREE.ConeGeometry(1.7,ph*0.3,7),MM.snow,px,ph-1.4-ph*0.15,-23-i*1.2,parent);cap.castShadow=false}
+ // Alpine RIDGE berlapis (bukan kerucut): far snow ridge + near tussock/rock ridge, vertex-colour flat-shaded
+ const ridge=(zC,heights,depth,snowY)=>{
+  const pos=[],col=[],cSnow=new THREE.Color('#eef2f4'),cRock=new THREE.Color('#7d838c'),
+        cRockD=new THREE.Color('#5f6a72'),cTuss=new THREE.Color('#7a8a48'),cTussD=new THREE.Color('#5e7a3e');
+  const colAt=y=>y>snowY?cSnow:(y>snowY-2.2?cRock:(y>1.6?cRockD:(y>0.4?cTuss:cTussD)));
+  const tri=(a,b,c)=>{for(const v of[a,b,c]){pos.push(v[0],v[1],v[2]);const cc=colAt(v[1]);col.push(cc.r,cc.g,cc.b)}};
+  const n=heights.length,x0=-30,dx=60/(n-1);
+  for(let i=0;i<n-1;i++){const xa=x0+i*dx,xb=x0+(i+1)*dx,ha=heights[i],hb=heights[i+1];
+   const za=zC+((i*37)%3-1)*1.1,zb=zC+(((i+1)*37)%3-1)*1.1;
+   const A=[xa,-1.2,zC+depth],B=[xb,-1.2,zC+depth],CA=[xa,ha,za],CB=[xb,hb,zb],
+         BA=[xa,-1.2,zC-depth],BB=[xb,-1.2,zC-depth];
+   tri(A,B,CB);tri(A,CB,CA);           // front slope
+   tri(CA,CB,BB);tri(CA,BB,BA);       // back slope
+   const mA=[xa,ha*0.55,zC+depth*0.45],mB=[xb,hb*0.55,zC+depth*0.45];
+   tri(A,mB,mA);tri(A,B,mB)}           // mid strata band (warna dari y)
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.96}));
+  m.castShadow=false;m.receiveShadow=true;parent.add(m);return m};
+ ridge(-27,[5.5,8.2,6.4,9.4,7.0,8.8,6.0,7.6,5.2],6,6.2);
+ ridge(-19,[2.2,3.6,2.6,4.2,3.0,3.9,2.4,3.3,2.0],4.5,4.6);
+ for(let i=0;i<14;i++){const sp=sph(0.5+((i*29)%4)*0.22,MM.snow,-24+i*3.7,3.4+((i*41)%4)*0.9,-21.5-((i*17)%3),parent);
+  sp.scale.set(1.7,0.28,0.8);sp.rotation.z=((i*23)%5-2)*0.14;sp.castShadow=false}
  const lake=box(26,0.12,3.4,MM.water,0,0.02,-13.2,parent);lake.castShadow=false;
  if(island){
   const sea=box(34,0.14,7,MM.water2,0,0.0,-14.5,parent);sea.castShadow=false;
@@ -297,7 +344,7 @@ const setA=new THREE.Group();scene.add(setA);
  takahe(setA,5.7,-6.8,0.9,1.15,'feed',0);
  footprints(setA,-1.8,-1.6,0.25);
  board('EXTINCT 50 YEARS?!',-6.9,5.4,-4.2,0.18,0.95,setA,'OR HIDDEN?');
- board('SOUTH ISLAND TAKAHE',7.0,5.4,-4.2,-0.18,0.9,setA,'MURCHISON MOUNTAINS');
+ board('SOUTH ISLAND TAKAHĒ',7.0,5.4,-4.2,-0.18,0.9,setA,'MURCHISON MOUNTAINS');
  board('FOUND AGAIN 1948',0,8.2,-11.0,0,1.02,setA,'FOLLOW THE FOOTPRINTS')}
 // SET B x+40 tussock feeding + taonga + stoat threat
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
@@ -308,7 +355,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  stoatTrap(setB,3.1,-2.9,0.5);
  footprints(setB,1.6,-1.4,-0.3);
  board('BEAK LIKE SHEARS',-6.9,5.5,-4.2,0.18,0.92,setB,'TUSSOCK BASES');
- board('TAONGA - TREASURED',6.9,5.5,-4.2,-0.18,0.88,setB,'NGAI TAHU KAITIAKI');
+ board('TAONGA - TREASURED',6.9,5.5,-4.2,-0.18,0.88,setB,'NGĀI TAHU KAITIAKI');
  board('WINGS FOR DISPLAY',0,8.2,-11.0,0,1.0,setB,'NOT FOR FLYING')}
 // SET C x+80 predator-free island sanctuary
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
@@ -334,7 +381,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.quadraticCurveTo(165,640,205,540);g.quadraticCurveTo(235,450,285,400);g.fill();
   g.fillStyle='#e85a10';for(const [x,y] of [[250,560],[300,480],[355,300],[390,190]]){g.beginPath();g.arc(x,y,15,0,7);g.fill()}
   g.fillStyle='#ffffff';g.textAlign='center';g.font='54px Anton, sans-serif';g.fillText('AOTEAROA',w/2,736);
-  g.font='38px Anton, sans-serif';g.fillText('TAKAHE HOMES',w/2,60)});
+  g.font='38px Anton, sans-serif';g.fillText('TAKAHĒ HOMES',w/2,60)});
  const map=mesh(new THREE.PlaneGeometry(3.1,3.7),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-6.6,3.7,-8.9,setD);map.castShadow=false;
  box(3.3,3.9,0.12,MM.wood,-6.6,3.7,-9.08,setD);
  board('ENDANGERED',6.9,5.7,-4.2,-0.15,0.95,setD,'IUCN RED LIST');
@@ -345,11 +392,11 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 {panelFace=mesh(new THREE.PlaneGeometry(1.0,1.25),new THREE.MeshStandardMaterial({map:layerTex,roughness:0.8,side:THREE.DoubleSide}),0,0,0,panel);
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
- for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.045,0.045,1.15,MM.wood2,-0.56,0,0.1,panel,10);cyl(0.045,0.045,1.15,MM.wood2,0.56,0,0.1,panel,10)}
+ for(const sx of[-0.44,0.44])cyl(0.04,0.04,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.06,0.06,1.2,MM.wood2,-0.58,0,0.14,panel,10);cyl(0.06,0.06,1.2,MM.wood2,0.58,0,0.14,panel,10);const ph=cyl(0.055,0.055,1.16,MM.wood2,0,-0.66,0.16,panel,10);ph.rotation.z=Math.PI/2}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.42).addScaledVector(sd,0.5);P.y=0.95;
- panel.scale.setScalar(0.4);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.24).addScaledVector(f,0.09).add(V(0,-0.02,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
+ panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Ben (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -360,9 +407,10 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  box(0.2,0.34,0.26,MM.wood2,0.44,-0.12,0,magnifier);
  cyl(0.09,0.11,0.3,MM.wood2,0,-0.42,0,magnifier,12)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.33);P.y=1.05;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,-0.2).addScaledVector(f,0.14).add(V(0,-0.16,0)),dirW(c,-1,-0.3,0.4))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.25).addScaledVector(f,0.05).add(V(0,-0.06,0)),dirW(c,-1,-0.3,0.4));
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.16).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -371,7 +419,7 @@ const stick=new THREE.Group();scene.add(stick);
 function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.42);P.y=1.1;
  stick.scale.setScalar(0.6);stick.position.copy(P);stick.rotation.set(0.1,c.root.rotation.y,0.14);
- arm(c,'Left',P.clone().addScaledVector(f,0.1).add(V(0,0.16,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(f,0.08).add(V(0,0.2,0)),dirW(c,1,-0.4,0.3))}
 
 
 
@@ -390,7 +438,7 @@ function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;stick.visible=false;panel.visible=false;magnifier.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(maya,x1,z1,ry1);place(finn,x2,z2,ry2)}
-const CARDS=[["EXTINCT 50 YEARS?!", 285, 72, "#ffe36b"], ["GONE FOREVER?!", 285, 76, "#ffffff"], ["BECAUSE: HIDDEN VALLEY!", 285, 62, "#7ff2e2"], ["FOUND AGAIN 1948!", 285, 72, "#ffe36b"], ["GIANT BLUE CHICKEN?", 285, 66, "#ffffff"], ["LARGEST LIVING RAIL!", 285, 66, "#ff9a5a"], ["FLIGHTLESS + HEAVY", 285, 72, "#ffe36b"], ["WHY NEVER FLY?", 285, 76, "#ffffff"], ["WINGS = DISPLAY", 285, 76, "#7ff2e2"], ["TUSSOCK SHEARS", 285, 76, "#ffe36b"], ["GARDEN SHEARS?!", 285, 76, "#ffffff"], ["TOUGH ALPINE GRASS", 285, 66, "#7ff2e2"], ["TAONGA - TREASURED", 285, 66, "#ffe36b"], ["WHY VANISHED?", 285, 80, "#ffffff"], ["PREDATORS CRUSHED IT", 285, 62, "#ff9a7a"], ["STOATS + DEER", 285, 80, "#ff9a7a"], ["ONE VALLEY SAVED IT?", 285, 62, "#ffffff"], ["ONLY ABOUT 118!", 285, 76, "#ff9a5a"], ["PREDATOR-FREE ISLANDS", 285, 58, "#7ff2e2"], ["BACKUP COPIES?", 285, 80, "#ffffff"], ["ONE DISASTER = GONE", 285, 62, "#ffe36b"], ["SLOWLY REBUILT", 285, 76, "#7ff2e2"], ["MILLIONS AGAIN?", 285, 76, "#ffffff"], ["ABOUT 500 BY 2023", 285, 68, "#ffe36b"], ["SECOND WILD HOME", 285, 72, "#7ff2e2"], ["STILL FRAGILE", 285, 80, "#ffffff"], ["ENDANGERED", 285, 84, "#ff9a7a"], ["THREATS REMAIN", 285, 76, "#ff9a7a"], ["BACK FROM EXTINCTION?", 285, 58, "#ffffff"], ["SURVIVED UNSEEN!", 285, 76, "#7ff2e2"], ["RESPECT KAITIAKI", 285, 68, "#ffe36b"], ["GHOST BIRD?!", 285, 84, "#ffffff"], ["HIDING + GRAZING", 285, 76, "#7ff2e2"], ["RESPECT FROM AFAR", 285, 72, "#7ff2e2"], ["EXTINCT ON PAPER!", 285, 72, "#ffffff"], ["SOUTH ISLAND TAKAHE", 285, 62, "#ffe36b"]]
+const CARDS=[["EXTINCT 50 YEARS?!", 285, 72, "#ffe36b"], ["GONE FOREVER?!", 285, 76, "#ffffff"], ["BECAUSE: HIDDEN VALLEY!", 285, 62, "#7ff2e2"], ["FOUND AGAIN 1948!", 285, 72, "#ffe36b"], ["GIANT BLUE CHICKEN?", 285, 66, "#ffffff"], ["LARGEST LIVING RAIL!", 285, 66, "#ff9a5a"], ["FLIGHTLESS + HEAVY", 285, 72, "#ffe36b"], ["WHY NEVER FLY?", 285, 76, "#ffffff"], ["WINGS = DISPLAY", 285, 76, "#7ff2e2"], ["TUSSOCK SHEARS", 285, 76, "#ffe36b"], ["GARDEN SHEARS?!", 285, 76, "#ffffff"], ["TOUGH ALPINE GRASS", 285, 66, "#7ff2e2"], ["TAONGA - TREASURED", 285, 66, "#ffe36b"], ["WHY VANISHED?", 285, 80, "#ffffff"], ["PREDATORS CRUSHED IT", 285, 62, "#ff9a7a"], ["STOATS + DEER", 285, 80, "#ff9a7a"], ["ONE VALLEY SAVED IT?", 285, 62, "#ffffff"], ["ONLY ABOUT 118!", 285, 76, "#ff9a5a"], ["PREDATOR-FREE ISLANDS", 285, 58, "#7ff2e2"], ["BACKUP COPIES?", 285, 80, "#ffffff"], ["ONE DISASTER = GONE", 285, 62, "#ffe36b"], ["SLOWLY REBUILT", 285, 76, "#7ff2e2"], ["MILLIONS AGAIN?", 285, 76, "#ffffff"], ["ABOUT 500 BY 2023", 285, 68, "#ffe36b"], ["SECOND WILD HOME", 285, 72, "#7ff2e2"], ["STILL FRAGILE", 285, 80, "#ffffff"], ["ENDANGERED", 285, 84, "#ff9a7a"], ["THREATS REMAIN", 285, 76, "#ff9a7a"], ["BACK FROM EXTINCTION?", 285, 58, "#ffffff"], ["SURVIVED UNSEEN!", 285, 76, "#7ff2e2"], ["RESPECT KAITIAKI", 285, 68, "#ffe36b"], ["GHOST BIRD?!", 285, 84, "#ffffff"], ["HIDING + GRAZING", 285, 76, "#7ff2e2"], ["RESPECT FROM AFAR", 285, 72, "#7ff2e2"], ["EXTINCT ON PAPER!", 285, 72, "#ffffff"], ["SOUTH ISLAND TAKAHĒ", 285, 62, "#ffe36b"]]
 const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 120, 120, 120, 120, 120, 120, 120, 0, 0, 120, 0, 0]
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "snap", "ots", "crane", "hero", "snap", "dolly", "ots", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 // ===== ANTI-MONOTON VARIASI (Kondo 14 Des 2026 03:41 WIB) — SHOT-PLAN-TEMPLATE.md =====
