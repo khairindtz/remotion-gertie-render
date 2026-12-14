@@ -133,6 +133,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -172,7 +174,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
 const MM={feather:mat('#ffffff',0.95,0,texFeather),wingTex:mat('#ffffff',0.95,0,texWing),navy:mat('#1c2a6e',0.95),royal:mat('#24347e',0.9),
  peacock:mat('#1e5a9e',0.9),teal:mat('#1e7a7a',0.9),olive:mat('#4a7a3e',0.95),oliveD:mat('#365e2e',0.95),
  red:mat('#c83a2a',0.55),redD:mat('#9e2a1e',0.55),beakTip:mat('#e88a6a',0.5),eye:mat('#6e1a10',0.25),
- white:mat('#ffffff',0.85),claw:mat('#3a2a24',0.5),chick:mat('#6e6252',0.98),chickD:mat('#544a3c',0.98),
+ white:mat('#ffffff',0.85),black:mat('#1c1e24',0.45),claw:mat('#3a2a24',0.5),chick:mat('#6e6252',0.98),chickD:mat('#544a3c',0.98),
  tuss:mat('#ffffff',1,0,texTuss),bark:mat('#ffffff',0.95,0,texBarkS),barkD:mat('#3e2c1c',0.95),
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#7a6a4a',0.98),soilD:mat('#5e5038',0.98),
@@ -287,29 +289,32 @@ function valley(parent,island=false){
  beech(parent,-9.4,-9.2,1.1);beech(parent,10.0,-9.6,1.25);beech(parent,-13.2,-6.2,0.9);beech(parent,13.6,-6.6,0.95);
  // Alpine RIDGE berlapis (bukan kerucut): far snow ridge + near tussock/rock ridge, vertex-colour flat-shaded
  const ridge=(zC,heights,depth,snowY)=>{
-  const pos=[],col=[],cSnow=new THREE.Color('#eef2f4'),cRock=new THREE.Color('#7d838c'),
-        cRockD=new THREE.Color('#5f6a72'),cTuss=new THREE.Color('#7a8a48'),cTussD=new THREE.Color('#5e7a3e');
-  const colAt=y=>y>snowY?cSnow:(y>snowY-2.2?cRock:(y>1.6?cRockD:(y>0.4?cTuss:cTussD)));
-  const tri=(a,b,c)=>{for(const v of[a,b,c]){pos.push(v[0],v[1],v[2]);const cc=colAt(v[1]);col.push(cc.r,cc.g,cc.b)}};
+  const pos=[],col=[];
+  const C={snow:new THREE.Color('#dfe8ec'),rockL:new THREE.Color('#7d868e'),rock:new THREE.Color('#5f6a72'),
+           rockD:new THREE.Color('#46525a'),tuss:new THREE.Color('#6a7a42'),tussD:new THREE.Color('#4e6534')};
+  const tri=(a,b,c)=>{for(const v of[a,b,c]){pos.push(v[0],v[1],v[2]);col.push(v[3].r,v[3].g,v[3].b)}};
   const n=heights.length,x0=-30,dx=60/(n-1);
-  for(let i=0;i<n-1;i++){const xa=x0+i*dx,xb=x0+(i+1)*dx,ha=heights[i],hb=heights[i+1];
-   const za=zC+((i*37)%3-1)*1.1,zb=zC+(((i+1)*37)%3-1)*1.1;
-   const A=[xa,-1.2,zC+depth],B=[xb,-1.2,zC+depth],CA=[xa,ha,za],CB=[xb,hb,zb],
-         BA=[xa,-1.2,zC-depth],BB=[xb,-1.2,zC-depth];
-   tri(A,B,CB);tri(A,CB,CA);           // front slope
-   tri(CA,CB,BB);tri(CA,BB,BA);       // back slope
-   const mA=[xa,ha*0.55,zC+depth*0.45],mB=[xb,hb*0.55,zC+depth*0.45];
-   tri(A,mB,mA);tri(A,B,mB)}           // mid strata band (warna dari y)
+  const rows=[[0,'tussD'],[0.32,'tuss'],[0.58,'rockD'],[0.82,'rock'],[0.94,'rockL'],[1,'crest']];
+  const pt=(i,rI,back)=>{
+   const x=x0+i*dx,h=heights[i],[fr,ck]=rows[rI];
+   const zCrest=zC+((i*37)%3-1)*1.1;
+   const z=back?zCrest-(1-fr)*depth:zC+depth+(zCrest-(zC+depth))*fr;
+   const y=-1.2+(h+1.2)*fr;
+   const c=ck==='crest'?(h>snowY?C.snow:C.rockL):C[ck];
+   return [x,y,z,c]};
+  for(let i=0;i<n-1;i++)for(let rI=0;rI<rows.length-1;rI++){
+   tri(pt(i,rI,false),pt(i+1,rI,false),pt(i+1,rI+1,false));
+   tri(pt(i,rI,false),pt(i+1,rI+1,false),pt(i,rI+1,false));
+   tri(pt(i,rI+1,true),pt(i+1,rI+1,true),pt(i+1,rI,true));
+   tri(pt(i,rI+1,true),pt(i+1,rI,true),pt(i,rI,true))}
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   geo.computeVertexNormals();
   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.96}));
   m.castShadow=false;m.receiveShadow=true;parent.add(m);return m};
- ridge(-27,[5.5,8.2,6.4,9.4,7.0,8.8,6.0,7.6,5.2],6,6.2);
- ridge(-19,[2.2,3.6,2.6,4.2,3.0,3.9,2.4,3.3,2.0],4.5,4.6);
- for(let i=0;i<14;i++){const sp=sph(0.5+((i*29)%4)*0.22,MM.snow,-24+i*3.7,3.4+((i*41)%4)*0.9,-21.5-((i*17)%3),parent);
-  sp.scale.set(1.7,0.28,0.8);sp.rotation.z=((i*23)%5-2)*0.14;sp.castShadow=false}
+ ridge(-28,[5.0,7.6,5.8,8.8,6.4,8.2,5.4,7.0,4.8],6,6.4);
+ ridge(-19.5,[1.8,3.0,2.2,3.6,2.6,3.3,2.0,2.8,1.7],4.5,99);
  const lake=box(26,0.12,3.4,MM.water,0,0.02,-13.2,parent);lake.castShadow=false;
  if(island){
   const sea=box(34,0.14,7,MM.water2,0,0.0,-14.5,parent);sea.castShadow=false;
@@ -396,7 +401,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.22).add(V(0,-0.08,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Ben (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -409,8 +414,8 @@ const magnifier=new THREE.Group();scene.add(magnifier);
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,0.25).addScaledVector(f,0.05).add(V(0,-0.06,0)),dirW(c,-1,-0.3,0.4));
- arm(c,'Left',P.clone().addScaledVector(sd,-0.16).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.28).addScaledVector(f,0.18).add(V(0,-0.02,0)),dirW(c,-1,-0.3,0.4));
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.2).addScaledVector(f,0.22).add(V(0,-0.26,0)),dirW(c,1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
