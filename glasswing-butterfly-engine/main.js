@@ -24,13 +24,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#a8d0c0');
 scene.fog=new THREE.Fog('#cfe4cc',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#fff0d0','#3c6a4a',1.6);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#fff0d0','#3c6a4a',1.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.7);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.84;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.02;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -240,7 +240,7 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
   limbTube(g,[[sd*0.1,0.12,0.06],[sd*0.4,-0.16,0.12],[sd*0.3,-0.34,0.1]],0.018,MM.dark);}
  // proboscis curl
  limbTube(headG,[[0,-0.1,0.14],[0.06,-0.2,0.2],[0,-0.26,0.16]],0.014,MM.dark);
- const wingMat=new THREE.MeshPhysicalMaterial({color:'#dff6f2',transparent:true,opacity:0.24,roughness:0.08,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+ const wingMat=new THREE.MeshPhysicalMaterial({color:'#dff6f2',transparent:true,opacity:0.2,roughness:0.08,metalness:0,side:THREE.DoubleSide,depthWrite:false});
  const borderMat=mat('#5a2e12',0.85);borderMat.side=THREE.DoubleSide;
  const tintMat=mat('#b45a18',0.85);tintMat.side=THREE.DoubleSide;
  function wingShape(fore){
@@ -254,9 +254,12 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
   const wg=new THREE.Group();wg.position.set(sd*0.08,0.48,-0.04);wg.scale.x=sd;g.add(wg);
   WINGS.push({g:wg,sd,ph:rnd()*6.28});
   for(const fore of[true,false]){
-   const geo=new THREE.ShapeGeometry(wingShape(fore),18);
-   const border=mesh(geo,fore?borderMat:tintMat,0,0,-0.015,wg);border.castShadow=true;
-   const clear=mesh(geo,wingMat,0.1,fore?0.02:-0.04,0.012,wg);
+   const bsh=wingShape(fore);
+   const hole=new THREE.Path();
+   hole.setFromPoints(bsh.getPoints(28).map(pt=>new THREE.Vector2(pt.x*0.83+0.13,pt.y*0.8+(fore?0.04:-0.06))));
+   bsh.holes.push(hole);
+   const border=mesh(new THREE.ShapeGeometry(bsh,18),fore?borderMat:tintMat,0,0,-0.015,wg);border.castShadow=true;
+   const clear=mesh(new THREE.ShapeGeometry(wingShape(fore),18),wingMat,0.1,fore?0.02:-0.04,0.012,wg);
    clear.scale.set(0.88,0.86,1);clear.castShadow=false;clear.renderOrder=3;
    const veins=fore?[[1.62,0.82],[1.78,0.12],[1.3,-0.22],[0.8,0.62]]:[[1.38,-0.3],[1.05,-1.28],[0.45,-1.42]];
    for(const [vx,vy] of veins)limbTube(wg,[[0.03,fore?0.16:-0.08,0.025],[vx*0.55,(fore?0.16:-0.08)+(vy-(fore?0.16:-0.08))*0.45,0.025],[vx*0.96,vy*0.96,0.025]],0.017,MM.coatD);
@@ -504,7 +507,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.15,1.9,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.2,-4.4));panel.visible=false;camHero(t,li,V(0.05,1.2,6.9),V(0.1,1.25,6.4),V(0.15,1.25,-2.0),V(0.2,1.3,-2.2))}
+  if(li===0){place(maya,-0.62,2.55,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.4,-3.3));panel.visible=false;camHero(t,li,V(0.0,1.22,6.7),V(0.05,1.28,6.2),V(0.32,1.4,-2.2),V(0.36,1.45,-2.4))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
