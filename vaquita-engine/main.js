@@ -378,7 +378,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={mara,theo};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.78/(0.25*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -386,7 +386,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const facing=dirW(c,0,0,1).dot(dir);const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*(facing<-0.2?0.2:1);
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
