@@ -139,6 +139,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 286 sets ref ref-photos/: kucing hutan Afrika profil stocky, kepala kecil muzzle besar,
 // telinga kecil bulat, kaki panjang paw besar, ekor pendek ujung hitam, perut putih bintik gelap, fase merah vs abu =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0,w,h);
@@ -209,7 +210,7 @@ function goldencat(parent,x,z,s=1,ry=0,coat='red',pose='stand',y=0){
  { // faded flank spots + large dark spots on white belly/inner legs (ref skins)
   for(const sd of[-1,1])for(let i=0;i<14;i++){
    const zz=-0.62+(i%5)*0.27, yy=bodyY-0.18+((i/5)|0)*0.27;
-   const sp=sph(coat==='spotted'?0.062:0.05,MM.dark,sd*0.4,yy,zz,g);sp.scale.set(0.3,1,1.3)}
+   const sp=sph(coat==='spotted'?0.045:0.034,darkM,sd*0.4,yy,zz,g);sp.scale.set(0.3,1,1.3)}
   for(let i=0;i<7;i++){const bs=sph(0.06,MM.dark,(i%3-1)*0.16,bodyY-0.52,-0.42+((i/3)|0)*0.34,g);bs.scale.set(1,0.45,1.3)}
   // whorled ridge of fur before shoulders
   const ridge=mesh(new THREE.TorusGeometry(0.3,0.045,6,18),darkM,0,bodyY+0.18,0.44,g);
@@ -326,7 +327,7 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 trail camera-trap hook: kucing merah profil utuh kanan + abu latar
 const setA=new THREE.Group();scene.add(setA);
 {jungle(setA,'trail');
- goldencat(setA,1.5,-3.05,1.58,-1.15,'red','stand',0);
+ goldencat(setA,1.68,-3.2,1.42,-1.15,'red','stand',0);
  goldencat(setA,-4.4,-5.8,1.08,1.2,'grey','walk',0);
  goldencat(setA,6.0,-6.8,0.9,-1.1,'grey','sit',0);
  cameraTrap(setA,-3.2,-4.4,0.5);cameraTrap(setA,4.6,-5.4,-0.6);
@@ -468,7 +469,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+3.6,-1.1,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.55,3.05,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.15,-3.55));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.18,2.78,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.15,-3.55));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
