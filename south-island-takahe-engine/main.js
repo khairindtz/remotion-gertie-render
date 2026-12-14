@@ -128,6 +128,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -254,7 +255,7 @@ function valley(parent,island=false){
     blades.setColorAt(bi,col.set(['#a8b06a','#7a8a48','#c2bc7e','#5e7a3e','#d8ce96'][bi%5]));bi++}}
   blades.count=bi;blades.castShadow=true;blades.receiveShadow=true;parent.add(blades)}
  for(let i=0;i<16;i++){const r=sph(0.18+rnd()*0.42,i%2?MM.rock:MM.rockD,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
- for(let i=0;i<8;i++)fern(parent,-11+i*3.1+(rnd()-0.5),-7.8-rnd()*2.4,0.9+rnd()*0.5);
+ for(let i=0;i<8;i++)fern(parent,(i<4?-11+i*2.2:4.5+(i-4)*2.2)+(rnd()-0.5),-8.4-rnd()*2.0,0.65+rnd()*0.35);
  beech(parent,-9.4,-9.2,1.1);beech(parent,10.0,-9.6,1.25);beech(parent,-13.2,-6.2,0.9);beech(parent,13.6,-6.6,0.95);
  // Fiordland peaks with snow + alpine lake strip
  for(let i=0;i<5;i++){const px=-20+i*10,ph=6+((i*53)%3);
@@ -289,7 +290,7 @@ function stoatTrap(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0
 // SET A x0 Murchison tussock valley hook
 const setA=new THREE.Group();scene.add(setA);
 {valley(setA);
- takahe(setA,1.3,-3.7,1.32,-1.15,'stand',0);
+ takahe(setA,1.05,-3.7,1.3,-1.15,'stand',0);
  takahe(setA,-4.9,-6.0,1.05,-1.2,'walk',0);
  takahe(setA,5.7,-6.8,0.9,1.15,'feed',0);
  footprints(setA,-1.8,-1.6,0.25);
@@ -428,6 +429,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===0){place(maya,-0.72,0.7,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.1,1.05,7.4),V(0.16,1.16,6.6),V(0.3,1.5,-2.8),V(0.34,1.56,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-0.4,2.0,4.6),V(off-0.2,1.85,3.9),V(off+1.6,1.05,-4.4),V(off+1.7,1.1,-4.6))}
+  else if(li===15){camSnap(t,li,V(off-0.9,1.9,3.4),V(off-0.7,1.8,2.9),V(off+1.05,1.0,-3.7),V(off+1.1,1.05,-3.8))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
