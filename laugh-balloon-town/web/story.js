@@ -76,8 +76,8 @@ export const camAt = (f) => {
   const TRANS = 15;
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 3.2;
-    const lk = lerp3(p.look, c.look, Math.min(1, t * 2.2)); lk[1] += Math.sin(t * Math.PI) * 0.8;
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 1.1;
+    const lk = lerp3(p.look, c.look, Math.min(1, t * 2.2)); lk[1] += Math.sin(t * Math.PI) * 0.3;
     return { pos: arcPos, look: lk,
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
