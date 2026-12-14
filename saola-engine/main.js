@@ -254,7 +254,7 @@ function sapling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 // SET A x0 hutan basah + sungai + saola hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- saola(setA,0.75,0,-3.8,1.32,-1.18);saola(setA,5.6,0,-7.6,0.95,-0.55);
+ saola(setA,0.85,0,-3.7,1.32,-0.95);saola(setA,5.6,0,-7.6,0.95,-0.55);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.45+r*0.34,0.035,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.4,depthWrite:false}),3.9,0.16,-1.8-r*0.9,setA);
   ring.rotation.x=Math.PI/2;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
@@ -299,7 +299,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const lens=cyl(0.32,0.32,0.03,MM.glass,0,0.18,0,magnifier,28);lens.rotation.x=Math.PI/2;lens.castShadow=false;
  const handle=cyl(0.058,0.068,0.74,MM.wood,0,-0.46,0,magnifier,10);sph(0.075,MM.wood2,0,-0.82,0,magnifier)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.34).addScaledVector(sd,-0.28);P.y=1.05;
+ const P=c.root.position.clone().addScaledVector(f,0.34).addScaledVector(sd,-0.36);P.y=1.05;
  magnifier.scale.setScalar(0.62);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
  arm(c,'Right',P.clone().addScaledVector(f,0.09).add(V(0,-0.28,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat penunjuk peneliti ketiga
@@ -344,7 +344,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===3)x1+=(1-eu)*-2.6*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
-  if(li===0){duo(off-0.22,2.1,off+1.0,-0.9,0.14,-0.25)}else if(li===35){duo(off-0.8,-0.5,off+0.8,-0.5,0.1,-0.1)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  if(li===0){duo(off-0.22,2.1,off+1.15,-1.4,0.14,-0.25)}else if(li===35){duo(off-0.8,-0.5,off+0.8,-0.5,0.1,-0.1)}else duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
   const spC=sp==='mara'?mara:sp==='theo'?theo:null;
   const anchorC=spC||mara;
   if(li!==0&&li!==35){let pr=anchorC.root.rotation.y;pr=Math.atan2(Math.sin(pr),Math.cos(pr));
@@ -365,7 +365,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(ak===6){pointAt(mara,V(off+mx*0.4,2.4,-4.5));pointAt(theo,V(off-mx*1.2,1.6,-4.2),'Left')}
   else if(ak===0||ak===5)pointAt(mara,V(off-mx*2.6,1.3,-4.2));
   else pointAt(mara,V(off+mx*0.4,2.2,-4.5));
-  if(ak!==1&&li!==35)holdPanel(mara);
+  if(ak!==1&&li!==35&&li!==0)holdPanel(mara);
   if(li!==35&&ak!==6)holdMagnifier(theo);
   if(off===120||off===80||li%4===1){if(li!==35){const pr=anchorC.root.rotation.y,fd=V(Math.sin(pr),0,Math.cos(pr)),sdv=V(Math.cos(pr),0,-Math.sin(pr));
     const gp=anchorC.root.position.clone().addScaledVector(fd,-1.7).addScaledVector(sdv,(li%2?1:-1)*1.8);
