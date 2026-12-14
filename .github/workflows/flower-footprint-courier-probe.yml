@@ -20,9 +20,9 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,15,76,264,434,1236,1662,2003,2616,2872,3100"
-          timeout 900 node render.mjs seq "0-38"
-          timeout 900 node render.mjs seq2 "2616-2654"
+          timeout 1500 node render.mjs stills "0,1275,1450,1550,1780,2045,2660,2750,2960"
+          timeout 900 node render.mjs seq "0-20"
+          timeout 900 node render.mjs seq2 "1995-2033"
       - uses: actions/upload-artifact@v4
         with:
           name: flower-footprint-courier-stills
