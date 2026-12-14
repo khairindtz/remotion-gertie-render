@@ -75,7 +75,17 @@ export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
   const TRANS = 15;
   if (i > 0 && f - S.a < TRANS) {
-    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
+    const t = smooth((f - S.a + 1) / TRANS);
+    if (SHOTS[i - 1].set !== S.set) {
+      // Antar-set: JANGAN terbang lurus menembus dinding/void (set berjarak 60-300 unit).
+      // Kamera tiba dari depan set baru: dolly-in + turun halus, karakter selalu di frame.
+      const d = c.pos.map((v, k) => v - c.look[k]);
+      const dl = Math.hypot(...d) || 1, pull = (1 - t) * 6.5;
+      return { pos: c.pos.map((v, k) => v + d[k] / dl * pull + (k === 1 ? (1 - t) * 1.4 : 0)),
+        look: c.look, fov: c.fov + Math.sin(t * Math.PI) * 7,
+        roll: c.roll + Math.sin(t * Math.PI) * 2.5, shadowAt: c.shadowAt, whip: Math.sin(t * Math.PI) };
+    }
+    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b);
     const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 1.1;
     const lk = lerp3(p.look, c.look, Math.min(1, t * 2.2)); lk[1] += Math.sin(t * Math.PI) * 0.3;
     return { pos: arcPos, look: lk,
