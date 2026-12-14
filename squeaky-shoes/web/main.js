@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 1.22, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.42 };
+const GRADE = { exposure: 0.60, acesMix: 0.88, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.42 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -184,9 +184,9 @@ function giantShoe(g,x,y,z,ry=0,s=1,col='#c22e2e',opts={}){
  const upper=pbr({color:col,roughness:0.42,metalness:0.05,envMapIntensity:0.9});
  const sole=add(sph(0.95,24,16),soleMat,0,0.22,0,w);sole.scale.set(1.55,0.30,0.62);
  const mid=add(sph(0.92,24,16),toon({color:'#f2c14e'}),0,0.34,0,w);mid.scale.set(1.5,0.22,0.58);
- const toe=add(sph(0.72,24,16),upper,0.68,0.48,0,w);toe.scale.set(1.2,0.52,0.72);
+ const toe=add(sph(0.72,24,16),upper,0.78,0.42,0,w);toe.scale.set(1.35,0.45,0.66);
  const opening=add(sph(0.5,20,12),leatherD,-0.45,1.02,0,w,{cast:false});opening.scale.set(1.15,0.32,0.72);
- const heel=add(sph(0.66,22,16),upper,-0.72,0.78,0,w);heel.scale.set(0.85,1.05,0.78);
+ const heel=add(box(0.72,1.0,0.92),upper,-0.82,0.72,0,w);heel.rotation.z=0.10;
  const tongue=add(box(0.85,0.16,0.55),leatherD,-0.05,0.92,0,w);tongue.rotation.z=0.38;
  for(let i=0;i<4;i++){const lace=add(cyl(0.032,0.032,0.5,8),M.white,0.30-i*0.22,0.88-i*0.03,0,w,{cast:false});
   lace.rotation.x=Math.PI/2;lace.rotation.y=(i%2?0.35:-0.35);}
@@ -238,8 +238,8 @@ function villageBase(name,seed,signLines){
  const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#9a7a52'),56,40);
  const path=add(box(3.4,0.05,26),texM(P.stone(seed+2),3,10,'#b8a888'),0,0.02,-2,g,{cast:false});
  const r=P.rng(seed*7+1);
- house(g,-5.6,-5.6,4.2,4.0,'#f2e2c4','#b8563a',seed+1);
- house(g,5.9,-5.9,4.6,4.4,'#e8d8f0','#5c6ab8',seed+2);
+ house(g,-5.2,-4.9,4.4,4.2,'#f2e2c4','#b8563a',seed+1);
+ house(g,5.5,-5.1,4.8,4.6,'#e8d8f0','#5c6ab8',seed+2);
  house(g,-11,-8.5,4.6,4.4,'#d8ecd8','#3f7a5c',seed+3);
  house(g,11.5,-9,4.8,4.6,'#f8e0d0','#c86a2e',seed+4);
  for(let i=0;i<6;i++)tree(g,-13+i*5.2+(r()-0.5)*2,-13-r()*4,1.0+r()*0.6,i%3===0,seed+i);
