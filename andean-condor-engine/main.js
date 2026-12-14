@@ -24,13 +24,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc0d8');
 scene.fog=new THREE.Fog('#c4d8c2',42,135);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#fff0d4','#6a7a54',2.25);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#fff0d4','#6a7a54',2.4);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.765;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.2;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.775;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.2;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -176,7 +176,7 @@ const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),red:mat('#c83a2a',0.6),
  yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),wool:mat('#e8dcc0',0.98),wool2:mat('#a87a52',0.98),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
- thermal:new THREE.MeshStandardMaterial({color:'#ffe9a8',transparent:true,opacity:0.30,roughness:0.4,emissive:'#c89a1e',emissiveIntensity:0.35}),
+ thermal:new THREE.MeshStandardMaterial({color:'#ffe9a8',transparent:true,opacity:0.16,roughness:0.4,emissive:'#c89a1e',emissiveIntensity:0.35}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.8,roughness:0.4})};
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
@@ -278,20 +278,23 @@ function andes(parent,village=false){
   const tu=mesh(new THREE.ConeGeometry(0.24+rnd()*0.2,0.5+rnd()*0.55,7),i%3?MM.ichu:MM.dry,tx,0.24,tz,parent);
   tu.rotation.z=(rnd()-0.5)*0.4}
  for(let i=0;i<18;i++){const r=sph(0.16+rnd()*0.42,i%2?MM.rock:MM.rockD,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
- // Andes: layered wide ridges, rounded rock masses, vegetation patches, snow peaks, clouds
- for(let i=0;i<5;i++){const pk=mesh(new THREE.ConeGeometry(6.5+i*1.1,9.5+i*1.3,8),MM.peak,-20+i*10.5,3.9,-23-i*1.6,parent);
+ // Andes canyon wall (Colca-like): rock face + angled buttresses + strata ledges with
+ // vegetation sitting ON ledges + snow peaks above + clouds
+ const wall=box(38,11,2.4,MM.rock,0,3.4,-14.5,parent);wall.rotation.z=0.012;
+ for(let i=0;i<7;i++){const bx=-15+i*5.0;
+  const but=box(2.6,8.6-((i*29)%3)*1.1,2.6,i%2?MM.rockD:MM.rock,bx,2.9,-12.9-(i%2)*0.7,parent);
+  but.rotation.y=(i%2?1:-1)*0.3;but.rotation.z=(i%2?1:-1)*0.045;
+  for(let lI=0;lI<3;lI++){const ly=1.5+lI*2.1+((i+lI)%2)*0.5;
+   const led=box(2.9-lI*0.45,0.32,1.25,lI%2?MM.rockD:MM.rock,bx+(lI-1)*0.5,ly,-11.55-(i%2)*0.6,parent);
+   led.rotation.y=(lI-1)*0.18;led.rotation.z=(lI%2?1:-1)*0.05;
+   for(let vI=0;vI<3;vI++){const veg=sph(0.34-vI*0.05,(vI+lI)%2?MM.leaf:MM.leaf2,
+     bx+(lI-1)*0.5-0.85+vI*0.85,ly+0.3,-11.5-(i%2)*0.6,parent);
+    veg.scale.set(1.25,0.62,0.85)}}}
+ for(let i=0;i<5;i++){const pk=mesh(new THREE.ConeGeometry(6.5+i*1.1,9.5+i*1.3,8),MM.peak,-20+i*10.5,6.4,-24-i*1.6,parent);
   pk.scale.z=0.5;pk.castShadow=false;
-  const cap=mesh(new THREE.ConeGeometry(2.5+i*0.35,3.8+i*0.45,8),MM.snow,-20+i*10.5,7.9+i*1.15,-23-i*1.6,parent);
+  const cap=mesh(new THREE.ConeGeometry(2.5+i*0.35,3.8+i*0.45,8),MM.snow,-20+i*10.5,10.4+i*1.15,-24-i*1.6,parent);
   cap.scale.z=0.5;cap.castShadow=false}
- for(let i=0;i<6;i++){const cx=-14.5+i*5.8,cy=2.0+((i*37)%3)*0.75;
-  const mass=sph(2.6,MM.rock,cx,cy,-12.6-(i%2)*1.7,parent);
-  mass.scale.set(1.45,1.05+((i*13)%3)*0.22,0.62);mass.rotation.y=i*0.55;
-  const mass2=sph(1.7,i%2?MM.rockD:MM.rock,cx+1.9,cy-0.9,-11.4-(i%2)*1.2,parent);
-  mass2.scale.set(1.3,0.95,0.6);mass2.rotation.y=i*0.8;
-  for(let lI=0;lI<3;lI++){const veg=sph(0.55-lI*0.09,lI%2?MM.leaf:MM.leaf2,
-    cx-1.4+lI*1.35,cy+1.15-lI*0.55,-10.9-(i%2)*1.5,parent);
-   veg.scale.set(1.6,0.4,0.75)}}
- for(let i=0;i<4;i++){const cl=new THREE.Group();cl.position.set(-11+i*7.2,8.4+(i%2)*1.2,-17-i*1.4);parent.add(cl);
+ for(let i=0;i<4;i++){const cl=new THREE.Group();cl.position.set(-11+i*7.2,9.2+(i%2)*1.2,-18-i*1.4);parent.add(cl);
   for(let k=0;k<5;k++){const pu=sph(0.8+((k*29)%3)*0.28,MM.snow,k*0.9-1.8,((k*17)%3)*0.2,0,cl);
    pu.scale.set(1.35,0.46,0.8);pu.castShadow=false}}
  // dry stone wall + terraces
@@ -314,7 +317,7 @@ function andes(parent,village=false){
 const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
- condor(setA,0.55,-6.6,0.95,1.12,'soar',4.55,'male');
+ condor(setA,0.3,-7.6,0.66,0.42,'soar',4.35,'male');
  condor(setA,-3.7,-4.9,1.02,1.08,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
@@ -358,7 +361,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 cliff nest, male vs female
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {andes(setC);
- const ledge=sph(2.4,MM.rock,0.7,2.05,-5.1,setC);ledge.scale.set(1.5,0.42,0.85);
+ const ledge=sph(2.4,MM.rock,0.7,2.05,-5.1,setC);ledge.scale.set(1.5,0.58,0.85);
  const ledgeBase=sph(2.6,MM.rockD,0.7,0.55,-5.7,setC);ledgeBase.scale.set(1.35,0.85,0.7);
  for(let i=0;i<14;i++){const tw=cyl(0.035,0.045,1.5,i%2?MM.wood:MM.wood2,0.1+((i*31)%10)*0.22-0.6,2.78,-4.55+((i*17)%5)*0.16,setC,6);
   tw.rotation.z=Math.PI/2;tw.rotation.y=i*0.45}
