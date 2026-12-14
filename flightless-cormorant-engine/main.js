@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.71;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -50,7 +50,7 @@ const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#17120e',flatCloth:true,noodle:true,mitten:true};
 // inga=pahlawan engineer oranye hi-vis+cap, bram=peragu kapten navy+beret
 const maya=SR.build({...base,jacket:'#0e7a6e',jacket2:'#0a554c',style:'tunic',details:['buttons','belt'],btn:'#333333',beltCol:'#3a2416',pattern:['vest','#f2cf2c'],hat:'boonie',hatCol:'#e8dcc0'});
-const finn=SR.build({...base,jacket:'#c85a10',jacket2:'#8e3e08',style:'tunic',details:['collar','belt'],beltCol:'#3a2416',pattern:['stripes','#ffffff'],hat:'cap',hatCol:'#1c5a8e'});
+const finn=SR.build({...base,jacket:'#c85a10',jacket2:'#8e3e08',style:'tunic',details:['collar','belt'],beltCol:'#3a2416',pattern:['vest','#2a65a8'],hat:'cap',hatCol:'#1c5a8e'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#ee7a10','#b85a08',['belt']]];
 const crowd=CROWDDEF.map(([a,b,det],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:det,pattern:[['dots','#ffffff'],['plaid','#16857a'],['hstripes','#c5a6ef'],['zigzag','#e0a60f'],['pinstripe','#bcd8f7'],['stripes','#ffffff']][i],hat:i%3===0?'cap':i%3===1?'beret':undefined,hatCol:['#2a65a8','#8e1b22','#333'][i%3]}));
 const guide=crowd[0];const ALL=[maya,finn,...crowd];
@@ -132,7 +132,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 260 sets ref ref-photos/: badan gelap atas cokelat bawah, sayap sangat kecil
 // tatty, mata turquoise, paruh panjang berkait, kaki kuat berselaput, pantai lava+laut =====
-const texLava=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a4038';g.fillRect(0,0,w,h);
+const texLava=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e5f4e';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#5a4e42','#3a322c','#6a5c4c','#2e2822','#7a6a55'][i%5];g.globalAlpha=0.55;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,4+rnd()*26,3+rnd()*13,rnd()*3,0,7);g.fill()}
  g.globalAlpha=0.8;g.strokeStyle='#241e18';g.lineWidth=3;
@@ -255,8 +255,8 @@ function octopus(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
   limbTube(g,[[Math.cos(a)*0.24,0.12,Math.sin(a)*0.24],[Math.cos(a)*0.52,-0.08,Math.sin(a)*0.52],[Math.cos(a)*0.72,0.06,Math.sin(a)*0.72]],0.055,MM.octo)}
  swimmers.push({g,y,ph:rnd()*6.28,fish:true});return g}
 function volcano(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
- const cone=mesh(new THREE.ConeGeometry(7.5,4.6,24),MM.lavaL,0,2.0,0,g);cone.scale.z=0.72;
- const rim=mesh(new THREE.TorusGeometry(1.7,0.42,10,24),MM.lavaD,0,4.28,0,g);rim.rotation.x=Math.PI/2;rim.scale.z=0.72;
+ const cone=mesh(new THREE.ConeGeometry(7.5,4.2,24),MM.rock,0,1.85,0,g);cone.scale.z=0.72;
+ const rim=mesh(new THREE.TorusGeometry(1.25,0.3,10,24),MM.lavaD,0,3.92,0,g);rim.rotation.x=Math.PI/2;rim.scale.z=0.72;
  for(let i=0;i<7;i++){const a=i/7*6.28;const streak=box(0.5,3.4,0.18,MM.lavaD,Math.cos(a)*3.4,2.2,Math.sin(a)*2.5,g);
   streak.rotation.z=Math.cos(a)*0.62;streak.rotation.x=-Math.sin(a)*0.45}
  for(let i=0;i<10;i++){const sh=sph(0.55+rnd()*0.5,i%2?MM.olive:MM.kelp,-5.5+i*1.2,0.35,2.6+(rnd()-0.5),g);sh.scale.y=0.6}
@@ -308,8 +308,8 @@ const setA=new THREE.Group();scene.add(setA);let hookBird=null,hookSnake=null,ho
  setAHide.push(cormorant(setA,-5.2,-5.4,1.1,1.1,'walk',0));
  setAHide.push(cormorant(setA,5.8,-5.8,0.95,-1.05,'stand',0));
  // HOOK tableau: cormorant utuh midground kanan sayap kering terbentang
- hookBird=cormorant(setA,1.72,-1.35,1.42,0.52,'hookdry',0);
- hookSnake=cormorant(setA,3.35,-3.1,0.92,-0.75,'stand',0);
+ hookBird=cormorant(setA,1.5,0.15,1.68,0.52,'hookdry',0);
+ hookSnake=cormorant(setA,3.5,-3.4,0.92,-0.75,'stand',0);
  hookFg=new THREE.Group();setA.add(hookFg);
  for(let i=0;i<22;i++){const gx=-2.6+rnd()*6.2,gz=3.7+rnd()*1.6;
   if(Math.abs(gx+0.14)<0.55)continue;
