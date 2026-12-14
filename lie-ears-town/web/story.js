@@ -13,10 +13,10 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.86, sun: '#fff1dc', sunI: 1.95, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.94, sun: '#ffffff', sunI: 1.7, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
@@ -52,15 +52,15 @@ export const SHOTS = [
   SH('result',63.30,65.62,'clinic','clinic',[0.4,1.45,0],{r:[4.3,3.6],ang:[14,-7],h:[1.7,1.85],fov:[43,39]},{dof:9}),
   SH('queue',65.62,68.23,'clinicout','day',[0,1.4,0.2],{r:[9.8,8.6],ang:[-26,12],h:[3.6,2.6],fov:[47,45]},{dof:3}),
   SH('queue2',68.23,70.55,'clinicout','golden',[0,1.5,0],{r:[11.5,10.0],ang:[22,-14],h:[4.8,3.4],fov:[48,46]},{dof:2}),
-  SH('rich',70.55,73.72,'mansion','golden',[0,1.6,-0.6],{r:[10.5,9.0],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
+  SH('rich',70.55,73.72,'mansion','golden',[0.3,1.6,-0.6],{r:[8.6,7.6],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
   SH('rich2',73.72,75.76,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
   SH('rich3',75.76,78.37,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
   SH('lonely',78.37,80.97,'mansion','night',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
   SH('lonely2',80.97,83.30,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',83.30,85.07,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
-  SH('wings',85.07,87.95,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
-  SH('fly',87.95,90.84,'sky','golden',[0,4.6,0],{r:[8.2,9.6],ang:[-24,16],h:[6.2,7.8],fov:[46,48]},{dof:3}),
-  SH('laugh',90.84,93.44,'sky','golden',[0,5.2,0],{r:[7.2,6.0],ang:[18,-10],h:[6.8,6.0],fov:[45,42]},{dof:5}),
+  SH('wings',85.07,87.95,'clinic','clinic',[0,2.7,0],{r:[7.2,9.0],ang:[-18,10],h:[2.4,4.6],fov:[44,47],roll:[0,3]},{dof:5}),
+  SH('fly',87.95,90.84,'sky','golden',[0,5.5,0],{r:[8.2,9.6],ang:[-24,16],h:[6.2,7.8],fov:[46,48]},{dof:3}),
+  SH('laugh',90.84,93.44,'sky','golden',[0,6.0,0],{r:[7.2,6.0],ang:[18,-10],h:[6.8,6.0],fov:[45,42]},{dof:5}),
   SH('callback',93.44,96.05,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',96.05,98.34,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
@@ -201,9 +201,9 @@ function castAt(S, f) {
     case 'result': neigh(0.45, 0.35, { expr: 'shock', ear: grow(lt, 2.35, 0.55, 0.55, 1.25), L: 'mouth', R: 'mouth', blink: 0,
         bob: Math.abs(Math.sin(f * 0.28)) * 0.06 });
       doc(-1.1, 0.4, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
-    case 'queue': doc(-0.5, 0.9, { expr: 'grin', R: 'wave', L: 'hip' }); crowd(8, -0.5, 10.5, 2.1); break;
-    case 'queue2': doc(0, 1.0, { expr: 'laugh', R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); crowd(9, -0.7, 12.5, 2.2); break;
-    case 'rich': milo(-0.6, 0.75, { expr: 'grin', R: 'up', L: 'point', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
+    case 'queue': doc(-0.5, 0.9, { expr: 'grin', R: 'wave', L: 'hip' }); crowd(14, -0.4, 13.5, 2.1); break;
+    case 'queue2': doc(0, 1.0, { expr: 'laugh', R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); crowd(16, -0.6, 15.5, 2.2); break;
+    case 'rich': milo(-0.6, 0.75, { expr: 'grin', s: 1.18, R: 'up', L: 'point', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
       neigh(1.35, 0.1, { expr: 'shock', ear: 0.6, L: 'mouth', R: 'wave' }); ex(2, -2.7, -0.6, { ear: 0.8 }); ex(5, 3.1, -0.7, { ear: 0.9 }); break;
     case 'rich2': boss(0.6, 0.25, { expr: 'nervous', ear: 2.9, L: 'mouth', R: 'hang', tilt: 5, look: -0.5 });
       doc(-1.05, 0.45, { expr: 'smirk', L: 'cross', R: 'cross', look: 0.5 }); break;
@@ -216,11 +216,11 @@ function castAt(S, f) {
       neigh(1.0, -0.05, { expr: 'smile', ear: 0.62, look: -0.5, s: 0.95 }); break;
     case 'wings': { const lift = smooth(clamp((lt - 0.75) / 1.7));
       doc(0, 0.25, { expr: 'shock', ear: grow(lt, 1.15, 3.15, 0.35, 1.15), earFlap: Math.sin(f * 0.42) * 0.65,
-        ground: lift * 2.6, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
+        ground: lift * 3.15, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
       neigh(1.75, 0.55, { expr: 'shock', ear: 0.62, L: 'mouth', R: 'mouth', blink: 0 }); break; }
     case 'fly': doc(lerp(-2.4, 2.2, smooth(k)), 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.38) * 0.8,
-        ground: 4.7 + Math.sin(f * 0.1) * 0.25, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
-    case 'laugh': doc(0, 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.34) * 0.75, ground: 5.25 + Math.sin(f * 0.12) * 0.2,
+        ground: 5.7 + Math.sin(f * 0.1) * 0.25, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
+    case 'laugh': doc(0, 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.34) * 0.75, ground: 6.1 + Math.sin(f * 0.12) * 0.2,
         L: 'up', R: 'wave', bob: 0, s: 1.22 }); break;
     case 'callback': { const down = smooth(clamp(k / 0.85));
       doc(-0.55, 0.85, { expr: 'laugh', ear: 3.05, earFlap: Math.sin(f * 0.3) * 0.55, ground: lerp(2.9, 0.15, down),

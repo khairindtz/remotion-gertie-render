@@ -702,7 +702,7 @@ function buildClinic() {
   const ip2 = icePackProp(); ip2.position.set(3.9, 1.12, -1.4); g.add(ip2);
   const mn = moneyProp(); mn.position.set(4.75, 1.05, -1.35); g.add(mn);
   // rangka atap + lubang (wings menembus)
-  const roofG = grp(g, 0, 5.15, -0.6);
+  const roofG = grp(g, 0, 4.55, -0.6);
   for (const sx of [-1, 1]) { const beam = add(box(6.4, 0.24, 0.3), M.woodD, sx * 3.4, 0.55, 0, roofG);
     beam.rotation.z = sx * -0.32; }
   const debris = [];
@@ -759,9 +759,9 @@ function buildMansion() {
   const drive = add(new THREE.PlaneGeometry(13, 12), M.stone, 1.5, 0.005, 2.2, g, { cast: false }); drive.rotation.x = -Math.PI / 2;
   kiplingHouse(g, -1.6, -4.6, 1.28);
   sign(g, ['MILO', 'MANSION'], 2.2, 1.05, -1.6, 6.9, -1.55, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
-  carProp(g, 2.3, 1.15, -0.32);
+  carProp(g, 2.05, 1.3, -0.32);
   // dua klinik cabang mini
-  for (const [x, label] of [[-7.6, 'CLINIC 2'], [7.8, 'CLINIC 3']]) {
+  for (const [x, label] of [[-6.3, 'CLINIC 2'], [6.5, 'CLINIC 3']]) {
     const c = grp(g, x, 0, -4.4);
     add(tbox(4.2, 3.6, 3.0, 2.2), texM(P.plaster(91, 185), 3, 2, '#f2faf8'), 0, 1.8, 0, c);
     add(box(4.5, 0.32, 3.3), toon({ color: '#159a8c' }), 0, 3.76, 0, c);
