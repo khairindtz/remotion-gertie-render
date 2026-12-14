@@ -124,9 +124,9 @@ function makeOnion(r=0.17,cold=false){
    h.rotation.set(Math.sin(a)*0.7,0,-Math.cos(a)*0.7)}
  cyl(r*0.34,r*0.42,r*0.16,mat('#e0c090',0.95),0,r*0.18,0,g,14);
  if(cold){ // frost sparkles + pale cold sheen
-   const frost=mat('#dff2ff',0.25);frost.transparent=true;frost.opacity=0.22;
+   const frost=mat('#dff2ff',0.25);frost.transparent=true;frost.opacity=0.08;
    const sh=sph(r*1.03,frost,0,r*0.92,0,g);sh.scale.set(1,0.92,1);sh.castShadow=false;
-   for(let i=0;i<16;i++){const a=rnd()*6.28,b=rnd()*2.4-0.4;const s=sph(0.012+rnd()*0.014,mat('#ffffff',0.2),Math.cos(a)*Math.cos(b)*r*1.02,r*0.92+Math.sin(b)*r*0.92,Math.sin(a)*Math.cos(b)*r*1.02,g);s.castShadow=false}
+   for(let i=0;i<16;i++){const a=rnd()*6.28,b=rnd()*2.4-0.4;const s=sph(0.008+rnd()*0.009,mat('#ffffff',0.2),Math.cos(a)*Math.cos(b)*r*1.02,r*0.92+Math.sin(b)*r*0.92,Math.sin(a)*Math.cos(b)*r*1.02,g);s.castShadow=false}
  }
  g.userData.r=r;return g}
 function makeOnionHalf(r=0.17,cold=false){
@@ -149,7 +149,7 @@ function makeKnife(){
  shape.moveTo(0.02,-0.055);shape.lineTo(0.34,-0.06);shape.quadraticCurveTo(0.5,-0.045,0.56,0.045);
  shape.quadraticCurveTo(0.42,0.085,0.28,0.09);shape.lineTo(0.02,0.085);shape.closePath();
  const bladeGeo=new THREE.ExtrudeGeometry(shape,{depth:0.014,bevelEnabled:true,bevelThickness:0.003,bevelSize:0.003,bevelSegments:1});
- const blade=mesh(bladeGeo,M.steel,0,0,-0.007,g);
+ const blade=mesh(bladeGeo,mat('#d7dee6',0.32,0.55),0,0,-0.007,g);
  // edge highlight strip
  const edge=box(0.42,0.012,0.016,mat('#eef2f6',0.15,0.95),0.24,-0.058,0,g);edge.rotation.z=0.03;
  const bolster=cyl(0.045,0.05,0.05,M.steelDark,-0.01,0.01,0,g,14);bolster.rotation.z=Math.PI/2;bolster.scale.z=0.55;
@@ -186,7 +186,7 @@ function makeSliceSet(cold){
  return g}
 function animSliceSet(g,t,active=1){
  const u=g.userData,ph=(t*1.55)%1,rock=Math.sin(ph*Math.PI*2);
- u.knife.scale.setScalar(0.86);u.knife.position.set(0.04+rock*0.03,0.25-Math.max(0,Math.sin(ph*Math.PI*2))*0.08,0.03);
+ u.knife.scale.setScalar(0.86);u.knife.position.set(0.06+rock*0.03,0.25-Math.max(0,Math.sin(ph*Math.PI*2))*0.08,0.16);
  u.knife.rotation.set(0,-0.18,-0.3+rock*0.13);
  u.claw.position.y=Math.sin(t*3.1)*0.006;
  u.slices.forEach((s,i)=>{const k=clamp(active*1.4-i*0.14);s.visible=k>0.05;s.scale.setScalar(Math.max(0.01,k));
@@ -482,7 +482,7 @@ function doAct(c,act,t,off,isSpeaker){
    const set=act==='sliceCold'?sliceCold:sliceWarm;
    set.visible=true;set.position.set(ax+0.18,0.99,az+0.58);set.rotation.y=c.root.rotation.y-0.12;
    set.updateMatrixWorld(true);animSliceSet(set,t,1);
-   const knifeHand=set.localToWorld(V(-0.1,0.28,0.04));
+   const knifeHand=set.localToWorld(V(-0.08,0.28,0.17));
    const clawHand=set.localToWorld(V(-0.08,0.33,0.15));
    arm(c,'Right',knifeHand,dirW(c,-0.6,-0.7,0.2));
    arm(c,'Left',clawHand,dirW(c,0.7,-0.6,0.3));
