@@ -265,7 +265,7 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
    for(const [vx,vy] of veins)limbTube(wg,[[0.03,fore?0.16:-0.08,0.025],[vx*0.55,(fore?0.16:-0.08)+(vy-(fore?0.16:-0.08))*0.45,0.025],[vx*0.96,vy*0.96,0.025]],0.017,MM.coatD);
   }
   // white forewing bar (Greta oto mark)
-  const bar=box(0.68,0.24,0.03,MM.white,1.32,0.66,0.035,wg);bar.rotation.z=0.42;
+  const bar=box(0.52,0.17,0.03,MM.white,1.44,0.7,0.035,wg);bar.rotation.z=0.42;
   const spot=sph(0.07,MM.white,1.62,0.3,0.035,wg);spot.scale.set(1.4,0.7,0.4);spot.castShadow=false;
  }
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
@@ -507,7 +507,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.62,2.55,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.4,-3.3));panel.visible=false;camHero(t,li,V(0.0,1.22,6.7),V(0.05,1.28,6.2),V(0.32,1.4,-2.2),V(0.36,1.45,-2.4))}
+  if(li===0){place(maya,-0.38,2.35,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.4,-3.3));panel.visible=false;camHero(t,li,V(0.0,1.22,6.7),V(0.05,1.28,6.2),V(0.32,1.4,-2.2),V(0.36,1.45,-2.4))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
