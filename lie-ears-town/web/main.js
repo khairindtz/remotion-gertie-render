@@ -758,7 +758,7 @@ function buildMansion() {
   ground(g, M.grass);
   const drive = add(new THREE.PlaneGeometry(13, 12), M.stone, 1.5, 0.005, 2.2, g, { cast: false }); drive.rotation.x = -Math.PI / 2;
   // MANSION-UPGRADE-252: skala lebih besar + sayap samping + portico pilar + gerbang + taman
-  kiplingHouse(g, -1.6, -5.1, 1.46);
+  kiplingHouse(g, -1.6, -5.4, 1.32);
   for (const sx of [-1, 1]) { const wing = grp(g, -1.6 + sx * 5.15, 0, -5.3);
     add(tbox(3.4, 4.4, 4.2, 2.2), texM(P.plaster(31, 42), 3, 3, '#f8f4ec'), 0, 2.2, 0, wing);
     const wr = add(new THREE.ConeGeometry(2.75, 1.55, 4), texM(P.roof(9), 4, 2, '#9a8f84'), 0, 5.15, 0, wing);
@@ -788,8 +788,8 @@ function buildMansion() {
     const bed = add(new THREE.CircleGeometry(0.62, 18), toon({ color: ['#e86a9a', '#f2c14e', '#e2453c'][i % 3] }),
       sx * (3.9 + i * 1.45), 0.035, 0.4 - i * 1.2, g, { cast: false });
     bed.rotation.x = -Math.PI / 2; bed.scale.set(1.35, 0.7, 1); bed.userData.ndSkip = true; }
-  sign(g, ['MILO', 'MANSION'], 2.5, 1.15, -1.6, 8.15, -1.7, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
-  carProp(g, 2.05, 1.3, -0.32);
+  sign(g, ['MILO', 'MANSION'], 2.4, 1.1, -1.6, 7.35, -1.8, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
+  carProp(g, 3.7, 2.5, -0.32);
   // dua klinik cabang mini
   for (const [x, label] of [[-6.3, 'CLINIC 2'], [6.5, 'CLINIC 3']]) {
     const c = grp(g, x, 0, -4.4);
