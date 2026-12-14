@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.68;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -117,7 +117,7 @@ const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e5138';g.fillRect(0,0,w
  for(let i=0;i<2600;i++){g.strokeStyle=['#5e4430','#826244','#4e3826','#947052'][i%4];g.globalAlpha=0.5;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+12+rnd()*20);g.stroke()}
  g.globalAlpha=0.96;g.fillStyle='#f6f2e8';
- for(let i=0;i<42;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,13+rnd()*20,10+rnd()*15,rnd()*3,0,7);g.fill()}
+ for(let i=0;i<26;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*11,6+rnd()*8,rnd()*3,0,7);g.fill()}
  g.globalAlpha=1},2,2);
 const texSoil=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e5a3c';g.fillRect(0,0,w,h);
  for(let i=0;i<3000;i++){g.fillStyle=['#5e5a3c','#6e6a48','#4e4c32','#7a7450','#55603e'][i%5];g.globalAlpha=0.55;
@@ -278,16 +278,16 @@ function forest(parent,rocky=false){
 // SET A x0 hero spotted tail forest log
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- quoll(setA,-2.4,-3.0,1.18,0.95,'stand');
- quoll(setA,3.6,-5.0,0.92,-0.7,'stalk');
+ quoll(setA,-2.05,-2.15,1.32,1.25,'stand');
+ quoll(setA,3.4,-4.4,1.0,-0.85,'stalk');
  board('SPOTS ON ITS TAIL?!',-6.9,5.2,-4.2,0.18,0.95,setA,'ONLY THIS QUOLL');
  board('NOT A CAT',7.0,5.2,-4.2,-0.18,0.92,setA,'MARSUPIAL HUNTER');
  board('SPOTTED-TAILED QUOLL',0,8.0,-10.8,0,1.02,setA,'DASYURUS MACULATUS')}
 // SET B x+40 rocky gully + devil comparison + night hunt
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- quoll(setB,-2.2,-2.9,1.15,0.85,'stalk');
- devil(setB,3.6,-4.6,1.05,-0.55);
+ quoll(setB,-2.3,-2.2,1.28,1.15,'stalk');
+ devil(setB,3.2,-3.9,1.12,-0.65);
  quoll(setB,5.6,-6.4,0.8,-0.9,'leap',0.5);
  board('MAINLAND BIGGEST',-6.9,5.3,-4.2,0.18,0.92,setB,'MARSUPIAL CARNIVORE');
  board('DEVIL: TASMANIA',6.9,5.3,-4.2,-0.18,0.92,setB,'BIGGER OVERALL');
@@ -295,15 +295,15 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 den pouch joeys + northern comparison plain tail
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,false);
- quoll(setC,-2.3,-3.1,1.18,0.8,'pouch');
- quoll(setC,3.7,-4.8,0.88,-0.75,'stand',0,false);
+ quoll(setC,-2.15,-2.2,1.3,1.1,'pouch');
+ quoll(setC,3.3,-4.2,0.98,-0.85,'stand',0,false);
  board('SEASONAL POUCH',-6.9,5.3,-4.2,0.18,0.9,setC,'SIX TEATS');
  board('NORTHERN QUOLL',6.9,5.3,-4.2,-0.18,0.92,setC,'PLAIN TAIL + DIE-OFF');
  board('SPECIES MATTER',0,8.0,-10.8,0,1.0,setC,'NOT ONE LABEL')}
 // SET D x+120 map east Australia + threats
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
- quoll(setD,3.1,-4.2,1.12,0.55,'stand');
+ quoll(setD,2.9,-3.4,1.22,0.75,'stand');
  foxCat(setD,-4.6,-5.4,0.95,0.6,'fox');
  foxCat(setD,6.2,-6.2,0.85,-0.6,'cat');
  toad(setD,-1.8,-2.4,0.95,0.4);
@@ -314,7 +314,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.quadraticCurveTo(380,640,300,600);g.quadraticCurveTo(180,620,120,520);
   g.quadraticCurveTo(60,420,90,300);g.fill();
   g.fillStyle='#c8a85e';g.beginPath();g.ellipse(470,680,62,38,-0.2,0,7);g.fill();
-  g.strokeStyle='#c83a2a';g.lineWidth=26;g.lineCap='round';
+  g.strokeStyle='#c83a2a';g.lineWidth=15;g.lineCap='round';
   g.beginPath();g.moveTo(505,190);g.quadraticCurveTo(545,340,520,480);g.quadraticCurveTo(500,560,465,600);g.stroke();
   g.fillStyle='#c83a2a';g.beginPath();g.arc(470,680,20,0,7);g.fill();
   g.fillStyle='#ffffff';g.textAlign='center';g.font='48px Anton, sans-serif';g.fillText('EASTERN AUSTRALIA',w/2,62);
