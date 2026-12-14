@@ -844,9 +844,9 @@ function redRibbon(scale = 1) {
   for (const sx of [-1, 1]) {
     const loop = add(new THREE.TorusGeometry(0.30, 0.10, 12, 28), satin, sx * 0.34, 0.34, 0.10, g);
     loop.scale.set(1.25, 0.72, 0.55); loop.rotation.z = sx * 0.55; loop.rotation.y = sx * 0.35;
-    const tail = add(box(0.20, 0.85, 0.045), sx < 0 ? satin : satinD, sx * 0.26, -0.48, 0.16, g);
+    const tail = add(box(0.16, 0.55, 0.045), sx < 0 ? satin : satinD, sx * 0.24, -0.34, 0.16, g);
     tail.rotation.z = sx * 0.30; tail.rotation.x = 0.12;
-    const notch = add(box(0.13, 0.16, 0.05), satinD, sx * 0.39, -0.88, 0.21, g);
+    const notch = add(box(0.11, 0.13, 0.05), satinD, sx * 0.32, -0.60, 0.21, g);
     notch.rotation.z = sx * 0.30 + 0.7;
   }
   const knot = add(sph(0.17, 18, 14), satinD, 0, 0.30, 0.16, g);
@@ -898,10 +898,10 @@ function ribbonScene(setName, shots, x, z, opts = {}) {
   const g = grp(SETS[setName], 0, 0, 0);
   const ribs = [];
   for (let i = 0; i < 7; i++) {
-    const r = redRibbon((opts.bs ?? 1) * (i === 0 ? 1.45 : 0.75 + (i % 3) * 0.18));
+    const r = redRibbon((opts.bs ?? 1) * (i === 0 ? 0.62 : 0.34 + (i % 3) * 0.07));
     g.add(r); ribs.push(r);
   }
-  const bell = alarmBell(1.25); bell.position.set(x - 1.75, 0.02, z + 0.75); g.add(bell);
+  const bell = alarmBell(0.85); bell.position.set(x - 2.05, 0.02, z + 0.85); g.add(bell);
   const mega = megaphone(1.15); mega.position.set(opts.jx ?? x + 1.95, 1.05, opts.jz ?? z + 0.35); mega.rotation.z = 0.25; g.add(mega);
   const book = notebookProp(1.2); book.position.set(opts.lx ?? x - 2.55, 0, opts.lz ?? z - 0.55); book.rotation.y = 0.4; g.add(book);
   anim((W2, f) => {
@@ -910,12 +910,13 @@ function ribbonScene(setName, shots, x, z, opts = {}) {
     ribs.forEach((r, i) => {
       const ph = ((W2.lt * 0.26 + i / 7) % 1);
       const untie = ['machine','patient','school2','laugh','callback','cta'].includes(W2.shot) ? ph : 0;
-      r.position.set(x + Math.sin(i * 2.4) * 1.35 + Math.sin(f * 0.05 + i * 2) * 0.20,
-                     1.35 + Math.sin(ph * Math.PI) * 1.15 + untie * 2.2,
-                     z + Math.cos(i * 1.9) * 0.65);
+      const sideX = [-2.35, -1.55, 1.65, 2.45, 0.95, -0.95, 2.05][i];
+      r.position.set(x + sideX + Math.sin(f * 0.05 + i * 2) * 0.16,
+                     2.05 + Math.sin(ph * Math.PI) * 0.85 + untie * 1.9,
+                     z + Math.cos(i * 1.9) * 0.55);
       r.rotation.z = Math.sin(f * 0.07 + i * 1.7) * 0.35 + untie * 2.4;
       r.rotation.y = Math.sin(f * 0.045 + i) * 0.5;
-      const s = (opts.bs ?? 1) * (i === 0 ? 1.45 : 0.75 + (i % 3) * 0.18) * (1 - untie * 0.35);
+      const s = (opts.bs ?? 1) * (i === 0 ? 0.62 : 0.34 + (i % 3) * 0.07) * (1 - untie * 0.35);
       r.scale.setScalar(Math.max(0.2, s));
     });
     bell.rotation.z = Math.sin(f * 0.55) * 0.16;         // bel pengingat bergetar
