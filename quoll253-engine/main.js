@@ -117,7 +117,7 @@ const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e5138';g.fillRect(0,0,w
  for(let i=0;i<2600;i++){g.strokeStyle=['#5e4430','#826244','#4e3826','#947052'][i%4];g.globalAlpha=0.5;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+12+rnd()*20);g.stroke()}
  g.globalAlpha=0.96;g.fillStyle='#f6f2e8';
- for(let i=0;i<26;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*11,6+rnd()*8,rnd()*3,0,7);g.fill()}
+ for(let i=0;i<20;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*8,5+rnd()*6,rnd()*3,0,7);g.fill()}
  g.globalAlpha=1},2,2);
 const texSoil=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e5a3c';g.fillRect(0,0,w,h);
  for(let i=0;i<3000;i++){g.fillStyle=['#5e5a3c','#6e6a48','#4e4c32','#7a7450','#55603e'][i%5];g.globalAlpha=0.55;
@@ -278,7 +278,7 @@ function forest(parent,rocky=false){
 // SET A x0 hero spotted tail forest log
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- quoll(setA,-2.05,-2.15,1.32,1.25,'stand');
+ quoll(setA,-2.35,-0.85,1.12,1.3,'stand');
  quoll(setA,3.4,-4.4,1.0,-0.85,'stalk');
  board('SPOTS ON ITS TAIL?!',-6.9,5.2,-4.2,0.18,0.95,setA,'ONLY THIS QUOLL');
  board('NOT A CAT',7.0,5.2,-4.2,-0.18,0.92,setA,'MARSUPIAL HUNTER');
@@ -286,8 +286,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 rocky gully + devil comparison + night hunt
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- quoll(setB,-2.3,-2.2,1.28,1.15,'stalk');
- devil(setB,3.2,-3.9,1.12,-0.65);
+ quoll(setB,-2.45,-0.95,1.1,1.2,'stalk');
+ devil(setB,3.05,-2.7,1.05,-0.7);
  quoll(setB,5.6,-6.4,0.8,-0.9,'leap',0.5);
  board('MAINLAND BIGGEST',-6.9,5.3,-4.2,0.18,0.92,setB,'MARSUPIAL CARNIVORE');
  board('DEVIL: TASMANIA',6.9,5.3,-4.2,-0.18,0.92,setB,'BIGGER OVERALL');
@@ -295,7 +295,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 den pouch joeys + northern comparison plain tail
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,false);
- quoll(setC,-2.15,-2.2,1.3,1.1,'pouch');
+ quoll(setC,-2.35,-0.9,1.12,1.15,'pouch');
  quoll(setC,3.3,-4.2,0.98,-0.85,'stand',0,false);
  board('SEASONAL POUCH',-6.9,5.3,-4.2,0.18,0.9,setC,'SIX TEATS');
  board('NORTHERN QUOLL',6.9,5.3,-4.2,-0.18,0.92,setC,'PLAIN TAIL + DIE-OFF');
@@ -303,7 +303,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 map east Australia + threats
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
- quoll(setD,2.9,-3.4,1.22,0.75,'stand');
+ quoll(setD,2.95,-2.2,1.1,0.8,'stand');
  foxCat(setD,-4.6,-5.4,0.95,0.6,'fox');
  foxCat(setD,6.2,-6.2,0.85,-0.6,'cat');
  toad(setD,-1.8,-2.4,0.95,0.4);
