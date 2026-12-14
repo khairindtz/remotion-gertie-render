@@ -1,0 +1,25 @@
+name: Probe Asian Golden Cat Stills 285
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: asian-golden-cat-engine/package-lock.json
+      - name: Install + stills
+        working-directory: asian-golden-cat-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.1 3.29 5.75 9.68 13.13 15.62 20.03 23.91 26.21 29.25 32.09 34.74 38.52 41.62 44.28 48.4 51.66 53.74 57.48 61.26 63.92 67.32 70.22 72.81 76.76 79.85 82.27 85.27 87.78 90.34 93.75 96.73 99.11 102.67 106.08 108.68
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asian-golden-cat-stills
+          path: asian-golden-cat-engine/out/still-*.jpg
+          retention-days: 2
