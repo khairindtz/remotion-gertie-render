@@ -166,7 +166,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
   g.fillStyle='#1e1a18';g.beginPath();g.ellipse(w*0.5+sd*58,532,44,15,sd*0.25,0,7);g.fill()}
  g.textAlign='center';g.font='52px Anton, sans-serif';g.fillStyle='#0e5a6e';g.fillText('FLIGHTLESS',w/2,h*0.905);
  g.font='50px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('CORMORANT?!',w/2,h*0.972);});
-const MM={feather:mat('#b8aca2',0.92,0,texFeatherC),dark:mat('#2a2422',0.92),dark2:mat('#1e1a18',0.95),
+const MM={feather:mat('#cbbcb0',0.92,0,texFeatherC),dark:mat('#2a2422',0.92),dark2:mat('#1e1a18',0.95),
  brown:mat('#453322',0.95),brown2:mat('#4e3d2c',0.95),beak:mat('#c9a87c',0.45),beakTip:mat('#171717',0.4),
  eye:mat('#12c8c0',0.2),eyeD:mat('#101010',0.25),white:mat('#ffffff',0.85),leg:mat('#2e2a26',0.7),
  lava:mat('#ffffff',1,0,texLava),lavaD:mat('#3a322c',0.98),lavaL:mat('#6a5c4c',0.98),
@@ -332,7 +332,7 @@ const setA=new THREE.Group();scene.add(setA);let hookBird=null,hookSnake=null,ho
  setAHide.push(cormorant(setA,-5.2,-5.4,1.1,1.35,'walk',0));
  setAHide.push(cormorant(setA,5.8,-5.8,0.95,-1.05,'stand',0));
  // HOOK tableau: cormorant utuh midground kanan sayap kering terbentang
- hookBird=cormorant(setA,0.9,0.9,1.52,1.12,'hookdry',0);
+ hookBird=cormorant(setA,0.5,0.7,1.4,1.12,'hookdry',0);
  hookSnake=cormorant(setA,3.5,-3.4,0.92,-1.3,'stand',0);
  hookFg=new THREE.Group();setA.add(hookFg);
  for(let i=0;i<22;i++){const gx=-2.6+rnd()*6.2,gz=3.7+rnd()*1.6;
@@ -493,7 +493,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){const cx=[-4.6,-3.1,3.0,4.5,5.9];
    crowd.slice(1).forEach((c,i)=>{place(c,off+cx[i],-2.7-(i%2)*0.8,cx[i]<0?0.3:-0.3);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===35){place(maya,off-0.55,0.95,0.18);idle(maya,t);face(maya,'grin');wave(maya,t);
-   place(finn,off+1.35,0.1,-0.22);idle(finn,t);face(finn,'grin');panel.visible=false;magnifier.visible=false;
+   place(finn,off+1.02,0.1,-0.22);idle(finn,t);face(finn,'grin');panel.visible=false;magnifier.visible=false;
    const eu2=camU(t,li);dofAp=0.0035;look(vl(V(off-0.2,1.25,5.5),V(off-0.1,1.18,5.05),eu2),vl(V(off+0.05,1.42,-2),V(off+0.08,1.46,-2.2),eu2),lerp(52,49,eu2))}
   else if(li===0){place(maya,-0.22,5.44,0.22);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(1.9,1.15,-1.2));panel.visible=false;magnifier.visible=false;
    const hu=camU(t,li);dofAp=0.0035;look(vl(V(0.04,1.04,8.28),V(0.15,0.84,7.94),hu),vl(V(0.3,2.04,-2),V(0.33,1.99,-2),hu),lerp(59.5,57.6,hu))}
