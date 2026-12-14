@@ -399,9 +399,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.53,0.53]){const hd=cyl(0.045,0.045,0.62,MM.wood2,sx,-0.42,0.1,panel,10)}}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,0.34);P.y=1.0;
- panel.scale.setScalar(0.5);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.22).add(V(0,-0.4,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.66);P.y=1.12;
+ panel.scale.setScalar(0.54);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y-0.14,0.05);
+ arm(c,'Right',P.clone().addScaledVector(sd,-0.3).add(V(0,-0.2,0)).addScaledVector(f,0.14),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Leo (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -463,7 +463,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
-  if(li===0){place(maya,-0.38,1.32,0.08);finn.root.visible=false}
+  if(li===0){place(maya,-0.52,1.75,0.1);finn.root.visible=false}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -481,7 +481,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0)camHero(t,li,V(-0.1,1.4,5.3),V(0,1.5,4.85),V(0,1.1,-2),V(0.02,1.17,-2.2));
+  if(li===0)camHero(t,li,V(-0.25,1.3,5.55),V(-0.16,1.44,5.1),V(0.0,1.85,-2),V(0.06,1.94,-2.2));
   else if(excursion)camSnap(t,li,V(off-mx*0.3,2.35,5.6),V(off-mx*0.5,2.2,4.7),V(off-mx*0.7,2.15,-3.8),V(off-mx*0.8,2.1,-4.0));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
