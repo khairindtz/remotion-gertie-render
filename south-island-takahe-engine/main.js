@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.56;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -126,6 +126,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -163,7 +164,7 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),navy:mat('#1c2a6e',0.95),roya
  tuss:mat('#ffffff',1,0,texTuss),bark:mat('#ffffff',0.95,0,texBarkS),barkD:mat('#3e2c1c',0.95),
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#7a6a4a',0.98),soilD:mat('#5e5038',0.98),
- rock:mat('#8a8f94',0.95),rockD:mat('#5e666e',0.95),snow:mat('#eef2f4',0.85),
+ rock:mat('#8a8f94',0.95),rockD:mat('#7a828a',0.95),snow:mat('#eef2f4',0.85),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),
  yellow:mat('#f2cf2c',0.6),water:mat('#2a6e9e',0.25),water2:mat('#3a8ab8',0.25),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
@@ -190,8 +191,8 @@ function takahe(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const under=sph(0.22,MM.white,0,bodyY-0.22,-0.72,g);under.scale.set(0.65,0.45,0.7);
  // thick neck + head (feed = head down to tussock)
  const feed=(mode==='feed');
- limbTube(g,[[0,bodyY+0.2,0.42],[0,bodyY+(feed?0.28:0.52),0.6],[0,bodyY+(feed?0.05:0.72),feed?0.86:0.68]],0.21,chick?MM.chick:MM.royal);
- const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?0.02:0.82),feed?0.92:0.72);headG.scale.setScalar(1.18);g.add(headG);
+ limbTube(g,[[0,bodyY+0.2,0.42],[0,bodyY+(feed?0.26:0.44),0.56],[0,bodyY+(feed?0.05:0.58),feed?0.84:0.62]],0.23,chick?MM.chick:MM.royal);
+ const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?0.02:0.66),feed?0.9:0.66);headG.scale.setScalar(1.18);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(feed)headG.rotation.x=0.55;
  const head=sph(0.26,chick?MM.chick:MM.navy,0,0.02,-0.03,headG);head.scale.set(0.8,0.92,1.15);
@@ -199,8 +200,8 @@ function takahe(parent,x,z,s=1,ry=0,mode='stand',y=0){
  // frontal shield + huge red beak (chick: dull dark)
  const shield=sph(0.16,chick?MM.chickD:MM.red,0,0.13,0.2,headG);shield.scale.set(0.72,1.0,0.55);
  const upper=mesh(new THREE.ConeGeometry(0.17,0.52,14),chick?MM.chickD:MM.red,0,-0.02,0.42,headG);
- upper.rotation.x=Math.PI/2+0.32;upper.scale.set(0.8,1,1);
- const tip=mesh(new THREE.ConeGeometry(0.1,0.3,12),chick?MM.chickD:MM.beakTip,0,-0.17,0.58,headG);tip.rotation.x=2.6;
+ upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.8,1,1);
+ const tip=mesh(new THREE.ConeGeometry(0.1,0.3,12),chick?MM.chickD:MM.beakTip,0,-0.13,0.6,headG);tip.rotation.x=2.35;
  limbTube(headG,[[0,-0.16,0.22],[0,-0.22,0.42],[0,-0.24,0.54]],0.07,chick?MM.chickD:MM.redD);
  for(const sd of[-1,1]){
   sph(0.045,MM.eye,sd*0.17,0.09,0.17,headG);
@@ -227,14 +228,14 @@ function beech(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g
  for(let i=0;i<5;i++){const a=i/5*6.28+0.4;
   limbTube(g,[[0,2.2,0],[Math.cos(a)*0.8,3.0,Math.sin(a)*0.65],[Math.cos(a)*1.6,3.6,Math.sin(a)*1.2]],0.06,MM.barkD)}
  for(let i=0;i<9;i++){const a=i/9*6.28;
-  const c=sph(0.95,[MM.leaf,MM.leaf2,MM.leaf3][i%3],Math.cos(a)*1.3,3.85+((i*37)%3)*0.16,Math.sin(a)*1.0,g);
-  c.scale.set(1.1,0.62,0.95)}
- const top=sph(1.25,MM.leaf2,0,4.3,0,g);top.scale.set(1.25,0.7,1.05);
+  const c=sph(0.72,[MM.leaf,MM.leaf2,MM.leaf3][i%3],Math.cos(a)*1.15,3.95+((i*37)%3)*0.16,Math.sin(a)*0.9,g);
+  c.scale.set(1.1,0.55,0.95)}
+ const top=sph(0.95,MM.leaf2,0,4.4,0,g);top.scale.set(1.2,0.62,1.0);
  return g}
 function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  for(let i=0;i<9;i++){const a=i/9*6.28;
   limbTube(g,[[0,0.05,0],[Math.cos(a)*0.45,0.5,Math.sin(a)*0.45],[Math.cos(a)*0.85,0.42,Math.sin(a)*0.85]],0.035,MM.leaf2);
-  const lf=sph(0.3,MM.leaf3,Math.cos(a)*0.7,0.48,Math.sin(a)*0.7,g);lf.scale.set(1.2,0.18,0.5);lf.rotation.y=-a}
+  const lf=sph(0.22,MM.leaf3,Math.cos(a)*0.7,0.48,Math.sin(a)*0.7,g);lf.scale.set(1.2,0.16,0.45);lf.rotation.y=-a}
  return g}
 function valley(parent,island=false){
  const ground=box(30,0.4,18,MM.tuss,0,-0.22,-3.5,parent);ground.castShadow=false;
@@ -255,9 +256,9 @@ function valley(parent,island=false){
  for(let i=0;i<8;i++)fern(parent,-11+i*3.1+(rnd()-0.5),-7.8-rnd()*2.4,0.9+rnd()*0.5);
  beech(parent,-9.4,-9.2,1.1);beech(parent,10.0,-9.6,1.25);beech(parent,-13.2,-6.2,0.9);beech(parent,13.6,-6.6,0.95);
  // Fiordland peaks with snow + alpine lake strip
- for(let i=0;i<5;i++){const px=-18+i*9,ph=7+((i*53)%4);
-  const peak=mesh(new THREE.ConeGeometry(5.2,ph,7),MM.rockD,px,ph/2-1.2,-19-i*1.2,parent);peak.castShadow=false;
-  const cap=mesh(new THREE.ConeGeometry(1.9,ph*0.34,7),MM.snow,px,ph-1.2-ph*0.17,-19-i*1.2,parent);cap.castShadow=false}
+ for(let i=0;i<5;i++){const px=-20+i*10,ph=6+((i*53)%3);
+  const peak=mesh(new THREE.ConeGeometry(5.6,ph,7),MM.rockD,px,ph/2-1.4,-23-i*1.2,parent);peak.castShadow=false;
+  const cap=mesh(new THREE.ConeGeometry(1.7,ph*0.3,7),MM.snow,px,ph-1.4-ph*0.15,-23-i*1.2,parent);cap.castShadow=false}
  const lake=box(26,0.12,3.4,MM.water,0,0.02,-13.2,parent);lake.castShadow=false;
  if(island){
   const sea=box(34,0.14,7,MM.water2,0,0.0,-14.5,parent);sea.castShadow=false;
@@ -287,7 +288,7 @@ function stoatTrap(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0
 // SET A x0 Murchison tussock valley hook
 const setA=new THREE.Group();scene.add(setA);
 {valley(setA);
- takahe(setA,1.05,-3.35,1.55,-1.15,'stand',0);
+ takahe(setA,1.3,-3.7,1.32,-1.15,'stand',0);
  takahe(setA,-4.9,-6.0,1.05,-1.2,'walk',0);
  takahe(setA,5.7,-6.8,0.9,1.15,'feed',0);
  footprints(setA,-1.8,-1.6,0.25);
@@ -297,7 +298,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 tussock feeding + taonga + stoat threat
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {valley(setB);
- takahe(setB,-0.6,-3.9,1.5,-1.05,'feed',0);
+ takahe(setB,-2.0,-3.9,1.4,-1.05,'feed',0);
  takahe(setB,4.6,-5.6,1.0,1.2,'display',0);
  takahe(setB,-5.4,-6.4,0.9,-1.1,'stand',0);
  stoatTrap(setB,3.1,-2.9,0.5);
@@ -318,7 +319,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 recovery: trap line + Aotearoa map + numbers
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {valley(setD);
- takahe(setD,2.6,-4.2,1.4,-1.15,'walk',0);
+ takahe(setD,2.2,-4.7,1.22,-1.15,'walk',0);
  takahe(setD,-4.7,-6.0,0.95,1.2,'stand',0);
  stoatTrap(setD,-2.2,-2.8,-0.4);stoatTrap(setD,5.6,-3.2,0.6);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2a6e9e';g.fillRect(0,0,w,h);
@@ -423,7 +424,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.88,0.8,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.05,1.02,6.3),V(0.12,1.14,5.6),V(0.32,1.58,-2.6),V(0.36,1.64,-2.8))}
+  if(li===0){place(maya,-0.72,0.7,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.1,1.05,7.4),V(0.16,1.16,6.6),V(0.3,1.5,-2.8),V(0.34,1.56,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
