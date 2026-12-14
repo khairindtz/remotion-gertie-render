@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
 env:
   SLUG: shadow-late-town
-  TOTAL: 2950
-  PER: 185
+  TOTAL: 2760
+  PER: 173
   NCHUNK: 16
 jobs:
   render:

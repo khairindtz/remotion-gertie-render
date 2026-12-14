@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, SETPOS, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -195,7 +195,7 @@ function guitar() {
 
 // ---------- pembangun set umum ----------
 const SETS = {};
-function setGroup(name) { const g = grp(scene, SETX[name], 0, 0); SETS[name] = g; return g; }
+function setGroup(name) { const g = grp(scene, SETPOS[name][0], 0, SETPOS[name][1]); SETS[name] = g; return g; }
 function ground(g, mat, w = 46, d = 34, y = -0.02) {
   const m = add(new THREE.PlaneGeometry(w, d), mat, 0, y, -4, g, { cast: false }); m.rotation.x = -Math.PI / 2; return m; }
 function tree(g, x, z, s = 1, pine = false, seed = 1) {
@@ -264,15 +264,15 @@ function chair(g, x, z, ry = 0, mat = M.wood) {
 
 
 // bayangan terlambat: siluet gelap memanjang di tanah, bergerak tertinggal (ref office-wall-clock)
-function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);const m=new THREE.MeshBasicMaterial({color:'#17122e',transparent:true,opacity:0.58});
+function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);const m=new THREE.MeshBasicMaterial({color:'#100b24',transparent:true,opacity:0.84});
  const body=add(sph(0.52,18,14),m,0,1.02,0,sh,{cast:false});body.scale.set(0.92,1.55,0.32);body.userData.ndSkip=true;
  const head=add(sph(0.46,20,16),m,0,2.12,0,sh,{cast:false});head.scale.set(1,1.08,0.34);head.userData.ndSkip=true;
  const cap=add(new THREE.ConeGeometry(0.34,0.62,12),new THREE.MeshBasicMaterial({color:'#2b4a8c',transparent:true,opacity:0.9}),0.14,2.72,0,sh,{cast:false});cap.rotation.z=-0.5;cap.scale.z=0.4;cap.userData.ndSkip=true;
  for(const sx of[-1,1]){const arm=add(cyl(0.09,0.07,1.05,8),m,sx*0.62,1.25,0,sh,{cast:false});arm.rotation.z=sx*0.55;arm.scale.z=0.4;arm.userData.ndSkip=true;
   const leg=add(cyl(0.09,0.07,0.95,8),m,sx*0.24,0.42,0,sh,{cast:false});leg.rotation.z=sx*0.22;leg.scale.z=0.4;leg.userData.ndSkip=true;
-  const eye=add(sph(0.055,10,8),new THREE.MeshBasicMaterial({color:'#ffe9a8'}),sx*0.16,2.2,0.17,sh,{cast:false});eye.userData.ndSkip=true;}
- const blob=add(sph(0.7,16,10),new THREE.MeshBasicMaterial({color:'#14102a',transparent:true,opacity:0.4}),0,0.03,0.25,sh,{cast:false});blob.scale.set(1.15,0.06,0.75);blob.userData.ndSkip=true;
- sh.scale.setScalar(s*0.66);
+  const eye=add(sph(0.075,10,8),new THREE.MeshBasicMaterial({color:'#ffe9a8'}),sx*0.16,2.2,0.17,sh,{cast:false});eye.userData.ndSkip=true;}
+ const blob=add(sph(0.7,16,10),new THREE.MeshBasicMaterial({color:'#14102a',transparent:true,opacity:0.55}),0,0.03,0.25,sh,{cast:false});blob.scale.set(1.15,0.06,0.75);blob.userData.ndSkip=true;
+ sh.scale.setScalar(s*0.80);
  anim((W2,f)=>{const dance=['wings','fly','laugh','callback','cta','queue','queue2'].includes(W2.shot);
   const walk=Math.sin(f*0.09+seed*2.1);
   sh.position.x=x+walk*(dance?0.55:0.8);sh.position.z=z+Math.cos(f*0.07+seed)*0.22;
@@ -519,7 +519,7 @@ function cityRow(g,seed=1){const mats=[M.plaster,M.plaster2,texM(P.plaster(61,12
  for(let i=0;i<7;i++){bgBuilding(g,-15+i*5,-11.5-(i%2)*2.5,4.2,6+(i*seed)%5,4,mats[i%5],'#ffe2a8',0.55,i+seed);}
  for(let i=0;i<5;i++){tree(g,-9+i*4.6,-6.8+(i%2)*1.2,1.0+(i%3)*0.18,i%2===0,seed+i);lampPost(g,-7.5+i*3.8,-5.6,true);}}
 function gearKey(g,x,z){const t=grp(g,x,0,z);
- for(const [gx,gy,gr,col] of [[-0.9,2.6,0.85,'#c8a83c'],[0.55,3.3,0.62,'#8a8f9a'],[0.75,1.9,0.5,'#b87333']]){
+ for(const [gx,gy,gr,col] of [[-0.75,2.5,0.72,'#c8a83c'],[0.42,3.15,0.53,'#8a8f9a'],[0.58,1.85,0.43,'#b87333']]){
   const gear=grp(t,gx,gy,0);const disc=add(cyl(gr,gr,0.16,24),pbr({color:col,roughness:0.35,metalness:0.75,envMapIntensity:1.2}),0,0,0,gear);disc.rotation.x=Math.PI/2;
   for(let i=0;i<10;i++){const a=i/10*6.283;const tooth=add(box(0.2,0.3,0.16),disc.material,Math.cos(a)*(gr+0.12),Math.sin(a)*(gr+0.12),0,gear,{cast:false});tooth.rotation.z=a;}
   add(cyl(0.18,0.18,0.24,16),M.iron,0,0,0,gear,{cast:false}).rotation.x=Math.PI/2;
@@ -528,7 +528,7 @@ function gearKey(g,x,z){const t=grp(g,x,0,z);
  add(cyl(0.07,0.07,1.5,10),ring.material,0,-0.45,0,key);
  add(box(0.42,0.16,0.1),ring.material,0.2,-1.05,0,key,{cast:false});add(box(0.32,0.16,0.1),ring.material,0.15,-0.72,0,key,{cast:false});
  anim((W2,f)=>{key.rotation.z=Math.sin(f*0.06)*0.28;key.position.y=1.5+Math.sin(f*0.09)*0.12;});
- sign(t,['WINDING TIME'],2.4,0.55,0,4.6,0.2,{bg:'#24222a',fg:'#ffd94e',border:'#ffd94e'});return t;}
+ sign(t,['WINDING TIME'],2.0,0.5,0,4.6,0.2,{bg:'#24222a',fg:'#ffd94e',border:'#ffd94e'});return t;}
 function lanterns(g,seed=1){const cols=['#e2453c','#f2c14e','#3fa8d8','#4f9a5c','#e86a9a'];
  for(let i=0;i<11;i++){const x=-6+i*1.2,y=4.3-Math.sin(i/10*Math.PI)*0.7;
   const l=add(sph(0.17,12,10),emissive(cols[(i+seed)%5],1.15),x,y,2.6,g,{cast:false});l.scale.y=1.2;l.userData.ndSkip=true;
@@ -567,15 +567,15 @@ function buildStreet() {
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
-  sign(g, ['SHADOW', 'TOWN'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
-  add(cyl(0.05, 0.05, 2.5, 8), M.iron, -5.2, 1.25, 2.38, g);
+  sign(g, ['SHADOW', 'TOWN'], 1.9, 0.95, -4.5, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
+  add(cyl(0.05, 0.05, 2.5, 8), M.iron, -4.5, 1.25, 2.38, g);
 }
 function buildSchool() {
   const g = setGroup('school');
   lateShadow(g,-1.4,-0.1,1.0,3);lateShadow(g,2.2,-0.9,0.9,4);
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 5.0, 2.0, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -661,7 +661,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['FIXED BY FRIDAY!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['FIXED BY FRIDAY!'], 4.7, 0.9, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -709,10 +709,10 @@ function buildHome() {
 }
 function buildOffice() {
   const g = setGroup('office');
-  gearKey(g,-4.6,-2.4);
+  gearKey(g,-5.1,-3.1);
   clockTower(g,4.4,-3.6);lateShadow(g,-1.6,-0.1,1.05,11);lateShadow(g,2.2,-0.9,0.9,12);
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
-  sign(g, ['LIBRARY', 'NO QUESTIONS'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
+  sign(g, ['LIBRARY', 'NO QUESTIONS'], 3.8, 1.35, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
     add(tbox(2.5, 0.09, 1.1, 1.4), toon({ color: '#e8e2d4' }), 0, 0.86, 0, d);
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
@@ -736,12 +736,12 @@ function buildOffice() {
 }
 function buildClinic() {
   const g = setGroup('clinic');
-  gearKey(g,-3.4,-2.2);
+  gearKey(g,-5.2,-3.2);
   clockTower(g,4.6,-3.4);lateShadow(g,0.6,0.1,1.15,13);lateShadow(g,3.0,-0.9,0.9,14);
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
-  sign(g, ['CLOCK TOWER'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
-  sign(g, ['SHADOW', 'CHART'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
-  sign(g, ['KNOCK', 'TWICE!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
+  sign(g, ['CLOCK TOWER'], 4.2, 0.9, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(g, ['SHADOW', 'CHART'], 1.2, 1.6, -4.9, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
+  sign(g, ['KNOCK', 'TWICE!'], 1.4, 1.1, 4.9, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
   const treat = grp(g, 1.1, 0, -2.0);
@@ -784,7 +784,7 @@ function buildClinicOut() {
   const clinic = grp(g, 0, 0, -5.2);
   add(tbox(10.5, 6.2, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 3.1, 0, clinic);
   add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 6.42, 0, clinic);
-  sign(clinic, ['CLOCK TOWER'], 7.6, 1.25, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(clinic, ['CLOCK TOWER'], 6.0, 1.15, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   add(box(1.7, 2.9, 0.12), M.woodD, 0, 1.45, 1.84, clinic, { cast: false });
   add(box(1.45, 2.65, 0.08), M.glass, 0, 1.42, 1.88, clinic, { cast: false }).userData.ndSkip = true;
   for (const wx of [-3.6, -1.9, 1.9, 3.6]) { add(box(1.35, 1.8, 0.1), toon({ color: '#159a8c' }), wx, 2.5, 1.84, clinic, { cast: false });
@@ -801,8 +801,8 @@ function buildClinicOut() {
     if (i < 7) { const nx = -5.6 + (i + 1) * 1.6, nz = 0.9 + Math.sin((i + 1) * 1.1) * 0.75;
       const pts = [new THREE.Vector3(x, 0.92, z), new THREE.Vector3((x + nx) / 2, 0.68, (z + nz) / 2), new THREE.Vector3(nx, 0.92, nz)];
       add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.04, 8), toon({ color: '#c0453e' }), 0, 0, 0, g, { cast: false }); } }
-  sign(g, ['MIDNIGHT', 'HERE →'], 1.9, 1.0, -6.4, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
-  add(cyl(0.05, 0.05, 1.9, 8), M.iron, -6.4, 0.95, 1.58, g);
+  sign(g, ['MIDNIGHT', 'HERE →'], 1.8, 0.95, -5.6, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
+  add(cyl(0.05, 0.05, 1.9, 8), M.iron, -5.6, 0.95, 1.58, g);
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c', '#e86a9a'];
   for (let i = 0; i < 6; i++) { const b = grp(g, -4.5 + i * 1.8, 0, -2.9 + (i % 2) * 0.4);
     add(cyl(0.012, 0.012, 2.0, 6), M.white, 0, 1.0, 0, b, { cast: false });
@@ -891,6 +891,19 @@ function buildSky() {
       w1.rotation.z = flap; w2.rotation.z = -flap;
       bird.position.x = -8 + i * 3.6 + Math.sin(f * 0.012 + i) * 1.6; }); }
 }
+(function townCore(){ const g = grp(scene, 0, 0, 0); ground(g, M.grass, 110, 95);
+  const mats=[M.plaster,M.plaster2,texM(P.plaster(61,12),2,2,'#e8c8a8'),texM(P.plaster(71,200),2,2,'#b8cce0'),texM(P.plaster(81,330),2,2,'#e8b8c8')];
+  const spots=[[-14,-14],[14,-14],[-16,8],[16,6],[-6,-20],[8,-19],[-20,-2],[21,-14],[-13,20],[22,20],[0,17],[-24,24]];
+  spots.forEach(([x,z],i)=>{ const h=grp(g,x,0,z,(i%5-2)*0.16);
+    add(tbox(4.6,3.6+(i%3),4,2.2),mats[i%5],0,(3.6+(i%3))/2,0,h);
+    const rf=add(new THREE.ConeGeometry(3.6,1.5,4),toon({color:['#b8564e','#7a5fd0','#159a8c','#e0a81c'][i%4]}),0,4.3+(i%3),0,h);
+    rf.rotation.y=Math.PI/4; rf.scale.z=0.85;
+    for(const wx of[-1.2,1.2]) add(box(0.75,1.0,0.07),emissive('#ffe2a8',0.95),wx,1.9,2.03,h,{cast:false});
+    add(box(0.95,2.0,0.08),M.woodD,0,1.0,2.03,h,{cast:false}); });
+  for(let i=0;i<14;i++){ tree(g,-24+i*3.7,-16+(i%3)*13,0.95+(i%3)*0.15,i%3===0,80+i); lampPost(g,-22+i*3.4,12-(i%2)*24,true); }
+  const r1=add(new THREE.PlaneGeometry(76,4.6),M.asphalt,0,0.005,9,g,{cast:false}); r1.rotation.x=-Math.PI/2;
+  const r2=add(new THREE.PlaneGeometry(4.6,64),M.asphalt,-11,0.006,-4,g,{cast:false}); r2.rotation.x=-Math.PI/2;
+  const r3=add(new THREE.PlaneGeometry(64,4.2),M.asphalt,2,0.004,-17,g,{cast:false}); r3.rotation.x=-Math.PI/2; })();
 buildStreet(); buildSchool(); buildMarket(); buildRally(); buildHome();
 buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 
@@ -1089,7 +1102,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 78;
+    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 62;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
