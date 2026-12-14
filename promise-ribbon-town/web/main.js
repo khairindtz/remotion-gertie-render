@@ -897,27 +897,27 @@ function notebookProp(scale = 1) {
 function ribbonScene(setName, shots, x, z, opts = {}) {
   const g = grp(SETS[setName], 0, 0, 0);
   const ribs = [];
-  for (let i = 0; i < 7; i++) {
-    const r = redRibbon((opts.bs ?? 1) * (i === 0 ? 0.62 : 0.34 + (i % 3) * 0.07));
+  for (let i = 0; i < 3; i++) {
+    const r = redRibbon((opts.bs ?? 1) * (i === 0 ? 0.30 : 0.20 + i * 0.03));
     g.add(r); ribs.push(r);
   }
-  const bell = alarmBell(0.85); bell.position.set(x - 2.05, 0.02, z + 0.85); g.add(bell);
-  const mega = megaphone(1.15); mega.position.set(opts.jx ?? x + 1.95, 1.05, opts.jz ?? z + 0.35); mega.rotation.z = 0.25; g.add(mega);
-  const book = notebookProp(1.2); book.position.set(opts.lx ?? x - 2.55, 0, opts.lz ?? z - 0.55); book.rotation.y = 0.4; g.add(book);
+  const bell = alarmBell(0.42); bell.position.set(x - 2.45, 0.02, z - 0.75); g.add(bell);
+  const mega = megaphone(0.62); mega.position.set(opts.jx ?? x + 2.55, 0.75, opts.jz ?? z - 0.85); mega.rotation.z = 0.25; g.add(mega);
+  const book = notebookProp(0.62); book.position.set(opts.lx ?? x - 2.85, 0, opts.lz ?? z - 0.95); book.rotation.y = 0.4; g.add(book);
   anim((W2, f) => {
     const on = shots.includes(W2.shot);
     g.visible = on; if (!on) return;
     ribs.forEach((r, i) => {
-      const ph = ((W2.lt * 0.26 + i / 7) % 1);
+      const ph = ((W2.lt * 0.26 + i / 3) % 1);
       const untie = ['machine','patient','school2','laugh','callback','cta'].includes(W2.shot) ? ph : 0;
-      const sideX = [-2.35, -1.55, 1.65, 2.45, 0.95, -0.95, 2.05][i];
-      r.position.set(x + sideX + Math.sin(f * 0.05 + i * 2) * 0.16,
-                     2.05 + Math.sin(ph * Math.PI) * 0.85 + untie * 1.9,
-                     z + Math.cos(i * 1.9) * 0.55);
-      r.rotation.z = Math.sin(f * 0.07 + i * 1.7) * 0.35 + untie * 2.4;
-      r.rotation.y = Math.sin(f * 0.045 + i) * 0.5;
-      const s = (opts.bs ?? 1) * (i === 0 ? 0.62 : 0.34 + (i % 3) * 0.07) * (1 - untie * 0.35);
-      r.scale.setScalar(Math.max(0.2, s));
+      const sideX = [-2.65, 2.65, -3.15][i];
+      r.position.set(x + sideX + Math.sin(f * 0.05 + i * 2) * 0.08,
+                     1.35 + Math.sin(ph * Math.PI) * 0.35 + untie * 1.4,
+                     z - 0.85 + Math.cos(i * 1.9) * 0.25);
+      r.rotation.z = Math.sin(f * 0.07 + i * 1.7) * 0.25 + untie * 2.4;
+      r.rotation.y = Math.sin(f * 0.045 + i) * 0.4;
+      const s = (opts.bs ?? 1) * (i === 0 ? 0.30 : 0.20 + i * 0.03) * (1 - untie * 0.35);
+      r.scale.setScalar(Math.max(0.12, s));
     });
     bell.rotation.z = Math.sin(f * 0.55) * 0.16;         // bel pengingat bergetar
     bell.position.y = 0.02 + Math.abs(Math.sin(f * 0.55)) * 0.05;
