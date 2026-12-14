@@ -1,0 +1,25 @@
+name: Probe European Wildcat Stills 297
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: european-wildcat-engine/package-lock.json
+      - name: Install + stills
+        working-directory: european-wildcat-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.15 3.29 5.36 8.24 11.16 13.54 16.62 19.29 21.67 24.9 27.24 29.36 32.42 34.96 37.36 40.48 43.2 45.65 48.7 51.26 53.33 56.39 59.46 62.19 65.3 67.87 70.5 73.7 76.43 79.04 82.26 84.89 87.39 90.58 93.36 95.97
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: european-wildcat-stills
+          path: european-wildcat-engine/out/still-*.jpg
+          retention-days: 2
