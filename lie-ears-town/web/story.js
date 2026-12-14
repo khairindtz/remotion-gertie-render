@@ -52,10 +52,10 @@ export const SHOTS = [
   SH('result',58.90,61.06,'clinic','clinic',[0.4,1.45,0],{r:[4.3,3.6],ang:[14,-7],h:[1.7,1.85],fov:[43,39]},{dof:9}),
   SH('queue',61.06,63.48,'clinicout','day',[0,1.4,0.2],{r:[9.8,8.6],ang:[-26,12],h:[3.6,2.6],fov:[47,45]},{dof:3}),
   SH('queue2',63.48,65.64,'clinicout','golden',[0,1.5,0],{r:[11.5,10.0],ang:[22,-14],h:[4.8,3.4],fov:[48,46]},{dof:2}),
-  SH('rich',65.64,68.59,'mansion','golden',[0.3,1.6,-0.6],{r:[8.6,7.6],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
+  SH('rich',65.64,68.59,'mansion','golden',[0.2,2.0,-1.4],{r:[12.2,10.8],ang:[-19,9],h:[4.4,3.4],fov:[47,45]},{dof:3}),
   SH('rich2',68.59,70.49,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
   SH('rich3',70.49,72.92,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
-  SH('lonely',72.92,75.34,'mansion','night',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
+  SH('lonely',72.92,75.34,'mansion','night',[0,1.9,-1.0],{r:[11.6,10.2],ang:[18,-10],h:[3.8,2.9],fov:[46,44]},{dof:4}),
   SH('lonely2',75.34,77.51,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',77.51,79.15,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',79.15,81.83,'clinic','clinic',[0,2.7,0],{r:[7.2,9.0],ang:[-18,10],h:[2.4,4.6],fov:[44,47],roll:[0,3]},{dof:5}),
@@ -109,11 +109,11 @@ export const camAt = (f) => {
   const pLook = p.look.map((v, k) => v - pF[k]), cLook = c.look.map((v, k) => v - cF[k]);
   if (uu < 0.38) { // fase berangkat: naik + mundur menyorot rumah/lingkungan lama
     const v = smooth(uu / 0.38);
-    const rel = [pRel[0] * (1 + 0.3 * v), pRel[1] + 2.9 * v, pRel[2] * (1 + 0.3 * v)];
+    const rel = [pRel[0] * (1 + 0.3 * v), pRel[1] + 2.4 * v, pRel[2] * (1 + 0.3 * v)];
     return { pos: [pF[0] + rel[0], pF[1] + rel[1], pF[2] + rel[2]],
-      look: [pF[0] + pLook[0] * (1 - v * 0.5), pF[1] + pLook[1] + 0.9 * v, pF[2] + pLook[2] - 1.6 * v],
+      look: [pF[0] + pLook[0] * (1 - v * 0.5), pF[1] + pLook[1] + 0.45 * v, pF[2] + pLook[2] - 1.6 * v],
       fov: p.fov + 8 * v, roll: p.roll + 1.8 * v, shadowAt: pF,
-      whip: v, flash: 0.88 * smooth(clamp((uu - 0.22) / 0.16)) };
+      whip: v, flash: 0.62 * smooth(clamp((uu - 0.27) / 0.11)) };
   }
   // fase tiba: turun dari ketinggian menyorot lingkungan baru -> sampai karakter
   const v = clamp((uu - 0.38) / 0.62), tv = 0.38 * v + 0.62 * smooth(v), d = 1 - tv;
@@ -121,7 +121,7 @@ export const camAt = (f) => {
   return { pos: [cF[0] + rel[0], cF[1] + rel[1], cF[2] + rel[2]],
     look: [cF[0] + cLook[0], cF[1] + cLook[1] + 0.8 * d, cF[2] + cLook[2] - 1.4 * d],
     fov: lerp(p.fov + 8, c.fov, tv), roll: lerp(p.roll + 1.8, c.roll, tv),
-    shadowAt: cF, whip: 1 - v, flash: 0.88 * (1 - smooth(clamp(v * 1.7))) };
+    shadowAt: cF, whip: 1 - v, flash: 0.62 * (1 - smooth(clamp(v * 2.3))) };
 };
 export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
   return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
