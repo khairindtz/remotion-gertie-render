@@ -155,8 +155,8 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='54px Anton, sans-serif';g.fillStyle='#7a4c10';g.fillText('ANDEAN CONDOR',w/2,h*0.90);
  g.font='48px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('5 HOURS NO FLAP?!',w/2,h*0.97);});
 const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85),blackSoft:mat('#26222a',0.95),
- white:mat('#ffffff',0.9),silver:mat('#d8dde0',0.9),skin:mat('#a86a58',0.75),skin2:mat('#c08870',0.75),
- caruncle:mat('#7a2e22',0.65),beak:mat('#e8dcc0',0.45),beakBase:mat('#6a5a4a',0.5),
+ white:mat('#ffffff',0.9),silver:mat('#d8dde0',0.9),skin:mat('#8a5a4a',0.75),skin2:mat('#a87a62',0.75),
+ caruncle:mat('#5c241c',0.65),beak:mat('#e8dcc0',0.45),beakBase:mat('#6a5a4a',0.5),
  eyeBrown:mat('#4a2c14',0.25),eyeRed:mat('#a8121e',0.25),eye:mat('#1a120c',0.25),
  legGrey:mat('#8a9298',0.7),claw:mat('#3a3430',0.5),chick:mat('#9a9290',0.98),egg:mat('#eef2ea',0.55),
  puna:mat('#ffffff',1,0,texPuna),rock:mat('#ffffff',0.95,0,texRock),rockD:mat('#6a5a44',0.95),
@@ -198,7 +198,7 @@ function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
  // white ruff: fluffy ring at neck base
  const ruffY=bodyY+(soaring?0.18:0.42),ruffZ=soaring?0.62:0.5;
  for(let i=0;i<10;i++){const a=i/10*6.28;
-  const fl=sph(0.115,MM.white,Math.cos(a)*0.22,ruffY+Math.sin(a)*0.19,ruffZ,g);fl.scale.set(0.9,0.9,0.7)}
+  const fl=sph(0.10,MM.white,Math.cos(a)*0.22,ruffY+Math.sin(a)*0.19,ruffZ,g);fl.scale.set(0.9,0.9,0.7)}
  const ruffCore=sph(0.26,MM.white,0,ruffY,ruffZ-0.06,g);ruffCore.scale.set(0.95,0.95,0.72);
  // bare head + neck
  limbTube(g,[[0,bodyY+0.2,0.44],[0,ruffY+0.12,ruffZ+0.08],[0,ruffY+0.3,ruffZ+0.16]],0.14,MM.skin2);
@@ -287,7 +287,7 @@ function andes(parent,village=false){
 const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
- condor(setA,-0.7,-3.4,1.38,-0.32,'soar',2.95,'male');
+ condor(setA,0.5,-3.8,1.22,-0.3,'soar',3.35,'male');
  condor(setA,-4.9,-6.6,0.92,0.5,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
@@ -448,7 +448,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0)camHero(t,li,V(-0.15,1.45,5.3),V(-0.05,1.58,4.75),V(0.05,1.95,-2),V(0.08,2.0,-2.2));
-  else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
+  else if(excursion)camSnap(t,li,V(off-mx*0.4,2.1,5.2),V(off-mx*0.6,1.95,4.3),V(off-mx*1.4,1.7,-3.4),V(off-mx*1.5,1.65,-3.6));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
