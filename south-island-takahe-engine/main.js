@@ -127,6 +127,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -199,7 +200,7 @@ function takahe(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const crown=sph(0.21,chick?MM.chickD:MM.royal,0,0.14,-0.09,headG);crown.scale.set(0.76,0.6,1.05);
  // frontal shield + huge red beak (chick: dull dark)
  const shield=sph(0.16,chick?MM.chickD:MM.red,0,0.13,0.2,headG);shield.scale.set(0.72,1.0,0.55);
- const upper=mesh(new THREE.ConeGeometry(0.17,0.52,14),chick?MM.chickD:MM.red,0,-0.02,0.42,headG);
+ const upper=mesh(new THREE.ConeGeometry(0.18,0.42,14),chick?MM.chickD:MM.red,0,-0.02,0.42,headG);
  upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.8,1,1);
  const tip=mesh(new THREE.ConeGeometry(0.1,0.3,12),chick?MM.chickD:MM.beakTip,0,-0.13,0.6,headG);tip.rotation.x=2.35;
  limbTube(headG,[[0,-0.16,0.22],[0,-0.22,0.42],[0,-0.24,0.54]],0.07,chick?MM.chickD:MM.redD);
@@ -426,6 +427,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.72,0.7,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.1,1.05,7.4),V(0.16,1.16,6.6),V(0.3,1.5,-2.8),V(0.34,1.56,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
+  else if(li===15){camSnap(t,li,V(off-0.4,2.0,4.6),V(off-0.2,1.85,3.9),V(off+1.6,1.05,-4.4),V(off+1.7,1.1,-4.6))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
