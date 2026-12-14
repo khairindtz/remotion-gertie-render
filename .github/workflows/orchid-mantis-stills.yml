@@ -1,0 +1,25 @@
+name: Probe OrchidMantis Stills 306
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: orchid-mantis-engine/package-lock.json
+      - name: Install + stills
+        working-directory: orchid-mantis-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.93 2.82 4.98 7.31 9.76 12.34 15.29 18.15 20.56 23.05 25.48 28.02 30.68 33.16 35.48 37.93 40.34 42.76 45.21 47.46 49.88 52.51 54.84 57.15 59.82 62.32 64.75 67.23 69.31 71.41 73.91 76.08 78.59 81.45 84.08 87.94
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orchid-mantis-stills
+          path: orchid-mantis-engine/out/still-*.jpg
+          retention-days: 2
