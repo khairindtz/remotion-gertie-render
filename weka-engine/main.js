@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.74;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.84;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -183,7 +183,7 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),featherD:mat('#c8b096',0.95,0
  grass:mat('#ffffff',1,0,texGrassW),litter:mat('#ffffff',1,0,texLitter),bark:mat('#ffffff',0.95,0,texBarkW),barkD:mat('#3e2c1c',0.95),
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#7a6a4a',0.98),soilD:mat('#5e5038',0.98),
- rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#4e6e42',0.98),hill2:mat('#5d7f4c',0.98),
+ rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#55744a',0.98),hill2:mat('#648254',0.98),
  steel:mat('#8a9298',0.3,0.85),alu:mat('#eef2f4',0.32,0.45),asphalt:mat('#3c4044',0.95),
  yellow:mat('#f2cf2c',0.6),red:mat('#c83a2a',0.6),water:mat('#2a6e9e',0.25),water2:mat('#3a8ab8',0.25),
  tent:mat('#2a7a8e',0.85),tent2:mat('#e88a2a',0.85),
@@ -232,7 +232,7 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
  upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.52,1,1);
  const ridge=box(0.03,0.045,0.34,MM.billD,0,0.075,0.3,headG);ridge.rotation.x=0.1;
  limbTube(headG,[[0,-0.075,0.16],[0,-0.1,0.38],[0,-0.13,0.58]],0.034,chick?MM.chickD:MM.billD);
- if(mode==='spoon'){const sp=spoon(headG,0.02,-0.06,0.6,1.15,1.3);sp.rotation.x=-0.18;sp.rotation.z=0.12}
+ if(mode==='spoon'){const sp=spoon(headG,0,-0.05,0.55,0.35,1.3);sp.rotation.x=-0.6;sp.rotation.z=0.15}
  if(mode==='keys'){const ring=mesh(new THREE.TorusGeometry(0.1,0.022,8,20),MM.alu,0,-0.18,0.58,headG);
   box(0.045,0.18,0.02,MM.yellow,0.06,-0.33,0.58,headG);box(0.045,0.15,0.02,MM.alu,-0.06,-0.31,0.58,headG)}
  // sturdy reddish-brown legs, long toes planted
@@ -287,8 +287,8 @@ function forest(parent,kind='camp'){
   for(let i=0;i<9;i++){const px=-26+i*6.5+((i*37+layer*13)%3),ph=base+((i*53+layer*29)%4)*0.85;
    const ridge=sph(3.4,[MM.hill,MM.hill2,MM.leaf][(i+layer)%3],px,ph-2.6,lz-((i*31)%3),parent);
    ridge.scale.set(1.9+((i*17)%3)*0.35,0.62+((i*23)%3)*0.14,0.85);ridge.castShadow=false;
-   for(let k=0;k<3;k++){const sc=sph(0.55+rnd()*0.45,[MM.leaf,MM.leaf2,MM.leaf3][k%3],px-2.2+k*2.1+rnd(),ph-0.55+rnd()*0.5,lz+1.6,parent);
-    sc.scale.set(1.25,0.55,0.8);sc.castShadow=false}}}
+   for(let k=0;k<3;k++){const sc=sph(0.42+rnd()*0.34,[MM.leaf,MM.leaf2,MM.leaf3][k%3],px-2.2+k*2.1+rnd(),ph-0.95+rnd()*0.4,lz+1.6,parent);
+    sc.scale.set(1.15,0.78,0.85);sc.castShadow=false}}}
  // tussock / scrub clumps foreground+midground (dunia penuh, tanpa kosong lebar)
  for(let i=0;i<26;i++){const tx=-13+rnd()*26,tz=-8.6+rnd()*7.6;
   if(Math.abs(tx)<3.0&&tz>-3.2)continue;
@@ -345,7 +345,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 campsite forest edge hook: weka bawa sendok
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- weka(setA,1.7,-3.7,1.3,-1.22,'spoon',0);
+ weka(setA,1.3,-3.9,1.18,-1.22,'spoon',0);
  weka(setA,-5.0,-6.2,1.0,-1.2,'walk',0);
  weka(setA,5.8,-6.6,0.9,1.15,'feed',0);
  picnic(setA,-3.4,-4.6,0.35);tent(setA,6.8,-7.6,-0.4);
@@ -402,9 +402,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.04,0.04,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.06,0.06,1.2,MM.wood2,-0.58,0,0.14,panel,10);cyl(0.06,0.06,1.2,MM.wood2,0.58,0,0.14,panel,10);const ph=cyl(0.055,0.055,1.16,MM.wood2,0,-0.66,0.16,panel,10);ph.rotation.z=Math.PI/2}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.55);P.y=1.0;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.26).addScaledVector(f,0.1).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.08).addScaledVector(f,0.14).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Tom (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -415,7 +415,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  box(0.2,0.34,0.26,MM.wood2,0.44,-0.12,0,magnifier);
  cyl(0.09,0.11,0.3,MM.wood2,0,-0.42,0,magnifier,12)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.54);P.y=0.98;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
  arm(c,'Right',P.clone().addScaledVector(sd,0.24).addScaledVector(f,0.02).add(V(0,-0.08,0)),dirW(c,-1,-0.3,0.4));
  arm(c,'Left',P.clone().addScaledVector(sd,-0.05).addScaledVector(f,0.08).add(V(0,-0.24,0)),dirW(c,1,-0.4,0.3))}
@@ -490,7 +490,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.25,1.1,-3.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-3.8,1.85,2.6),V(off-3.5,1.75,2.1),V(off-2.0,0.9,-3.9),V(off-1.95,0.95,-4.0))}
+  else if(li===15){camSnap(t,li,V(off-4.9,2.3,3.9),V(off-4.5,2.1,3.1),V(off-1.9,0.85,-3.9),V(off-1.85,0.9,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
