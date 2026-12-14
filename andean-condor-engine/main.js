@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.775;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.2;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.2;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -120,7 +120,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 256 sets ref ref-photos/: hitam, sayap lebar panel perak-putih, primer jari
 // terpisah, ruff leher putih, kepala botak pink-coklat, karunkel jantan, paruh ujung gading =====
-const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8f8a54';g.fillRect(0,0,w,h);
+const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#98986c';g.fillRect(0,0,w,h);
  for(let i=0;i<4200;i++){g.strokeStyle=['#cbb06a','#7a8a42','#dcc07e','#5f7a38','#a8a05c'][i%5];g.globalAlpha=0.6;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*18);g.stroke()}g.globalAlpha=1},7,7);
 const texBlackFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1c1a20';g.fillRect(0,0,w,h);
@@ -128,8 +128,8 @@ const texBlackFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1c1a20';g.fillRe
   g.fillStyle=['#26242c','#141218','#322e38','#1e1c24'][(rI+cI)%4];
   g.beginPath();g.ellipse(x,y,32,26,0,0,7);g.fill();
   g.strokeStyle='#454050';g.lineWidth=3;g.beginPath();g.ellipse(x,y,32,26,0,0.15,2.9);g.stroke()}},3,3);
-const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d7466';g.fillRect(0,0,w,h);
- for(let i=0;i<260;i++){g.fillStyle=['#8d8272','#6b6052','#9a8f7c','#5d5346','#87755e'][i%5];g.globalAlpha=0.5;
+const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a3967f';g.fillRect(0,0,w,h);
+ for(let i=0;i<260;i++){g.fillStyle=['#b3a68e','#8d7f6a','#c0b198','#7d6f5a','#a89478'][i%5];g.globalAlpha=0.5;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,14+rnd()*52,8+rnd()*26,rnd()*3,0,7);g.fill()}
  g.globalAlpha=0.55;g.strokeStyle='#4e463a';g.lineWidth=3;
  for(let i=0;i<26;i++){const y0=rnd()*h;g.beginPath();g.moveTo(-20,y0);
@@ -171,12 +171,12 @@ const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85
  legGrey:mat('#8a9298',0.7),claw:mat('#3a3430',0.5),chick:mat('#9a9290',0.98),egg:mat('#eef2ea',0.55),
  puna:mat('#ffffff',1,0,texPuna),rock:mat('#ffffff',0.95,0,texRock),rockD:mat('#7a6f5e',0.95),
  snow:mat('#f4f8fa',0.85),peak:mat('#8a97a4',0.95),dry:mat('#cbb06a',0.98),ichu:mat('#d8bc72',0.98),
- leaf:mat('#6a7a34',0.98),leaf2:mat('#7f9040',0.98),wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),
+ leaf:mat('#5a7038',0.98),leaf2:mat('#6d8142',0.98),wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),
  soil:mat('#8a7a52',0.98),soilD:mat('#6f7a44',0.98),adobe:mat('#c8a878',0.95),tile:mat('#a84e2e',0.85),
  steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),red:mat('#c83a2a',0.6),
  yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),wool:mat('#e8dcc0',0.98),wool2:mat('#a87a52',0.98),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
- thermal:new THREE.MeshStandardMaterial({color:'#ffe9a8',transparent:true,opacity:0.16,roughness:0.4,emissive:'#c89a1e',emissiveIntensity:0.35}),
+ thermal:new THREE.MeshStandardMaterial({color:'#ffe9a8',transparent:true,opacity:0.16,roughness:0.4,emissive:'#c89a1e',emissiveIntensity:0.1}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.8,roughness:0.4})};
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
@@ -266,7 +266,7 @@ function alpaca(parent,x,z,s=1,ry=0,wool=MM.wool){const g=new THREE.Group();g.po
  const tail=sph(0.16,wool,0,1.18,-0.62,g);tail.scale.set(0.8,0.9,0.8);
  return g}
 function thermal(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
- for(let i=0;i<5;i++){const ring=mesh(new THREE.TorusGeometry(1.5-i*0.16,0.07,8,36),MM.thermal,0,0.7+i*0.95,0,g);
+ for(let i=0;i<5;i++){const ring=mesh(new THREE.TorusGeometry(1.5-i*0.16,0.042,8,36),MM.thermal,0,0.7+i*0.95,0,g);
   ring.rotation.x=Math.PI/2;ring.castShadow=false}
  for(let i=0;i<9;i++){const b=sph(0.05+rnd()*0.05,MM.glow,(rnd()-0.5)*2.2,0.6+rnd()*4.2,(rnd()-0.5)*2.2,g);
   b.castShadow=false;bubbles.push({m:b,y:b.position.y,ph:rnd()*6.28})}
@@ -317,7 +317,9 @@ function andes(parent,village=false){
 const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
- condor(setA,0.3,-7.6,0.66,0.42,'soar',4.35,'male');
+ condor(setA,0.2,-7.8,0.62,0.42,'soar',3.95,'male');
+ const hookRock=sph(1.15,MM.rock,1.75,0.18,-2.1,setA);hookRock.scale.set(1.35,0.62,0.95);
+ condor(setA,1.62,-2.05,1.12,1.18,'stand',0.72,'female');
  condor(setA,-3.7,-4.9,1.02,1.08,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
