@@ -264,8 +264,8 @@ function quetzal(parent,x,z,s=1,ry=0,mode='male',y=0){
  // ELONGATED UPPER-TAIL COVERTS: flowing ribbons, much longer than body (male breeding)
  const covLen=female?1.05:2.85;
  for(let i=0;i<(female?2:4);i++){const dx=(i-(female?0.5:1.5))*0.1,sway=(i%2?0.42:-0.3);
-  ribbon(bodyG,[[dx,0.32,-0.38],[dx+sway*0.4,-covLen*0.34,-0.62],[dx+sway,-covLen*0.68,-0.78],[dx+sway*0.5,-covLen,-0.7]],
-   female?0.075:0.145,i%2?QZ.teal:QZ.emerald)}
+  ribbon(bodyG,[[dx,0.32,-0.3],[dx+sway*0.4,-covLen*0.34,-0.28],[dx+sway,-covLen*0.68,-0.12],[dx+sway*0.5,-covLen,0.02]],
+   female?0.075:0.145,i%2?QZ.gold:QZ.teal)}
  // head + bristly crest + short bill (yellow male / grey female)
  const headG=new THREE.Group();headG.position.set(0,1.24,0.2);bodyG.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
