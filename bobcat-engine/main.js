@@ -363,9 +363,9 @@ function rangeMap(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,5.2,-6.2,0.95);bigTree(setA,-5.6,-6.8,0.85);
- drift(setA,1.4,-4.4,1.5);drift(setA,-3.4,-3.4,1.1);drift(setA,4.4,-2.8,0.9);
- lynx(setA,0.45,0.14,-3.3,0.92,1.35,'ground');
- hare(setA,-1.55,0.05,-3.3,1.25,-1.2);
+ drift(setA,2.8,-5.2,1.0);drift(setA,-3.4,-3.4,1.1);drift(setA,4.4,-2.8,0.9);
+ lynx(setA,1.45,0.12,-2.55,0.88,1.5,'ground');
+ hare(setA,-2.0,0.05,-2.9,1.15,-1.2);
  tracks(setA,2.6,-1.6,0.5);
  board('12-FOOT LEAP?!',-6.9,5.4,-4.2,0.18,0.9,setA,'BOBCAT');
  board('14-CM TAIL',7.0,5.4,-4.2,-0.18,0.85,setA,'POWERFUL HIND LEGS');
