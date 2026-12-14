@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.74;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -142,7 +142,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 287 sets ref ref-photos/: karakal profil tawny polos, telinga segitiga punggung hitam
 // + rumbai hitam 4,5cm, garis wajah hitam patch putih, kaki panjang hind kuat, ekor pendek, lompat burung =====
-const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a8904e';g.fillRect(0,0,w,h);
+const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8f7a3e';g.fillRect(0,0,w,h);
  for(let i=0;i<5200;i++){g.strokeStyle=['#bfa45e','#8f7638','#cdb26e','#7d6830','#dcc488'][i%5];g.globalAlpha=0.65;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*20);g.stroke()}g.globalAlpha=1},7,7);
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b57a44';g.fillRect(0,0,w,h);
@@ -187,8 +187,8 @@ const MM={fur:mat('#ffffff',0.95,0,texFur),tawny:mat('#b57a44',0.95),tawnyD:mat(
  bird:mat('#6e5632',0.95),birdL:mat('#a8875e',0.95),birdD:mat('#4e3c22',0.95),beak:mat('#e8a33a',0.6),
  grass:mat('#ffffff',1,0,texGrassW),litter:mat('#ffffff',1,0,texLitter),bark:mat('#ffffff',0.95,0,texBarkW),barkD:mat('#463222',0.95),
  leaf:mat('#5e7a34',0.98),leaf2:mat('#6e8c3e',0.98),leaf3:mat('#87a34e',0.98),dry:mat('#cdb26e',0.98),
- wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#a8875e',0.98),soilD:mat('#82643a',0.98),
- rock:mat('#9a8a7a',0.95),rockD:mat('#7a6a5a',0.95),hill:mat('#8a7a52',0.98),hill2:mat('#9c8a5e',0.98),
+ wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#8a6c44',0.98),soilD:mat('#82643a',0.98),
+ rock:mat('#9a8a7a',0.95),rockD:mat('#7a6a5a',0.95),hill:mat('#6e6238',0.98),hill2:mat('#7d6f42',0.98),
  steel:mat('#8a9298',0.3,0.85),alu:mat('#eef2f4',0.32,0.45),asphalt:mat('#3c4044',0.95),
  yellow:mat('#f2cf2c',0.6),red:mat('#c83a2a',0.6),water:mat('#2a6e9e',0.25),water2:mat('#3a8ab8',0.25),
  sheep:mat('#efe6d4',0.98),goat:mat('#8a7a6a',0.98),dog:mat('#c8a878',0.95),
@@ -354,8 +354,8 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 savana akasia hook: karakal melompat profil utuh kanan menyambar burung
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA,'grass');
- caracal(setA,1.9,-3.7,1.25,-1.12,'leap',0.55);
- gameBird(setA,3.15,3.85,-3.55,1.05,-1.1);
+ caracal(setA,1.05,-3.3,1.1,-1.12,'leap',0.05);
+ gameBird(setA,2.0,3.05,-3.2,1.15,-1.1);
  gameBird(setA,4.5,4.6,-5.2,0.85,-1.3);gameBird(setA,-3.8,4.9,-6.0,0.8,1.2);gameBird(setA,0.2,5.6,-7.4,0.75,-0.9);
  caracal(setA,-5.4,-6.2,0.95,1.2,'walk',0);
  caracal(setA,6.2,-6.8,0.9,-1.1,'sit',0);
@@ -377,8 +377,8 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 dry woodland waterhole: mangsa + lompat kedua
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {savanna(setC,'water');
- caracal(setC,1.2,-3.5,1.3,-1.1,'leap',0.45);
- gameBird(setC,2.35,3.7,-3.4,1.0,-1.1);gameBird(setC,-3.2,4.7,-5.6,0.85,1.25);
+ caracal(setC,0.7,-3.4,1.2,-1.1,'leap',0);
+ gameBird(setC,1.75,3.2,-3.3,1.05,-1.1);gameBird(setC,-3.2,4.7,-5.6,0.85,1.25);
  caracal(setC,4.8,-5.4,1.0,1.15,'walk',0);
  caracal(setC,-4.6,-5.2,0.88,-0.9,'stand',0);
  cameraTrap(setC,-2.6,-3.4,0.6);
@@ -499,7 +499,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.55,2.95,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(2.2,3.2,-3.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.72,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,2.6,-3.3));panel.visible=false;camHero(t,li,V(-0.1,1.15,7.6),V(-0.05,1.2,6.9),V(0.45,1.55,-2.8),V(0.5,1.6,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
