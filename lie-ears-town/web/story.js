@@ -109,9 +109,9 @@ export const camAt = (f) => {
   const pLook = p.look.map((v, k) => v - pF[k]), cLook = c.look.map((v, k) => v - cF[k]);
   if (uu < 0.38) { // fase berangkat: naik + mundur menyorot rumah/lingkungan lama
     const v = smooth(uu / 0.38);
-    const rel = [pRel[0] * (1 + 0.3 * v), pRel[1] + 2.4 * v, pRel[2] * (1 + 0.3 * v)];
+    const rel = [pRel[0] * (1 + 0.18 * v), pRel[1] + 1.5 * v, pRel[2] * (1 + 0.18 * v)];
     return { pos: [pF[0] + rel[0], pF[1] + rel[1], pF[2] + rel[2]],
-      look: [pF[0] + pLook[0] * (1 - v * 0.5), pF[1] + pLook[1] + 0.45 * v, pF[2] + pLook[2] - 1.6 * v],
+      look: [pF[0] + pLook[0], pF[1] + pLook[1] + 0.18 * v, pF[2] + pLook[2] - 0.7 * v],
       fov: p.fov + 8 * v, roll: p.roll + 1.8 * v, shadowAt: pF,
       whip: v, flash: 0.62 * smooth(clamp((uu - 0.27) / 0.11)) };
   }
