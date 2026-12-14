@@ -76,8 +76,10 @@ export const SHOTS = [
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
+// easing flight: kecepatan TIDAK pernah nol di awal/akhir shot (no start-stop, no jitter)
+const easeFlight = (t) => { t = clamp(t); return t - 0.18 * Math.sin(t * Math.PI * 2) / (Math.PI * 2); };
 function camRaw(S, f) {
-  const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
+  const t = easeFlight(clamp((f - S.a) / Math.max(1, S.b - S.a)));
   const F = focusOf(S), c = S.cam;
   const r = lerp(c.r[0], c.r[1], t), ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
   // creep drift supaya tidak pernah diam
@@ -87,25 +89,37 @@ function camRaw(S, f) {
     fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.7,
     shadowAt: F };
 }
-// Transisi FILM smooth (fix Kondo 15 Des 02:25: detik 2 burik).
-// AKAR burik lama: kamera lerp fisik 60 unit antar-set dalam 15 frame menatap tanah
-// -> frame kosong hijau/coklat. Sekarang: DISSOLVE 12 frame antar dua adegan HIDUP,
-// kamera tetap di set masing-masing dengan matched push-in (out push masuk, in mulai
-// agak jauh lalu settle) + fov punch halus. Tidak ada terbang antar-set, tidak burik.
-export const TRANS = 12;
+// Transisi JALUR KAMERA BENAR (Kondo 15 Des 02:25 burik + 02:31 jalur benar):
+// AKAR burik lama: lerp fisik 60 unit/15 frame menatap tanah -> frame kosong.
+// Sekarang kamera TERBANG kontinu 30 frame (15 sebelum + 15 sesudah batas shot):
+// naik + mundur ke sisi terbuka (pintu/jendela depan set interior, bukan nembus
+// dinding samping/atap), arc tinggi di atas kota menatap tujuan, turun masuk lewat
+// sisi terbuka ke framing shot berikut. No teleport, no nembus dinding, no burik.
+export const TRANS = 30;
 export const transAt = (f) => {
-  const S = shotAt(f), i = SHOTS.indexOf(S);
-  if (i > 0 && f - S.a < TRANS) return { prev: SHOTS[i - 1], cur: S, t: smooth((f - S.a + 0.5) / TRANS) };
+  for (let i = 1; i < SHOTS.length; i++) {
+    const S = SHOTS[i];
+    if (f >= S.a - TRANS / 2 && f < S.a + TRANS / 2)
+      return { prev: SHOTS[i - 1], cur: S, p: (f - (S.a - TRANS / 2)) / TRANS };
+  }
   return null;
 };
-export const camFor = (S, f, phase = null, p = 0) => {
-  const c = camRaw(S, f);
-  if (!phase) return c;
-  const scale = phase === 'out' ? 1 - 0.10 * p * p : 1 + 0.10 * (1 - p) * (1 - p);
-  const pos = c.look.map((v, i) => v + (c.pos[i] - v) * scale);
-  pos[1] += phase === 'out' ? 0.12 * p * p : 0.12 * (1 - p) * (1 - p);
-  return { ...c, pos, fov: c.fov - 3 * (phase === 'out' ? p : 1 - p),
-    roll: c.roll + (phase === 'out' ? 1.6 * p * p : -1.6 * (1 - p) * (1 - p)) };
+export const focusOfShot = (S) => focusOf(S);
+export const flightCam = (tr, f) => {
+  const { prev, cur, p } = tr;
+  const A = camRaw(prev, cur.a - TRANS / 2), B = camRaw(cur, cur.a + TRANS / 2);
+  const dist = Math.hypot(B.pos[0] - A.pos[0], B.pos[2] - A.pos[2]);
+  const far = dist > 20;
+  const ctrl = [(A.pos[0] + B.pos[0]) / 2,
+    Math.max(A.pos[1], B.pos[1]) + (far ? 16 : 3.2),
+    Math.max(A.pos[2], B.pos[2]) + (far ? 12 : 2.2)];
+  const e = smooth(p), u = 1 - e;
+  const pos = [0, 1, 2].map((i) => u * u * A.pos[i] + 2 * u * e * ctrl[i] + e * e * B.pos[i]);
+  const FA = focusOf(prev), FB = focusOf(cur);
+  const look = lerp3(FA, FB, smooth(clamp(p * 1.15)));
+  return { pos, look, fov: lerp(A.fov, B.fov, e) + Math.sin(p * Math.PI) * (far ? 9 : 5),
+    roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.5 * Math.sign(B.pos[0] - A.pos[0] || 1),
+    shadowAt: look, flight: Math.sin(p * Math.PI) };
 };
 export const camAt = (f) => camFor(shotAt(f), f);
 export const dofFor = (S, C) => { const F = focusOf(S);

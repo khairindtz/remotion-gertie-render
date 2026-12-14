@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, camFor, transAt, dofFor, lightFor, actorsFor, worldFor, fxFor, heldFor } from './story.js';
+import { SHOTS, TOTAL, SETX, shotAt, camAt, transAt, flightCam, dofFor, lightFor, actorsFor, worldFor, fxFor, heldFor } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -970,16 +970,6 @@ const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU,
     vec3 b2 = acc/max(wsum,1e-3); vec3 g2 = texture2D(bloom, vUv).rgb;
     gl_FragColor = linearToOutputTexel(vec4(1.-(1.-b2)*(1.-g2*bloomAmt), 1.)); }` }));
 dofScene.children[0].material.toneMapped = false;
-const rtFinalA = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
-const rtFinalB = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
-const blendU = { a: { value: rtFinalA.texture }, b: { value: rtFinalB.texture }, alpha: { value: 0 } };
-const blendScene = fs(new THREE.ShaderMaterial({ uniforms: blendU,
-  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `uniform sampler2D a, b; uniform float alpha; varying vec2 vUv;
-  void main(){ vec3 c = mix(texture2D(a, vUv).rgb, texture2D(b, vUv).rgb, alpha);
-    gl_FragColor = linearToOutputTexel(vec4(c, 1.)); }` }));
-blendScene.children[0].material.toneMapped = false;
-
 // ---------- per-frame ----------
 const tmpV = new THREE.Vector3();
 function applyLight(L) {
@@ -1022,19 +1012,38 @@ const swapForNd = (on) => {
     }
   });
 };
-function renderPass(S, f, C, outRT) {
-  const L = lightFor(S), W2 = worldFor(S, f);
+function lerpLight(A, B, t) {
+  const out = { ...A };
+  for (const k of Object.keys(B)) {
+    if (typeof B[k] === 'number' && typeof A[k] === 'number') out[k] = A[k] + (B[k] - A[k]) * t;
+    else if (typeof B[k] === 'string' && B[k].startsWith('#') && typeof A[k] === 'string' && A[k].startsWith('#'))
+      out[k] = '#' + new THREE.Color(A[k]).lerp(new THREE.Color(B[k]), t).getHexString();
+    else if (t > 0.5) out[k] = B[k];
+  }
+  return out;
+}
+window.renderFrame = (f) => {
+  const tr = transAt(f);
+  const S = shotAt(f);
+  const C = tr ? flightCam(tr, f) : camAt(f);
+  const L = tr ? lerpLight(lightFor(tr.prev), lightFor(tr.cur), tr.p) : lightFor(S);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const visSets = tr ? [tr.prev.set, tr.cur.set] : [S.set];
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 78;
-  for (const fn of ANIM) fn(W2, f);
+    g.visible = visSets.includes(name) || Math.abs(SETX[name] - camera.position.x) < 78;
+  if (tr) { for (const fn of ANIM) fn(worldFor(tr.prev, f), f); }
+  for (const fn of ANIM) fn(worldFor(S, f), f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
-  drawActors([...actorsFor(S, f, TT), ...fxFor(S, f, TT)], camera);
+  const castShots = tr ? [tr.prev, tr.cur] : [S];
+  drawActors(castShots.flatMap((CS) => [...actorsFor(CS, f, TT), ...fxFor(CS, f, TT)]), camera);
   for (const o of Object.values(heldObjs)) o.visible = false;
-  const held = heldFor(S, f);
-  if (held && heldObjs[held.prop]) placeHeld(heldObjs[held.prop], held, f);
+  const placed = new Set();
+  for (const CS of [...castShots].reverse()) {
+    const held = heldFor(CS, f);
+    if (held && heldObjs[held.prop] && !placed.has(held.prop)) { placeHeld(heldObjs[held.prop], held, f); placed.add(held.prop); }
+  }
   if (S.id === 'snack') placeHeld(heldObjs.cookie,
     { x: SETX.cafeteria + 0.8, z: 0.5, ground: 0, s: 1.14, side: -1, hx: 0.30, hy: 1.28 }, f);
   sky.position.copy(camera.position);
@@ -1046,6 +1055,7 @@ function renderPass(S, f, C, outRT) {
   renderer.render(scene, camera); swapForNd(false);
   scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
   const D = dofFor(S, C);
+  if (tr) D.cinf *= 1 - C.flight * 0.75; // DOF menipis saat terbang: no burik
   inkU.flash.value = C.flash || 0;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   bloomU.src.value = rtInk.texture; bloomU.bright.value = 1; bloomU.dir.value.set(1, 0);
@@ -1053,16 +1063,7 @@ function renderPass(S, f, C, outRT) {
   bloomU.src.value = rtBloomA.texture; bloomU.bright.value = 0; bloomU.dir.value.set(0, 1);
   renderer.setRenderTarget(rtBloomB); renderer.render(bloomScene, fsCam);
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
-  renderer.setRenderTarget(outRT); renderer.render(dofScene, fsCam);
-}
-window.renderFrame = (f) => {
-  const tr = transAt(f);
-  if (!tr) { renderPass(shotAt(f), f, camAt(f), null); return true; }
-  // dissolve film: dua adegan hidup, kamera push-in matched di set masing-masing
-  renderPass(tr.prev, f, camFor(tr.prev, f, 'out', tr.t), rtFinalA);
-  renderPass(tr.cur, f, camFor(tr.cur, f, 'in', tr.t), rtFinalB);
-  blendU.alpha.value = tr.t;
-  renderer.setRenderTarget(null); renderer.render(blendScene, fsCam);
+  renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
 window.TOTAL = TOTAL;
