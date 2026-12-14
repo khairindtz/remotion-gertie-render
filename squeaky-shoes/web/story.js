@@ -80,13 +80,18 @@ function camRaw(S,f){const t=smooth(clamp((f-S.a)/Math.max(1,S.b-S.a)));const F=
  return{pos:[F[0]+Math.sin(ang)*r+drift,h+bob,F[2]+Math.cos(ang)*r],
   look:[F[0]+Math.sin(f*0.013)*0.04,F[1]+Math.sin(f*0.019)*0.02,F[2]],
   fov:lerp(c.fov[0],c.fov[1],t),roll:lerp((c.roll||[0,0])[0],(c.roll||[0,0])[1],t)+Math.sin(f*0.015)*0.7,shadowAt:F};}
-export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);
- if(i>0&&f-S.a<TRANS){const P=SHOTS[i-1],p=camRaw(P,P.b),t=smooth((f-S.a+1)/TRANS),bow=Math.sin(t*Math.PI);
-  const cross=P.set!==S.set,arcPos=lerp3(p.pos,c.pos,t);
-  arcPos[1]+=bow*(cross?2.6:1.1);arcPos[2]+=bow*(cross?5.0:1.2);
-  const arcLook=lerp3(p.look,c.look,t);arcLook[1]+=bow*0.55;if(cross)arcLook[0]+=bow*11;
-  return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+bow*(cross?8:4),roll:lerp(p.roll,c.roll,t)+bow*2,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:bow};}
- return c;};
+export const camAt = (f) => {
+  const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
+  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
+  if (i > 0 && f - S.a < TRANS) {
+    const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
+    const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
+    const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
+    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
+      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
+  }
+  return c;
+};
 export const dofAt=f=>{const S=shotAt(f),C=camAt(f),F=focusOf(S);
  return{focus:Math.hypot(C.pos[0]-F[0],C.pos[1]-F[1],C.pos[2]-F[2]),cinf:C.whip?0:(S.dof??5),near:1};};
 export const worldAt=f=>{const S=shotAt(f);return{shot:S.id,set:S.set,t:f/FPS,lt:(f-S.a)/FPS,k:clamp((f-S.a)/Math.max(1,S.b-S.a))};};
