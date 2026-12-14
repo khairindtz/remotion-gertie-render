@@ -123,6 +123,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 257 sets ref ref-photos/: kepala abu pucat, jambul ganda abu-hitam, disk wajah,
 // pita dada hitam, perut putih, sayap slate gelap lebar, ekor bergaris, kaki kuning tebal,
 // cakar belakang sangat besar =====
@@ -308,7 +310,7 @@ function rainforest(parent,edge=false){
  bigTree(parent,-9.4,-9.6,1.15);bigTree(parent,10.0,-10.2,1.3);bigTree(parent,-13.2,-6.2,0.95);bigTree(parent,13.6,-6.6,1.0);
  for(let i=0;i<5;i++){const hill=sph(6+i*1.6,MM.leafD,-16+i*8.5,-1.4,-17-i*1.5,parent);hill.scale.y=0.42;hill.castShadow=false}
  // foreground leaves framing (FG layer)
- for(const [fx,fy] of [[-5.6,4.6],[5.8,5.0],[-6.2,1.2],[6.4,0.8],[-3.8,6.2],[3.9,6.5],[0.2,7.0]]){
+ for(const [fx,fy] of [[-5.6,4.6],[5.8,5.0],[-6.2,1.2],[6.4,0.8]]){
   for(let i=0;i<5;i++){const lf=sph(0.55,[MM.leaf,MM.leaf2,MM.leaf3][i%3],fx+(rnd()-0.5)*1.2,fy+(rnd()-0.5)*0.9,-1.8-rnd()*1.5,parent);
    lf.scale.set(1.5,0.35,0.8);lf.rotation.z=rnd()*3}}
  if(edge){
@@ -327,9 +329,9 @@ function perchBranch(parent,x,z,len=3.4,y=0.52){const b=cyl(0.13,0.17,len,MM.bar
 // SET A x0 canopy perch hook
 const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);
- perchBranch(setA,2.0,-2.95,3.8,0.52);
- harpyBird(setA,1.85,-3.05,1.3,0.5,'strike',0);
- sloth(setA,4.4,-4.3,0.95,-0.4,0.55);
+ perchBranch(setA,1.05,-2.75,3.6,0.52);
+ harpyBird(setA,1.05,-2.85,1.3,0.5,'strike',0);
+ sloth(setA,3.6,-4.3,0.95,-0.4,0.55);
  monkey(setA,-4.6,-5.6,1.0,0.7,0.9);perchBranch(setA,-4.6,-5.7,2.6,0.85);
  harpyBird(setA,5.8,-7.2,0.85,-0.9,'stand',1.4);perchBranch(setA,5.8,-7.3,2.4,1.85);
  board('GRIZZLY TALON?!',-6.9,5.4,-4.2,0.18,0.95,setA,'REAR CLAW');
@@ -367,7 +369,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 emergent nest
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainforest(setC);
- bigTree(setC,1.35,-5.6,1.45);
+ bigTree(setC,1.35,-5.6,1.22);
  const nest=new THREE.Group();nest.position.set(1.35,6.5,-5.6);setC.add(nest);
  for(let i=0;i<36;i++){const tw=cyl(0.05,0.07,4.6,MM.wood2,(rnd()-0.5)*1.1,(i%4)*0.11,(rnd()-0.5)*1.1,nest,7);
   tw.rotation.z=Math.PI/2+(rnd()-0.5)*0.3;tw.rotation.y=rnd()*3.14}
@@ -490,7 +492,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.88,0.8,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(0.9,1.1,-3.1));panel.visible=false;camHero(t,li,V(0.05,1.02,6.3),V(0.12,1.14,5.6),V(0.32,1.58,-2.6),V(0.36,1.64,-2.8))}
+  if(li===0){place(maya,-0.88,0.8,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(0.9,1.1,-3.1));panel.visible=false;camHero(t,li,V(-0.1,1.05,4.6),V(0.0,1.15,4.1),V(0.25,1.5,-2.4),V(0.28,1.55,-2.6))}
   else if(li===21){camCrane(t,li,V(off-1.6,8.6,5.4),V(off-0.9,8.1,4.0),V(off+1.25,7.2,-5.25),V(off+1.3,7.35,-5.3))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
@@ -522,7 +524,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 // Gerbang dialog 02:38: pembicara medium-closeup, wajah utuh margin aman.
 const CHARMAP={maya,finn};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
- c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
+ c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;if(li===0){window.__speaker={li,sp,reframed:false};return}
  const tanF=Math.tan(fov*Math.PI/360),dNeed=0.66/(0.25*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
