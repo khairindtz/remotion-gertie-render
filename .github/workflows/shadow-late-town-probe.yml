@@ -20,13 +20,19 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,22,79,148,213,275,349,428,496,566,637,711,780,850,924,989,1059,1120,1194,1264,1334,1403,1477,1559,1638,1708,1782,1857,1938,2008,2087,2160,2230,2305,2375,2449,2525,2596,2685,2761,2834,2907"
-          timeout 900 node render.mjs seq "0-44"
-          ls stills | wc -l; ls seq | wc -l
+          timeout 1500 node render.mjs stills "0,19,73,138,199,256,326,399,464,529,594,664,729,794,863,924,982,1047,1116,1181,1246,1312,1381,1458,1531,1596,1665,1738,1808,1877,1946,2023,2096,2161,2235,2304,2361,2427,2508,2584,2658,2723"
+          timeout 900 node render.mjs seq "214-252"
+          timeout 900 node render.mjs seq2 "1962-2000"
+          timeout 900 node render.mjs seq3 "2108-2146"
+          timeout 900 node render.mjs seq4 "2452-2490"
+          ls stills | wc -l; ls seq seq2 seq3 seq4 | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: shadow-late-town-stills
           path: |
             shadow-late-town/stills
             shadow-late-town/seq
+            shadow-late-town/seq2
+            shadow-late-town/seq3
+            shadow-late-town/seq4
           retention-days: 3

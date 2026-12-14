@@ -516,8 +516,8 @@ function wideHatStand(g, x, z) { // rak topi lebar (ref wide-hat.jpg)
 
 
 function cityRow(g,seed=1){const mats=[M.plaster,M.plaster2,texM(P.plaster(61,12),2,2,'#e8c8a8'),texM(P.plaster(71,200),2,2,'#b8cce0'),texM(P.plaster(81,330),2,2,'#e8b8c8')];
- for(let i=0;i<7;i++){bgBuilding(g,-15+i*5,-11.5-(i%2)*2.5,4.2,6+(i*seed)%5,4,mats[i%5],'#ffe2a8',0.55,i+seed);}
- for(let i=0;i<5;i++){tree(g,-9+i*4.6,-6.8+(i%2)*1.2,1.0+(i%3)*0.18,i%2===0,seed+i);lampPost(g,-7.5+i*3.8,-5.6,true);}}
+ for(let i=0;i<6;i++){bgBuilding(g,-10+i*4,-12.5-(i%2)*2,3.8,5.5+(i*seed)%4,3.6,mats[i%5],'#ffe2a8',0.55,i+seed);}
+ for(let i=0;i<5;i++){tree(g,-8+i*4,-7.2+(i%2)*1.0,0.95+(i%3)*0.15,i%2===0,seed+i);lampPost(g,-6.5+i*3.3,-5.8,true);}}
 function gearKey(g,x,z){const t=grp(g,x,0,z);
  for(const [gx,gy,gr,col] of [[-0.75,2.5,0.72,'#c8a83c'],[0.42,3.15,0.53,'#8a8f9a'],[0.58,1.85,0.43,'#b87333']]){
   const gear=grp(t,gx,gy,0);const disc=add(cyl(gr,gr,0.16,24),pbr({color:col,roughness:0.35,metalness:0.75,envMapIntensity:1.2}),0,0,0,gear);disc.rotation.x=Math.PI/2;
@@ -563,7 +563,7 @@ function buildStreet() {
   const ct = table(g, 1.55, 1.75, 1.7, 0.95, 0.8, M.white);
   const ck = cakeProp(1.05); ck.position.set(1.55, 1.18, 1.75); g.add(ck);
   anim((W2, f) => { ck.rotation.y = Math.sin(f * 0.03) * 0.25; });
-  tree(g, -5.6, -1.6, 1.1, false, 4); tree(g, 8.6, -1.8, 1.15, false, 6); tree(g, -8.2, 1.6, 0.85, true, 8);
+  tree(g, -7.4, -2.4, 1.05, false, 4); tree(g, 8.8, -2.6, 1.1, false, 6); tree(g, -8.2, 1.6, 0.85, true, 8);
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
@@ -575,9 +575,9 @@ function buildSchool() {
   lateShadow(g,-1.4,-0.1,1.0,3);lateShadow(g,2.2,-0.9,0.9,4);
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 5.0, 2.0, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
-  sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
-  sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
+  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 4.8, 1.9, 0, 3.25, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['ABC'], 1.2, 0.95, -4.7, 3.55, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
+  sign(g, ['123'], 1.2, 0.95, 4.7, 3.55, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
   add(cyl(0.42, 0.42, 0.07, 24), M.white, 0, 0, 0, clock, { cast: false }).rotation.x = Math.PI / 2;
   const hand = add(box(0.04, 0.32, 0.03), M.black, 0, 0.12, 0.06, clock, { cast: false });
@@ -678,7 +678,7 @@ function buildHome() {
   const g = setGroup('home');
   lateShadow(g,-1.5,0.0,1.0,9);lateShadow(g,2.4,-0.8,0.9,10);
   interior(g, texM(P.plaster(51, 24), 3, 2, '#f2dfc2'), M.plank);
-  sign(g, ["GRANDMA'S", 'KITCHEN'], 2.6, 1.15, 0, 5.1, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
+  sign(g, ["GRANDMA'S", 'KITCHEN'], 2.6, 1.1, 0, 4.55, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
   const dt = table(g, 0, -1.15, 4.4, 1.5, 0.85, M.wood);
   const cloth = add(box(4.5, 0.05, 1.6), toon({ color: '#e86a9a' }), 0, 0.92, -1.15, g, { cast: false });
   const pot = grp(g, 0.2, 0.95, -1.25);
@@ -712,7 +712,7 @@ function buildOffice() {
   gearKey(g,-5.1,-3.1);
   clockTower(g,4.4,-3.6);lateShadow(g,-1.6,-0.1,1.05,11);lateShadow(g,2.2,-0.9,0.9,12);
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
-  sign(g, ['LIBRARY', 'NO QUESTIONS'], 3.8, 1.35, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
+  sign(g, ['LIBRARY', 'NO QUESTIONS'], 3.8, 1.3, 0, 4.5, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
     add(tbox(2.5, 0.09, 1.1, 1.4), toon({ color: '#e8e2d4' }), 0, 0.86, 0, d);
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
@@ -739,7 +739,7 @@ function buildClinic() {
   gearKey(g,-5.2,-3.2);
   clockTower(g,4.6,-3.4);lateShadow(g,0.6,0.1,1.15,13);lateShadow(g,3.0,-0.9,0.9,14);
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
-  sign(g, ['CLOCK TOWER'], 4.2, 0.9, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(g, ['CLOCK TOWER'], 4.2, 0.9, 0, 4.65, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['SHADOW', 'CHART'], 1.2, 1.6, -4.9, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['KNOCK', 'TWICE!'], 1.4, 1.1, 4.9, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
@@ -893,10 +893,10 @@ function buildSky() {
 }
 (function townCore(){ const g = grp(scene, 0, 0, 0); ground(g, M.grass, 110, 95);
   const mats=[M.plaster,M.plaster2,texM(P.plaster(61,12),2,2,'#e8c8a8'),texM(P.plaster(71,200),2,2,'#b8cce0'),texM(P.plaster(81,330),2,2,'#e8b8c8')];
-  const spots=[[-14,-14],[14,-14],[-16,8],[16,6],[-6,-20],[8,-19],[-20,-2],[21,-14],[-13,20],[22,20],[0,17],[-24,24]];
+  const spots=[[-13,-13],[13,-13],[-6,-19],[8,-18],[0,16],[-15,14]];
   spots.forEach(([x,z],i)=>{ const h=grp(g,x,0,z,(i%5-2)*0.16);
-    add(tbox(4.6,3.6+(i%3),4,2.2),mats[i%5],0,(3.6+(i%3))/2,0,h);
-    const rf=add(new THREE.ConeGeometry(3.6,1.5,4),toon({color:['#b8564e','#7a5fd0','#159a8c','#e0a81c'][i%4]}),0,4.3+(i%3),0,h);
+    add(tbox(4.2,2.9+(i%3)*0.6,3.6,2.2),mats[i%5],0,(2.9+(i%3)*0.6)/2,0,h);
+    const rf=add(new THREE.ConeGeometry(3.3,1.3,4),toon({color:['#b8564e','#7a5fd0','#159a8c','#e0a81c'][i%4]}),0,3.5+(i%3)*0.6,0,h);
     rf.rotation.y=Math.PI/4; rf.scale.z=0.85;
     for(const wx of[-1.2,1.2]) add(box(0.75,1.0,0.07),emissive('#ffe2a8',0.95),wx,1.9,2.03,h,{cast:false});
     add(box(0.95,2.0,0.08),M.woodD,0,1.0,2.03,h,{cast:false}); });
@@ -1102,7 +1102,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 62;
+    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
