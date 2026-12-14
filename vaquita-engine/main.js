@@ -170,13 +170,13 @@ function vaquita(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set
   ring.rotation.y=sd*0.38;ring.castShadow=false;
   const eye=sph(0.032,MM.black,sd*0.17,0.48,1.05,g);eye.castShadow=false;
   const glint=sph(0.011,MM.white,sd*0.182,0.51,1.08,g);glint.castShadow=false;
-  const lip=sph(0.07,MM.dark,sd*0.07,0.3,1.05,g);lip.scale.set(1.05,0.68,0.45);lip.castShadow=false;
+  const lip=sph(0.055,MM.dark,sd*0.062,0.3,1.05,g);lip.scale.set(1.05,0.68,0.45);lip.castShadow=false;
   const flip=sph(0.15,MM.skin2,sd*0.38,0.18,0.38,g);flip.scale.set(1.35,0.26,0.72);flip.rotation.z=sd*-0.38;flip.rotation.y=sd*0.3;
   const fluke=sph(0.19,MM.skin2,sd*0.2,0.27,-1.05,g);fluke.scale.set(1.5,0.24,0.58);fluke.rotation.y=sd*-0.45}
  const mouth=mesh(new THREE.TorusGeometry(0.058,0.011,8,20,Math.PI*0.8),MM.black,0,0.32,1.08,g);
  mouth.rotation.z=Math.PI*1.1;mouth.castShadow=false;
- const dShape=new THREE.Shape();dShape.moveTo(-0.26,0);dShape.quadraticCurveTo(-0.04,0.38,0.08,0.46);
- dShape.quadraticCurveTo(0.17,0.22,0.26,0);dShape.closePath();
+ const dShape=new THREE.Shape();dShape.moveTo(-0.33,0);dShape.quadraticCurveTo(-0.06,0.36,0.07,0.43);
+ dShape.quadraticCurveTo(0.2,0.2,0.33,0);dShape.closePath();
  const dorsal=mesh(new THREE.ExtrudeGeometry(dShape,{depth:0.05,bevelEnabled:true,bevelThickness:0.018,bevelSize:0.018,bevelSegments:1}),MM.skin2,-0.03,0.62,-0.18,g);
  dorsal.rotation.y=Math.PI/2;
  const ped=cyl(0.085,0.13,0.46,MM.skin,0,0.31,-0.82,g,12);ped.rotation.x=Math.PI/2.15;
@@ -255,7 +255,7 @@ function crate(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);
 // SET A x0 pantai Teluk utara + vaquita hero muncul + panga
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);dock(setA,0,-1.4,0);panga(setA,6.4,-5.4,0.5);panga(setA,-8.6,-7.6,-0.4);
- heroVaqA=vaquita(setA,-0.82,0.18,-2.5,1.36,0.32);bgAnimals.push(vaquita(setA,2.9,-0.08,-5.8,1.05,-0.4));
+ heroVaqA=vaquita(setA,-0.74,0.18,-2.55,1.3,0.32);bgAnimals.push(vaquita(setA,2.9,-0.08,-5.8,1.05,-0.4));
  board('DARK EYE RINGS!',-2.65,2.45,-5,0.14,0.72,setA,'VAQUITA');board('NORTHERN GULF',2.65,2.45,-5,-0.14,0.72,setA,'CALIFORNIA, MEXICO');
  board('SMALLEST PORPOISE',0,4.25,-11,0,0.95,setA,'ONLY HERE')}
 // SET B x40 jaring insang ilegal diangkat/dipotong + totoaba (tanpa jeratan grafis)
@@ -345,7 +345,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*0.55*mx;
   if(ak===5)z1-=eu*0.55;
   if(li===0){x1=off+0.16;z1=0.55;x2=off+1.3;z2=-0.2}
-  if(heroVaqA){heroVaqA.position.x=li===0?-0.82:-0.3;heroVaqA.position.z=li===0?-2.5:-3.15}
+  if(heroVaqA){heroVaqA.position.x=li===0?-0.74:-0.3;heroVaqA.position.z=li===0?-2.55:-3.15}
   duo(x1,z1,x2,z2,li===0?0.1:mx*s[4],li===0?-0.18:mx*s[5]);if(li===0)theo.root.visible=false;
   idle(mara,t);idle(theo,t);
   if(ak===3)SR.clipAt(mara,'walk',t*1.5);
@@ -370,7 +370,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   const spX=sp==='mara'?x1:sp==='theo'?x2:off,spZ=sp==='mara'?z1:sp==='theo'?z2:0.2;
   const otX=sp==='mara'?x2:x1;
   const axX=off+(spX-off)*0.38;
-  if(li===0)camHero(t,li,V(off+0.1,1.0,4.62),V(off+0.16,1.1,4.2),V(off-0.02,1.0,-0.4),V(off+0.02,1.04,-0.5));
+  if(li===0)camHero(t,li,V(off+0.1,1.0,4.88),V(off+0.16,1.1,4.46),V(off-0.02,1.0,-0.4),V(off+0.02,1.04,-0.5));
   else if(type==='crane'&&li===35)camCrane(t,li,V(off,3.6,8.8),V(off,2.7,7.6),V(off,1.05,-0.6),V(off,1.05,-0.7));
   else if(type==='crane')camCrane(t,li,V(off+mx*1.0,4.6,9.2),V(off+mx*0.45,3.0,7.4),V(off,1.12,-2.0),V(off+mx*0.1,1.08,-2.2));
   else if(sp==='narr')camWide(t,li,V(off-mx*0.7,type==='dolly'?1.35:1.7,7.35),V(off-mx*0.45,type==='dolly'?1.45:1.55,6.9),V(off,1.05,-0.6),V(off,1.05,-0.7));
