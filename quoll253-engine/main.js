@@ -186,7 +186,7 @@ function quoll(parent,x,z,s=1,ry=0,mode='stand',y=0,spottedTail=true){
    sph(0.035,MM.nose,i*0.16,0.38,0.53,g);
    for(const sd of[-1,1])sph(0.028,MM.pupil,i*0.16+sd*0.05,0.46,0.5,g)}}
  // LONG thick tail, white spots continuing (diagnostic) or plain (northern comparison)
- for(let i=0;i<11;i++){const t=i/10,tx=Math.sin(t*2.4)*0.42,ty=0.52-t*0.3+t*t*0.55,tz=-1.02-t*1.05,seg=sph(0.135-t*0.05,MM.coat,tx,ty,tz,g);
+ for(let i=0;i<11;i++){const t=i/10,tx=Math.sin(t*2.6)*0.55,ty=0.52-t*0.28+t*t*0.72,tz=-1.02-t*1.0+t*t*0.55,seg=sph(0.135-t*0.05,MM.coat,tx,ty,tz,g);
   seg.scale.set(0.9,0.95,1.2);
   if(spottedTail&&i>0){const sp=sph(0.068-t*0.022,MM.faceW,tx+(i%2?0.1:-0.1),ty+0.07,tz,g);
    sp.scale.set(0.75,0.55,1.25);sp.castShadow=false;
@@ -282,7 +282,7 @@ function forest(parent,rocky=false){
 // SET A x0 hero spotted tail forest log
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- quoll(setA,-1.3,0.15,0.82,1.5,'stand');
+ quoll(setA,-0.75,-0.35,0.8,2.25,'stand');
  quoll(setA,3.4,-4.4,1.0,-0.85,'stalk');
  board('SPOTS ON ITS TAIL?!',-6.9,3.7,-4.2,0.18,0.95,setA,'ONLY THIS QUOLL');
  board('NOT A CAT',7.0,3.7,-4.2,-0.18,0.92,setA,'MARSUPIAL HUNTER');
@@ -322,8 +322,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.fillStyle='#c83a2a';g.beginPath();g.arc(484,672,17,0,7);g.fill();
   g.fillStyle='#ffffff';g.textAlign='center';g.font='48px Anton, sans-serif';g.fillText('EASTERN AUSTRALIA',w/2,44);
   g.font='38px Anton, sans-serif';g.fillText('+ TASMANIA',w/2,744)});
- const map=mesh(new THREE.PlaneGeometry(3.5,4.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-2.9,3.15,-8.9,setD);map.castShadow=false;
- box(3.7,4.4,0.12,MM.wood,-2.9,3.0,-9.08,setD);
+ const map=mesh(new THREE.PlaneGeometry(3.5,4.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-2.1,3.15,-8.9,setD);map.castShadow=false;
+ box(3.7,4.4,0.12,MM.wood,-2.1,3.0,-9.08,setD);
  board('NEAR THREATENED?',-6.9,3.9,-4.2,0.15,0.9,setD,'IUCN GLOBAL');
  board('ENDANGERED HERE',7.0,3.9,-4.2,-0.15,0.9,setD,'AUSTRALIAN LAW');
  board('NEVER A PET',0,5.4,-11.0,0,1.0,setD,'WILD + RESPECT')}
