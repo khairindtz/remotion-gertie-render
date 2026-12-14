@@ -214,8 +214,8 @@ const fanTex=canvasTex(512,512,(g,w,h)=>{
  g.clearRect(0,0,w,h);const cx=256,cy=256;
  for(const [r,col] of [[248,'#ffffff'],[234,'#f7b81e'],[208,'#f28c1e'],[150,'#12a8b8']]){
   g.fillStyle=col;g.beginPath();g.ellipse(cx,cy,r,r*0.88,0,0,7);g.fill()}
- g.fillStyle='#0a6a5e';g.beginPath();g.ellipse(cx,cy-88,86,62,0,0,7);g.fill();
- g.fillStyle='#d83a1e';for(const dx of[-52,-18,18,52]){g.beginPath();g.ellipse(cx+dx,cy+42,13,118,dx*0.0016,0,7);g.fill()}
+ g.fillStyle='#0a6a5e';g.beginPath();g.ellipse(cx,cy-118,78,48,0,0,7);g.fill();
+ g.fillStyle='#d83a1e';for(const dx of[-58,-20,20,58]){g.beginPath();g.ellipse(cx+dx,cy+36,21,132,dx*0.0016,0,7);g.fill()}
  g.fillStyle='#1e6ac8';for(const dx of[-96,-70,70,96]){g.beginPath();g.ellipse(cx+dx,cy+18,9,92,dx*0.0012,0,7);g.fill()}
  g.fillStyle='#0a2a5e';for(let i=0;i<9;i++){const a=i/9*6.28;
   g.beginPath();g.ellipse(cx+Math.cos(a)*128,cy+Math.sin(a)*108,10,10,0,0,7);g.fill()}
@@ -234,20 +234,20 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  const fanG=new THREE.Group();fanG.position.set(0,0.62,-0.34);fanG.rotation.x=-0.14;sp.add(fanG);
  CERATA.push({g:fanG,ph:rnd()*6.28,rz:0});
  const fan=mesh(new THREE.CircleGeometry(0.82,40),new THREE.MeshStandardMaterial({map:fanTex,transparent:true,roughness:0.45,side:THREE.DoubleSide}),0,0,0,fanG);
- fan.castShadow=true;
+ fan.castShadow=true;fan.scale.set(1.28,0.92,1);
  const fanBack=sph(0.5,mat('#7a2e12',0.8),0,0,-0.16,fanG);fanBack.scale.set(1.25,1.25,0.4);
  limbTube(sp,[[0,0.08,-0.05],[0,0.34,-0.26],[0,0.58,-0.34]],0.07,mat('#2a1c12',0.85));
  // cephalothorax boxy dark, orange/blue brow stripes, big front eyes, white pedipalps
  const headG=new THREE.Group();headG.position.set(0,0.14,0.34);sp.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
- const thorax=sph(0.34,mat('#2a1c12',0.8),0,0,0,headG);thorax.scale.set(1.05,0.82,1.15);
+ const thorax=sph(0.34,mat('#5c4630',0.8),0,0,0,headG);thorax.scale.set(1.05,0.82,1.15);
  const brow=sph(0.3,mat('#f28c1e',0.7),0,0.2,0.18,headG);brow.scale.set(1.05,0.32,0.7);
  const brow2=sph(0.28,mat('#1e6ac8',0.7),0,0.27,0.1,headG);brow2.scale.set(1.0,0.26,0.65);
  for(const sd of[-1,1]){
-  const eye=sph(0.085,MM.black,sd*0.14,0.05,0.36,headG);eye.castShadow=false;
+  const eye=sph(0.095,mat('#0a3a2e',0.35),sd*0.14,0.05,0.36,headG);eye.castShadow=false;
   const glint=sph(0.026,MM.white,sd*0.11,0.1,0.43,headG);glint.castShadow=false;
   const side=sph(0.045,MM.black,sd*0.33,0.1,0.18,headG);side.castShadow=false;
   limbTube(headG,[[sd*0.13,-0.14,0.3],[sd*0.2,-0.3,0.46]],0.055,MM.white);
-  const palp=sph(0.09,MM.white,sd*0.21,-0.32,0.48,headG);palp.scale.set(0.8,1.15,0.8);}
+  const palp=sph(0.115,MM.white,sd*0.21,-0.32,0.48,headG);palp.scale.set(0.85,1.25,0.85);}
  // eight legs: pairs 1,2,4 on ground banded; pair 3 elongated raised, black brush white tip
  const legMat=mat('#241812',0.85),bandMat=mat('#e8dcc0',0.85);
  for(const sd of[-1,1]){
