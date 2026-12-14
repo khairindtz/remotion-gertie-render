@@ -130,6 +130,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -429,7 +430,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.72,0.7,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.1,1.05,7.4),V(0.16,1.16,6.6),V(0.3,1.5,-2.8),V(0.34,1.56,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-0.9,1.9,3.4),V(off-0.7,1.8,2.9),V(off+1.05,1.0,-3.7),V(off+1.1,1.05,-3.8))}
+  else if(li===15){camSnap(t,li,V(off-3.8,1.85,2.6),V(off-3.5,1.75,2.1),V(off-2.0,0.9,-3.9),V(off-1.95,0.95,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
