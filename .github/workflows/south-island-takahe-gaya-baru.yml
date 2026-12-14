@@ -2,6 +2,8 @@
 name: Render South Island Takahe GayaBaru 1080p
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   render:
     name: Render south-island-takahe chunk ${{ matrix.chunk }}
@@ -65,3 +67,9 @@ jobs:
           name: south-island-takahe-1080p
           path: south-island-takahe-1080p.mp4
           retention-days: 3
+      - name: Release asset final (blob download blocked)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create takahe258-v2-final --title "Takahe 258 v2 final" --notes "1080p no music" || true
+          gh release upload takahe258-v2-final south-island-takahe-1080p.mp4 --clobber

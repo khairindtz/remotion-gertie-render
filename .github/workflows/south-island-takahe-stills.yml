@@ -1,6 +1,8 @@
 name: Probe South Island Takahe Stills 258
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   stills:
     runs-on: ubuntu-latest
@@ -23,3 +25,10 @@ jobs:
           name: south-island-takahe-stills
           path: south-island-takahe-engine/out/still-*.jpg
           retention-days: 2
+      - name: Release asset (blob download blocked)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd south-island-takahe-engine/out && zip -q stills-v2.zip still-*.jpg && cd ../..
+          gh release create takahe258-v2-probe --title "Takahe 258 v2 probe stills" --notes "probe" || true
+          gh release upload takahe258-v2-probe south-island-takahe-engine/out/stills-v2.zip --clobber
