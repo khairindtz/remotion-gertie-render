@@ -134,17 +134,21 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 261 sets ref ref-photos/: weka cokelat kaya mottled hitam-abu, garis alis pucat,
 // paruh panjang meruncing cokelat kemerahan, sayap tereduksi, ekor runcing, kaki kokoh =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
  for(let i=0;i<5200;i++){g.strokeStyle=['#6e8a48','#4e6a34','#86a058','#3e5a2c','#9ab06a'][i%5];g.globalAlpha=0.65;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*20);g.stroke()}g.globalAlpha=1},7,7);
-const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e4a2c';g.fillRect(0,0,w,h);
- for(let rI=0;rI<14;rI++)for(let cI=0;cI<10;cI++){const x=cI*54+(rI%2)*27,y=rI*38;
-  g.fillStyle=['#7d5636','#5d3e24','#8a653e','#4e3420','#96754c'][(rI*3+cI)%5];
-  g.beginPath();g.ellipse(x,y,30,24,0.35,0,7);g.fill();
-  g.strokeStyle='#33241a';g.lineWidth=4;g.beginPath();g.moveTo(x-18,y-14);g.lineTo(x+16,y+16);g.stroke();
-  g.strokeStyle='#a8885e';g.lineWidth=2;g.beginPath();g.ellipse(x,y,30,24,0.35,0.2,2.8);g.stroke()}},5,5);
+const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6b452a';g.fillRect(0,0,w,h);
+ for(let i=0;i<26000;i++){const x=rnd()*w,y=rnd()*h,l=5+rnd()*11;
+  g.strokeStyle=['#3a2718','#241812','#8a653e','#a8885e','#c9b18a','#54371f','#75502f'][i%7];
+  g.globalAlpha=0.5+rnd()*0.45;g.lineWidth=1+rnd()*1.3;
+  g.beginPath();g.moveTo(x,y);g.lineTo(x+l*0.55,y+l);g.stroke()}
+ for(let i=0;i<5000;i++){g.fillStyle=['#2e2014','#d8c8a8','#96754c'][i%3];g.globalAlpha=0.35+rnd()*0.4;
+  g.beginPath();g.ellipse(rnd()*w,rnd()*h,1.2+rnd()*2.2,0.8+rnd()*1.4,0.6,0,7);g.fill()}
+ g.globalAlpha=1},3,3);
 const texBarkW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e3a28';g.fillRect(0,0,w,h);
  for(let i=0;i<800;i++){g.fillStyle=['#3e2c1c','#5f4830','#6e5a3c','#2e2014'][i%4];g.globalAlpha=0.5;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*24,3+rnd()*11,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,3);
@@ -172,7 +176,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
   g.lineWidth=9;for(const tx of[-26,0,26]){g.beginPath();g.moveTo(w*0.44+dx,502);g.lineTo(w*0.44+dx+tx,528);g.stroke()}g.lineWidth=15}
  g.textAlign='center';g.font='76px Anton, sans-serif';g.fillStyle='#4e3420';g.fillText('WEKA',w/2,h*0.90);
  g.font='46px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('STOLE MY SPOON?!',w/2,h*0.97);});
-const MM={feather:mat('#ffffff',0.95,0,texFeather),brown:mat('#6e4a2c',0.95),brownD:mat('#4e3420',0.95),
+const MM={feather:mat('#ffffff',0.95,0,texFeather),featherD:mat('#c8b096',0.95,0,texFeather),featherL:mat('#e8dcc8',0.95,0,texFeather),brown:mat('#6e4a2c',0.95),brownD:mat('#4e3420',0.95),
  brownL:mat('#8a653e',0.95),cream:mat('#d8c8a8',0.9),bill:mat('#8a4a38',0.5),billD:mat('#7d4030',0.5),
  leg:mat('#8a4a38',0.6),eye:mat('#1a120c',0.25),white:mat('#ffffff',0.85),black:mat('#22262a',0.8),
  claw:mat('#3a2a24',0.5),chick:mat('#7d6a4e',0.98),chickD:mat('#5d4e38',0.98),
@@ -195,48 +199,52 @@ function spoon(parent,x,y,z,ry=0,s=1){const g=new THREE.Group();g.position.set(x
  return g}
 function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
- const chick=mode==='chick', bodyY=chick?0.4:0.74;
- const body=sph(0.6,chick?MM.chick:MM.feather,0,bodyY,0,g);body.scale.set(0.76,0.8,1.22);body.rotation.x=0.08;
- const breast=sph(0.46,chick?MM.chickD:MM.brownL,0,bodyY-0.12,0.36,g);breast.scale.set(0.66,0.88,0.7);
- const back=sph(0.54,chick?MM.chickD:MM.brownD,0,bodyY+0.27,-0.16,g);back.scale.set(0.7,0.52,1.08);back.rotation.x=0.2;
- // reduced folded wings, layered streaked feathers
+ const chick=mode==='chick', bodyY=chick?0.38:0.7, F=chick?MM.chick:MM.feather, FD=chick?MM.chickD:MM.featherD, FL2=chick?MM.chick:MM.featherL;
+ // elongated horizontal rail body (long axis z), tapered rear, low breast -- NOT round/frontal
+ const body=sph(0.58,F,0,bodyY,-0.05,g);body.scale.set(0.66,0.72,1.5);body.rotation.x=0.05;
+ const breast=sph(0.42,FL2,0,bodyY-0.2,0.42,g);breast.scale.set(0.54,0.72,0.72);
+ const back=sph(0.52,FD,0,bodyY+0.24,-0.22,g);back.scale.set(0.62,0.5,1.35);back.rotation.x=0.14;
+ const rump=sph(0.4,FD,0,bodyY+0.08,-0.78,g);rump.scale.set(0.58,0.62,0.8);
+ // tiny reduced wings held tight against flanks, tips reaching toward tail
  for(const sd of[-1,1]){
-  const wg=new THREE.Group();wg.position.set(sd*0.4,bodyY+0.26,0.16);g.add(wg);wg.rotation.z=sd*0.12;
-  const cov=sph(0.38,chick?MM.chickD:MM.brown,sd*0.07,-0.2,-0.3,wg);cov.scale.set(0.28,0.7,1.12);cov.rotation.x=0.3;
-  for(let f=0;f<5;f++){const prim=box(0.15,0.035,0.88,f%2?MM.brownD:MM.brownL,sd*(0.12+f*0.06),-0.46-f*0.045,-0.6-f*0.055,wg);
-   prim.rotation.x=0.4;prim.rotation.y=sd*f*0.08}}
- // short pointed tail flicked up
- const tail=mesh(new THREE.ConeGeometry(0.24,0.62,10),chick?MM.chickD:MM.brownD,0,bodyY+0.22,-0.82,g);
- tail.rotation.x=-1.15;tail.scale.set(0.85,1,0.55);
- // neck + head (feed = head down probing litter)
+  const wg=new THREE.Group();wg.position.set(sd*0.34,bodyY+0.3,0.22);g.add(wg);wg.rotation.z=sd*0.1;
+  const cov=sph(0.34,FD,sd*0.04,-0.22,-0.34,wg);cov.scale.set(0.2,0.52,1.15);cov.rotation.x=0.32;
+  for(let f=0;f<4;f++){const prim=box(0.07,0.025,0.72,f%2?MM.brownD:MM.brownL,sd*(0.07+f*0.035),-0.44-f*0.04,-0.62-f*0.05,wg);
+   prim.rotation.x=0.42;prim.rotation.y=sd*f*0.05}}
+ // short pointed tail, slightly cocked
+ const tail=mesh(new THREE.ConeGeometry(0.17,0.5,10),FD,0,bodyY+0.2,-1.02,g);
+ tail.rotation.x=-1.28;tail.scale.set(0.8,1,0.5);
+ // short thick neck angled forward, small head relative to body
  const feed=(mode==='feed');
- limbTube(g,[[0,bodyY+0.18,0.44],[0,bodyY+(feed?0.24:0.46),0.58],[0,bodyY+(feed?0.02:0.62),feed?0.88:0.66]],0.2,chick?MM.chick:MM.brown);
- const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?-0.02:0.7),feed?0.94:0.7);headG.scale.setScalar(1.0);g.add(headG);
+ limbTube(g,[[0,bodyY+0.12,0.5],[0,bodyY+(feed?0.14:0.34),0.66],[0,bodyY+(feed?-0.04:0.48),feed?0.92:0.8]],0.155,F);
+ const headG=new THREE.Group();headG.position.set(0,bodyY+(feed?-0.08:0.54),feed?0.98:0.86);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
- if(feed)headG.rotation.x=0.6;
- const head=sph(0.24,chick?MM.chick:MM.brown,0,0.02,-0.02,headG);head.scale.set(0.78,0.9,1.18);
- const crown=sph(0.2,chick?MM.chickD:MM.brownD,0,0.15,-0.08,headG);crown.scale.set(0.74,0.55,1.05);
- for(const sd of[-1,1]){ // pale brow stripe
-  const brow=box(0.03,0.045,0.34,MM.cream,sd*0.165,0.13,0.08,headG);brow.rotation.x=-0.12;
-  sph(0.042,MM.eye,sd*0.16,0.07,0.16,headG);
-  const hi=sph(0.014,MM.white,sd*0.16-0.014,0.1,0.2,headG);hi.castShadow=false}
- // long strong tapered reddish bill
- const upper=mesh(new THREE.ConeGeometry(0.075,0.68,12),chick?MM.chickD:MM.bill,0,0.02,0.5,headG);
- upper.rotation.x=Math.PI/2+0.06;upper.scale.set(0.62,1,1);
- limbTube(headG,[[0,-0.1,0.2],[0,-0.13,0.44],[0,-0.12,0.66]],0.045,chick?MM.chickD:MM.billD);
- if(mode==='spoon'){const sp=spoon(headG,0.05,-0.02,0.7,0.5,1.55);sp.rotation.x=-0.35;sp.rotation.z=0.2}
- if(mode==='keys'){const ring=mesh(new THREE.TorusGeometry(0.11,0.025,8,20),MM.alu,0,-0.2,0.66,headG);
-  box(0.05,0.2,0.02,MM.yellow,0.07,-0.36,0.66,headG);box(0.05,0.16,0.02,MM.alu,-0.07,-0.34,0.66,headG)}
- // sturdy reddish legs + long toes
+ if(feed)headG.rotation.x=0.55;
+ const head=sph(0.19,F,0,0.01,0,headG);head.scale.set(0.72,0.86,1.3);
+ const crown=sph(0.16,FD,0,0.11,-0.06,headG);crown.scale.set(0.68,0.5,1.15);
+ const cheek=sph(0.13,FL2,0,-0.07,0.08,headG);cheek.scale.set(0.66,0.62,1.05);
+ for(const sd of[-1,1]){ // pale brow stripe + dark eye, profile-readable
+  const brow=box(0.025,0.035,0.3,MM.cream,sd*0.125,0.1,0.05,headG);brow.rotation.x=-0.1;
+  sph(0.034,MM.eye,sd*0.125,0.045,0.13,headG);
+  const hi=sph(0.011,MM.white,sd*0.125-0.01,0.07,0.16,headG);hi.castShadow=false}
+ // strong narrow pointed bill ~5cm, slightly downcurved (NOT wide duck bill)
+ const upper=mesh(new THREE.ConeGeometry(0.062,0.56,12),chick?MM.chickD:MM.bill,0,0.015,0.42,headG);
+ upper.rotation.x=Math.PI/2+0.14;upper.scale.set(0.52,1,1);
+ const ridge=box(0.03,0.045,0.34,MM.billD,0,0.075,0.3,headG);ridge.rotation.x=0.1;
+ limbTube(headG,[[0,-0.075,0.16],[0,-0.1,0.38],[0,-0.13,0.58]],0.034,chick?MM.chickD:MM.billD);
+ if(mode==='spoon'){const sp=spoon(headG,0.02,-0.06,0.6,1.15,1.3);sp.rotation.x=-0.18;sp.rotation.z=0.12}
+ if(mode==='keys'){const ring=mesh(new THREE.TorusGeometry(0.1,0.022,8,20),MM.alu,0,-0.18,0.58,headG);
+  box(0.045,0.18,0.02,MM.yellow,0.06,-0.33,0.58,headG);box(0.045,0.15,0.02,MM.alu,-0.06,-0.31,0.58,headG)}
+ // sturdy reddish-brown legs, long toes planted
  for(const sd of[-1,1]){
-  const stride=(mode==='walk'?sd*0.32:0);
-  const hipY=bodyY-0.36, footY=0.04, footZ=stride;
-  const thigh=sph(0.21,chick?MM.chick:MM.brown,sd*0.25,hipY-0.04,stride*0.4,g);thigh.scale.set(0.7,1.05,0.9);
-  limbTube(g,[[sd*0.25,hipY-0.16,stride*0.5],[sd*0.26,(hipY+footY)/2,footZ*0.75],[sd*0.26,footY+0.05,footZ]],0.055,chick?MM.chickD:MM.leg);
-  for(const [tx,tz,ta] of [[-0.13,0.2,0.5],[0,0.27,0],[0.13,0.19,-0.5],[0,-0.16,3.14]]){
-   const toe=cyl(0.032,0.042,0.36,chick?MM.chickD:MM.leg,sd*0.26+tx,footY+0.03,footZ+tz,g,8);
+  const stride=(mode==='walk'?sd*0.3:sd*0.06);
+  const hipY=bodyY-0.34, footY=0.035, footZ=stride;
+  const thigh=sph(0.18,F,sd*0.22,hipY-0.02,stride*0.4,g);thigh.scale.set(0.62,1.0,0.85);
+  limbTube(g,[[sd*0.22,hipY-0.14,stride*0.5],[sd*0.23,(hipY+footY)/2,footZ*0.75],[sd*0.23,footY+0.04,footZ]],0.048,chick?MM.chickD:MM.leg);
+  for(const [tx,tz,ta] of [[-0.12,0.2,0.5],[0,0.27,0],[0.12,0.19,-0.5],[0,-0.15,3.14]]){
+   const toe=cyl(0.024,0.034,0.4,chick?MM.chickD:MM.leg,sd*0.23+tx,footY+0.025,footZ+tz,g,8);
    toe.rotation.x=Math.PI/2;toe.rotation.y=ta;
-   const cl=mesh(new THREE.ConeGeometry(0.03,0.14,7),MM.claw,sd*0.26+tx*1.9,footY+0.03,footZ+tz*1.78,g);
+   const cl=mesh(new THREE.ConeGeometry(0.024,0.12,7),MM.claw,sd*0.23+tx*1.95,footY+0.025,footZ+tz*1.85,g);
    cl.rotation.x=Math.PI/2+(tz>0?0.45:-0.45+Math.PI)}}
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
  return g}
@@ -274,10 +282,18 @@ function forest(parent,kind='camp'){
  fern(parent,-5.6,-2.2,0.9);fern(parent,6.2,-2.6,1.0);
  beech(parent,-9.4,-9.2,1.15);beech(parent,10.0,-9.6,1.3);beech(parent,-13.2,-6.2,0.95);beech(parent,13.6,-6.6,1.0);
  beech(parent,-6.8,-11.5,1.4);beech(parent,6.4,-11.8,1.45);
- // forested hills + clouds (langit tidak kosong)
- for(let i=0;i<5;i++){const px=-22+i*11,ph=5.5+((i*53)%3);
-  const hill=mesh(new THREE.ConeGeometry(8.2,ph*0.78,8),i%2?MM.hill:MM.hill2,px,ph*0.39-1.6,-24-i*1.3,parent);hill.castShadow=false;hill.scale.z=0.7;
-  for(let k=0;k<4;k++){const c=sph(0.8+rnd()*0.5,MM.leaf2,px-2.4+k*1.6,ph*0.42+rnd()*0.8,-22.6-i*1.3,parent);c.scale.y=0.6;c.castShadow=false}}
+ // layered irregular forested ridges + scrub (NO cartoon cones)
+ for(let layer=0;layer<3;layer++){const lz=-19-layer*6.5,base=2.2+layer*1.5;
+  for(let i=0;i<9;i++){const px=-26+i*6.5+((i*37+layer*13)%3),ph=base+((i*53+layer*29)%4)*0.85;
+   const ridge=sph(3.4,[MM.hill,MM.hill2,MM.leaf][(i+layer)%3],px,ph-2.6,lz-((i*31)%3),parent);
+   ridge.scale.set(1.9+((i*17)%3)*0.35,0.62+((i*23)%3)*0.14,0.85);ridge.castShadow=false;
+   for(let k=0;k<3;k++){const sc=sph(0.55+rnd()*0.45,[MM.leaf,MM.leaf2,MM.leaf3][k%3],px-2.2+k*2.1+rnd(),ph-0.55+rnd()*0.5,lz+1.6,parent);
+    sc.scale.set(1.25,0.55,0.8);sc.castShadow=false}}}
+ // tussock / scrub clumps foreground+midground (dunia penuh, tanpa kosong lebar)
+ for(let i=0;i<26;i++){const tx=-13+rnd()*26,tz=-8.6+rnd()*7.6;
+  if(Math.abs(tx)<3.0&&tz>-3.2)continue;
+  const tu=sph(0.34+rnd()*0.3,i%3?MM.leaf3:MM.dry,tx,0.16,tz,parent);
+  tu.scale.set(1.35,0.5,1.0);tu.rotation.y=rnd()*3}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,14.5+rnd()*3.5,-34-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
  if(kind==='coast'){
@@ -329,7 +345,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 campsite forest edge hook: weka bawa sendok
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- weka(setA,1.15,-3.6,1.35,-1.12,'spoon',0);
+ weka(setA,1.7,-3.7,1.3,-1.22,'spoon',0);
  weka(setA,-5.0,-6.2,1.0,-1.2,'walk',0);
  weka(setA,5.8,-6.6,0.9,1.15,'feed',0);
  picnic(setA,-3.4,-4.6,0.35);tent(setA,6.8,-7.6,-0.4);
@@ -388,7 +404,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.26).addScaledVector(f,0.1).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Tom (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -401,8 +417,8 @@ const magnifier=new THREE.Group();scene.add(magnifier);
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,0.25).addScaledVector(f,0.05).add(V(0,-0.06,0)),dirW(c,-1,-0.3,0.4));
- arm(c,'Left',P.clone().addScaledVector(sd,-0.16).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.24).addScaledVector(f,0.02).add(V(0,-0.08,0)),dirW(c,-1,-0.3,0.4));
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.05).addScaledVector(f,0.08).add(V(0,-0.24,0)),dirW(c,1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -411,7 +427,7 @@ const stick=new THREE.Group();scene.add(stick);
 function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.42);P.y=1.1;
  stick.scale.setScalar(0.6);stick.position.copy(P);stick.rotation.set(0.1,c.root.rotation.y,0.14);
- arm(c,'Left',P.clone().addScaledVector(f,0.08).add(V(0,0.2,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(f,0.03).add(V(0,0.12,0)),dirW(c,1,-0.4,0.3))}
 
 
 
@@ -451,6 +467,10 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  // speaker besar menghadap/3-4 ke kamera, wajah+lip-sync terbaca (bukan profil)
+  if(sp==='maya'){maya.root.rotation.y=0.16*mx;finn.root.rotation.y*=0.45}
+  else if(sp==='finn'){finn.root.rotation.y=-0.16*mx;maya.root.rotation.y*=0.45}
+  else{maya.root.rotation.y*=0.45;finn.root.rotation.y*=0.45}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -502,24 +522,27 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={maya,finn};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.66/(0.25*2*tanF*(WW/HH));
- const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
- camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
- // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
- // frames. Continuous seek-safe blend instead: weight eases in over the line and scales
- // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
- const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
- const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const tanF=Math.tan(fov*Math.PI/360);
+ // fit head-top..feet (tinggi ~2,1 unit) dengan margin: kaki+sepatu wajib terlihat
+ const dFit=1.18/tanF;
+ const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.05,0.38);dir.normalize();
+ camera.updateMatrixWorld(true);
+ const hn0=head.clone().project(camera);
+ const feet0=c.root.position.clone().project(camera);
+ const top0=head.clone();top0.y+=0.3;const tp0=top0.project(camera);
+ const crop=clamp(Math.max((Math.abs(hn0.x)-0.4)/0.3,(-0.8-feet0.y)/0.35,(tp0.y-0.86)/0.3));
+ const excess=clamp((dist-dFit*1.55)/(dFit*0.8));
+ const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(crop,excess))*0.94;
  const need=w>0.02;
- if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
-  const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
+ if(need){const mid=head.clone();mid.y-=0.78;
+  const pos=mid.clone().addScaledVector(dir,Math.max(Math.min(dist,dFit*1.35),dFit));pos.y=Math.max(pos.y,mid.y+0.15);
+  look(vl(cam0,pos,w),vl(focus,mid,w),fov,(window.__cam&&window.__cam.roll)||0)}
  camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
  const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
  const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
  const toCam=camera.position.clone().sub(head).normalize();
  window.__speaker={li,sp,faceWidthPct:+(Math.abs(bb.x-a.x)/2*100).toFixed(1),bodyHeightPct:+(Math.abs(tp.y-fp.y)/2*100).toFixed(1),
-  headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],dist:+camera.position.distanceTo(head).toFixed(2),
+  headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],feetNdcY:+fp.y.toFixed(3),dist:+camera.position.distanceTo(head).toFixed(2),
   facingDot:+dirW(c,0,0,1).dot(toCam).toFixed(2),reframed:need}}
 window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
 function render(t){
