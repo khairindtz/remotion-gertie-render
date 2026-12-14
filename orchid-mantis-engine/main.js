@@ -246,7 +246,7 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  HOPPERS.push({g:m,x:0,y:0.18,ph:rnd()*6.28});
  const pink=mat('#fbeef4',0.62),pink2=mat('#f7c8dc',0.65),white=mat('#ffffff',0.6);
  const abdG=new THREE.Group();abdG.position.set(0,0.72,-0.42);abdG.rotation.x=-0.85;m.add(abdG);
- const abd=sph(0.42,pink,0,0.42,0,abdG);abd.scale.set(0.82,1.65,0.72);
+ const abd=sph(0.42,pink2,0,0.42,0,abdG);abd.scale.set(0.82,1.65,0.72);
  for(let i=0;i<5;i++){const st=sph(0.36,mat('#e8a8b8',0.7),0,0.05+i*0.22,0.2,abdG);
   st.scale.set(0.78,0.16,0.5);st.castShadow=false}
  limbTube(m,[[0,0.25,-0.1],[0,0.78,0.02],[0,1.22,0.14]],0.17,white);
@@ -264,14 +264,14 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  for(const sd of[-1,1]){
   const armG=new THREE.Group();armG.position.set(sd*0.3,1.08,0.3);armG.rotation.z=sd*0.22;armG.rotation.x=0.18;m.add(armG);
   CERATA.push({g:armG,ph:rnd()*6.28,rz:sd*0.22});
-  const femur=sph(0.34,pink,0,-0.28,0,armG);femur.scale.set(0.72,1.85,0.42);
+  const femur=sph(0.34,pink2,0,-0.28,0,armG);femur.scale.set(0.72,1.85,0.42);
   const tibia=sph(0.26,pink2,sd*-0.14,-0.34,0.14,armG);tibia.scale.set(0.55,1.7,0.36);
   for(let i=0;i<7;i++){const tooth=mesh(new THREE.ConeGeometry(0.035,0.13,8),mat('#c87a9a',0.8),sd*-0.24,-0.68+i*0.15,0.16,armG);
    tooth.rotation.z=sd*1.35;tooth.castShadow=false}}
  for(const sd of[-1,1])for(let i=0;i<2;i++){
   const lz=0.05-i*0.42,spread=0.72+i*0.14;
   limbTube(m,[[sd*0.2,0.55-i*0.14,lz],[sd*spread,0.62-i*0.1,lz+0.16],[sd*(spread+0.3),0.02,lz+0.42]],0.045,pink2);
-  const lobe=sph(0.3,i?pink2:white,sd*spread,0.42-i*0.08,lz+0.18,m);
+  const lobe=sph(0.3,pink2,sd*spread,0.42-i*0.08,lz+0.18,m);
   lobe.scale.set(0.55,1.35,0.3);lobe.rotation.z=sd*0.55;
   const foot=sph(0.06,mat('#c87a5a',0.85),sd*(spread+0.3),0.02,lz+0.42,m);foot.castShadow=false}
  return g}
@@ -348,7 +348,7 @@ function forest(parent,kind='day'){
   const hill=sph(8.5,i%2?MM.leaf3:MM.leaf,px,-ph*0.55,-30-i*1.4,parent);hill.castShadow=false;hill.scale.set(1.2,ph*0.16,0.5)}
  for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,15+rnd()*3.5,-35-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
- if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#c83a7a',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
+ if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#1e4a5e',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
   const moon=sph(1.0,MM.cream,7.5,10,-19,parent);moon.castShadow=false;
   for(let i=0;i<26;i++){const st=sph(0.09,MM.white,-18+rnd()*36,9.5+rnd()*8,-33-rnd()*6,parent);st.castShadow=false}}
  for(let i=0;i<12;i++){const lf=sph(0.045,MM.glow,-7+rnd()*14,1.4+rnd()*3.4,-4.5+rnd()*4,parent);
