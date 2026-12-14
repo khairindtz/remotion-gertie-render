@@ -254,7 +254,7 @@ function crate(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);
 // SET A x0 pantai Teluk utara + vaquita hero muncul + panga
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);dock(setA,0,-1.4,0);panga(setA,6.4,-5.4,0.5);panga(setA,-8.6,-7.6,-0.4);
- vaquita(setA,-1.88,-0.06,-2.95,2.05,0.55);vaquita(setA,3.9,-0.08,-5.6,1.45,-0.4);
+ vaquita(setA,-1.72,-0.06,-2.95,2.05,0.55);vaquita(setA,3.9,-0.08,-5.6,1.45,-0.4);
  board('DARK EYE RINGS!',-5.5,3.05,-4.2,0.16,0.85,setA,'VAQUITA');board('NORTHERN GULF',7.1,3.9,-3.8,-0.2,0.95,setA,'CALIFORNIA, MEXICO');
  board('SMALLEST PORPOISE',3.2,5.15,-10.5,0,0.95,setA,'ONLY HERE')}
 // SET B x40 jaring insang ilegal diangkat/dipotong + totoaba (tanpa jeratan grafis)
@@ -288,9 +288,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.74);P.y=0.98;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.62);P.y=0.98;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.2).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.24).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Finn
 const magnifier=new THREE.Group();scene.add(magnifier);
 {const ring=mesh(new THREE.TorusGeometry(0.34,0.045,10,36),MM.gold,0,0.18,0,magnifier);
