@@ -246,9 +246,9 @@ function quetzal(parent,x,z,s=1,ry=0,mode='male',y=0){
  // upright perched trogon body (ref: breast forward, back diagonal) -- profile/diagonal, never frontal
  const body=sph(0.46,E,0,0.58,-0.02,bodyG);body.scale.set(0.72,1.12,0.86);body.rotation.x=-0.16;
  const back=sph(0.42,ET,0,0.78,-0.2,bodyG);back.scale.set(0.68,0.95,0.62);back.rotation.x=-0.3;
- const belly=sph(0.38,female?QZ.bellyF:QZ.crimson,0,0.44,0.24,bodyG);belly.scale.set(0.66,1.02,0.55);belly.rotation.x=-0.12;
+ const belly=sph(0.38,female?QZ.bellyF:QZ.crimson,0,0.46,0.18,bodyG);belly.scale.set(0.72,1.05,0.58);belly.rotation.x=-0.12;
  if(female){const redLow=sph(0.3,QZ.crimsonD,0,0.22,0.26,bodyG);redLow.scale.set(0.6,0.55,0.5)}
- const chest=sph(0.34,E,0,0.88,0.18,bodyG);chest.scale.set(0.68,0.72,0.55);
+ const chest=sph(0.36,E,0,0.84,0.16,bodyG);chest.scale.set(0.68,0.72,0.55);
  // wings: smooth elongated coverts with pointed tips along flank (ref), black flight feathers behind
  for(const sd of[-1,1]){
   const wg=new THREE.Group();wg.position.set(sd*0.3,0.92,-0.02);bodyG.add(wg);
@@ -262,22 +262,22 @@ function quetzal(parent,x,z,s=1,ry=0,mode='male',y=0){
  for(const sd of[-1,1]){const rect=sph(0.26,QZ.greyF,sd*0.13,-0.34,-0.36,bodyG);
   rect.scale.set(0.34,1.55,0.24);rect.rotation.x=0.4}
  // ELONGATED UPPER-TAIL COVERTS: flowing ribbons, much longer than body (male breeding)
- const covLen=female?0.95:2.35;
+ const covLen=female?1.05:2.85;
  for(let i=0;i<(female?2:4);i++){const dx=(i-(female?0.5:1.5))*0.09,sway=(i%2?0.16:-0.12);
   ribbon(bodyG,[[dx,0.32,-0.38],[dx+sway*0.4,-covLen*0.34,-0.62],[dx+sway,-covLen*0.68,-0.78],[dx+sway*0.5,-covLen,-0.7]],
-   female?0.055:0.075,i%2?QZ.teal:QZ.emerald)}
+   female?0.07:0.12,i%2?QZ.teal:QZ.emerald)}
  // head + bristly crest + short bill (yellow male / grey female)
  const headG=new THREE.Group();headG.position.set(0,1.24,0.2);bodyG.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  const head=sph(0.27,female?QZ.femaleD:E,0,0,0,headG);head.scale.set(0.86,0.92,1.0);
  const throat=sph(0.2,E,0,-0.2,0.08,headG);throat.scale.set(0.8,0.8,0.8);
  for(let i=0;i<15;i++){const a=-0.5+i/14*2.2;
-  const spike=mesh(new THREE.ConeGeometry(0.02,0.3,5),female?QZ.femaleD:QZ.gold,
-   Math.sin(a)*0.16,0.24+Math.cos(a*0.7)*0.08,-0.05-Math.abs(Math.sin(a))*0.12,headG);
+  const spike=mesh(new THREE.ConeGeometry(0.03,0.46,5),female?QZ.femaleD:QZ.gold,
+   Math.sin(a)*0.18,0.3+Math.cos(a*0.7)*0.1,-0.05-Math.abs(Math.sin(a))*0.12,headG);
   spike.rotation.z=-Math.sin(a)*0.75;spike.rotation.x=-0.35-Math.abs(a)*0.18}
  for(const sd of[-1,1]){sph(0.045,QZ.blackF,sd*0.2,0.05,0.15,headG);
   const hi=sph(0.014,MM.white,sd*0.2-0.012,0.085,0.185,headG);hi.castShadow=false}
- const bill=mesh(new THREE.ConeGeometry(0.075,0.3,10),female?QZ.billG:QZ.billY,0,-0.03,0.36,headG);
+ const bill=mesh(new THREE.ConeGeometry(0.095,0.38,10),female?QZ.billG:QZ.billY,0,-0.03,0.4,headG);
  bill.rotation.x=Math.PI/2+0.32;bill.scale.set(0.72,1,1);
  const billLow=mesh(new THREE.ConeGeometry(0.05,0.2,8),female?QZ.billG:QZ.billY,0,-0.11,0.3,headG);
  billLow.rotation.x=Math.PI/2+0.15;billLow.scale.set(0.66,1,1);
@@ -431,8 +431,8 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 cloud-forest perch hook: quetzal jantan covert mengalir
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- perch(setA,1.35,1.02,-3.8,4.2,0.45);
- quetzal(setA,1.35,-3.8,1.28,1.15,'male',1.18);
+ perch(setA,1.25,1.1,-3.2,4.4,0.45);
+ quetzal(setA,1.25,-3.2,1.52,1.12,'male',1.28);
  perch(setA,-4.7,1.35,-6.2,3.2,-0.4);
  quetzal(setA,-4.7,-6.2,0.95,-1.1,'female',1.5);
  perch(setA,5.9,1.6,-6.8,3.4,0.6);
@@ -460,7 +460,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('STRUCTURAL COLOUR',0,8.2,-11.0,0,1.0,setB,'GREEN GOLD BLUE')}
 // SET C x+80 dead snag nest cavity + respect Maya/Mexica
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{forest(setC,'coast');
+{forest(setC,'floor');
  snag(setC,-2.0,-4.4,1.15);
  quetzal(setC,-1.55,-3.75,1.15,1.05,'male',2.55);
  perch(setC,3.6,1.5,-4.6,3.4,-0.45);
@@ -588,14 +588,14 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.2,-3.8));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.48,3.2,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.2,-3.8));panel.visible=false;camHero(t,li,V(0.0,1.05,7.7),V(0.05,1.12,7.05),V(0.3,1.55,-2.2),V(0.35,1.6,-2.4))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
-  else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
+  else if(excursion)camSnap(t,li,V(off-mx*0.6,2.0,2.9),V(off-mx*0.9,1.85,2.15),V(off-mx*2.1,1.7,-3.6),V(off-mx*2.2,1.65,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
-  else if(type==='crane')camCrane(t,li,V(off+mx*0.5,4.2,8.2),V(off+mx*0.1,2.7,6.1),V(off+mx*0.3,1.65,-3.2),V(off+mx*0.4,1.6,-3.6));
+  else if(type==='crane')camCrane(t,li,V(off+mx*0.5,3.7,7.1),V(off+mx*0.1,2.5,5.4),V(off+mx*0.3,1.55,-3.2),V(off+mx*0.4,1.5,-3.6));
   else if(type==='whip')camWhip(t,li,V(off-mx*2.7,1.6,4.1),V(off+mx*2.1,1.6,3.9),V(off-mx*1.1,1.5,-1.4),V(off+mx*0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+mx*1.9,1.45,2.9),V(off+mx*2.5,1.6,4.4),V(off,1.4,-1.6),V(off-mx*0.1,1.45,-1.8));
   shadowR=type==='crane'?16:11;
