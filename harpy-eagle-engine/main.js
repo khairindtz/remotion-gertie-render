@@ -125,6 +125,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 257 sets ref ref-photos/: kepala abu pucat, jambul ganda abu-hitam, disk wajah,
 // pita dada hitam, perut putih, sayap slate gelap lebar, ekor bergaris, kaki kuning tebal,
 // cakar belakang sangat besar =====
@@ -329,8 +330,8 @@ function perchBranch(parent,x,z,len=3.4,y=0.52){const b=cyl(0.13,0.17,len,MM.bar
 // SET A x0 canopy perch hook
 const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);
- perchBranch(setA,1.05,-2.75,3.6,0.52);
- harpyBird(setA,1.05,-2.85,1.3,0.5,'strike',0);
+ perchBranch(setA,0.5,-1.95,3.2,0.88);
+ harpyBird(setA,0.48,-2.05,1.08,0.45,'strike',0.38);
  sloth(setA,3.6,-4.3,0.95,-0.4,0.55);
  monkey(setA,-4.6,-5.6,1.0,0.7,0.9);perchBranch(setA,-4.6,-5.7,2.6,0.85);
  harpyBird(setA,5.8,-7.2,0.85,-0.9,'stand',1.4);perchBranch(setA,5.8,-7.3,2.4,1.85);
@@ -492,7 +493,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.88,0.8,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(0.9,1.1,-3.1));panel.visible=false;camHero(t,li,V(-0.1,1.05,4.6),V(0.0,1.15,4.1),V(0.25,1.5,-2.4),V(0.28,1.55,-2.6))}
+  if(li===0){place(maya,-0.48,1.05,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(0.9,1.1,-3.1));panel.visible=false;magnifier.visible=false;camHero(t,li,V(-0.15,1.1,5.0),V(-0.05,1.18,4.5),V(0.12,1.5,-1.6),V(0.15,1.55,-1.9))}
   else if(li===21){camCrane(t,li,V(off-1.6,8.6,5.4),V(off-0.9,8.1,4.0),V(off+1.25,7.2,-5.25),V(off+1.3,7.35,-5.3))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
@@ -533,7 +534,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
