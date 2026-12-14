@@ -218,7 +218,7 @@ function marbled(parent,x,y,z,s=1,ry=0,mode='branch'){
  const body=sph(0.56,MM.coat,0,0.6,-0.1,inner);body.scale.set(0.64,0.68,1.6);
  const chest=sph(0.46,MM.coat,0,0.62,0.62,inner);chest.scale.set(0.7,0.76,0.95);
  const hips=sph(0.48,MM.coat,0,0.64,-0.8,inner);hips.scale.set(0.72,0.78,0.95);
- const belly=sph(0.44,MM.cream,0,0.36,0.05,inner);belly.scale.set(0.56,0.46,1.4);belly.castShadow=false;
+ const belly=sph(0.44,MM.cream,0,0.36,0.05,inner);belly.scale.set(0.5,0.36,1.3);belly.castShadow=false;
  for(const sd of[-1,1])for(const [pz,py,pr] of [[0.55,0.76,0.28],[0.02,0.6,0.34],[-0.55,0.78,0.3],[-0.98,0.58,0.24]]){
   const patch=sph(pr*0.6,MM.coatD,sd*0.37,py,pz,inner);patch.scale.set(0.16,0.62,1.15);patch.castShadow=false}
  // dark dorsal stripes (ref: longitudinal marbling along back)
@@ -343,7 +343,7 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,4.6,-5.6,0.92);
  branch(setA,1.2,2.15,-4.6,8.5,0.1);
- marbled(setA,1.35,2.32,-4.55,0.92,1.5,'branch');
+ marbled(setA,1.1,2.32,-4.55,0.88,1.5,'branch');
  marbled(setA,-4.8,0.02,-6.4,0.8,1.3,'ground');
  board('TAIL = BODY?!',-6.9,5.4,-4.2,0.18,0.9,setA,'MARBLED CAT');
  board('COUNTERBALANCE',7.0,5.4,-4.2,-0.18,0.85,setA,'HELD HORIZONTAL');
@@ -469,7 +469,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,0.05,1.85,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.2,-4.4));panel.visible=false;camHero(t,li,V(0.35,1.35,7.1),V(0.4,1.42,6.5),V(0.55,1.55,-2.9),V(0.6,1.6,-3.1))}
+  if(li===0){place(maya,-0.05,2.6,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.2,-4.4));panel.visible=false;camHero(t,li,V(0.35,1.35,7.1),V(0.4,1.42,6.5),V(0.55,1.55,-2.9),V(0.6,1.6,-3.1))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
