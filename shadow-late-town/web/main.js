@@ -575,7 +575,7 @@ function buildSchool() {
   lateShadow(g,-1.4,-0.1,1.0,3);lateShadow(g,2.2,-0.9,0.9,4);
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 4.8, 1.9, 0, 3.25, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 3.9, 1.65, 0, 3.2, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.2, 0.95, -4.7, 3.55, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.2, 0.95, 4.7, 3.55, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
