@@ -59,7 +59,10 @@ export const SHOTS = [
   SH('callback',100.43,102.78,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',102.85,105.83,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// Repair 314: frame gap 2-3f antar-shot TAHAN shot sebelumnya. Fallback lama
+// ke shot terakhir membuat cta flash di tiap transisi (luma jump + kedip).
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b)
+  || [...SHOTS].reverse().find((s) => s.a <= f) || SHOTS[0];
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
