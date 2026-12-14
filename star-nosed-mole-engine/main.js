@@ -50,7 +50,7 @@ const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#17120e',flatCloth:true,noodle:true,mitten:true};
 // inga=pahlawan engineer oranye hi-vis+cap, bram=peragu kapten navy+beret
 const maya=SR.build({...base,jacket:'#14665a',jacket2:'#0d4a40',style:'tunic',details:['buttons','belt'],btn:'#333333',beltCol:'#3a2416',pattern:['vest','#f2cf2c'],hat:'boonie',hatCol:'#2a4a3a'});
-const finn=SR.build({...base,jacket:'#2a5a8e',jacket2:'#1c4268',style:'tunic',details:['collar','belt'],beltCol:'#3a2416',pattern:['stripes','#ffffff'],hat:'cap',hatCol:'#1c5a8e'});
+const finn=SR.build({...base,jacket:'#2a5a8e',jacket2:'#1c4268',style:'tunic',details:['collar','belt'],beltCol:'#3a2416',pattern:['vest','#f2a03a'],hat:'cap',hatCol:'#c83a10'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#ee7a10','#b85a08',['belt']]];
 const crowd=CROWDDEF.map(([a,b,det],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:det,pattern:[['dots','#ffffff'],['plaid','#16857a'],['hstripes','#c5a6ef'],['zigzag','#e0a60f'],['pinstripe','#bcd8f7'],['stripes','#ffffff']][i],hat:i%3===0?'cap':i%3===1?'beret':undefined,hatCol:['#2a65a8','#8e1b22','#333'][i%3]}));
 const guide=crowd[0];const ALL=[maya,finn,...crowd];
@@ -140,20 +140,21 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 263 sets ref ref-photos/: mole badan cokelat beludru memanjang, bintang pink 22 ray,
 // cakar depan pink lebar, ekor panjang; rawa cattail, lumpur, kolam =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
  for(let i=0;i<5200;i++){g.strokeStyle=['#6e8a48','#4e6a34','#86a058','#3e5a2c','#9ab06a'][i%5];g.globalAlpha=0.65;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*20);g.stroke()}g.globalAlpha=1},7,7);
-const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a3826';g.fillRect(0,0,w,h);
- for(let i=0;i<7000;i++){g.strokeStyle=['#5a4630','#3a2c1c','#6e5638','#2e2014','#7d653e'][i%5];g.globalAlpha=0.7;g.lineWidth=2;
+const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5f4a32';g.fillRect(0,0,w,h);
+ for(let i=0;i<7000;i++){g.strokeStyle=['#70563c','#4a3826','#86684a','#3a2c1c','#96754e'][i%5];g.globalAlpha=0.7;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*10,y+8+rnd()*16);g.stroke()}g.globalAlpha=1},4,4);
 const texMud=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.fillStyle=['#6e5638','#4a3826','#7d653e','#3e2c1c','#8a7a52'][i%5];g.globalAlpha=0.65;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*30,4+rnd()*13,rnd()*3,0,7);g.fill()}
  for(let i=0;i<260;i++){g.fillStyle='#2e5a66';g.globalAlpha=0.35;g.beginPath();g.ellipse(rnd()*w,rnd()*h,10+rnd()*26,3+rnd()*7,rnd()*3,0,7);g.fill()}g.globalAlpha=1},6,6);
-const texSoilW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e5638';g.fillRect(0,0,w,h);
- for(let y=0;y<h;y+=64){g.fillStyle=['#7d653e','#5a4630','#8a6a42','#4a3826'][(y/64)%4];g.globalAlpha=0.55;g.fillRect(0,y,w,30)}
+const texSoilW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#96754e';g.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=64){g.fillStyle=['#a8875c','#86684a','#b59668','#70563c'][(y/64)%4];g.globalAlpha=0.55;g.fillRect(0,y,w,30)}
  for(let i=0;i<1100;i++){g.fillStyle=['#3e2c1c','#9a7a52','#5a4630'][i%3];g.globalAlpha=0.6;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,4+rnd()*14,2+rnd()*6,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,3);
 const layerTex=canvasTex(512,640,(g,w,h)=>{
@@ -190,7 +191,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
 const MM={fur:mat('#ffffff',0.98,0,texFur),furD:mat('#33261a',0.98),pink:mat('#f2a0b5',0.55),pinkL:mat('#f7c4d2',0.55),
  paw:mat('#eeb4c0',0.6),claw:mat('#e8dcc8',0.4),eye:mat('#0e0c0a',0.25),tail:mat('#8a6a5a',0.8),
  black:mat('#14161a',0.9),white:mat('#ffffff',0.85),cream:mat('#e8e2cc',0.9),red:mat('#e83a3a',0.6),
- grass:mat('#ffffff',1,0,texGrassW),mud:mat('#ffffff',0.95,0,texMud),soil:mat('#ffffff',0.98,0,texSoilW),soilD:mat('#4a3826',0.98),
+ grass:mat('#ffffff',1,0,texGrassW),mud:mat('#ffffff',0.95,0,texMud),soil:new THREE.MeshStandardMaterial({map:texSoilW,roughness:0.98,emissive:'#4a3418',emissiveIntensity:0.38}),soilD:mat('#4a3826',0.98),
  bark:mat('#4e3a28',0.95),leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),reed:mat('#7a9a4e',0.95),
  cattail:mat('#6e4526',0.95),wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),
  rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#4e6e42',0.98),hill2:mat('#5d7f4c',0.98),
@@ -207,10 +208,10 @@ function star(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
  // 22 rays exactly: 11 per side arcs around nostrils, in plane facing +z
  for(let side=-1;side<=1;side+=2)for(let i=0;i<11;i++){
   const a=side*(0.18+i*0.29); // spread around circle, mirrored
-  const len=(i===10?0.30:0.34+((i*37)%3)*0.07);
+  const len=(i===10?0.38:0.44+((i*37)%3)*0.09);
   const dx=Math.sin(a)*len,dy=Math.cos(a)*len*0.92;
-  limbTube(g,[[side*0.05,0,0],[side*0.05+dx*0.55,dy*0.55,0.05],[side*0.05+dx,dy,0.1]],0.045,MM.pink);
-  const tip=sph(0.05,MM.pinkL,side*0.05+dx,dy,0.1,g);tip.scale.set(0.8,0.8,1.2)}
+  limbTube(g,[[side*0.05,0,0],[side*0.05+dx*0.55,dy*0.55,0.05],[side*0.05+dx,dy,0.1]],0.033,MM.pink);
+  const tip=sph(0.038,MM.pinkL,side*0.05+dx,dy,0.1,g);tip.scale.set(0.8,0.8,1.2)}
  const hub=sph(0.13,MM.pinkL,0,0,0.02,g);hub.scale.set(1.15,0.9,0.7);
  for(const sd of[-1,1]){const n=sph(0.045,MM.furD,sd*0.07,0.02,0.13,g)}
  return g}
@@ -227,15 +228,15 @@ function mole(parent,x,z,s=1,ry=0,mode='bank',y=0){
  const snout=mesh(new THREE.ConeGeometry(0.26,0.62,14),MM.fur,0,-0.04,0.55,headG);
  snout.rotation.x=Math.PI/2;snout.scale.set(0.85,1,0.8);
  for(const sd of[-1,1]){const eye=sph(0.035,MM.eye,sd*0.24,0.14,0.28,headG)}
- star(headG,0,-0.04,0.92,0.95);
+ star(headG,0,-0.04,0.92,1.3);
  // tweezer front teeth under star
  for(const sd of[-1,1]){const tooth=box(0.05,0.16,0.05,MM.white,sd*0.06,-0.34,0.72,headG);tooth.rotation.x=0.25}
  // big pink forepaws splayed with claws (ref)
  for(const sd of[-1,1]){
   limbTube(g,[[sd*0.34,0.42,0.55],[sd*0.55,0.2,0.72],[sd*0.62,0.1,0.85]],0.13,MM.furD);
-  const palm=sph(0.24,MM.paw,sd*0.64,0.1,0.92,g);palm.scale.set(1.0,0.38,1.25);palm.rotation.y=sd*0.35;
+  const palm=sph(0.2,MM.paw,sd*0.64,0.1,0.92,g);palm.scale.set(0.95,0.36,1.2);palm.rotation.y=sd*0.35;
   for(let f=0;f<5;f++){const a=sd*(0.5-f*0.25);
-   const claw=mesh(new THREE.ConeGeometry(0.04,0.3,8),MM.claw,sd*0.64+Math.sin(a)*0.26,0.07,1.18+Math.cos(a)*0.1,g);
+   const claw=mesh(new THREE.ConeGeometry(0.045,0.42,8),MM.claw,sd*0.64+Math.sin(a)*0.28,0.07,1.24+Math.cos(a)*0.1,g);
    claw.rotation.x=Math.PI/2.3;claw.rotation.y=a}}
  // small hind feet
  for(const sd of[-1,1]){
@@ -296,7 +297,8 @@ function wetland(parent,kind='bank'){
  cattail(parent,-3.9,-7.6,0.85);cattail(parent,4.4,-8.0,0.9);
  marshTree(parent,-10.2,-10.5,1.15);marshTree(parent,10.8,-11,1.3);marshTree(parent,-14,-7,0.95);marshTree(parent,14.4,-7.4,1.0);
  for(let i=0;i<5;i++){const px=-22+i*11,ph=5.5+((i*53)%3);
-  const hill=mesh(new THREE.ConeGeometry(8.2,ph*0.78,8),i%2?MM.hill:MM.hill2,px,ph*0.39-1.6,-25-i*1.3,parent);hill.castShadow=false;hill.scale.z=0.7;
+  const hill=sph(8.2,i%2?MM.hill:MM.hill2,px,-ph*0.55,-25-i*1.3,parent);hill.castShadow=false;hill.scale.set(1,ph*0.16,0.55);
+  const hillB=sph(5.6,i%2?MM.hill2:MM.hill,px+3.4,-ph*0.5,-24-i*1.3,parent);hillB.castShadow=false;hillB.scale.set(1,ph*0.14,0.5);
   for(let k=0;k<4;k++){const c=sph(0.8+rnd()*0.5,MM.leaf2,px-2.4+k*1.6,ph*0.42+rnd()*0.8,-23.6-i*1.3,parent);c.scale.y=0.6;c.castShadow=false}}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,14.5+rnd()*3.5,-34-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
@@ -320,7 +322,7 @@ function tunnelWall(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 function starModel(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
  cyl(0.07,0.09,1.7,MM.steel,0,0.85,0,g,10);
  box(1.5,0.14,0.9,MM.wood,0,0.07,0,g);
- star(g,0,2.15,0.25,2.1);
+ star(g,0,2.15,0.25,1.75);
  const labelTex=canvasTex(512,160,(c,w,h)=>{c.fillStyle='#f6ead2';c.fillRect(0,0,w,h);c.strokeStyle='#7a4c26';c.lineWidth=10;c.strokeRect(5,5,w-10,h-10);
   c.fillStyle='#14161a';c.textAlign='center';c.font='62px Anton, sans-serif';c.fillText('22 RAYS = TOUCH',w/2,102)});
  mesh(new THREE.PlaneGeometry(1.9,0.6),new THREE.MeshStandardMaterial({map:labelTex,roughness:0.85}),0,1.05,0.3,g);
@@ -332,8 +334,8 @@ function bubbleTrail(parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,
 // SET A x0 marsh bank hook: mole diagonal besar kanan, mound, cattail
 const setA=new THREE.Group();scene.add(setA);
 {wetland(setA,'bank');
- mound(setA,1.55,-3.6,1.25);
- mole(setA,1.45,-3.55,1.3,-1.05,'bank',0.42);
+ mound(setA,1.5,-2.7,1.3);
+ mole(setA,1.4,-2.65,1.45,-1.05,'bank',0.44);
  mound(setA,-4.8,-6.2,1.0);
  mole(setA,-4.8,-6.2,0.85,1.15,'bank',0.34);
  worm(setA,3.1,0.5,-2.5,0.85,0.5);
@@ -460,8 +462,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li!==35&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
-  if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.45,1.1,-3.55));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
+  if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
+  if(li===0){place(maya,-0.05,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.4,1.15,-2.65));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-3.8,1.85,2.6),V(off-3.5,1.75,2.1),V(off-2.0,0.9,-3.9),V(off-1.95,0.95,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
@@ -502,7 +504,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // frames. Continuous seek-safe blend instead: weight eases in over the line and scales
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
- const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
+ const edge=clamp((Math.abs(hn0.x)-0.28)/0.24);
  const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
