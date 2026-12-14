@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -137,6 +137,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 285 sets ref ref-photos/: kucing emas profil, garis wajah putih bertepi hitam,
 // telinga bulat punggung hitam bintik abu, ekor putih bawah ujung melengkung, kaki panjang, 6 morph =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0,w,h);
@@ -204,7 +205,7 @@ function goldencat(parent,x,z,s=1,ry=0,coat='golden',pose='stand',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const [bodyM,darkM,lightM]=COATS[coat]||COATS.golden;
  const sit=(pose==='sit'), bodyY=sit?0.62:0.86;
- const body=sph(0.58,bodyM,0,bodyY,0,g);body.scale.set(0.68,0.78,1.3);body.rotation.x=sit?-0.5:0.03;
+ const body=sph(0.58,bodyM,0,bodyY,0,g);body.scale.set(0.68,0.72,1.45);body.rotation.x=sit?-0.5:0.03;
  const chest=sph(0.44,lightM,0,bodyY-0.1,0.42,g);chest.scale.set(0.62,0.9,0.72);
  const belly=sph(0.46,MM.cream,0,bodyY-0.34,-0.05,g);belly.scale.set(0.58,0.5,1.1);
  const rump=sph(0.5,bodyM,0,bodyY+0.06,-0.52,g);rump.scale.set(0.72,0.82,0.85);
@@ -247,7 +248,7 @@ function goldencat(parent,x,z,s=1,ry=0,coat='golden',pose='stand',y=0){
   const hipX=sd*0.26, hipZ=front*0.52, hipY=bodyY-0.34;
   const thigh=sph(0.22,bodyM,hipX,hipY-0.02,hipZ+stride*0.3,g);thigh.scale.set(0.62,1.15,0.95);
   if(sit&&front<0){limbTube(g,[[hipX,hipY,hipZ],[hipX*1.25,0.28,hipZ-0.18],[hipX*1.2,0.07,hipZ+0.34]],0.085,bodyM)}
-  else limbTube(g,[[hipX,hipY-0.1,hipZ+stride*0.4],[hipX,(hipY+0.1)/2,hipZ+stride*0.8],[hipX,0.1,hipZ+stride]],0.082,bodyM);
+  else limbTube(g,[[hipX,hipY-0.1,hipZ+stride*0.4],[hipX,(hipY+0.1)/2,hipZ+stride*0.8],[hipX,0.1,hipZ+stride]],0.095,bodyM);
   const pawZ=(sit&&front<0)?hipZ+0.42:hipZ+stride+0.06;
   const paw=sph(0.13,darkM,hipX*(sit&&front<0?1.2:1),0.07,pawZ,g);paw.scale.set(0.85,0.55,1.25);
   for(let toeI=-1;toeI<=1;toeI++){const cl=mesh(new THREE.ConeGeometry(0.022,0.09,6),MM.claw,hipX+toeI*0.07,0.05,pawZ+0.18,g);cl.rotation.x=Math.PI/2+0.4}}
@@ -327,7 +328,7 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 trail camera-trap hook: kucing emas profil utuh kanan
 const setA=new THREE.Group();scene.add(setA);
 {jungle(setA,'trail');
- goldencat(setA,1.7,-3.6,1.3,-1.15,'golden','stand',0);
+ goldencat(setA,2.05,-3.95,1.45,-1.25,'golden','stand',0);
  goldencat(setA,-5.2,-6.4,0.95,1.2,'cinnamon','walk',0);
  goldencat(setA,6.0,-6.8,0.9,-1.1,'grey','sit',0);
  cameraTrap(setA,-3.2,-4.4,0.5);cameraTrap(setA,4.6,-5.4,-0.6);
