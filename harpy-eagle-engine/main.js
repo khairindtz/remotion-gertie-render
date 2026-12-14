@@ -24,13 +24,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc3b8');
 scene.fog=new THREE.Fog('#a8c8a0',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',2.12);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.70;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.79;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,10 +86,11 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3a7ca8');gr.addColorStop(0.55,'#9fc4d4');gr.addColorStop(1,'#ecd9a8');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5f9db4');gr.addColorStop(0.55,'#c4dcc4');gr.addColorStop(1,'#f2d898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
- for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
-  for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
+ for(let i=0;i<18;i++){const cl=new THREE.Group();const layer=i%3;cl.position.set(-55+rnd()*110,15+layer*5+rnd()*4,-42-layer*14-rnd()*10);scene.add(cl);
+  const cm=new THREE.MeshBasicMaterial({color:layer?'#eef2e2':'#f7f3e2',fog:false});
+  for(let k=0;k<6;k++){const s=sph(2.2+rnd()*2.4,cm,k*2.3-5.5,rnd()*0.9,rnd()*1.6,cl);s.scale.y=0.42;s.castShadow=false;s.receiveShadow=false}}}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#7a4c26';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
   g.fillStyle='#144a6a';g.textAlign='center';g.textBaseline='middle';let fs=88;g.font=`${fs}px Anton, sans-serif`;while(g.measureText(text).width>w-50&&fs>28){fs-=6;g.font=`${fs}px Anton, sans-serif`}
   g.fillText(text,w/2,sub?h/2-34:h/2);if(sub){g.fillStyle='#3a2e26';g.font='42px Anton, sans-serif';g.fillText(sub,w/2,h/2+58);}});
@@ -177,8 +178,8 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),slate:mat('#31373f',0.95),gre
  pale:mat('#c9ced2',0.9),white:mat('#f2f2ee',0.9),black:mat('#171a1f',0.85),blackSoft:mat('#262b32',0.95),
  beak:mat('#22262c',0.4),eye:mat('#1a120c',0.25),legY:mat('#e8b81e',0.65),claw:mat('#14161a',0.45),
  canopy:mat('#ffffff',1,0,texCanopy),bark:mat('#ffffff',0.95,0,texBarkS),barkD:mat('#46351f',0.95),
- leaf:mat('#3a7d44',0.98),leaf2:mat('#4f9a55',0.98),leaf3:mat('#5da05a',0.98),leafD:mat('#2a5e36',0.98),
- wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#8a6a44',0.98),soilD:mat('#6e5232',0.98),
+ leaf:mat('#3a7d44',0.98),leaf2:mat('#4f9a55',0.98),leaf3:mat('#5da05a',0.98),leafD:mat('#35704a',0.98),
+ wood:mat('#6e5136',0.95),wood2:mat('#83643f',0.95),deck:mat('#9a8266',0.97,0,texBarkS),deck2:mat('#7d6a52',0.97,0,texBarkS),soil:mat('#8a6a44',0.98),soilD:mat('#6e5232',0.98),
  rock:mat('#8a8f88',0.95),steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),olive:mat('#6a7a3a',0.85),
  sloth:mat('#7a6248',0.98),slothD:mat('#5a4630',0.98),faceTan:mat('#e6d3ae',0.9),
@@ -209,12 +210,12 @@ function harpyBird(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const headG=new THREE.Group();headG.position.set(0,bodyY+0.72,0.42);headG.scale.setScalar(1.25);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='strike')headG.rotation.x=0.35;
- const disc=sph(0.3,MM.grey,0,0.02,-0.06,headG);disc.scale.set(1.05,1.05,0.55);
+ const disc=sph(0.32,MM.grey,0,0.02,-0.06,headG);disc.scale.set(1.18,1.18,0.55);
  const head=sph(0.26,MM.pale,0,0.04,0.02,headG);head.scale.set(0.82,0.95,0.9);
  for(const sd of[-1,1])for(let i=0;i<6;i++){const a=sd*(0.25+0.55*i/5);
   const cx=Math.sin(a)*0.4,cy=0.18+Math.cos(a)*0.34;
   limbTube(headG,[[Math.sin(a)*0.1,0.16,-0.14],[cx*0.7,cy*0.85,-0.24],[cx,cy,-0.3]],0.028,MM.blackSoft);
-  const pad=sph(0.07,MM.blackSoft,cx,cy,-0.3,headG);pad.scale.set(0.65,1.8,0.4);pad.rotation.z=-a}
+  const pad=sph(0.088,MM.blackSoft,cx,cy,-0.3,headG);pad.scale.set(0.7,1.9,0.42);pad.rotation.z=-a}
  const cere=sph(0.1,MM.grey,0,0.12,0.24,headG);cere.scale.set(0.9,0.7,0.8);
  const upper=mesh(new THREE.ConeGeometry(0.13,0.46,12),MM.beak,0,0.0,0.36,headG);
  upper.rotation.x=Math.PI/2+0.45;upper.scale.set(0.85,1,1);
@@ -247,7 +248,7 @@ function harpyBird(parent,x,z,s=1,ry=0,mode='stand',y=0){
     const claw=mesh(new THREE.ConeGeometry(0.045,cl,8),MM.claw,sd*0.25+tx*1.8,footY-0.02,footZ+tz*1.7,g);
     claw.rotation.x=tz>0?2.5:0.7;claw.rotation.y=ta}}}
  if(mode==='nest'){
-  const chick=new THREE.Group();chick.position.set(0.95,0.05,0.45);chick.scale.setScalar(1.5);g.add(chick);
+  const chick=new THREE.Group();chick.position.set(0.82,0.02,0.5);chick.scale.setScalar(1.95);g.add(chick);
   const cb=sph(0.32,MM.white,0,0.4,0,chick);cb.scale.set(0.85,0.95,1.0);
   sph(0.2,MM.pale,0,0.8,0.2,chick);
   for(let i=0;i<7;i++){const a=(i/6-0.5)*1.6;const sp=mesh(new THREE.ConeGeometry(0.035,0.3,6),MM.grey,Math.sin(a)*0.2,0.95+Math.cos(a)*0.14,0.02,chick);sp.rotation.z=-a}
@@ -296,7 +297,8 @@ function bigTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 function rainforest(parent,edge=false){
  const ground=box(30,0.4,18,MM.canopy,0,-0.85,-3.5,parent);ground.castShadow=false;
  // canopy walkway deck: kaki karakter menapak papan + bayangan kontak
- for(let i=0;i<9;i++){const plank=box(7.6,0.14,0.62,i%2?MM.wood:MM.wood2,0,-0.07,2.2-i*0.66,parent);plank.castShadow=false}
+ for(let i=0;i<14;i++){const plank=box(7.6,0.14,0.4,i%2?MM.deck:MM.deck2,0,-0.07,2.5-i*0.47,parent);plank.castShadow=false}
+ for(const bx of[-3.55,3.55])box(0.22,0.3,6.4,MM.barkD,bx,-0.16,-0.5,parent);
  for(const px of[-3.6,3.6]){cyl(0.09,0.11,1.0,MM.barkD,px,0.5,1.9,parent,8);cyl(0.09,0.11,1.0,MM.barkD,px,0.5,-2.6,parent,8);
   const rail=cyl(0.035,0.035,4.6,MM.wood2,px,0.98,-0.35,parent,7);rail.rotation.x=Math.PI/2}
  {const bladeGeo=new THREE.ConeGeometry(0.09,1,6);bladeGeo.translate(0,0.5,0);
@@ -312,11 +314,18 @@ function rainforest(parent,edge=false){
     blades.setMatrixAt(bi,dummy.matrix);
     blades.setColorAt(bi,col.set(['#2e6a38','#3f8a48','#5da05a','#1e4a2a','#7ab86a'][bi%5]));bi++}}
   blades.count=bi;blades.castShadow=true;blades.receiveShadow=true;parent.add(blades)}
- bigTree(parent,-9.4,-9.6,1.15);bigTree(parent,10.0,-10.2,1.3);bigTree(parent,-13.2,-6.2,0.95);bigTree(parent,13.6,-6.6,1.0);
- for(let i=0;i<5;i++){const hill=sph(6+i*1.6,MM.leafD,-16+i*8.5,-1.4,-17-i*1.5,parent);hill.scale.y=0.42;hill.castShadow=false}
+ bigTree(parent,-7.6,-8.4,1.3);bigTree(parent,8.0,-8.8,1.45);bigTree(parent,-11.5,-5.5,1.0);bigTree(parent,11.8,-5.8,1.05);
+ for(let i=-5;i<=5;i++){const cx=i*3.0+((i*29)%3-1)*0.5,cy=5.4+((i*i*37)%4)*0.85,cz=-13.5-Math.abs(i)*0.5;
+  cyl(0.22,0.4,cy,MM.barkD,cx,cy/2-0.6,cz,parent,8);
+  for(let k=0;k<3;k++){const cr=sph(2.0-k*0.35,[MM.leaf,MM.leaf2,MM.leaf3][(i+k+9)%3],cx+(k-1)*1.1,cy+k*0.55,cz+(k%2)*0.5,parent);cr.scale.set(1.35,0.6,1.0);cr.castShadow=false}}
+ for(const ex of[-6.5,0.5,7.0]){cyl(0.3,0.5,9.5,MM.barkD,ex,4.0,-16.5,parent,8);
+  const ec=sph(2.9,MM.leaf2,ex,9.3,-16.5,parent);ec.scale.set(1.5,0.55,1.1);ec.castShadow=false}
+ for(let i=0;i<7;i++){const bx=-11+i*3.6+((i*41)%3),by=8.2+((i*53)%4)*0.9,bz=-19-(i%3)*2.5;
+  for(const sd of[-1,1]){const wg=box(0.95,0.05,0.22,MM.slate,bx+sd*0.45,by+0.14,bz,parent);wg.rotation.z=sd*0.42;wg.castShadow=false}}
+ for(let i=0;i<5;i++){const hill=sph(6+i*1.6,MM.leaf,-16+i*8.5,-0.7,-17-i*1.5,parent);hill.scale.y=0.5;hill.castShadow=false}
  // foreground leaves framing (FG layer)
- for(const [fx,fy] of [[-5.6,4.6],[5.8,5.0],[-6.2,1.2],[6.4,0.8]]){
-  for(let i=0;i<5;i++){const lf=sph(0.55,[MM.leaf,MM.leaf2,MM.leaf3][i%3],fx+(rnd()-0.5)*1.2,fy+(rnd()-0.5)*0.9,-1.8-rnd()*1.5,parent);
+ for(const [fx,fy] of [[-3.7,5.0],[3.8,5.3],[-4.0,0.5],[4.1,0.3],[-3.9,3.1],[4.0,2.8]]){
+  for(let i=0;i<5;i++){const lf=sph(0.72,[MM.leaf,MM.leaf2,MM.leaf3][i%3],fx+(rnd()-0.5)*1.1,fy+(rnd()-0.5)*0.9,-0.9-rnd()*1.4,parent);
    lf.scale.set(1.5,0.35,0.8);lf.rotation.z=rnd()*3}}
  if(edge){
   const road=box(22,0.12,2.2,MM.soil,0,-0.55,-7.6,parent);road.castShadow=false;
@@ -335,18 +344,18 @@ function perchBranch(parent,x,z,len=3.4,y=0.52){const b=cyl(0.13,0.17,len,MM.bar
 const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);
  perchBranch(setA,0.5,-1.95,3.2,0.88);
- harpyBird(setA,0.48,-2.05,1.08,0.45,'strike',0.38);
- sloth(setA,3.6,-4.3,0.95,-0.4,0.55);
- monkey(setA,-4.6,-5.6,1.0,0.7,0.9);perchBranch(setA,-4.6,-5.7,2.6,0.85);
+ harpyBird(setA,0.48,-2.3,1.24,0.45,'strike',0.38);
+ sloth(setA,3.1,-4.3,1.05,-0.4,0.55);
+ monkey(setA,-3.4,-5.2,1.1,0.7,0.9);perchBranch(setA,-3.4,-5.3,2.6,0.85);
  harpyBird(setA,5.8,-7.2,0.85,-0.9,'stand',1.4);perchBranch(setA,5.8,-7.3,2.4,1.85);
- board('GRIZZLY TALON?!',-6.9,5.4,-4.2,0.18,0.95,setA,'REAR CLAW');
- board('HARPY EAGLE',7.0,5.4,-4.2,-0.18,0.95,setA,'RAINFOREST HUNTER');
- board('OWL-LIKE FACE',-4.8,7.3,-11.0,0.15,1.02,setA,'GREY CREST RAISED')}
+ board('GRIZZLY TALON?!',0,4.7,-7.6,0,1.32,setA,'REAR CLAW');
+ board('HARPY EAGLE',-2.7,6.6,-12.0,0.12,1.2,setA,'RAINFOREST HUNTER');
+ board('OWL-LIKE FACE',2.7,6.6,-12.0,-0.12,1.2,setA,'GREY CREST RAISED')}
 // SET B x+40 talon measure
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {rainforest(setB);
  perchBranch(setB,-0.6,-3.9,4.4,0.52);
- harpyBird(setB,-0.9,-4.0,1.35,0.6,'strike',0);
+ harpyBird(setB,-0.9,-4.0,1.52,0.6,'strike',0);
  sloth(setB,3.2,-4.1,0.95,-0.4,0.55);
  // ruler prop with inch marks
  const rulerTex=canvasTex(768,192,(g,w,h)=>{g.fillStyle='#f2cf2c';g.fillRect(0,0,w,h);
@@ -355,8 +364,8 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
   for(let i=0;i<=5;i++){const x=70+i*125;g.fillRect(x-4,18,8,i%1?50:78);
    g.font='64px Anton, sans-serif';g.fillText(String(i),x,168)}
   g.font='44px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('INCHES',w-105,66);});
- const ruler=mesh(new THREE.PlaneGeometry(4.2,1.05),new THREE.MeshStandardMaterial({map:rulerTex,roughness:0.8,side:THREE.DoubleSide}),2.4,2.5,-6.4,setB);
- box(4.35,1.2,0.1,MM.wood,2.4,2.5,-6.55,setB);
+ const ruler=mesh(new THREE.PlaneGeometry(3.3,0.85),new THREE.MeshStandardMaterial({map:rulerTex,roughness:0.8,side:THREE.DoubleSide}),0.15,3.35,-6.6,setB);
+ box(3.45,1.0,0.1,MM.wood,0.15,3.35,-6.75,setB);
  const gaugeTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
   g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
   g.strokeStyle='#171a1f';g.lineCap='round';g.lineWidth=26;
@@ -365,34 +374,34 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
   g.beginPath();g.moveTo(95,150);g.lineTo(95,395);g.stroke();g.setLineDash([]);
   g.textAlign='center';g.font='78px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('3-5 INCHES',w/2,105);
   g.font='52px Anton, sans-serif';g.fillStyle='#1e4a2a';g.fillText('SOURCES DIFFER',w/2,468);});
- const gauge=mesh(new THREE.PlaneGeometry(2.7,2.7),new THREE.MeshStandardMaterial({map:gaugeTex,roughness:0.8,side:THREE.DoubleSide}),-6.2,3.4,-7.6,setB);
- box(2.85,2.85,0.1,MM.wood,-6.2,3.4,-7.72,setB);
+ const gauge=mesh(new THREE.PlaneGeometry(2.35,2.35),new THREE.MeshStandardMaterial({map:gaugeTex,roughness:0.8,side:THREE.DoubleSide}),-1.35,4.5,-8.8,setB);
+ box(2.5,2.5,0.1,MM.wood,-1.35,4.5,-8.95,setB);
  monkey(setB,-5.0,-5.4,0.95,0.7,0.9);perchBranch(setB,-5.0,-5.5,2.6,0.85);
- board('TALON MEASURE',6.9,5.5,-4.2,-0.18,0.92,setB,'NO ABSOLUTE NUMBER');
- board('SHORT BROAD WINGS',-6.9,6.2,-4.2,0.18,0.88,setB,'STEER BETWEEN TRUNKS');
- board('MONKEYS + SLOTHS',0,8.2,-11.0,0,1.0,setB,'CANOPY PREY')}
+ board('TALON MEASURE',1.55,5.6,-9.2,-0.08,1.22,setB,'NO ABSOLUTE NUMBER');
+ board('SHORT BROAD WINGS',-2.7,6.9,-12.2,0.12,1.15,setB,'STEER BETWEEN TRUNKS');
+ board('MONKEYS + SLOTHS',2.7,7.6,-12.6,-0.1,1.15,setB,'CANOPY PREY')}
 // SET C x+80 emergent nest
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainforest(setC);
- bigTree(setC,1.35,-5.6,1.22);
- const nest=new THREE.Group();nest.position.set(1.35,6.5,-5.6);setC.add(nest);
+ bigTree(setC,1.0,-4.9,1.38);
+ const nest=new THREE.Group();nest.position.set(1.0,6.35,-4.9);nest.scale.setScalar(1.28);setC.add(nest);
  for(let i=0;i<36;i++){const tw=cyl(0.05,0.07,4.6,MM.wood2,(rnd()-0.5)*1.1,(i%4)*0.11,(rnd()-0.5)*1.1,nest,7);
   tw.rotation.z=Math.PI/2+(rnd()-0.5)*0.3;tw.rotation.y=rnd()*3.14}
  cyl(2.15,1.4,0.55,MM.wood,0,-0.1,0,nest,20);
  for(let i=0;i<16;i++){const a=i/16*6.28;const rim=cyl(0.045,0.06,1.5,MM.wood2,Math.cos(a)*1.95,0.32,Math.sin(a)*1.95,nest,7);
   rim.rotation.z=Math.PI/2;rim.rotation.y=-a}
  for(let i=0;i<8;i++){const lf=sph(0.3,MM.leaf2,(rnd()-0.5)*2.6,0.42,(rnd()-0.5)*2.6,nest);lf.scale.set(1.4,0.35,0.9)}
- harpyBird(setC,0.8,-5.25,1.55,0.9,'nest',6.72);
- harpyBird(setC,-4.6,-5.4,0.95,0.8,'stand',1.3);perchBranch(setC,-4.6,-5.5,2.6,1.75);
- sloth(setC,5.2,-4.2,0.85,-0.5,0.7);
- board('ONE CHICK',-6.9,5.5,-4.2,0.18,0.92,setC,'EVERY 2-3 YEARS');
- board('GIANT STICK NEST',6.9,5.5,-4.2,-0.18,0.92,setC,'EMERGENT TREE');
- board('SLOW NURSERY',0,8.8,-11.0,0,1.0,setC,'56 DAYS + MONTHS')}
+ harpyBird(setC,0.3,-4.5,1.9,0.55,'nest',6.55);
+ harpyBird(setC,-3.3,-4.7,1.18,0.8,'stand',1.25);perchBranch(setC,-3.3,-4.8,2.8,1.72);
+ sloth(setC,3.4,-4.2,0.95,-0.5,0.7);
+ board('GIANT STICK NEST',-1.5,4.6,-8.6,0.08,1.25,setC,'EMERGENT TREE');
+ board('ONE CHICK',-2.7,6.9,-12.2,0.12,1.18,setC,'EVERY 2-3 YEARS');
+ board('SLOW NURSERY',2.7,7.4,-12.4,-0.1,1.18,setC,'56 DAYS + MONTHS')}
 // SET D x+120 fragmentation edge
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {rainforest(setD,true);
  perchBranch(setD,2.7,-4.4,3.6,0.52);
- harpyBird(setD,2.5,-4.5,1.3,0.55,'stand',0);
+ harpyBird(setD,2.2,-4.5,1.48,0.55,'stand',0);
  monkey(setD,-4.8,-5.2,0.95,0.7,0.9);perchBranch(setD,-4.8,-5.3,2.6,0.85);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#3f8a48';g.beginPath();
@@ -404,11 +413,11 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.fillStyle='#ffffff';g.textAlign='center';g.font='50px Anton, sans-serif';g.fillText('CENTRAL + SOUTH',w/2,700);
   g.fillText('AMERICA RAINFOREST',w/2,752);
   g.font='38px Anton, sans-serif';g.fillText('CONNECTED FOREST',w/2,52)});
- const map=mesh(new THREE.PlaneGeometry(3.2,3.85),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-6.6,3.9,-8.9,setD);map.castShadow=false;
- box(3.4,4.05,0.12,MM.wood,-6.6,3.9,-9.08,setD);
- board('VULNERABLE',6.9,5.7,-4.2,-0.15,0.92,setD,'IUCN RED LIST');
- board('FOREST BROKEN APART',-6.9,6.3,-4.2,0.15,0.85,setD,'PAIRS ISOLATED');
- board('PROTECT + PEOPLE',0,8.4,-11.0,0,1.0,setD,'INDIGENOUS + LOCAL')}
+ const map=mesh(new THREE.PlaneGeometry(2.55,3.05),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-1.25,4.15,-9.0,setD);map.castShadow=false;
+ box(2.72,3.22,0.12,MM.wood,-1.25,4.15,-9.18,setD);
+ board('VULNERABLE',1.7,5.4,-9.4,-0.08,1.25,setD,'IUCN RED LIST');
+ board('FOREST BROKEN APART',-2.7,7.2,-12.4,0.12,1.12,setD,'PAIRS ISOLATED');
+ board('PROTECT + PEOPLE',2.7,7.8,-12.6,-0.1,1.15,setD,'INDIGENOUS + LOCAL')}
 
 // panel secretary digenggam Zuri
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
@@ -416,9 +425,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.045,0.045,1.15,MM.wood2,-0.56,0,0.1,panel,10);cyl(0.045,0.045,1.15,MM.wood2,0.56,0,0.1,panel,10)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.42).addScaledVector(sd,0.5);P.y=0.95;
- panel.scale.setScalar(0.4);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.24).addScaledVector(f,0.09).add(V(0,-0.02,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.66);P.y=1.02;
+ panel.scale.setScalar(0.62);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.37).addScaledVector(f,0.1).add(V(0,-0.02,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Ben (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -498,7 +507,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.72,3.4,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(0.9,1.1,-3.1));panel.visible=false;magnifier.visible=false;camCrane(t,li,V(-0.15,1.35,7.7),V(-0.08,1.45,7.0),V(0.05,1.45,-2.8),V(0.1,1.5,-3.0))}
-  else if(li===21){camCrane(t,li,V(off-1.6,8.6,5.4),V(off-0.9,8.1,4.0),V(off+1.25,7.2,-5.25),V(off+1.3,7.35,-5.3))}
+  else if(li===21){camCrane(t,li,V(off-2.3,8.0,1.9),V(off-1.5,7.6,0.7),V(off+0.85,7.05,-4.55),V(off+0.95,7.2,-4.65))}
+  else if(li===18){camCrane(t,li,V(off+0.6,5.4,7.6),V(off+0.1,4.4,6.3),V(off+0.7,4.7,-4.4),V(off+0.8,4.9,-4.6))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
@@ -530,7 +540,9 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={maya,finn};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;if(li===0){window.__speaker={li,sp,reframed:false};return}
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.66/(0.25*2*tanF*(WW/HH));
+ const VARY=[[1,0,0],[1.38,-0.4,0.12],[0.8,0.34,-0.06],[1.62,0.5,0.18],[0.92,-0.5,0.02],[1.28,0.22,0.24]];
+ const vv=VARY[li%6];
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.66/(0.25*2*tanF*(WW/HH))*vv[0];
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -538,10 +550,11 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const exc=(li%3===2&&li!==35)?0.28:1;
+ const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*exc;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
-  const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
+  const upper=head.clone();upper.y-=0.30+vv[2];upper.x+=vv[1];pos.y+=vv[2]*0.6;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
  camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
  const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
  const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
