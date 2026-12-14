@@ -788,7 +788,7 @@ function buildMansion() {
     const bed = add(new THREE.CircleGeometry(0.62, 18), toon({ color: ['#e86a9a', '#f2c14e', '#e2453c'][i % 3] }),
       sx * (3.9 + i * 1.45), 0.035, 0.4 - i * 1.2, g, { cast: false });
     bed.rotation.x = -Math.PI / 2; bed.scale.set(1.35, 0.7, 1); bed.userData.ndSkip = true; }
-  sign(g, ['MILO', 'MANSION'], 2.4, 1.1, -1.6, 7.35, -1.8, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
+  sign(g, ['MILO', 'MANSION'], 2.2, 1.0, -1.6, 6.9, -1.8, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
   carProp(g, 3.7, 2.5, -0.32);
   // dua klinik cabang mini
   for (const [x, label] of [[-6.3, 'CLINIC 2'], [6.5, 'CLINIC 3']]) {
