@@ -135,6 +135,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -290,18 +291,20 @@ function valley(parent,island=false){
  // Alpine RIDGE berlapis (bukan kerucut): far snow ridge + near tussock/rock ridge, vertex-colour flat-shaded
  const ridge=(zC,heights,depth,snowY)=>{
   const pos=[],col=[];
-  const C={snow:new THREE.Color('#dfe8ec'),rockL:new THREE.Color('#7d868e'),rock:new THREE.Color('#5f6a72'),
-           rockD:new THREE.Color('#46525a'),tuss:new THREE.Color('#6a7a42'),tussD:new THREE.Color('#4e6534')};
+  const C={snow:new THREE.Color('#cfdde6'),rockL:new THREE.Color('#66727c'),rock:new THREE.Color('#4c5860'),
+           rockD:new THREE.Color('#36424a'),tuss:new THREE.Color('#5c6e3a'),tussD:new THREE.Color('#42562c')};
   const tri=(a,b,c)=>{for(const v of[a,b,c]){pos.push(v[0],v[1],v[2]);col.push(v[3].r,v[3].g,v[3].b)}};
   const n=heights.length,x0=-30,dx=60/(n-1);
   const rows=[[0,'tussD'],[0.32,'tuss'],[0.58,'rockD'],[0.82,'rock'],[0.94,'rockL'],[1,'crest']];
   const pt=(i,rI,back)=>{
    const x=x0+i*dx,h=heights[i],[fr,ck]=rows[rI];
    const zCrest=zC+((i*37)%3-1)*1.1;
-   const z=back?zCrest-(1-fr)*depth:zC+depth+(zCrest-(zC+depth))*fr;
+   const jit=((i*53+rI*29)%5-2)*0.4;
+   const z=(back?zCrest-(1-fr)*depth:zC+depth+(zCrest-(zC+depth))*fr)+jit*(rI>0&&rI<5?1:0.3);
    const y=-1.2+(h+1.2)*fr;
-   const c=ck==='crest'?(h>snowY?C.snow:C.rockL):C[ck];
-   return [x,y,z,c]};
+   let c=ck==='crest'?(h>snowY?C.snow:C.rockL):C[ck];
+   const shade=0.78+((i*37+rI*17)%4)*0.09; c=c.clone().multiplyScalar(shade);
+   return [x+((i*41)%3-1)*0.5*(i>0&&i<n-1?1:0),y,z,c]};
   for(let i=0;i<n-1;i++)for(let rI=0;rI<rows.length-1;rI++){
    tri(pt(i,rI,false),pt(i+1,rI,false),pt(i+1,rI+1,false));
    tri(pt(i,rI,false),pt(i+1,rI+1,false),pt(i,rI+1,false));
@@ -313,8 +316,8 @@ function valley(parent,island=false){
   geo.computeVertexNormals();
   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.96}));
   m.castShadow=false;m.receiveShadow=true;parent.add(m);return m};
- ridge(-28,[5.0,7.6,5.8,8.8,6.4,8.2,5.4,7.0,4.8],6,6.4);
- ridge(-19.5,[1.8,3.0,2.2,3.6,2.6,3.3,2.0,2.8,1.7],4.5,99);
+ ridge(-28,[3.8,7.8,4.6,9.2,5.2,8.4,4.2,7.2,3.6],6,6.6);
+ ridge(-19.5,[1.2,2.6,1.6,3.4,2.0,3.0,1.4,2.4,1.1],4.5,99);
  const lake=box(26,0.12,3.4,MM.water,0,0.02,-13.2,parent);lake.castShadow=false;
  if(island){
   const sea=box(34,0.14,7,MM.water2,0,0.0,-14.5,parent);sea.castShadow=false;
