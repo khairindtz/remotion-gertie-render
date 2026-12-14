@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, lightAt, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -102,7 +102,7 @@ const clouds = [];
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
-    const a = r() * Math.PI * 2, d = 380 + r() * 160; m.position.set(390 + Math.cos(a) * d, 90 + r() * 90, Math.sin(a) * d); m.scale.setScalar(110 + r() * 90);
+    const a = r() * Math.PI * 2, d = 380 + r() * 160; m.position.set(480 + Math.cos(a) * d, 90 + r() * 90, Math.sin(a) * d); m.scale.setScalar(110 + r() * 90);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m); } }
 
 const SETS = {};
@@ -153,10 +153,14 @@ function mountains(g, seed = 1, snowCap = true, zBase = -26) {
     add(new THREE.ConeGeometry(rad, h, 7), M.mount, x, h / 2 - 0.5, zBase - r() * 10, g, { cast: false });
     if (snowCap) add(new THREE.ConeGeometry(rad * 0.36, h * 0.36, 7), M.snow, x, h * 0.82 - 0.5, zBase - r() * 10, g, { cast: false }); } }
 function interior(g, wallMat, floorMat, w = 17, hgt = 6.4) {
+  ground(g, texM(P.dirt(41), 14, 14, '#9a7a52'), 61, 42, -0.055);
+  const apron = add(box(4.2, 0.05, 26), texM(P.stone(43), 3, 10, '#b8a888'), 0, -0.02, 6, g, { cast: false });
+  tree(g, -13.5, -6, 1.25, false, 51); tree(g, 13.5, -7, 1.35, true, 52); tree(g, -15, 2, 1.1, true, 53); tree(g, 15, 3, 1.15, false, 54);
+  bush(g, -11, 4.6, 1.3); bush(g, 11.2, 4.8, 1.25); house(g, -16.5, -9.5, 4.6, 4.4, '#f2e2c4', '#b8563a', 55); house(g, 16.5, -10, 4.8, 4.6, '#e8d8f0', '#5c6ab8', 56);
   const fl = add(new THREE.PlaneGeometry(w, 15), floorMat, 0, -0.01, -1, g, { cast: false }); fl.rotation.x = -Math.PI / 2;
   add(tbox(w, hgt, 0.3, 2.4), wallMat, 0, hgt / 2, -4.6, g, { cast: false });
-  add(tbox(0.3, hgt, 12, 2.4), wallMat, -w / 2, hgt / 2, 0.5, g, { cast: false });
-  add(tbox(0.3, hgt, 12, 2.4), wallMat, w / 2, hgt / 2, 0.5, g, { cast: false });
+  add(tbox(0.3, hgt, 7.2, 2.4), wallMat, -w / 2, hgt / 2, -1.1, g, { cast: false });
+  add(tbox(0.3, hgt, 7.2, 2.4), wallMat, w / 2, hgt / 2, -1.1, g, { cast: false });
   add(box(w, 0.25, 0.35), M.woodD, 0, hgt - 0.1, -4.55, g, { cast: false });
   // jendela bercahaya di dinding belakang
   for (const wx of [-4.6, 4.6]) { add(box(1.9, 2.5, 0.1), M.woodD, wx, 3.5, -4.42, g, { cast: false });
@@ -235,7 +239,7 @@ function house(g,x,z,w=3.4,h=3.2,wall='#f2e2c4',roofCol='#b8563a',seed=1){const 
  add(box(0.4,1.0,0.4),M.stone,w*0.3,h+0.9,-0.4,hs);
  return hs;}
 function villageBase(name,seed,signLines){
- const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#9a7a52'),56,40);
+ const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#9a7a52'),61,42,-0.02-(seed%7)*0.004);
  const path=add(box(3.4,0.05,26),texM(P.stone(seed+2),3,10,'#b8a888'),0,0.02,-2,g,{cast:false});
  const r=P.rng(seed*7+1);
  house(g,-5.2,-4.9,4.4,4.2,'#f2e2c4','#b8563a',seed+1);
@@ -254,13 +258,13 @@ function villageBase(name,seed,signLines){
   sign(g,signLines,2.3,1.0,-3.3,1.95,-2.62,{bg:'#fdfaf2',fg:'#24222a'});}
  return g;
 }
-function buildMarket(){const g=villageBase('market',11,['SQUEAKY','SHOE VILLAGE']);
+function buildMarket(name='market'){const g=villageBase(name,11,['SQUEAKY','SHOE VILLAGE']);
  giantShoe(g,1.15,0.02,-1.5,-0.5,0.86,'#c22e2e');cake(g,3.6,1.02,-2.0,0.85);
  shoePair(g,-2.7,0.02,-0.7,0.4,0.9,'#2e5aa8');}
-function buildBakery(){const g=villageBase('bakery',22,['MAYOR CAKE','MISSING!']);
+function buildBakery(name='bakery'){const g=villageBase(name,22,['MAYOR CAKE','MISSING!']);
  cake(g,0.4,1.02,-1.9,1.25);giantShoe(g,2.6,0.02,-1.2,-0.7,0.74,'#7a3a8c');
  sign(g,['FRESH BREAD'],2.2,0.7,4.8,2.1,-1.35,{bg:'#ffe9b0',fg:'#5c3a12'});}
-function buildWorkshop(){const g=setGroup('workshop');
+function buildWorkshop(name='workshop'){const g=setGroup(name);
  interior(g,texM(P.plaster(18),3,3,'#f4e2c8'),texM(P.planks(1),8,8),18,6.8);
  table(g,0,-1.6,5.6,1.9,0.92);chair(g,-2.4,-0.2,0.4);chair(g,2.5,-0.3,-0.4);
  giantShoe(g,-0.9,0.98,-1.6,0.25,0.62,'#159a8c');
@@ -274,30 +278,30 @@ function buildWorkshop(){const g=setGroup('workshop');
  // tools on bench
  add(cyl(0.05,0.06,0.7,8),M.woodD,0.35,1.05,-1.15,g).rotation.z=1.2;
  add(box(0.34,0.2,0.2),M.iron,0.62,1.08,-1.15,g);}
-function buildStreet(){const g=villageBase('street',33,['SILENT SHOES','FOR SALE']);
+function buildStreet(name='street'){const g=villageBase(name,33,['SILENT SHOES','FOR SALE']);
  giantShoe(g,0.8,0.02,-1.4,-0.4,0.78,'#f2a81c');
  shoePair(g,-2.9,0.02,-0.8,0.5,0.95,'#c22e2e');shoePair(g,3.2,0.02,-0.7,-0.4,0.95,'#159a8c');}
-function buildQueue(){const g=villageBase('queue',44,['ORDERS','EXPLODED!']);
+function buildQueue(name='queue'){const g=villageBase(name,44,['ORDERS','EXPLODED!']);
  giantShoe(g,-1.8,0.02,-1.5,0.3,0.74,'#2e5aa8');
  for(let i=0;i<5;i++)shoePair(g,0.6+i*1.05,0.02,-1.9+(i%2)*0.55,-0.3,0.8,['#c22e2e','#f2a81c','#7a3a8c','#159a8c','#e86a9a'][i]);}
-function buildSilent(){const g=villageBase('silent',55,['TOO QUIET?','SUSPICIOUS!']);
+function buildSilent(name='silent'){const g=villageBase(name,55,['TOO QUIET?','SUSPICIOUS!']);
  giantShoe(g,0.7,0.02,-1.45,-0.45,0.78,'#8a8f96',{rings:false});
  sign(g,['SHHH...'],1.7,0.65,3.4,2.0,-2.4,{bg:'#e8e8f0',fg:'#333a4a'});
  add(box(0.12,1.5,0.12),M.woodD,3.4,0.75,-2.45,g);}
-function buildAunties(){const g=villageBase('aunties',66,['AUNTIES','FOLLOWING!']);
+function buildAunties(name='aunties'){const g=villageBase(name,66,['AUNTIES','FOLLOWING!']);
  giantShoe(g,1.0,0.02,-1.4,-0.5,0.74,'#e86a9a');
  shoePair(g,-2.8,0.02,-0.9,0.4,0.85,'#7a3a8c');cake(g,-4.4,1.02,-1.8,0.8);}
-function buildSquare(){const g=villageBase('square',77,['TRUTH-TAP','SHOES!']);
+function buildSquare(name='square'){const g=villageBase(name,77,['TRUTH-TAP','SHOES!']);
  giantShoe(g,0.6,0.35,-1.5,-0.4,0.9,'#ffd700');
  const stage=add(cyl(2.6,2.9,0.35,26),M.plank,0.6,0.17,-1.5,g);stage.scale.z=0.75;
  shoePair(g,-3.0,0.02,-0.7,0.5,0.9,'#c22e2e');shoePair(g,3.4,0.02,-0.8,-0.5,0.9,'#2e5aa8');}
-function buildParty(){const g=villageBase('party',88,['CONFESSION','PARTY!']);
+function buildParty(name='party'){const g=villageBase(name,88,['CONFESSION','PARTY!']);
  cake(g,0.2,1.02,-2.0,1.35);giantShoe(g,2.7,0.02,-1.25,-0.65,0.75,'#3f9a5c');
  // bunting
  const r=P.rng(31);for(let i=0;i<12;i++){const x=-5.5+i*1.0,y=3.9-Math.sin(i/11*Math.PI)*0.55;
   const flag=add(new THREE.ConeGeometry(0.30,0.62,4),toon({color:['#e83a2e','#f2c14e','#3fa8d8','#e86a9a','#7ab54e'][i%5]}),x,y,-3.2,g,{cast:false});
   flag.rotation.x=Math.PI;flag.scale.z=0.25;}}
-function buildMuseum(){const g=setGroup('museum');
+function buildMuseum(name='museum'){const g=setGroup(name);
  interior(g,texM(P.plaster(24),3,3,'#e8e4f4'),texM(P.marble(10),6,6),18,6.8);
  const ped=add(box(2.2,1.15,1.6),M.marble,0.4,0.57,-1.7,g);
  giantShoe(g,0.4,1.18,-1.7,0.2,0.78,'#8a8f96',{rings:false});
@@ -306,11 +310,13 @@ function buildMuseum(){const g=setGroup('museum');
  sign(g,['HONESTY SELLS'],2.8,0.85,-4.0,3.3,-4.35,{bg:'#e8f4e4',fg:'#1e4a2e'});
  table(g,-3.4,-1.4,2.6,1.2,0.85);cake(g,-3.4,0.92,-1.4,0.8);
  shoePair(g,3.6,0.02,-1.0,-0.4,0.9,'#ffd700');}
-function buildCallback(){const g=villageBase('callback',99,['HONEST','SQUEAK!']);
+function buildCallback(name='callback'){const g=villageBase(name,99,['HONEST','SQUEAK!']);
  giantShoe(g,0.9,0.02,-1.5,-0.5,0.86,'#ffd700');cake(g,3.7,1.02,-2.0,0.9);
  shoePair(g,-2.8,0.02,-0.75,0.45,0.9,'#c22e2e');}
-buildMarket();buildBakery();buildWorkshop();buildStreet();buildQueue();buildSilent();
-buildAunties();buildSquare();buildParty();buildMuseum();buildCallback();
+buildMarket('market');buildStreet('street');buildBakery('bakery');buildMarket('market2');
+buildWorkshop('workshop');buildStreet('street2');buildWorkshop('workshop2');buildStreet('street3');
+buildWorkshop('workshop3');buildQueue('queue');buildSilent('silent');buildAunties('aunties');
+buildSquare('square');buildParty('party');buildBakery('bakery2');buildMuseum('museum');buildCallback('callback');
 
 // held props 3D
 function torchProp(){const g=new THREE.Group();const b=add(cyl(0.07,0.085,0.42,14),M.iron,0,0,0,g);b.rotation.z=0.5;
@@ -471,7 +477,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
+  inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff').multiplyScalar(L.gainN ?? 1); inkU.lift.value.set(L.lift || '#000000');
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
@@ -506,7 +512,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

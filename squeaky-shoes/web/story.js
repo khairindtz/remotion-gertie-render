@@ -1,7 +1,7 @@
 // Video 308 squeaky-shoes — Ricks kit bean-head kartu, dunia 3D inked, camera flight kontinu.
 // TANPA MUSIK. Caption Anton besar 0,00 dtk. WORDS diisi dari work/words.json oleh setup307.py.
 export const FPS = 30, TOTAL = 3123; // 103.38 dtk
-export const SETX = { market:0, bakery:60, workshop:120, street:180, queue:240, silent:300, aunties:360, square:420, party:480, museum:540, callback:600 };
+export const SETX = { market:0, street:60, bakery:120, market2:180, workshop:240, street2:300, workshop2:360, street3:420, workshop3:480, queue:540, silent:600, aunties:660, square:720, party:780, bakery2:840, museum:900, callback:960 };
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const smooth=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10);};
 const lerp=(a,b,t)=>a+(b-a)*t, lerp3=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
@@ -10,13 +10,25 @@ export const WORDS = [["hero", 0.0, 0.122], ["hero", 0.122, 0.243], ["hero", 0.2
 const talkAt=(who,f)=>{const t=f/FPS;for(const w of WORDS){if(w[0]!==who)continue;if(t>=w[1]&&t<=w[2])return ((t-w[1])*9)%1<0.55?1:0.25;if(w[1]>t)break;}return 0;};
 const blinkAt=(f,seed)=>{const per=41+(seed*17)%29,ph=(f+seed*13)%per;return ph<3?1:0;};
 export const LIGHTS={
- day:{az:135,el:48,sky:'#c4d6f2',ground:'#5c6a42',hemi:1.02,sun:'#fff1dc',sunI:2.25,fog:'#cadcf0',fogNear:55,fogFar:420,skyTop:'#3f80d4',skyHor:'#c3daf2',sat:1.12,vig:0.27,shadowExt:15,rimI:1.15,bounceI:0.42},
+ day:{az:135,el:48,sky:'#c4d6f2',ground:'#5c6a42',hemi:1.02,sun:'#fff1dc',sunI:2.25,fog:'#cadcf0',fogNear:55,fogFar:420,skyTop:'#3f80d4',skyHor:'#c3daf2',sat:1.12,vig:0.27,shadowExt:15,rimI:1.15,bounceI:0.42,gainN:1.0},
  forest:{az:110,el:42,sky:'#bfe0c8',ground:'#3e5230',hemi:1.05,sun:'#ffe9b8',sunI:2.3,fog:'#b8d8bc',fogNear:45,fogFar:380,skyTop:'#4a90c8',skyHor:'#d8ecc8',sat:1.14,vig:0.3,shadowExt:14,rimI:1.25,bounceI:0.45},
- golden:{az:25,el:22,sky:'#b8a8d8',ground:'#5c4a34',hemi:0.98,sun:'#ffb46c',sunI:2.45,fog:'#f0c49c',fogNear:50,fogFar:400,skyTop:'#6f7fc0',skyHor:'#ffc98e',sunDisc:'#fff0c8',sunSize:0.0035,sat:1.12,vig:0.3,shadowExt:15,rimI:1.25,bounceI:0.45},
- indoor:{az:120,el:55,sky:'#ffe6c4',ground:'#6a5a42',hemi:0.9,sun:'#ffe2b8',sunI:1.65,fog:'#e8d8bc',fogNear:30,fogFar:220,skyTop:'#8a6a4e',skyHor:'#e8d0a8',sat:1.08,vig:0.32,shadowExt:11,rimI:0.95,bounceI:0.55},
+ golden:{az:25,el:22,sky:'#b8a8d8',ground:'#5c4a34',hemi:0.98,sun:'#ffb46c',sunI:2.45,fog:'#f0c49c',fogNear:50,fogFar:400,skyTop:'#6f7fc0',skyHor:'#ffc98e',sunDisc:'#fff0c8',sunSize:0.0035,sat:1.12,vig:0.3,shadowExt:15,rimI:1.25,bounceI:0.45,gainN:1.09},
+ indoor:{az:120,el:55,sky:'#ffe6c4',ground:'#6a5a42',hemi:0.94,sun:'#ffe2b8',sunI:1.8,fog:'#e2d4ba',fogNear:42,fogFar:340,skyTop:'#6f87b4',skyHor:'#e6d2ac',sat:1.08,vig:0.29,shadowExt:11,rimI:0.95,bounceI:0.55,gainN:0.86},
  night:{az:200,el:40,sky:'#7a8ac8',ground:'#2e3a34',hemi:1.12,sun:'#b8c8ff',sunI:1.95,fog:'#4a5a8a',fogNear:38,fogFar:320,skyTop:'#243060',skyHor:'#6a7ab8',sat:1.16,vig:0.3,shadowExt:14,rimI:1.35,rim:'#9ad5ff',bounceI:0.4,bounce:'#ffb46c'},
 };
 export const lightFor=S=>({...LIGHTS[S.light]});
+export const TRANS=20;
+const hexRgb=h=>{h=(h||'#000000').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+const rgbHex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const COLKEYS=['sky','ground','sun','fog','skyTop','skyHor','sunDisc','rim','bounce'];
+export function lightAt(f){const S=shotAt(f),i=SHOTS.indexOf(S),cur=lightFor(S);
+ if(i===0||f-S.a>=TRANS)return cur;
+ const prev=lightFor(SHOTS[i-1]);if(SHOTS[i-1].light===S.light)return cur;
+ const t=smooth((f-S.a+1)/TRANS),out={...cur};
+ for(const k of Object.keys(cur)){if(COLKEYS.includes(k))out[k]=rgbHex(hexRgb(prev[k]).map((v,j)=>lerp(v,hexRgb(cur[k])[j],t)));
+  else if(typeof cur[k]==='number')out[k]=lerp(prev[k]??cur[k],cur[k],t);}
+ if(prev.sunDisc&&!cur.sunDisc)out.sunDisc=rgbHex(hexRgb(prev.sunDisc).map(v=>v*(1-t)));
+ return out;}
 const SH=(id,a,b,set,light,focus,cam,extra={})=>({id,a:Math.round(a*FPS),b:Math.round(b*FPS)-1,set,light,focus,cam,...extra});
 // 37 shot = 37 baris, median ~2,37 dtk, 9 sub-lokasi, sudut berganti tiap shot
 export const SHOTS=[
@@ -27,17 +39,17 @@ export const SHOTS=[
  SH('tinyfib',11.831,14.93,'bakery','day',[0,1.25,0.4],{r:[3.2, 2.9],ang:[-14, 10],h:[1.65, 1.55],fov:[39, 37]},{dof:11}),
  SH('cake',14.93,17.746,'bakery','golden',[0,1.25,0.4],{r:[7.2, 6.2],ang:[-24, 12],h:[2.3, 1.8],fov:[45, 43]},{dof:5}),
  SH('bigger',17.746,20.845,'bakery','day',[0,1.25,0.4],{r:[8.2, 7.0],ang:[18, -6],h:[2.4, 2.0],fov:[46, 44]},{dof:4}),
- SH('market_heard',20.845,23.099,'market','day',[0,1.25,0.4],{r:[6.8, 5.8],ang:[28, -14],h:[2.0, 1.7],fov:[44, 42]},{dof:6}),
+ SH('market_heard',20.845,23.099,'market2','day',[0,1.25,0.4],{r:[6.8, 5.8],ang:[28, -14],h:[2.0, 1.7],fov:[44, 42]},{dof:6}),
  SH('milo',23.099,26.197,'workshop','indoor',[0,1.25,0.4],{r:[3.1, 2.8],ang:[-16, 10],h:[1.65, 1.55],fov:[39, 37]},{dof:11}),
  SH('business',26.197,28.451,'workshop','indoor',[0,1.25,0.4],{r:[4.6, 4.0],ang:[22, -10],h:[1.55, 1.35],fov:[43, 41]},{dof:8}),
  SH('exactly',28.451,31.268,'workshop','indoor',[0,1.25,0.4],{r:[5.6, 4.7],ang:[-28, 8],h:[1.7, 1.4],fov:[44, 42]},{dof:7}),
- SH('silentbiz',31.268,34.366,'street','golden',[0,1.25,0.4],{r:[3.2, 2.9],ang:[14, -10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
- SH('profitable',34.366,36.62,'street','day',[0,1.25,0.4],{r:[4.8, 4.1],ang:[-22, 12],h:[1.55, 1.35],fov:[42, 40]},{dof:8}),
- SH('soles',36.62,39.718,'workshop','indoor',[0,1.25,0.4],{r:[3.3, 3.0],ang:[16, -8],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
- SH('careful',39.718,43.099,'workshop','indoor',[0,1.25,0.4],{r:[6.4, 5.5],ang:[-18, 12],h:[1.95, 1.7],fov:[44, 42]},{dof:6}),
- SH('rent',43.099,45.352,'street','day',[0,1.25,0.4],{r:[6.6, 5.6],ang:[26, -8],h:[1.9, 1.6],fov:[45, 43]},{dof:6}),
- SH('toecap',45.352,48.169,'street','golden',[0,1.25,0.4],{r:[3.2, 2.9],ang:[-14, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
- SH('waterproof',48.169,50.423,'workshop','indoor',[0,1.25,0.4],{r:[5.0, 4.2],ang:[20, -14],h:[1.6, 1.35],fov:[43, 41]},{dof:7}),
+ SH('silentbiz',31.268,34.366,'street2','golden',[0,1.25,0.4],{r:[3.2, 2.9],ang:[14, -10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
+ SH('profitable',34.366,36.62,'street2','day',[0,1.25,0.4],{r:[4.8, 4.1],ang:[-22, 12],h:[1.55, 1.35],fov:[42, 40]},{dof:8}),
+ SH('soles',36.62,39.718,'workshop2','indoor',[0,1.25,0.4],{r:[3.3, 3.0],ang:[16, -8],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
+ SH('careful',39.718,43.099,'workshop2','indoor',[0,1.25,0.4],{r:[6.4, 5.5],ang:[-18, 12],h:[1.95, 1.7],fov:[44, 42]},{dof:6}),
+ SH('rent',43.099,45.352,'street3','day',[0,1.25,0.4],{r:[6.6, 5.6],ang:[26, -8],h:[1.9, 1.6],fov:[45, 43]},{dof:6}),
+ SH('toecap',45.352,48.169,'street3','golden',[0,1.25,0.4],{r:[3.2, 2.9],ang:[-14, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
+ SH('waterproof',48.169,50.423,'workshop3','indoor',[0,1.25,0.4],{r:[5.0, 4.2],ang:[20, -14],h:[1.6, 1.35],fov:[43, 41]},{dof:7}),
  SH('orders',50.423,53.239,'queue','day',[0,1.25,0.4],{r:[6.2, 5.3],ang:[-24, 10],h:[1.9, 1.65],fov:[44, 42]},{dof:6}),
  SH('research',53.239,55.493,'queue','golden',[0,1.25,0.4],{r:[3.1, 2.8],ang:[14, -8],h:[1.65, 1.55],fov:[39, 37]},{dof:11}),
  SH('peaceful',55.493,58.592,'silent','day',[0,1.25,0.4],{r:[6.0, 5.1],ang:[-20, 12],h:[1.85, 1.55],fov:[44, 42]},{dof:6}),
@@ -53,7 +65,7 @@ export const SHOTS=[
  SH('atecake',81.972,85.07,'party','day',[0,1.25,0.4],{r:[6.2, 5.3],ang:[-20, 12],h:[1.9, 1.65],fov:[44, 42]},{dof:6}),
  SH('cheered',85.07,87.887,'party','golden',[0,1.25,0.4],{r:[6.4, 5.5],ang:[24, -12],h:[1.95, 1.65],fov:[44, 42]},{dof:6}),
  SH('parties',87.887,90.141,'party','day',[0,1.25,0.4],{r:[3.3, 3.0],ang:[-16, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
- SH('interest',90.141,92.394,'bakery','day',[0,1.25,0.4],{r:[6.2, 5.3],ang:[18, -10],h:[1.95, 1.65],fov:[44, 42]},{dof:6}),
+ SH('interest',90.141,92.394,'bakery2','day',[0,1.25,0.4],{r:[6.2, 5.3],ang:[18, -10],h:[1.95, 1.65],fov:[44, 42]},{dof:6}),
  SH('museum',92.394,95.493,'museum','indoor',[0,1.25,0.4],{r:[3.4, 3.0],ang:[-14, 10],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
  SH('honesty',95.493,98.592,'museum','indoor',[0,1.25,0.4],{r:[5.8, 5.0],ang:[20, -12],h:[1.85, 1.6],fov:[43, 41]},{dof:6}),
  SH('honest',98.592,100.845,'callback','golden',[0,1.25,0.4],{r:[3.3, 3.0],ang:[-16, 12],h:[1.65, 1.55],fov:[40, 38]},{dof:10}),
@@ -67,12 +79,12 @@ function camRaw(S,f){const t=smooth(clamp((f-S.a)/Math.max(1,S.b-S.a)));const F=
  return{pos:[F[0]+Math.sin(ang)*r+drift,h+bob,F[2]+Math.cos(ang)*r],
   look:[F[0]+Math.sin(f*0.013)*0.04,F[1]+Math.sin(f*0.019)*0.02,F[2]],
   fov:lerp(c.fov[0],c.fov[1],t),roll:lerp((c.roll||[0,0])[0],(c.roll||[0,0])[1],t)+Math.sin(f*0.015)*0.7,shadowAt:F};}
-export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);const TRANS=12;
- if(i>0&&f-S.a<TRANS){const p=camRaw(SHOTS[i-1],SHOTS[i-1].b),t=smooth((f-S.a+1)/TRANS);
-  const arcPos=lerp3(p.pos,c.pos,t);arcPos[1]+=Math.sin(t*Math.PI)*4.5;
-  const arcLook=lerp3(p.look,c.look,t);const w=Math.pow(Math.sin(t*Math.PI),0.7);
-  arcLook[0]=arcLook[0]*(1-w)+arcPos[0]*w;arcLook[1]=arcLook[1]*(1-w);arcLook[2]=arcLook[2]*(1-w)+(arcPos[2]+3)*w;
-  return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+Math.sin(t*Math.PI)*14,roll:lerp(p.roll,c.roll,t)+Math.sin(t*Math.PI)*4,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:Math.sin(t*Math.PI)};}
+export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);
+ if(i>0&&f-S.a<TRANS){const P=SHOTS[i-1],p=camRaw(P,P.b),t=smooth((f-S.a+1)/TRANS),bow=Math.sin(t*Math.PI);
+  const cross=P.set!==S.set,arcPos=lerp3(p.pos,c.pos,t);
+  arcPos[1]+=bow*(cross?3.1:1.1);arcPos[2]+=bow*(cross?7.5:1.2);
+  const arcLook=lerp3(p.look,c.look,t);arcLook[1]+=bow*0.55;
+  return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+bow*(cross?8:4),roll:lerp(p.roll,c.roll,t)+bow*2,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:bow};}
  return c;};
 export const dofAt=f=>{const S=shotAt(f),C=camAt(f),F=focusOf(S);
  return{focus:Math.hypot(C.pos[0]-F[0],C.pos[1]-F[1],C.pos[2]-F[2]),cinf:C.whip?0:(S.dof??5),near:1};};
