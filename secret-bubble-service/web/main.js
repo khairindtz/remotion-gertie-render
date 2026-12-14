@@ -839,7 +839,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function soapBubble(col, scale = 1) {
       const g = new THREE.Group();
       add(sph(0.5, 28, 20),
-        new THREE.MeshPhysicalMaterial({ color: col, transparent: true, opacity: 0.34, roughness: 0.05,
+        new THREE.MeshPhysicalMaterial({ color: col, transparent: true, opacity: 0.16, roughness: 0.05,
           metalness: 0, envMapIntensity: 2.2, clearcoat: 1, side: THREE.DoubleSide }), 0, 0, 0, g, { cast: false });
       const rim = add(new THREE.TorusGeometry(0.5, 0.018, 8, 40),
         pbr({ color: '#ffffff', roughness: 0.1, envMapIntensity: 2.0, transparent: true, opacity: 0.75 }), 0, 0, 0, g, { cast: false });
@@ -897,7 +897,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const floats = [];
       const N = opts.n ?? 13;
       for (let i = 0; i < N; i++) {
-        const b = soapBubble(BUB_COLS[i % 6], 0.75 + (i % 4) * 0.22);
+        const b = soapBubble(BUB_COLS[i % 6], 0.52 + (i % 4) * 0.15);
         g.add(b); floats.push(b);
       }
       const giant = soapBubble('#c95aff', 2.6); giant.position.set(x + 0.4, 2.6, z - 0.4); g.add(giant);
@@ -924,7 +924,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         floats.forEach((b, i) => {
           const ph = ((W2.lt * 0.22 + i / N) % 1);
           b.position.set(x + Math.sin(i * 2.39) * 2.4 + Math.sin(f * 0.035 + i * 2) * 0.30,
-                         0.85 + ph * 4.1, z + Math.cos(i * 1.71) * 0.85);
+                         1.35 + ph * 3.9, z - 0.55 + Math.cos(i * 1.71) * 0.7);
           const wob = 1 + Math.sin(f * 0.11 + i * 1.7) * 0.06;
           b.scale.set(b.userData.base, b.userData.base * wob, b.userData.base);
           b.rotation.y = f * 0.025 + i;
