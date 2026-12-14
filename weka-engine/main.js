@@ -133,6 +133,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 261 sets ref ref-photos/: weka cokelat kaya mottled hitam-abu, garis alis pucat,
 // paruh panjang meruncing cokelat kemerahan, sayap tereduksi, ekor runcing, kaki kokoh =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -179,7 +180,7 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),brown:mat('#6e4a2c',0.95),bro
  leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),dry:mat('#c2bc7e',0.98),
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#7a6a4a',0.98),soilD:mat('#5e5038',0.98),
  rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#4e6e42',0.98),hill2:mat('#5d7f4c',0.98),
- steel:mat('#8a9298',0.3,0.85),alu:mat('#d8dde0',0.18,0.9),asphalt:mat('#3c4044',0.95),
+ steel:mat('#8a9298',0.3,0.85),alu:mat('#eef2f4',0.32,0.45),asphalt:mat('#3c4044',0.95),
  yellow:mat('#f2cf2c',0.6),red:mat('#c83a2a',0.6),water:mat('#2a6e9e',0.25),water2:mat('#3a8ab8',0.25),
  tent:mat('#2a7a8e',0.85),tent2:mat('#e88a2a',0.85),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
@@ -220,10 +221,10 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
   sph(0.042,MM.eye,sd*0.16,0.07,0.16,headG);
   const hi=sph(0.014,MM.white,sd*0.16-0.014,0.1,0.2,headG);hi.castShadow=false}
  // long strong tapered reddish bill
- const upper=mesh(new THREE.ConeGeometry(0.09,0.68,12),chick?MM.chickD:MM.bill,0,0.02,0.5,headG);
+ const upper=mesh(new THREE.ConeGeometry(0.075,0.68,12),chick?MM.chickD:MM.bill,0,0.02,0.5,headG);
  upper.rotation.x=Math.PI/2+0.06;upper.scale.set(0.62,1,1);
  limbTube(headG,[[0,-0.1,0.2],[0,-0.13,0.44],[0,-0.12,0.66]],0.045,chick?MM.chickD:MM.billD);
- if(mode==='spoon'){const sp=spoon(headG,0.05,-0.02,0.7,0.5,1.55);sp.rotation.x=-0.55;sp.rotation.z=0.35}
+ if(mode==='spoon'){const sp=spoon(headG,0.05,-0.02,0.7,0.5,1.55);sp.rotation.x=-0.35;sp.rotation.z=0.2}
  if(mode==='keys'){const ring=mesh(new THREE.TorusGeometry(0.11,0.025,8,20),MM.alu,0,-0.2,0.66,headG);
   box(0.05,0.2,0.02,MM.yellow,0.07,-0.36,0.66,headG);box(0.05,0.16,0.02,MM.alu,-0.07,-0.34,0.66,headG)}
  // sturdy reddish legs + long toes
@@ -383,11 +384,11 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 {panelFace=mesh(new THREE.PlaneGeometry(1.0,1.25),new THREE.MeshStandardMaterial({map:layerTex,roughness:0.8,side:THREE.DoubleSide}),0,0,0,panel);
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
- for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.045,0.045,1.15,MM.wood2,-0.56,0,0.1,panel,10);cyl(0.045,0.045,1.15,MM.wood2,0.56,0,0.1,panel,10)}
+ for(const sx of[-0.44,0.44])cyl(0.04,0.04,0.3,MM.wood2,sx,-0.8,-0.02,panel,8);cyl(0.06,0.06,1.2,MM.wood2,-0.58,0,0.14,panel,10);cyl(0.06,0.06,1.2,MM.wood2,0.58,0,0.14,panel,10);const ph=cyl(0.055,0.055,1.16,MM.wood2,0,-0.66,0.16,panel,10);ph.rotation.z=Math.PI/2}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.42).addScaledVector(sd,0.5);P.y=0.95;
- panel.scale.setScalar(0.4);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.24).addScaledVector(f,0.09).add(V(0,-0.02,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
+ panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Tom (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -398,9 +399,10 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  box(0.2,0.34,0.26,MM.wood2,0.44,-0.12,0,magnifier);
  cyl(0.09,0.11,0.3,MM.wood2,0,-0.42,0,magnifier,12)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.33);P.y=1.05;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,-0.2).addScaledVector(f,0.14).add(V(0,-0.16,0)),dirW(c,-1,-0.3,0.4))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.25).addScaledVector(f,0.05).add(V(0,-0.06,0)),dirW(c,-1,-0.3,0.4));
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.16).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -409,7 +411,7 @@ const stick=new THREE.Group();scene.add(stick);
 function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.42);P.y=1.1;
  stick.scale.setScalar(0.6);stick.position.copy(P);stick.rotation.set(0.1,c.root.rotation.y,0.14);
- arm(c,'Left',P.clone().addScaledVector(f,0.1).add(V(0,0.16,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(f,0.08).add(V(0,0.2,0)),dirW(c,1,-0.4,0.3))}
 
 
 
@@ -466,7 +468,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.78,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.25,1.1,-3.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.25,1.1,-3.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-3.8,1.85,2.6),V(off-3.5,1.75,2.1),V(off-2.0,0.9,-3.9),V(off-1.95,0.95,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
