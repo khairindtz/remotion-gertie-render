@@ -1,0 +1,32 @@
+name: Probe stills texas-horned-lizard
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: texas-horned-lizard
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 37 shot + frame 0 + 30 frame berurutan hook
+        working-directory: texas-horned-lizard
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,29,152,283,456,629,811,959,1115,1301,1478,1635,1812,1960,2100,2277,2459,2640,2818,2991,3128"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texas-horned-lizard-stills
+          path: |
+            texas-horned-lizard/stills
+            texas-horned-lizard/seq
+          retention-days: 3
