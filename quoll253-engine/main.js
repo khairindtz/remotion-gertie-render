@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.68;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.72;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -194,11 +194,11 @@ function quoll(parent,x,z,s=1,ry=0,mode='stand',y=0,spottedTail=true){
  // pointed head, pink nose, round ears pink inside
  const headG=new THREE.Group();headG.position.set(0,mode==='stalk'?0.52:0.64,0.92);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
  const head=sph(0.24,MM.brown2,0,0,0,headG);head.scale.set(0.82,0.78,1.18);
- const snout=sph(0.155,MM.brown2,0,-0.07,0.3,headG);snout.scale.set(0.66,0.58,1.45);
- const jaw=sph(0.12,MM.cream,0,-0.15,0.28,headG);jaw.scale.set(0.7,0.45,1.25);
- sph(0.05,MM.nose,0,-0.04,0.53,headG);
+ const snout=sph(0.16,MM.brown2,0,-0.06,0.26,headG);snout.scale.set(0.74,0.62,1.12);
+ const jaw=sph(0.11,MM.cream,0,-0.14,0.24,headG);jaw.scale.set(0.68,0.4,1.05);
+ sph(0.042,MM.nose,0,-0.03,0.44,headG);
  for(const sd of[-1,1]){
-  const ear=sph(0.09,MM.brown,sd*0.15,0.19,-0.1,headG);ear.scale.set(0.9,1.05,0.42);ear.rotation.z=-sd*0.25;
+  const ear=sph(0.078,MM.brown,sd*0.14,0.17,-0.1,headG);ear.scale.set(0.95,1.0,0.4);ear.rotation.z=-sd*0.25;
   const earIn=sph(0.055,MM.earIn,sd*0.15,0.19,-0.05,headG);earIn.scale.set(0.8,1,0.32);
   sph(0.036,MM.pupil,sd*0.12,0.03,0.24,headG);
   const hi=sph(0.012,MM.white,sd*0.12-0.012,0.055,0.27,headG);hi.castShadow=false;
@@ -210,7 +210,7 @@ function quoll(parent,x,z,s=1,ry=0,mode='stand',y=0,spottedTail=true){
   if(mode==='leap'&&front){footY=0.55;footZ=lz+0.4}
   if(mode==='stalk'&&li===1){footY=0.18;footZ=lz+0.42}
   limbTube(g,[[lx,0.44,lz],[lx*1.06,(0.44+footY)/2,(lz+footZ)/2],[lx,footY+0.08,footZ]],front?0.105:0.125,MM.brown2);
-  const foot=sph(0.12,MM.cream,lx,footY,footZ+0.06,g);foot.scale.set(0.9,0.45,1.4);
+  const foot=sph(0.105,MM.brown2,lx,footY,footZ+0.05,g);foot.scale.set(0.9,0.45,1.3);
   for(let cI=-1;cI<=1;cI++){const cl=mesh(new THREE.ConeGeometry(0.022,0.13,7),MM.claw,lx+cI*0.06,footY-0.01,footZ+0.22,g);
    cl.rotation.x=Math.PI/2+0.5}});
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
@@ -282,7 +282,7 @@ function forest(parent,rocky=false){
 // SET A x0 hero spotted tail forest log
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- quoll(setA,-1.85,1.05,1.02,1.42,'stand');
+ quoll(setA,-1.3,0.15,0.82,1.5,'stand');
  quoll(setA,3.4,-4.4,1.0,-0.85,'stalk');
  board('SPOTS ON ITS TAIL?!',-6.9,3.7,-4.2,0.18,0.95,setA,'ONLY THIS QUOLL');
  board('NOT A CAT',7.0,3.7,-4.2,-0.18,0.92,setA,'MARSUPIAL HUNTER');
@@ -290,7 +290,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 rocky gully + devil comparison + night hunt
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- quoll(setB,-2.0,0.75,1.0,1.35,'stalk');
+ quoll(setB,-1.75,0.25,0.88,1.4,'stalk');
  devil(setB,3.05,-2.7,1.05,-0.7);
  quoll(setB,5.6,-6.4,0.8,-0.9,'leap',0.5);
  board('MAINLAND BIGGEST',-6.9,3.8,-4.2,0.18,0.92,setB,'MARSUPIAL CARNIVORE');
@@ -299,7 +299,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 den pouch joeys + northern comparison plain tail
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,false);
- quoll(setC,-1.95,0.8,1.0,1.3,'pouch');
+ quoll(setC,-1.7,0.3,0.88,1.35,'pouch');
  quoll(setC,3.3,-4.2,0.98,-0.85,'stand',0,false);
  board('SEASONAL POUCH',-6.9,3.8,-4.2,0.18,0.9,setC,'SIX TEATS');
  board('NORTHERN QUOLL',6.9,3.8,-4.2,-0.18,0.92,setC,'PLAIN TAIL + DIE-OFF');
@@ -322,8 +322,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
   g.fillStyle='#c83a2a';g.beginPath();g.arc(484,672,17,0,7);g.fill();
   g.fillStyle='#ffffff';g.textAlign='center';g.font='48px Anton, sans-serif';g.fillText('EASTERN AUSTRALIA',w/2,44);
   g.font='38px Anton, sans-serif';g.fillText('+ TASMANIA',w/2,744)});
- const map=mesh(new THREE.PlaneGeometry(3.5,4.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-3.8,3.1,-8.9,setD);map.castShadow=false;
- box(3.7,4.4,0.12,MM.wood,-3.8,2.95,-9.08,setD);
+ const map=mesh(new THREE.PlaneGeometry(3.5,4.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-2.9,3.15,-8.9,setD);map.castShadow=false;
+ box(3.7,4.4,0.12,MM.wood,-2.9,3.0,-9.08,setD);
  board('NEAR THREATENED?',-6.9,3.9,-4.2,0.15,0.9,setD,'IUCN GLOBAL');
  board('ENDANGERED HERE',7.0,3.9,-4.2,-0.15,0.9,setD,'AUSTRALIAN LAW');
  board('NEVER A PET',0,5.4,-11.0,0,1.0,setD,'WILD + RESPECT')}
@@ -335,9 +335,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  const gb=cyl(0.045,0.045,0.95,MM.wood2,0,-0.72,0.1,panel,10);gb.rotation.z=Math.PI/2;
  for(const sx of[-0.52,0.52])cyl(0.04,0.04,0.85,MM.wood2,sx,-0.25,0.09,panel,10)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.34);P.y=0.98;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.44);P.y=0.98;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.17).addScaledVector(f,0.12).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.26).addScaledVector(f,0.17).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam peragu
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
