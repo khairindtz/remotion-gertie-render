@@ -129,6 +129,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 258 sets ref ref-photos/: badan navy gemuk, dada biru royal, punggung/sayap
 // hijau zaitun-turquoise, paruh+perisai merah besar, kaki merah kokoh, ekor pendek putih bawah =====
 const texTuss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a9455';g.fillRect(0,0,w,h);
@@ -185,7 +186,7 @@ function takahe(parent,x,z,s=1,ry=0,mode='stand',y=0){
   const spread=(mode==='display');
   const wg=new THREE.Group();wg.position.set(sd*0.42,bodyY+0.28,0.18);g.add(wg);
   wg.rotation.z=spread?sd*-0.95:sd*0.1; if(spread)wg.rotation.y=sd*-0.25;
-  const cov=sph(0.48,chick?MM.chickD:MM.teal,sd*0.1,-0.22,-0.34,wg);cov.scale.set(0.34,0.85,1.35);cov.rotation.x=0.3;
+  const cov=sph(0.4,chick?MM.chickD:MM.teal,sd*0.08,-0.2,-0.3,wg);cov.scale.set(0.3,0.72,1.15);cov.rotation.x=0.3;
   for(let f=0;f<5;f++){const prim=box(0.16,0.04,0.95,f%2?MM.olive:MM.oliveD,sd*(0.13+f*0.07),-0.48-f*0.05,-0.62-f*0.06,wg);
    prim.rotation.x=0.42;prim.rotation.y=sd*f*0.09}}
  // short tail + white undertail
@@ -428,7 +429,6 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.72,0.7,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.05,1.15,-3.35));panel.visible=false;camHero(t,li,V(0.1,1.05,7.4),V(0.16,1.16,6.6),V(0.3,1.5,-2.8),V(0.34,1.56,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-0.4,2.0,4.6),V(off-0.2,1.85,3.9),V(off+1.6,1.05,-4.4),V(off+1.7,1.1,-4.6))}
   else if(li===15){camSnap(t,li,V(off-0.9,1.9,3.4),V(off-0.7,1.8,2.9),V(off+1.05,1.0,-3.7),V(off+1.1,1.05,-3.8))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
