@@ -22,7 +22,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBu
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc0d8');
-scene.fog=new THREE.Fog('#d8cf9e',45,150);
+scene.fog=new THREE.Fog('#a8c8a0',38,125);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.60;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.68;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e6ea8');gr.addColorStop(0.55,'#8fc0d8');gr.addColorStop(1,'#ecd9a8');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4a8a9a');gr.addColorStop(0.5,'#8ab89a');gr.addColorStop(1,'#f0d0a0');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -120,7 +120,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 256 sets ref ref-photos/: hitam, sayap lebar panel perak-putih, primer jari
 // terpisah, ruff leher putih, kepala botak pink-coklat, karunkel jantan, paruh ujung gading =====
-const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a58';g.fillRect(0,0,w,h);
+const texPuna=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a8905c';g.fillRect(0,0,w,h);
  for(let i=0;i<4200;i++){g.strokeStyle=['#cbb06a','#a8873f','#dcc07e','#8f7a3a','#c2a15c'][i%5];g.globalAlpha=0.6;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*18);g.stroke()}g.globalAlpha=1},7,7);
 const texBlackFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1c1a20';g.fillRect(0,0,w,h);
@@ -176,17 +176,17 @@ function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
  const soaring=(mode==='soar'||mode==='fly');
  const bodyY=soaring?0:(mode==='nest'?0.82:0.98);
  if(soaring)g.rotation.x=0.06;
- const body=sph(0.55,MM.feather,0,bodyY,0,g);body.scale.set(0.74,0.68,1.32);
+ const body=sph(0.55,MM.feather,0,bodyY,0,g);body.scale.set(0.82,0.74,1.4);
  const breast=sph(0.42,MM.blackSoft,0,bodyY-0.12,0.36,g);breast.scale.set(0.66,0.82,0.78);
  // wings
  for(const sd of[-1,1]){
   const wg=new THREE.Group();wg.position.set(sd*0.34,bodyY+0.22,0.18);g.add(wg);
   if(soaring){
    wg.rotation.z=sd*0.10;
-   const inner=sph(0.62,MM.feather,sd*0.78,0,-0.1,wg);inner.scale.set(1.55,0.16,0.78);
-   const panel=sph(0.5,MM.silver,sd*0.72,0.07,-0.28,wg);panel.scale.set(1.35,0.14,0.55);
-   const outer=sph(0.5,MM.feather,sd*1.72,0.05,-0.16,wg);outer.scale.set(1.25,0.14,0.62);
-   for(let f=0;f<6;f++){const prim=box(0.72,0.045,0.13,MM.black,sd*(2.42+f*0.05),0.06+f*0.012,-0.42+f*0.17,wg);
+   const inner=sph(0.62,MM.feather,sd*0.78,0,-0.1,wg);inner.scale.set(1.55,0.24,0.98);
+   const panel=sph(0.5,MM.silver,sd*0.72,0.07,-0.28,wg);panel.scale.set(1.35,0.18,0.66);
+   const outer=sph(0.5,MM.feather,sd*1.72,0.05,-0.16,wg);outer.scale.set(1.25,0.22,0.8);
+   for(let f=0;f<6;f++){const prim=box(0.88,0.06,0.19,MM.black,sd*(2.42+f*0.05),0.06+f*0.012,-0.42+f*0.17,wg);
     prim.rotation.y=sd*(-0.42+f*0.17)}
   }else{
    const cov=sph(0.5,MM.feather,sd*0.3,-0.3,-0.36,wg);cov.scale.set(0.42,0.95,1.4);cov.rotation.x=0.3;
@@ -198,16 +198,16 @@ function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
  // white ruff: fluffy ring at neck base
  const ruffY=bodyY+(soaring?0.18:0.42),ruffZ=soaring?0.62:0.5;
  for(let i=0;i<10;i++){const a=i/10*6.28;
-  const fl=sph(0.17,MM.white,Math.cos(a)*0.3,ruffY+Math.sin(a)*0.26,ruffZ,g);fl.scale.set(0.9,0.9,0.7)}
- const ruffCore=sph(0.34,MM.white,0,ruffY,ruffZ-0.06,g);ruffCore.scale.set(0.95,0.95,0.72);
+  const fl=sph(0.115,MM.white,Math.cos(a)*0.22,ruffY+Math.sin(a)*0.19,ruffZ,g);fl.scale.set(0.9,0.9,0.7)}
+ const ruffCore=sph(0.26,MM.white,0,ruffY,ruffZ-0.06,g);ruffCore.scale.set(0.95,0.95,0.72);
  // bare head + neck
  limbTube(g,[[0,bodyY+0.2,0.44],[0,ruffY+0.12,ruffZ+0.08],[0,ruffY+0.3,ruffZ+0.16]],0.14,MM.skin2);
- const headG=new THREE.Group();headG.position.set(0,ruffY+0.42,ruffZ+0.2);headG.scale.setScalar(1.12);g.add(headG);
+ const headG=new THREE.Group();headG.position.set(0,ruffY+0.42,ruffZ+0.2);headG.scale.setScalar(0.95);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  const head=sph(0.25,MM.skin,0,0,0,headG);head.scale.set(0.8,0.95,1.02);
  const cheek=sph(0.18,MM.skin2,0,-0.08,0.08,headG);cheek.scale.set(0.78,0.85,0.8);
  if(sex==='male'){
-  const car=sph(0.2,MM.caruncle,0,0.2,0.02,headG);car.scale.set(0.62,0.72,1.15);
+  const car=sph(0.17,MM.caruncle,0,0.19,0.02,headG);car.scale.set(0.55,0.62,1.05);
   const car2=sph(0.14,MM.caruncle,0,0.3,-0.08,headG);car2.scale.set(0.5,0.6,0.9);
   limbTube(headG,[[0,-0.14,0.14],[0,-0.3,0.18],[0,-0.42,0.1]],0.07,MM.caruncle);
  }else{
@@ -262,7 +262,7 @@ function andes(parent,village=false){
   tu.rotation.z=(rnd()-0.5)*0.4}
  for(let i=0;i<18;i++){const r=sph(0.16+rnd()*0.42,i%2?MM.rock:MM.rockD,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
  // canyon cliff strata background
- for(let i=0;i<6;i++){const cl=box(7.5,5.5+i*0.7,2.2,MM.rock,-14+i*5.6,2.2+i*0.3,-12.5-(i%2)*1.6,parent);
+ for(let i=0;i<6;i++){const cl=box(7.5,4.4+i*0.55,2.2,MM.rock,-14+i*5.6,1.7+i*0.24,-14.2-(i%2)*1.6,parent);
   cl.rotation.y=(rnd()-0.5)*0.22;cl.rotation.z=(rnd()-0.5)*0.06}
  for(let i=0;i<5;i++){const pk=mesh(new THREE.ConeGeometry(4.6+i*0.8,7.5+i*1.1,7),MM.peak,-18+i*9.5,3.2,-20-i*1.4,parent);
   pk.castShadow=false;
@@ -287,7 +287,7 @@ function andes(parent,village=false){
 const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
- condor(setA,0.2,-4.6,1.18,-0.18,'soar',3.55,'male');
+ condor(setA,-0.7,-3.4,1.38,-0.32,'soar',2.95,'male');
  condor(setA,-4.9,-6.6,0.92,0.5,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
@@ -297,7 +297,7 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {andes(setB);
  thermal(setB,-3.4,-6.4,1.0);
- condor(setB,0.4,-4.8,1.1,0.22,'soar',3.3,'female');
+ condor(setB,-0.5,-3.6,1.3,0.3,'soar',2.9,'female');
  condor(setB,-5.4,-5.2,0.95,0.55,'stand',0,'male');
  const gaugeTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
   g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
@@ -333,7 +333,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {andes(setC);
  const ledge=box(5.6,0.7,3.0,MM.rock,1.6,2.55,-6.2,setC);ledge.rotation.z=0.03;
  box(5.0,2.6,2.4,MM.rockD,1.6,1.15,-6.6,setC);
- condor(setC,0.6,-5.9,1.08,-0.25,'nest',2.9,'female');
+ condor(setC,0.4,-5.7,1.3,-0.25,'nest',2.9,'female');
  condor(setC,3.6,-5.2,1.0,0.35,'stand',0,'male');
  condor(setC,-4.6,-6.8,0.85,0.55,'stand',0,'female');
  board('MALE: CARUNCLE',-6.9,5.5,-4.2,0.18,0.92,setC,'BROWN EYES');
@@ -342,7 +342,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 village, poison/lead warning, protection
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {andes(setD,true);
- condor(setD,2.8,-4.5,1.12,-0.2,'soar',3.4,'male');
+ condor(setD,0.6,-3.7,1.3,-0.28,'soar',2.95,'male');
  condor(setD,-4.8,-5.4,0.95,0.5,'stand',0,'female');
  alpaca(setD,5.8,-6.4,0.85,-0.4,MM.wool2);
  const warnTex=canvasTex(512,640,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
@@ -365,9 +365,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.34);P.y=0.98;
- panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.4);P.y=1.0;
+ panel.scale.setScalar(0.62);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.27).add(V(0,-0.48,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Leo (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -379,8 +379,8 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  cyl(0.09,0.11,0.3,MM.wood2,0,-0.42,0,magnifier,12)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.33);P.y=1.05;
- magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().add(V(0,-0.28,0)),dirW(c,-1,-0.3,0.4))}
+ magnifier.scale.setScalar(0.62);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
+ arm(c,'Right',P.clone().add(V(0,-0.36,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -429,6 +429,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
+  if(li===0){place(maya,-0.48,1.25,0.08);finn.root.visible=false}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -446,7 +447,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
+  if(li===0)camHero(t,li,V(-0.15,1.45,5.3),V(-0.05,1.58,4.75),V(0.05,1.95,-2),V(0.08,2.0,-2.2));
+  else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
@@ -485,10 +487,17 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ let w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*[0.5,0.9,0.3,1,0.68][li%5];
+ if(li===0)w=0;
+ if(li%3===2)w*=0.3;
+ if(TYPES[li]==='crane')w*=0.45;
  const need=w>0.02;
- if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
-  const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
+ if(need){const distK=[1.12,0.92,1.3,0.85,1.05][li%5];
+  const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed)*distK);pos.y=Math.max(pos.y,head.y-0.55);
+  const upper=head.clone();upper.y-=[0.18,0.42,0.3,0.12,0.36][li%5];
+  const right0=V(1,0,0).applyQuaternion(camera.quaternion);
+  upper.addScaledVector(right0,[-0.55,0.5,0,-0.75,0.65][li%5]*0.35);
+  look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
  camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
  const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
  const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
