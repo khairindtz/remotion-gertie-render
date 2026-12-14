@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.14;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -161,7 +161,7 @@ const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b08a54';g.fillRect(0,0,w
   g.fillStyle='#8a6a42';g.beginPath();g.ellipse(cx+r*0.2,cy+r*0.1,r*0.34,r*0.22,0.4,0,7);g.fill()}
  for(let i=0;i<90;i++){g.fillStyle='#3a2c1e';g.globalAlpha=0.85;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,4+rnd()*9,3+rnd()*6,rnd()*3,0,7);g.fill()}g.globalAlpha=1},2,1);
-const texLeafFloor=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e5e34';g.fillRect(0,0,w,h);
+const texLeafFloor=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#61743f';g.fillRect(0,0,w,h);
  for(let i=0;i<1600;i++){g.fillStyle=['#5e703e','#3e4e2a','#7a8a4a','#8a7a44','#2e4426'][i%5];g.globalAlpha=0.75;
   g.save();g.translate(rnd()*w,rnd()*h);g.rotate(rnd()*3.14);
   g.beginPath();g.ellipse(0,0,7+rnd()*15,3+rnd()*6,0,0,7);g.fill();g.restore()}
@@ -199,7 +199,7 @@ const MM={coat:new THREE.MeshStandardMaterial({map:texCoat,roughness:0.92}),
  coatD:mat('#7d5f3a',0.95),cream:mat('#e8dcc0',0.92),dark:mat('#3a2c1e',0.95),black:mat('#14161a',0.9),
  white:mat('#ffffff',0.85),pink:mat('#c46a6a',0.55),amber:new THREE.MeshStandardMaterial({color:'#e8a33a',emissive:'#7a4a08',emissiveIntensity:0.55,roughness:0.3}),
  fang:mat('#f6efdc',0.32),floor:mat('#ffffff',1,0,texLeafFloor),bark:mat('#ffffff',0.98,0,texBark),
- barkD:mat('#463622',0.98),leaf:mat('#3e6e34',0.95),leaf2:mat('#548446',0.95),leaf3:mat('#2e5628',0.95),
+ barkD:mat('#463622',0.98),leaf:mat('#4c8442',0.95),leaf2:mat('#689c54',0.95),leaf3:mat('#3c6c34',0.95),
  leafL:mat('#74a854',0.95),moss:mat('#4e6e3a',1),fern:mat('#3a7a44',0.95),
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),rock:mat('#7a7d74',0.95),rockD:mat('#5c6058',0.95),
  steel:mat('#8a9298',0.3,0.85),alu:mat('#eef2f4',0.32,0.45),yellow:mat('#f2cf2c',0.6),red:mat('#e83a3a',0.6),
@@ -220,7 +220,7 @@ function leopard(parent,x,y,z,s=1,ry=0,mode='branch'){
  const hips=sph(0.54,MM.coat,0,0.66,-0.78,inner);hips.scale.set(0.8,0.84,0.95);
  const belly=sph(0.5,MM.cream,0,0.38,0.05,inner);belly.scale.set(0.62,0.5,1.35);belly.castShadow=false;
  for(const sd of[-1,1])for(const [pz,py,pr] of [[0.55,0.78,0.3],[0.02,0.62,0.36],[-0.55,0.8,0.32],[-0.95,0.6,0.26]]){
-  const patch=sph(pr,MM.dark,sd*0.42,py,pz,inner);patch.scale.set(0.22,0.78,1.05);patch.castShadow=false;
+  const patch=sph(pr*0.82,MM.coatD,sd*0.42,py,pz,inner);patch.scale.set(0.22,0.78,1.05);patch.castShadow=false;
   const cen=sph(pr*0.72,MM.coatD,sd*0.46,py,pz,inner);cen.scale.set(0.2,0.72,0.95);cen.castShadow=false}
  // neck black bars
  for(let i=0;i<2;i++){const bar=mesh(new THREE.TorusGeometry(0.4,0.055,8,24),MM.dark,0,0.72,0.98-i*0.2,inner);bar.scale.set(0.85,1,1)}
@@ -337,7 +337,7 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,3.4,-5.2,0.92);
  branch(setA,1.8,3.35,-4.6,7.5,0.12);
- leopard(setA,2.55,1.55,-4.05,1.12,-1.35,'descend');
+ leopard(setA,2.15,1.3,-4.0,1.22,-1.35,'descend');
  leopard(setA,-4.6,2.62,-6.2,0.82,1.25,'branch');
  board('HEADFIRST DOWN?!',-6.9,5.4,-4.2,0.18,0.85,setA,'CLOUDED LEOPARD');
  board('ANKLES ROTATE',7.0,5.4,-4.2,-0.18,0.9,setA,'HIND FEET BACKWARD');
@@ -462,7 +462,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.55,2.15,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.6,1.0,-1.2));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
+  if(li===0){place(maya,-0.08,2.15,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.6,1.0,-1.2));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
