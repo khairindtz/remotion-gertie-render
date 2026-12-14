@@ -543,13 +543,13 @@ function buildStreet() {
   cityRow(g,3);lanterns(g,3);
   lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
   // awan kecil persis di depan hidung Nilo saat hook/callback (ref cloud.jpg)
-  const noseC=grp(g,0.12,1.88,1.25);const ncM=pbr({color:'#ffffff',roughness:0.95});
+  const noseC=grp(g,0.38,1.72,1.3);const ncM=pbr({color:'#ffffff',roughness:0.95});
   const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
   const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
   const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
   anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
-   noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
+   noseC.visible=on;noseC.position.y=1.72+Math.sin(f*0.06)*0.06;noseC.position.x=0.38+Math.sin(f*0.04)*0.06;
+   noseC.scale.setScalar(0.58+Math.sin(f*0.08)*0.06);});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
