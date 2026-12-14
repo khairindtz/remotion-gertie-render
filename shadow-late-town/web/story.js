@@ -77,20 +77,33 @@ function camRaw(S, f) {
     fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.35,
     shadowAt: F };
 }
-export const camAt = (f) => {
-  // Transisi 24 frame berpusat di batas shot: kamera mundur ke sisi terbuka set,
-  // naik melengkung di atas atap menyorot rumah-rumah sepanjang jalan, lalu turun
-  // masuk sisi terbuka set tujuan. Jalur benar: tidak menembus dinding/atap,
-  // tidak teleport, tidak frame kosong (set tetangga dalam satu kota rapat).
+export const transitionAt = (f) => {
   for (let i = 0; i < SHOTS.length - 1; i++) {
-    const b = SHOTS[i].b, T0 = b - 7, T1 = b + 17;
-    if (f < T0 || f > T1) continue;
-    const p = camRaw(SHOTS[i], b), c = camRaw(SHOTS[i + 1], Math.min(SHOTS[i + 1].b, SHOTS[i + 1].a + 17));
+    const b = SHOTS[i].b;
+    if (f >= b - 7 && f <= b + 17) return { prev: SHOTS[i], next: SHOTS[i + 1], b, t0: b - 7, t1: b + 17 };
+  }
+  return null;
+};
+export const camAt = (f) => {
+  // Transisi 24 frame berpusat di batas shot. Set sama: orbit/push halus di dalam
+  // set (JANGAN terbang tinggi menembus dinding/atap interior). Set beda: drone
+  // film naik ke koridor langit sisi terbuka, menyorot rumah sepanjang jalan,
+  // turun ke karakter tujuan. Set lain disembunyikan main.js selama transisi
+  // supaya tidak ada dinding/atap set tetangga menutup frame.
+  const tr = transitionAt(f);
+  if (tr) {
+    const p = camRaw(tr.prev, tr.b), c = camRaw(tr.next, Math.min(tr.next.b, tr.next.a + 17));
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
-    if (dist < 0.01) break;
-    const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
+    const t = smooth((f - tr.t0) / (tr.t1 - tr.t0)), u = 1 - t;
+    if (tr.prev.set === tr.next.set || dist < 3) {
+      const pos = lerp3(p.pos, c.pos, t); pos[1] += Math.sin(t * Math.PI) * 0.55;
+      return { pos, look: lerp3(p.look, c.look, t),
+        fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 2,
+        roll: lerp(p.roll, c.roll, t), shadowAt: lerp3(p.shadowAt, c.shadowAt, t),
+        whip: Math.sin(t * Math.PI) * 0.35 };
+    }
     const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 12 + dist * 0.70,
-                  Math.max(p.pos[2], c.pos[2]) + 21]; // drone film: naik tinggi di atas semua atap, menyorot rumah sepanjang jalan, turun ke karakter tujuan — no nembus, no dinding/tanah kosong
+                  Math.max(p.pos[2], c.pos[2]) + 21];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [p.look[0] * 0.25 + c.look[0] * 0.75, 1.6, p.look[2] * 0.25 + c.look[2] * 0.75];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
@@ -250,9 +263,19 @@ const OUTFIT_OF = (kind) => kind === 'milo' ? MILO : kind === 'doc' ? MILO_DOC :
 const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === 'neigh' ? 'neighbor'
   : kind === 'boss' ? 'boss' : kind === 'student' ? 'student' : kind === 'seller' ? 'seller'
   : kind === 'poli' ? 'politician' : null;
-export const actorsAt = (f, T) => { const S = shotAt(f);
-  return castAt(S, f).map(([kind, dx, dz, o], i) =>
-    actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
+export const actorsAt = (f, T) => {
+  const tr = transitionAt(f);
+  // Selama flight antar-set, karakter asal DAN tujuan sama-sama hidup di frame
+  // (tidak ada frame tanpa karakter/aksi). Set sama: satu cast saja.
+  const parts = tr && tr.prev.set !== tr.next.set
+    ? [[tr.prev, Math.min(f, tr.prev.b)], [tr.next, Math.max(f, tr.next.a)]]
+    : [[shotAt(f), f]];
+  const out = [];
+  for (const [S, cf] of parts)
+    castAt(S, cf).forEach(([kind, dx, dz, o], i) =>
+      out.push(actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + out.length * 7, ...o })));
+  return out;
+};
 const HELD = { hook: ['cake', 'neigh', 'R', 'holdUp'], library2: ['cake', 'neigh', 'R', 'holdUp'],
   callback: ['cake', 'neigh', 'R', 'holdUp'], soup2: ['soup', 'milo', 'R', 'holdUp'],
   office2: ['phone', 'milo', 'R', 'holdUp'], machine: ['icepack', 'doc', 'L', 'holdUp'],
