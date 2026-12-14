@@ -4,7 +4,7 @@ on:
 env:
   SLUG: lie-ears-town
   TOTAL: 2745
-  PER: 185
+  PER: 172
   NCHUNK: 16
 jobs:
   render:
