@@ -919,9 +919,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function lampScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0);
       const lamps = [];
-      const spots = opts.spots || [[-2.05, 1.35], [2.05, 1.35], [-3.1, -1.7], [3.1, -1.7], [-5.4, 0.6], [5.4, 0.6], [-1.9, -3.4], [2.0, -3.4]];
+      const spots = opts.spots || [[-2.3, 2.0], [2.3, 2.0], [-3.1, -1.7], [3.1, -1.7], [-5.4, 0.6], [5.4, 0.6], [-1.9, -3.4], [2.0, -3.4]];
       spots.forEach(([lx, lz], i) => {
-        const l = streetLamp(i < 2 ? 0.66 : 0.92 + (i % 3) * 0.10);
+        const l = streetLamp(i < 2 ? 0.52 : 0.92 + (i % 3) * 0.10);
         l.position.set(x + lx, 0, z + lz); g.add(l); lamps.push(l);
       });
       const traffic = trafficLight(0.95);
@@ -997,7 +997,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['COLOR', 'TEST 12'], '#fdfaf2', '#24222a'),
-  bulb: () => edisonBulb(0.68), wheel: () => colorWheel(0.85),
+  bulb: () => edisonBulb(0.58), wheel: () => colorWheel(0.62),
   apple: () => appleProp(),
 };
 const heldObjs = {};
