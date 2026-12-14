@@ -191,7 +191,7 @@ function spoon(parent,x,y,z,ry=0,s=1){const g=new THREE.Group();g.position.set(x
  const bowl=sph(0.13,MM.alu,0,0.07,0.56,g);bowl.scale.set(0.72,0.28,1.25);
  const inner=sph(0.105,MM.steel,0,0.09,0.56,g);inner.scale.set(0.62,0.2,1.1);
  return g}
-const SB={fur:mat('#1a1512',0.92),fur2:mat('#2a2018',0.94),fur3:mat('#0f0c0a',0.95),
+const SB={fur:mat('#33261c',0.92),fur2:mat('#453325',0.94),fur3:mat('#0f0c0a',0.95),
  muzzle:mat('#c8a878',0.9),muzzleD:mat('#a8845a',0.9),chest:mat('#f2d492',0.88),chest2:mat('#e8a83a',0.88),
  claw:mat('#e8e2d2',0.45),tongue:mat('#e86a8a',0.55),nose:mat('#241a14',0.4),eye:mat('#0a0806',0.25),
  hive:mat('#c8922a',0.85),hiveD:mat('#9a6e1e',0.9),honey:mat('#f2b81e',0.3),termite:mat('#9a6e42',0.98),
@@ -212,7 +212,7 @@ function sunbear(parent,x,z,s=1,ry=0,mode='stand',y=0){
  for(let i=0;i<3;i++){const fold=mesh(new THREE.TorusGeometry(0.5-i*0.04,0.045,7,20),SB.fur3,0,by+0.05,0.32-i*0.24,bodyG);
   fold.scale.set(0.82,0.95,1);fold.rotation.x=0.15}
  // CREAM CRESCENT CHEST (sunrise, unique) -- visible diagonal front
- const cres=mesh(new THREE.TorusGeometry(0.3,0.11,9,22,Math.PI*1.25),SB.chest,0,by+0.02,0.78,bodyG);
+ const cres=mesh(new THREE.TorusGeometry(0.34,0.13,9,22,Math.PI*1.25),SB.chest,0,by+0.02,0.78,bodyG);
  cres.rotation.z=Math.PI*0.88;cres.scale.set(1,1.15,0.55);
  const cres2=mesh(new THREE.TorusGeometry(0.22,0.07,8,20,Math.PI*1.2),SB.chest2,0,by-0.02,0.82,bodyG);
  cres2.rotation.z=Math.PI*0.9;cres2.scale.set(1,1.1,0.5);
@@ -396,7 +396,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
  bigTree(setA,2.1,-4.6,1.05,true);
- sunbear(setA,1.25,-3.55,1.35,0.62,'climb',0.85);
+ sunbear(setA,0.95,-3.25,1.45,0.85,'climb',0.8);
  sunbear(setA,-4.9,-6.3,0.95,-1.1,'stand',0);
  bigTree(setA,-7.4,-8.8,0.95,false);
  sunbear(setA,6.1,-6.9,0.88,1.2,'sit',0);
@@ -543,7 +543,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+3.5,-1.1,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.38,3.75,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.0,-3.8));panel.visible=false;camHero(t,li,V(0.0,1.1,8.0),V(0.05,1.16,7.35),V(0.3,1.6,-2.2),V(0.35,1.65,-2.4))}
+  if(li===0){place(maya,-0.15,3.95,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.0,-3.8));panel.visible=false;camHero(t,li,V(0.0,1.1,8.0),V(0.05,1.16,7.35),V(0.3,1.6,-2.2),V(0.35,1.65,-2.4))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,2.0,2.9),V(off-mx*0.9,1.85,2.15),V(off-mx*2.1,1.7,-3.6),V(off-mx*2.2,1.65,-3.8));
