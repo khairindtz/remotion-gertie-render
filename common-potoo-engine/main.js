@@ -21,7 +21,7 @@ const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;d
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc8dc');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#7fb4c8');
 scene.fog=new THREE.Fog('#a8c8a8',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -103,6 +103,7 @@ function tree(parent,x,z,s=1,y=0){const tr=new THREE.Group();tr.position.set(x,y
  return tr}
 function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){const r=cyl(0.03,0.03,len,M.steel2,(x0+x1)/2,y+dy,z,parent,8);r.rotation.z=Math.PI/2}
  for(let x=x0;x<=x1+0.01;x+=1.1)cyl(0.025,0.025,0.85,M.steel,x,y-0.0,z,parent,6)}
+
 
 
 
@@ -243,7 +244,7 @@ function potoo(parent,x,z,s=1,ry=0,mode='day',y=0){
  }
  if(mode==='night'){
   // enormous wide gape open, moth at mouth
-  const gape=sph(0.27,MM.mouth,0,-0.14,0.3,headG);gape.scale.set(1.25,0.72,0.55);
+  const gape=sph(0.3,MM.mouth,0,-0.14,0.3,headG);gape.scale.set(1.35,0.85,0.55);
   const jaw=sph(0.24,MM.barkFD,0,-0.34,0.24,headG);jaw.scale.set(1.15,0.4,0.7);
   const ub=mesh(new THREE.ConeGeometry(0.07,0.24,10),MM.bill,0,0.04,0.38,headG);ub.rotation.x=Math.PI/2-0.5;ub.scale.set(1.3,1,1);
   moth(headG,0.1,-0.1,0.72,1.15);
@@ -319,7 +320,7 @@ function forest(parent,kind='day'){
 // SET A x0 day stump hook: potoo mata kuning terbuka di tunggul
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
- potoo(setA,1.55,-3.7,1.3,-0.45,'day',0);
+ potoo(setA,1.55,-3.7,1.35,-0.85,'day',0);
  potoo(setA,-5.2,-6.4,1.0,-1.1,'freeze',0);
  potoo(setA,6.0,-6.8,0.9,1.1,'freeze',0);
  board('STUMP WITH EYES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'COMMON POTOO');
@@ -329,7 +330,7 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,'floor');
  potoo(setB,-1.9,-3.9,1.4,-0.85,'freeze',0);
- potoo(setB,3.4,-4.6,1.15,0.95,'egg',0);
+ potoo(setB,2.3,-3.6,1.3,0.85,'egg',0);
  potoo(setB,5.9,-6.2,0.85,1.2,'chick',0);
  potoo(setB,-6.0,-6.8,0.9,-1.15,'day',0);
  board('BILL TO THE SKY',-6.9,5.5,-4.2,0.18,0.92,setB,'FREEZE = VANISH');
@@ -338,7 +339,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 night hunt: moon, wide gape, moths, fireflies
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,'night');
- potoo(setC,1.2,-3.8,1.35,-0.55,'night',0);
+ potoo(setC,1.2,-3.8,1.4,-0.9,'night',0);
  potoo(setC,-4.8,-6.2,1.0,-1.05,'night',0);
  potoo(setC,6.2,-6.6,0.9,1.15,'day',0);
  moth(setC,-1.6,2.6,-3.2,1.3);moth(setC,3.6,3.2,-4.4,1.1);moth(setC,-3.4,3.6,-5.2,0.95);moth(setC,5.2,2.4,-3.6,1.2);
@@ -457,7 +458,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.45,2.2,-3.7));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.38,2.95,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.45,2.2,-3.7));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
