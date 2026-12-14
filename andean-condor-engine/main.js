@@ -165,7 +165,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='54px Anton, sans-serif';g.fillStyle='#7a4c10';g.fillText('ANDEAN CONDOR',w/2,h*0.90);
  g.font='48px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('5 HOURS NO FLAP?!',w/2,h*0.97);});
 const MM={feather:mat('#ffffff',0.95,0,texBlackFeather),black:mat('#17141a',0.85),blackSoft:mat('#26222a',0.95),
- white:mat('#ffffff',0.9),silver:mat('#d8dde0',0.9),skin:mat('#8a5a4a',0.75),skin2:mat('#a87a62',0.75),
+ white:mat('#ffffff',0.9),silver:mat('#b9c1c8',0.9),skin:mat('#8a5a4a',0.75),skin2:mat('#a87a62',0.75),
  caruncle:mat('#5c241c',0.65),beak:mat('#e8dcc0',0.45),beakBase:mat('#6a5a4a',0.5),
  eyeBrown:mat('#4a2c14',0.25),eyeRed:mat('#a8121e',0.25),eye:mat('#1a120c',0.25),
  legGrey:mat('#8a9298',0.7),claw:mat('#3a3430',0.5),chick:mat('#9a9290',0.98),egg:mat('#eef2ea',0.55),
@@ -206,7 +206,7 @@ function condor(parent,x,z,s=1,ry=0,mode='stand',y=0,sex='male'){
     prim.rotation.y=sd*(-0.55+f*0.21)}
   }else{
    const cov=sph(0.5,MM.feather,sd*0.34,-0.32,-0.42,wg);cov.scale.set(0.34,0.92,1.5);cov.rotation.x=0.34;
-   const panel=sph(0.38,MM.silver,sd*0.46,-0.36,-0.56,wg);panel.scale.set(0.22,0.78,1.18);panel.rotation.x=0.34;
+   const panel=sph(0.38,MM.silver,sd*0.44,-0.38,-0.56,wg);panel.scale.set(0.2,0.6,0.98);panel.rotation.x=0.34;
    for(let f=0;f<4;f++){const prim=box(0.1,0.04,0.95,MM.black,sd*(0.32+f*0.07),-0.72-f*0.05,-0.95-f*0.06,wg);prim.rotation.x=0.46}}}
  // short wedge tail
  for(let i=-2;i<=2;i++){const tf=box(0.19,0.04,0.66,MM.black,i*0.15,bodyY+(soaring?0.02:-0.24),-1.06,g);
@@ -318,8 +318,8 @@ const setA=new THREE.Group();scene.add(setA);
 {andes(setA);
  thermal(setA,2.6,-6.2,1.15);
  condor(setA,0.2,-7.8,0.62,0.42,'soar',3.95,'male');
- const hookRock=sph(1.15,MM.rock,1.75,0.18,-2.1,setA);hookRock.scale.set(1.35,0.62,0.95);
- condor(setA,1.62,-2.05,1.12,1.18,'stand',0.72,'female');
+ const hookRock=sph(1.15,MM.rock,1.15,0.14,-2.75,setA);hookRock.scale.set(1.35,0.58,0.95);
+ condor(setA,1.05,-2.7,0.92,0.78,'stand',0.62,'female');
  condor(setA,-3.7,-4.9,1.02,1.08,'stand',0,'female');
  alpaca(setA,5.6,-6.8,0.9,-0.5);alpaca(setA,6.9,-7.6,0.75,0.4,MM.wool2);
  board('5 HOURS NO FLAP?!',-6.9,5.4,-4.2,0.18,0.95,setA,'RISING AIR CARRIES IT');
@@ -474,8 +474,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}
   else if(ak===1){wave(maya,t);pointAt(finn,V(off-mx*0.4,2.2,-4.5))}
   else if(ak===6){pointAt(maya,V(off+mx*0.4,2.4,-4.5));pointAt(finn,V(off-mx*1.2,1.6,-4.2),'Left')}
-  else if(ak===0||ak===5)pointAt(maya,V(off-mx*2.6,1.3,-4.2));
-  else pointAt(maya,V(off+mx*0.4,2.2,-4.5));
+  else if(ak===0||ak===5)pointAt(maya,V(off-mx*2.6,1.3,-4.2),'Left');
+  else pointAt(maya,V(off+mx*0.4,2.2,-4.5),'Left');
   if(ak!==1&&li!==35)holdPanel(maya);
   if(li!==35&&li!==0&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
