@@ -919,13 +919,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function lampScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0);
       const lamps = [];
-      const spots = opts.spots || [[-3.1, -1.7], [3.1, -1.7], [-5.4, 0.6], [5.4, 0.6], [-1.9, -3.4], [2.0, -3.4]];
+      const spots = opts.spots || [[-2.05, 1.35], [2.05, 1.35], [-3.1, -1.7], [3.1, -1.7], [-5.4, 0.6], [5.4, 0.6], [-1.9, -3.4], [2.0, -3.4]];
       spots.forEach(([lx, lz], i) => {
-        const l = streetLamp(0.92 + (i % 3) * 0.10);
+        const l = streetLamp(i < 2 ? 0.66 : 0.92 + (i % 3) * 0.10);
         l.position.set(x + lx, 0, z + lz); g.add(l); lamps.push(l);
       });
       const traffic = trafficLight(0.95);
-      traffic.position.set(x + (opts.tx ?? 4.35), 0, z + (opts.tz ?? 1.15)); traffic.rotation.y = -0.35; g.add(traffic);
+      traffic.position.set(x + (opts.tx ?? 3.55), 0, z + (opts.tz ?? 1.5)); traffic.rotation.y = -0.35; g.add(traffic);
       // string bulb melengkung di atas (festival)
       const stringMats = [];
       for (let row = 0; row < 2; row++) {
@@ -981,7 +981,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         }
       });
     }
-    lampScene('street', ['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'], 0, 0.55, { off: 1 });
+    lampScene('street', ['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'], 0, 0.55, { off: 0 });
     lampScene('school', ['school','school2'], 0.3, 0.2, { off: 3, tx: -4.6, tz: -2.6 });
     lampScene('market', ['market','market2'], 0.2, -0.1, { off: 4 });
     lampScene('rally', ['rally'], 0.4, -0.3, { off: 5 });
@@ -997,7 +997,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['COLOR', 'TEST 12'], '#fdfaf2', '#24222a'),
-  bulb: () => edisonBulb(0.95), wheel: () => colorWheel(1.0),
+  bulb: () => edisonBulb(0.68), wheel: () => colorWheel(0.85),
   apple: () => appleProp(),
 };
 const heldObjs = {};
