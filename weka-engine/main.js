@@ -209,7 +209,7 @@ function weka(parent,x,z,s=1,ry=0,mode='stand',y=0){
  for(const sd of[-1,1]){
   const wg=new THREE.Group();wg.position.set(sd*0.34,bodyY+0.3,0.22);g.add(wg);wg.rotation.z=sd*0.1;
   const cov=sph(0.34,FD,sd*0.04,-0.22,-0.34,wg);cov.scale.set(0.2,0.52,1.15);cov.rotation.x=0.32;
-  for(let f=0;f<4;f++){const prim=box(0.07,0.025,0.72,f%2?MM.brownD:MM.brownL,sd*(0.07+f*0.035),-0.44-f*0.04,-0.62-f*0.05,wg);
+  for(let f=0;f<4;f++){const prim=box(0.05,0.02,0.58,f%2?MM.brownD:MM.brown,sd*(0.06+f*0.03),-0.42-f*0.035,-0.58-f*0.04,wg);
    prim.rotation.x=0.42;prim.rotation.y=sd*f*0.05}}
  // short pointed tail, slightly cocked
  const tail=mesh(new THREE.ConeGeometry(0.17,0.5,10),FD,0,bodyY+0.2,-1.02,g);
@@ -286,12 +286,10 @@ function forest(parent,kind='camp'){
  for(let layer=0;layer<3;layer++){const lz=-19-layer*6.5,base=2.2+layer*1.5;
   for(let i=0;i<9;i++){const px=-26+i*6.5+((i*37+layer*13)%3),ph=base+((i*53+layer*29)%4)*0.85;
    const ridge=sph(3.4,[MM.hill,MM.hill2,MM.leaf][(i+layer)%3],px,ph-2.6,lz-((i*31)%3),parent);
-   ridge.scale.set(1.9+((i*17)%3)*0.35,0.62+((i*23)%3)*0.14,0.85);ridge.castShadow=false;
-   for(let k=0;k<3;k++){const sc=sph(0.42+rnd()*0.34,[MM.leaf,MM.leaf2,MM.leaf3][k%3],px-2.2+k*2.1+rnd(),ph-0.95+rnd()*0.4,lz+1.6,parent);
-    sc.scale.set(1.15,0.78,0.85);sc.castShadow=false}}}
+   ridge.scale.set(1.9+((i*17)%3)*0.35,0.62+((i*23)%3)*0.14,0.85);ridge.castShadow=false;}}
  // tussock / scrub clumps foreground+midground (dunia penuh, tanpa kosong lebar)
  for(let i=0;i<26;i++){const tx=-13+rnd()*26,tz=-8.6+rnd()*7.6;
-  if(Math.abs(tx)<3.0&&tz>-3.2)continue;
+  if(Math.abs(tx)<3.4&&tz>-4.8)continue;
   const tu=sph(0.34+rnd()*0.3,i%3?MM.leaf3:MM.dry,tx,0.16,tz,parent);
   tu.scale.set(1.35,0.5,1.0);tu.rotation.y=rnd()*3}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,14.5+rnd()*3.5,-34-rnd()*8);parent.add(cl);
@@ -345,7 +343,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 campsite forest edge hook: weka bawa sendok
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- weka(setA,1.3,-3.9,1.18,-1.22,'spoon',0);
+ weka(setA,1.05,-3.9,1.18,1.22,'spoon',0);
  weka(setA,-5.0,-6.2,1.0,-1.2,'walk',0);
  weka(setA,5.8,-6.6,0.9,1.15,'feed',0);
  picnic(setA,-3.4,-4.6,0.35);tent(setA,6.8,-7.6,-0.4);
@@ -404,7 +402,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.55);P.y=1.0;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.08).addScaledVector(f,0.14).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Right',P.clone().addScaledVector(sd,-0.08).addScaledVector(f,0.16).add(V(0,-0.3,0)),dirW(c,-1,-0.4,0.3))}
 // kamera digenggam Tom (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -417,8 +415,8 @@ const magnifier=new THREE.Group();scene.add(magnifier);
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.54);P.y=0.98;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,0.24).addScaledVector(f,0.02).add(V(0,-0.08,0)),dirW(c,-1,-0.3,0.4));
- arm(c,'Left',P.clone().addScaledVector(sd,-0.05).addScaledVector(f,0.08).add(V(0,-0.24,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,0.22).addScaledVector(f,0.06).add(V(0,-0.1,0)),dirW(c,1,-0.3,0.4));
+ arm(c,'Right',P.clone().addScaledVector(sd,-0.18).addScaledVector(f,0.1).add(V(0,-0.22,0)),dirW(c,-1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -427,7 +425,7 @@ const stick=new THREE.Group();scene.add(stick);
 function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.42);P.y=1.1;
  stick.scale.setScalar(0.6);stick.position.copy(P);stick.rotation.set(0.1,c.root.rotation.y,0.14);
- arm(c,'Left',P.clone().addScaledVector(f,0.03).add(V(0,0.12,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Right',P.clone().addScaledVector(f,0.05).add(V(0,0.12,0)),dirW(c,-1,-0.4,0.3))}
 
 
 
@@ -490,7 +488,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.25,1.1,-3.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-4.9,2.3,3.9),V(off-4.5,2.1,3.1),V(off-1.9,0.85,-3.9),V(off-1.85,0.9,-4.0))}
+  else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
