@@ -14,14 +14,14 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.97, acesMix: 0.82, warm: [1.065, 1.0, 0.925], bloom: 0.38, bloomThresh: 0.70, ao: 0.60 }; // LEBIH CINEMA (Kondo 15 Des 03:43 WIB): ACES+warm key/bloom sumber cahaya, tetap terang
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
 const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
 const texM = (c, a = 1, b = 1, color = '#ffffff') => toon({ map: P.tex(c, a, b), color });
-const pbr = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.0, envMapIntensity: 0.9, ...opts });
+const pbr = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.0, envMapIntensity: 1.15, ...opts });
 const M = {
   grass: texM(P.grass(6), 26, 26), dirt: texM(P.dirt(7), 10, 10), plank: texM(P.planks(1), 8, 8),
   beam: texM(P.beam(2), 1, 2), stone: texM(P.stone(4), 2, 2), plaster: texM(P.plaster(8), 2, 2),
@@ -85,7 +85,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), new THREE.Shad
 sky.userData.sky = true; scene.add(sky);
 const hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2); sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.00018; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.00018; sun.shadow.normalBias = 0.015; sun.shadow.radius = 2; // RTX-look WebGL: shadow 4096 tajam+contact AO/PBR env/rim/bounce (bukan RTX hardware)
 scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#ffd9b0', 0.55); scene.add(bounce); scene.add(bounce.target);
 const rim = new THREE.DirectionalLight('#cfe4ff', 1.15); scene.add(rim); scene.add(rim.target);
@@ -563,7 +563,7 @@ function buildStreet() {
   const ct = table(g, 1.55, 1.75, 1.7, 0.95, 0.8, M.white);
   const ck = cakeProp(1.05); ck.position.set(1.55, 1.18, 1.75); g.add(ck);
   anim((W2, f) => { ck.rotation.y = Math.sin(f * 0.03) * 0.25; });
-  tree(g, -7.4, -2.4, 1.05, false, 4); tree(g, 8.8, -2.6, 1.1, false, 6); tree(g, -8.2, 1.6, 0.85, true, 8);
+  tree(g, -9.6, -2.8, 1.0, false, 4); tree(g, 9.8, -2.8, 1.05, false, 6); tree(g, -8.2, 1.6, 0.85, true, 8);
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
@@ -1124,7 +1124,7 @@ window.renderFrame = (f) => {
   renderer.setRenderTarget(rtBloomA); renderer.render(bloomScene, fsCam);
   bloomU.src.value = rtBloomA.texture; bloomU.bright.value = 0; bloomU.dir.value.set(0, 1);
   renderer.setRenderTarget(rtBloomB); renderer.render(bloomScene, fsCam);
-  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
+  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf * 1.15; // DOF film lebih terasa dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
