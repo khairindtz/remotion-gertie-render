@@ -80,7 +80,7 @@ export const worldAt=f=>{const S=shotAt(f);return{shot:S.id,set:S.set,t:f/FPS,lt
 // cast baru: Mara hero field researcher, Ben peragu, Dr. Rangi? -> researcher generik (voice mayor/alan)
 const HERO={hat:'cap',hatCol:'#159a8c',outfit:'overalls',top:'#2e7a5c',pants:'#5c4a34',shoes:'#2b2118'};
 const SKEP={hat:'beanie',hatCol:'#e0a81c',outfit:'tee',top:'#e8762b',pants:'#2e3a5c',glasses:'round',shoes:'#333'};
-const DOC={hairStyle:'bun',hair:'#3a2a22',outfit:'lab',shirt:'#8dbbe4',pants:'#333a4a',shoes:'#2b2118'};
+const DOC={hat:'cap',hatCol:'#5c2a6a',outfit:'vest',top:'#7a3a8c',pants:'#333a4a',shoes:'#2b2118'};
 const EXTRAS=[
  {hairStyle:'long',hair:'#4a2c1c',outfit:'tee',top:'#e86a9a',pants:'#3b5b9a'},
  {hairStyle:'curly',hair:'#241a14',outfit:'overalls',top:'#f2b733',pants:'#5d86b8'},
@@ -102,7 +102,7 @@ const gest=(f,a,b,speed=0.16,ph=0)=>({a,b,t:q(0.5+0.5*Math.sin(f*speed+ph),1)});
 const SPEAKER={"hook": "hero", "nonsense": "skep", "confessed": "hero", "because": "hero", "tinyfib": "doc", "cake": "skep", "bigger": "hero", "market_heard": "doc", "milo": "hero", "business": "skep", "exactly": "hero", "silentbiz": "hero", "profitable": "skep", "soles": "hero", "careful": "doc", "rent": "skep", "toecap": "hero", "waterproof": "skep", "orders": "hero", "research": "doc", "peaceful": "hero", "suspects": "skep", "suspicious": "hero", "assume": "doc", "aunties": "skep", "fashion": "hero", "truthtap": "hero", "dance": "skep", "truth": "hero", "celebration": "doc", "atecake": "skep", "cheered": "hero", "parties": "doc", "interest": "skep", "museum": "hero", "honesty": "doc", "honest": "skep", "cta": "hero"};
 function castAt(S,f){const A=[];const sp=SPEAKER[S.id]||'hero';
  const push=(kind,dx,dz,o={})=>A.push([kind,dx,dz,o]);
- const close=S.cam.r[0]<=4.6;
+ const close=S.cam.r[0]<=5.4;
  if(close){push(sp,-0.42,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
    push(sp==='hero'?'skep':'hero',sp==='hero'?1.15:-1.15,0.1,{expr:'shock',L:'mouth',s:0.9,look:sp==='hero'?-0.5:0.5});}
  else{push('hero',-0.85,0.55,{expr:'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.45});

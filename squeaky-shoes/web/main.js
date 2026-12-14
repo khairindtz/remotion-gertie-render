@@ -184,10 +184,11 @@ function giantShoe(g,x,y,z,ry=0,s=1,col='#c22e2e',opts={}){
  const upper=pbr({color:col,roughness:0.42,metalness:0.05,envMapIntensity:0.9});
  const sole=add(sph(0.95,24,16),soleMat,0,0.22,0,w);sole.scale.set(1.55,0.30,0.62);
  const mid=add(sph(0.92,24,16),toon({color:'#f2c14e'}),0,0.34,0,w);mid.scale.set(1.5,0.22,0.58);
- const toe=add(sph(0.72,24,16),upper,0.62,0.55,0,w);toe.scale.set(1.15,0.62,0.78);
+ const toe=add(sph(0.72,24,16),upper,0.68,0.48,0,w);toe.scale.set(1.2,0.52,0.72);
+ const opening=add(sph(0.5,20,12),leatherD,-0.45,1.02,0,w,{cast:false});opening.scale.set(1.15,0.32,0.72);
  const heel=add(sph(0.66,22,16),upper,-0.72,0.78,0,w);heel.scale.set(0.85,1.05,0.78);
  const tongue=add(box(0.85,0.16,0.55),leatherD,-0.05,0.92,0,w);tongue.rotation.z=0.38;
- for(let i=0;i<4;i++){const lace=add(cyl(0.035,0.035,0.62,8),M.white,0.28-i*0.24,0.98-i*0.02,0,w,{cast:false});
+ for(let i=0;i<4;i++){const lace=add(cyl(0.032,0.032,0.5,8),M.white,0.30-i*0.22,0.88-i*0.03,0,w,{cast:false});
   lace.rotation.x=Math.PI/2;lace.rotation.y=(i%2?0.35:-0.35);}
  const heelBlock=add(box(0.55,0.34,0.72),leatherD,-0.95,0.17,0,w);
  // squeak rings from sole
@@ -234,14 +235,14 @@ function house(g,x,z,w=3.4,h=3.2,wall='#f2e2c4',roofCol='#b8563a',seed=1){const 
  add(box(0.4,1.0,0.4),M.stone,w*0.3,h+0.9,-0.4,hs);
  return hs;}
 function villageBase(name,seed,signLines){
- const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#c8a878'),56,40);
- const path=add(box(4.6,0.05,26),texM(P.stone(seed+2),3,10,'#b8a888'),0,0.02,-2,g,{cast:false});
+ const g=setGroup(name);ground(g,texM(P.dirt(seed),14,14,'#9a7a52'),56,40);
+ const path=add(box(3.4,0.05,26),texM(P.stone(seed+2),3,10,'#b8a888'),0,0.02,-2,g,{cast:false});
  const r=P.rng(seed*7+1);
- house(g,-6.5,-6.5,3.8,3.6,'#f2e2c4','#b8563a',seed+1);
- house(g,6.8,-7.0,4.2,4.0,'#e8d8f0','#5c6ab8',seed+2);
+ house(g,-5.6,-5.6,4.2,4.0,'#f2e2c4','#b8563a',seed+1);
+ house(g,5.9,-5.9,4.6,4.4,'#e8d8f0','#5c6ab8',seed+2);
  house(g,-11,-8.5,4.6,4.4,'#d8ecd8','#3f7a5c',seed+3);
  house(g,11.5,-9,4.8,4.6,'#f8e0d0','#c86a2e',seed+4);
- for(let i=0;i<6;i++)tree(g,-13+i*5.2+(r()-0.5)*2,-11-r()*4,1.2+r()*0.7,i%3===0,seed+i);
+ for(let i=0;i<6;i++)tree(g,-13+i*5.2+(r()-0.5)*2,-13-r()*4,1.0+r()*0.6,i%3===0,seed+i);
  for(let i=0;i<7;i++){bush(g,-10+i*3.3+(r()-0.5)*1.4,-4.9-r()*1.6,0.85+r()*0.7);
   rock(g,-9+i*3+(r()-0.5),3.1+r()*1.5,0.55+r()*0.7);}
  grassTufts(g,90,seed*11,11,-1);
@@ -254,10 +255,10 @@ function villageBase(name,seed,signLines){
  return g;
 }
 function buildMarket(){const g=villageBase('market',11,['SQUEAKY','SHOE VILLAGE']);
- giantShoe(g,1.15,0.02,-1.5,-0.5,1.05,'#c22e2e');cake(g,3.6,1.02,-2.0,0.85);
+ giantShoe(g,1.15,0.02,-1.5,-0.5,0.86,'#c22e2e');cake(g,3.6,1.02,-2.0,0.85);
  shoePair(g,-2.7,0.02,-0.7,0.4,0.9,'#2e5aa8');}
 function buildBakery(){const g=villageBase('bakery',22,['MAYOR CAKE','MISSING!']);
- cake(g,0.4,1.02,-1.9,1.25);giantShoe(g,2.6,0.02,-1.2,-0.7,0.9,'#7a3a8c');
+ cake(g,0.4,1.02,-1.9,1.25);giantShoe(g,2.6,0.02,-1.2,-0.7,0.74,'#7a3a8c');
  sign(g,['FRESH BREAD'],2.2,0.7,4.8,2.1,-1.35,{bg:'#ffe9b0',fg:'#5c3a12'});}
 function buildWorkshop(){const g=setGroup('workshop');
  interior(g,texM(P.plaster(18),3,3,'#f4e2c8'),texM(P.planks(1),8,8),18,6.8);
@@ -274,24 +275,24 @@ function buildWorkshop(){const g=setGroup('workshop');
  add(cyl(0.05,0.06,0.7,8),M.woodD,0.35,1.05,-1.15,g).rotation.z=1.2;
  add(box(0.34,0.2,0.2),M.iron,0.62,1.08,-1.15,g);}
 function buildStreet(){const g=villageBase('street',33,['SILENT SHOES','FOR SALE']);
- giantShoe(g,0.8,0.02,-1.4,-0.4,0.95,'#f2a81c');
+ giantShoe(g,0.8,0.02,-1.4,-0.4,0.78,'#f2a81c');
  shoePair(g,-2.9,0.02,-0.8,0.5,0.95,'#c22e2e');shoePair(g,3.2,0.02,-0.7,-0.4,0.95,'#159a8c');}
 function buildQueue(){const g=villageBase('queue',44,['ORDERS','EXPLODED!']);
- giantShoe(g,-1.8,0.02,-1.5,0.3,0.9,'#2e5aa8');
+ giantShoe(g,-1.8,0.02,-1.5,0.3,0.74,'#2e5aa8');
  for(let i=0;i<5;i++)shoePair(g,0.6+i*1.05,0.02,-1.9+(i%2)*0.55,-0.3,0.8,['#c22e2e','#f2a81c','#7a3a8c','#159a8c','#e86a9a'][i]);}
 function buildSilent(){const g=villageBase('silent',55,['TOO QUIET?','SUSPICIOUS!']);
- giantShoe(g,0.7,0.02,-1.45,-0.45,0.95,'#8a8f96',{rings:false});
+ giantShoe(g,0.7,0.02,-1.45,-0.45,0.78,'#8a8f96',{rings:false});
  sign(g,['SHHH...'],1.7,0.65,3.4,2.0,-2.4,{bg:'#e8e8f0',fg:'#333a4a'});
  add(box(0.12,1.5,0.12),M.woodD,3.4,0.75,-2.45,g);}
 function buildAunties(){const g=villageBase('aunties',66,['AUNTIES','FOLLOWING!']);
- giantShoe(g,1.0,0.02,-1.4,-0.5,0.9,'#e86a9a');
+ giantShoe(g,1.0,0.02,-1.4,-0.5,0.74,'#e86a9a');
  shoePair(g,-2.8,0.02,-0.9,0.4,0.85,'#7a3a8c');cake(g,-4.4,1.02,-1.8,0.8);}
 function buildSquare(){const g=villageBase('square',77,['TRUTH-TAP','SHOES!']);
- giantShoe(g,0.6,0.35,-1.5,-0.4,1.1,'#ffd700');
+ giantShoe(g,0.6,0.35,-1.5,-0.4,0.9,'#ffd700');
  const stage=add(cyl(2.6,2.9,0.35,26),M.plank,0.6,0.17,-1.5,g);stage.scale.z=0.75;
  shoePair(g,-3.0,0.02,-0.7,0.5,0.9,'#c22e2e');shoePair(g,3.4,0.02,-0.8,-0.5,0.9,'#2e5aa8');}
 function buildParty(){const g=villageBase('party',88,['CONFESSION','PARTY!']);
- cake(g,0.2,1.02,-2.0,1.35);giantShoe(g,2.7,0.02,-1.25,-0.65,0.92,'#3f9a5c');
+ cake(g,0.2,1.02,-2.0,1.35);giantShoe(g,2.7,0.02,-1.25,-0.65,0.75,'#3f9a5c');
  // bunting
  const r=P.rng(31);for(let i=0;i<12;i++){const x=-5.5+i*1.0,y=3.9-Math.sin(i/11*Math.PI)*0.55;
   const flag=add(new THREE.ConeGeometry(0.30,0.62,4),toon({color:['#e83a2e','#f2c14e','#3fa8d8','#e86a9a','#7ab54e'][i%5]}),x,y,-3.2,g,{cast:false});
@@ -306,7 +307,7 @@ function buildMuseum(){const g=setGroup('museum');
  table(g,-3.4,-1.4,2.6,1.2,0.85);cake(g,-3.4,0.92,-1.4,0.8);
  shoePair(g,3.6,0.02,-1.0,-0.4,0.9,'#ffd700');}
 function buildCallback(){const g=villageBase('callback',99,['HONEST','SQUEAK!']);
- giantShoe(g,0.9,0.02,-1.5,-0.5,1.05,'#ffd700');cake(g,3.7,1.02,-2.0,0.9);
+ giantShoe(g,0.9,0.02,-1.5,-0.5,0.86,'#ffd700');cake(g,3.7,1.02,-2.0,0.9);
  shoePair(g,-2.8,0.02,-0.75,0.45,0.9,'#c22e2e');}
 buildMarket();buildBakery();buildWorkshop();buildStreet();buildQueue();buildSilent();
 buildAunties();buildSquare();buildParty();buildMuseum();buildCallback();
