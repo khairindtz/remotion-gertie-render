@@ -538,7 +538,7 @@ function lanterns(g,seed=1){const cols=['#e2453c','#f2c14e','#3fa8d8','#4f9a5c',
 function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
-  lateShadow(g,-1.2,0.2,1.15,1);lateShadow(g,2.6,-0.8,0.95,2);clockTower(g,5.9,-5.2);
+  lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
@@ -737,7 +737,7 @@ function buildOffice() {
 function buildClinic() {
   const g = setGroup('clinic');
   gearKey(g,-5.2,-3.2);
-  clockTower(g,4.6,-3.4);lateShadow(g,0.6,0.1,1.15,13);lateShadow(g,3.0,-0.9,0.9,14);
+  clockTower(g,4.6,-3.4);lateShadow(g,-2.7,-0.7,1.0,13);lateShadow(g,2.9,-1.1,0.9,14);
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
   sign(g, ['SHADOW DANCE STUDIO'], 4.2, 0.9, 0, 4.65, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['DANCE', 'CHART'], 1.2, 1.6, -4.9, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
