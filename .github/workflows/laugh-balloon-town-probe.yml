@@ -1,0 +1,32 @@
+name: Probe stills laugh-balloon-town
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: laugh-balloon-town
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: laugh-balloon-town
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,136,237,329,420,512,598,685,776,868,959,1051,1142,1234,1316,1393,1474,1561,1653,1744,1836,1922,2009,2095,2182,2273,2365,2456,2548,2634,2716,2802,2889,2971,3048,3130"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laugh-balloon-town-stills
+          path: |
+            laugh-balloon-town/stills
+            laugh-balloon-town/seq
+          retention-days: 3
