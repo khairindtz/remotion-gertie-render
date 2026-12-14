@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, SETPOS, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, SETPOS, shotAt, camAt, dofAt, lightFor, lightAt, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.895, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -606,7 +606,7 @@ function buildMarket() {
   cityRow(g,7);lanterns(g,7);
   lateShadow(g,-1.6,-0.3,1.05,5);lateShadow(g,2.8,-1.0,0.9,6);
   ground(g, M.grass);
-  const plaza = add(new THREE.PlaneGeometry(30, 13), M.stone, 0, 0.005, 0.5, g, { cast: false }); plaza.rotation.x = -Math.PI / 2;
+  const plaza = add(new THREE.PlaneGeometry(30, 13), texM(P.stone(4, 36, 18, 50), 10, 5), 0, 0.005, 0.5, g, { cast: false }); plaza.rotation.x = -Math.PI / 2;
   const stall = (x, z, awn, label) => { const s = grp(g, x, 0, z);
     add(tbox(3.4, 1.05, 1.5, 1.6), M.wood, 0, 0.53, 0, s);
     for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 2.9, 8), M.woodD, sx * 1.6, 1.45, -0.6, s);
@@ -1114,7 +1114,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

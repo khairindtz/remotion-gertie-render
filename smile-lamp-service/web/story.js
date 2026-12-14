@@ -18,9 +18,27 @@ export const LIGHTS = {
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  marketDay: { az: 135, el: 48, sky: '#b9cbe8', ground: '#7a7260', hemi: 0.9, sun: '#fff1dc', sunI: 2.0, fog: '#bccfe8', fogNear: 0.32, fogFar: 420, skyTop: '#3570c4', skyHor: '#aec9e8', sat: 1.1, vig: 0.3, shadowExt: 15, rimI: 1.05, bounceI: 0.36, gain: '#d6d0c6' },
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+// Exposure crossfade: preset cahaya diinterpolasi sepanjang jendela transisi
+// kamera (b-10 .. b+26) supaya tidak ada lompatan luma instan di batas shot.
+const LIGHT_DEF = { gain: '#ffffff', lift: '#000000', rim: '#cfe4ff', bounce: '#ffd9b0', sunDisc: '#000000', sunSize: 0 };
+const hexLerp = (a, b, t) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+export const lightAt = (f) => { const S = shotAt(f);
+  for (let i = 0; i < SHOTS.length - 1; i++) { const b = SHOTS[i].b, T0 = b - 10, T1 = b + 26;
+    if (f < T0 || f > T1) continue;
+    if (SHOTS[i].light === SHOTS[i + 1].light) break;
+    const t = smooth((f - T0) / (T1 - T0));
+    const A = { ...LIGHT_DEF, ...LIGHTS[SHOTS[i].light] }, B = { ...LIGHT_DEF, ...LIGHTS[SHOTS[i + 1].light] };
+    const out = {};
+    for (const k of Object.keys(B)) out[k] = typeof B[k] === 'number' ? A[k] + (B[k] - A[k]) * t
+      : (typeof B[k] === 'string' && B[k][0] === '#') ? hexLerp(A[k], B[k], t) : B[k];
+    return out; }
+  return lightFor(S); };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.84,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),
@@ -29,7 +47,7 @@ export const SHOTS = [
   SH('because',8.51,11.35,'street','golden',[0, 1.4, 0.4],{r:[7.4, 6.4],ang:[22, -12],h:[2.5, 1.9],fov:[46, 44]},{dof:4}),
   SH('school',11.35,14.19,'school','indoor',[0, 1.3, 0],{r:[5.6, 4.7],ang:[-18, 8],h:[1.9, 1.65],fov:[44, 42]},{dof:6}),
   SH('school2',14.19,17.03,'school','indoor',[0.2, 1.25, 0],{r:[8.2, 7.0],ang:[24, -14],h:[2.6, 2.0],fov:[47, 45]},{dof:4}),
-  SH('market',17.03,19.57,'market','day',[0, 1.35, -0.3],{r:[6.2, 5.2],ang:[-22, 10],h:[2.0, 1.7],fov:[45, 43]},{dof:5}),
+  SH('market',17.03,19.57,'market','marketDay',[0, 1.35, -0.3],{r:[6.2, 5.2],ang:[-22, 10],h:[2.0, 1.7],fov:[45, 43]},{dof:5}),
   SH('rally',19.57,22.11,'rally','day',[0, 1.55, -0.6],{r:[7.8, 6.6],ang:[-16, 12],h:[2.4, 1.95],fov:[46, 44]},{dof:4}),
   SH('rally2',22.11,24.95,'rally','day',[0, 1.7, -0.5],{r:[9.2, 7.8],ang:[20, -10],h:[3.2, 2.5],fov:[47, 45]},{dof:3}),
   SH('hats2',24.95,27.49,'street','day',[0.45, 1.45, 0.4],{r:[4.2, 3.5],ang:[14, -8],h:[1.75, 1.6],fov:[42, 39]},{dof:9}),
@@ -84,8 +102,13 @@ export const camAt = (f) => {
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     if (dist < 0.01) break;
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
+    let ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
                   Math.max(p.pos[2], c.pos[2]) + 4.5];
+    // school2->market: jalur lurus terhalang dinding timur interior sekolah
+    // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
+    // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
+    // melewati ujung dinding (z<-14), baru masuk depan market dari selatan.
+    if (SHOTS[i].id === 'school2') ctrl = [p.pos[0] - 1.0, 9.5, c.pos[2] - 2.0];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);

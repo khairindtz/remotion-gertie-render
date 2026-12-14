@@ -20,14 +20,9 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,33,1216,2014,2103,2184,2610,2798"
-          timeout 900 node render.mjs seq "0-38"
-          timeout 900 node render.mjs seq2 "2640-2678"
+          timeout 2400 node render.mjs stills "0,33,42,132,217,297,383,468,495,500,505,510,514,518,522,525,529,533,536,545,549,570,580,587,594,601,610,625,705,786,867,952,1037,1127,1216,1297,1382,1476,1570,1664,1754,1839,1924,2000,2076,2157,2238,2319,2404,2493,2587,2682,2767,2852,2937,3026"
       - uses: actions/upload-artifact@v4
         with:
           name: smile-lamp-service-stills
-          path: |
-            smile-lamp-service/stills
-            smile-lamp-service/seq
-            smile-lamp-service/seq2
+          path: smile-lamp-service/stills
           retention-days: 3
