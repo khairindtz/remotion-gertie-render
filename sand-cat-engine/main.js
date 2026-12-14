@@ -234,7 +234,7 @@ function sandCat(parent,x,z,s=1,ry=0,pose='stand',y=0){
   const pup=sph(0.028,MM.pupil,sd*0.18,0.05,0.31,headG);pup.scale.set(0.55,1.2,0.5);
   const hi=sph(0.016,MM.white,sd*0.16,0.09,0.32,headG);hi.castShadow=false;
   // faint reddish cheek line
-  const stripe=box(0.028,0.3,0.045,MM.cheek,sd*0.24,-0.08,0.22,headG);stripe.rotation.x=0.5;stripe.rotation.z=sd*0.5;
+  const stripe=box(0.02,0.18,0.03,MM.cheek,sd*0.25,-0.06,0.2,headG);stripe.rotation.x=0.35;stripe.rotation.z=sd*0.65;
   for(let wi=0;wi<3;wi++)limbTube(headG,[[sd*0.1,-0.1+wi*0.04,0.31],[sd*0.46,-0.13+wi*0.07,0.4]],0.006,MM.white)}
  // SHORT legs, wide furry paws; dig = front paws into sand mound ahead
  for(const sd of[-1,1])for(const front of[1,-1]){
@@ -338,8 +338,8 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 dune hook: sand cat menggali profil utuh kanan, gerbil di pasir
 const setA=new THREE.Group();scene.add(setA);
 {desert(setA,'dune');
- sandCat(setA,1.15,-3.3,1.25,-1.12,'dig',0.02);
- gerbil(setA,2.75,-2.5,0.95,-1.9,0.12);
+ sandCat(setA,1.3,-3.3,1.42,-1.12,'dig',0.02);
+ gerbil(setA,3.35,-2.15,1.05,-1.9,0.1);
  gerbil(setA,-4.6,-5.8,0.8,1.2,0);gerbil(setA,5.4,-6.2,0.75,-1.1,0);
  sandCat(setA,-5.4,-6.2,1.0,1.2,'walk',0);
  sandCat(setA,6.2,-6.8,0.95,-1.1,'sit',0);
