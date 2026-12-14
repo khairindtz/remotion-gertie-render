@@ -1,0 +1,32 @@
+name: Probe stills squeaky-shoes
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: squeaky-shoes
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 37 shot + frame 0 + 30 frame berurutan hook
+        working-directory: squeaky-shoes
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,46,215,401,578,739,895,1064,1242,1402,1554,1711,1867,2023,2184,2345,2505,2670,2818,2991,3122"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: squeaky-shoes-stills
+          path: |
+            squeaky-shoes/stills
+            squeaky-shoes/seq
+          retention-days: 3
