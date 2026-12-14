@@ -1,0 +1,33 @@
+name: Probe stills flower-footprint-courier
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: flower-footprint-courier
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 36 shot + frame 0 + seq hook + seq wings
+        working-directory: flower-footprint-courier
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,15,76,264,434,1236,1662,2003,2616,2872,3100"
+          timeout 900 node render.mjs seq "0-38"
+          timeout 900 node render.mjs seq2 "2616-2654"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flower-footprint-courier-stills
+          path: |
+            flower-footprint-courier/stills
+            flower-footprint-courier/seq
+            flower-footprint-courier/seq2
+          retention-days: 3
