@@ -1,0 +1,25 @@
+name: Probe Common Potoo Stills 266
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: common-potoo-engine/package-lock.json
+      - name: Install + stills
+        working-directory: common-potoo-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.2 2.97 5.29 8.46 11.44 14.32 18.46 21.76 24.14 27.59 30.47 33.09 36.87 40.46 43.04 46.51 49.95 51.97 55.36 58.67 61.23 64.44 66.97 69.02 72.23 75.39 77.59 80.58 83.44 86.3 90.31 93.2 95.97 100.05 103.08 105.32
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: common-potoo-stills
+          path: common-potoo-engine/out/still-*.jpg
+          retention-days: 2
