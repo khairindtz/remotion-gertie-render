@@ -538,7 +538,7 @@ function lanterns(g,seed=1){const cols=['#e2453c','#f2c14e','#3fa8d8','#4f9a5c',
 function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
-  lateShadow(g,0.18,0.35,1.25,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
+  lateShadow(g,0.10,0.30,1.02,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
