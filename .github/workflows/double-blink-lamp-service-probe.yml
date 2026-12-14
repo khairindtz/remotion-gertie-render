@@ -1,0 +1,32 @@
+name: Probe stills double-blink-lamp-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: double-blink-lamp-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: double-blink-lamp-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,126,217,304,385,467,549,630,712,793,875,956,1038,1115,1188,1265,1342,1414,1492,1573,1655,1732,1809,1886,1963,2040,2113,2190,2271,2348,2425,2507,2584,2657,2734,2811,89,181,272,354,435,517,599"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: double-blink-lamp-service-stills
+          path: |
+            double-blink-lamp-service/stills
+            double-blink-lamp-service/seq
+          retention-days: 3
