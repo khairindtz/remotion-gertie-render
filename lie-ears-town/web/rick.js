@@ -219,7 +219,7 @@ const rickBody = (g, o, opts = {}) => {
   if (HAIR_BEHIND[o.hairStyle] && !["hardhat", "pilot"].includes(o.hat)) HAIR_BEHIND[o.hairStyle](g, hcx, hcy, o);
   // TELINGA (Video 252): opts.ear 0.24 mungil .. 3.2 sayap raksasa; earFlap -1..1 kepak
   { const e = Math.max(0.12, opts.ear ?? 0.8), flap = opts.earFlap || 0;
-    const rxE = 9 + 22 * e, ryE = 15 + 23 * e;
+    const rxE = 7 + 16 * e, ryE = 14 + 30 * e;
     for (const s of [-1, 1]) {
       const ex2 = hcx + s * (90 + rxE * 0.42), ey2 = hcy + 8 - flap * 26 * Math.min(1, e / 2);
       const rot = s * (0.38 - flap * 0.95);

@@ -581,7 +581,7 @@ function buildRally() {
   ground(g, M.grass);
   const plaza = add(new THREE.PlaneGeometry(28, 12), M.stone, 0, 0.005, 1.2, g, { cast: false }); plaza.rotation.x = -Math.PI / 2;
   // tenda kampanye bergaris
-  const tent = grp(g, -0.4, 0, -3.6);
+  const tent = grp(g, -0.4, 0, -5.6); tent.scale.setScalar(0.88);
   add(cyl(3.6, 3.8, 2.4, 18, ), texM(P.plaster(61, 0), 6, 2, '#f2e8dc'), 0, 1.2, 0, tent);
   for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28;
     if (i % 2) continue;
@@ -683,9 +683,9 @@ function buildClinic() {
   sign(g, ['EAR-DOWN CLINIC'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['EAR', 'CHART'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['ICE →', 'SHRINK!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
-  clinicMachine(g, -0.35, -2.15);
+  clinicMachine(g, -0.95, -2.15);
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
-  const treat = grp(g, 1.7, 0, -2.0);
+  const treat = grp(g, 1.1, 0, -2.0);
   add(tbox(1.05, 0.22, 1.0, 1.2), toon({ color: '#3fa8d8' }), 0, 0.72, 0, treat);
   add(tbox(1.05, 1.15, 0.2, 1.2), toon({ color: '#2e86b8' }), 0, 1.25, -0.45, treat);
   add(cyl(0.09, 0.09, 0.62, 12), M.chrome, 0, 0.36, 0, treat);
@@ -702,7 +702,7 @@ function buildClinic() {
   const ip2 = icePackProp(); ip2.position.set(3.9, 1.12, -1.4); g.add(ip2);
   const mn = moneyProp(); mn.position.set(4.75, 1.05, -1.35); g.add(mn);
   // rangka atap + lubang (wings menembus)
-  const roofG = grp(g, 0, 5.9, -0.6);
+  const roofG = grp(g, 0, 5.15, -0.6);
   for (const sx of [-1, 1]) { const beam = add(box(6.4, 0.24, 0.3), M.woodD, sx * 3.4, 0.55, 0, roofG);
     beam.rotation.z = sx * -0.32; }
   const debris = [];
@@ -759,7 +759,7 @@ function buildMansion() {
   const drive = add(new THREE.PlaneGeometry(13, 12), M.stone, 1.5, 0.005, 2.2, g, { cast: false }); drive.rotation.x = -Math.PI / 2;
   kiplingHouse(g, -1.6, -4.6, 1.28);
   sign(g, ['MILO', 'MANSION'], 2.2, 1.05, -1.6, 6.9, -1.55, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
-  carProp(g, 3.4, 0.6, -0.32);
+  carProp(g, 2.3, 1.15, -0.32);
   // dua klinik cabang mini
   for (const [x, label] of [[-7.6, 'CLINIC 2'], [7.8, 'CLINIC 3']]) {
     const c = grp(g, x, 0, -4.4);
@@ -780,8 +780,8 @@ function buildMansion() {
   bush(g, -4.6, -1.2, 1.1); bush(g, 5.8, -1.4, 1); grassTufts(g, 90, 57, 13, -0.5);
   lampPost(g, -4.9, 3.6, true); lampPost(g, 5.1, 3.6, true);
   // meja panjang kosong (lonely)
-  const lt2 = table(g, -0.25, -0.9, 3.6, 1.05, 0.85, M.woodD);
-  for (let i = 0; i < 4; i++) chair(g, -1.7 + i * 0.95, -0.05, Math.PI);
+  const lt2 = table(g, -2.1, -1.5, 3.2, 1.05, 0.85, M.woodD);
+  for (let i = 0; i < 4; i++) chair(g, -3.4 + i * 0.9, -0.65, Math.PI);
   const candle = add(cyl(0.05, 0.06, 0.34, 12), M.white, -0.25, 1.08, -0.9, g, { cast: false });
   const flame = add(new THREE.ConeGeometry(0.055, 0.2, 10), emissive('#ffb46c', 1.8), -0.25, 1.36, -0.9, g, { cast: false });
   flame.userData.ndSkip = true;
@@ -831,7 +831,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
 const HELD_PROPS = {
-  cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => phoneProp(),
+  cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['HOMEWORK', 'DONE?'], '#fdfaf2', '#24222a'),
   apple: () => appleProp(),

@@ -22,7 +22,7 @@ export const LIGHTS = {
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',0.00,1.48,'street','day',[0,1.3,0.8],{r:[3.95,3.6],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
+  SH('hook',0.00,1.48,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
   SH('hook2',1.48,3.80,'street','day',[0,1.35,0.7],{r:[5.2,4.5],ang:[16,-8],h:[1.9,1.6],fov:[44,42]},{dof:6}),
   SH('twist',3.80,6.13,'street','day',[0.35,1.45,0.5],{r:[4.4,3.4],ang:[-20,10],h:[1.5,1.75],fov:[45,38]},{dof:9}),
   SH('because',6.13,8.17,'street','golden',[0,1.4,0.4],{r:[7.4,6.4],ang:[22,-12],h:[2.5,1.9],fov:[46,44]},{dof:4}),
@@ -58,8 +58,8 @@ export const SHOTS = [
   SH('lonely',78.37,80.97,'mansion','night',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
   SH('lonely2',80.97,83.30,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',83.30,85.07,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
-  SH('wings',85.07,87.95,'clinic','clinic',[0,1.9,0],{r:[6.4,7.6],ang:[-18,10],h:[2.0,3.4],fov:[44,47],roll:[0,3]},{dof:5}),
-  SH('fly',87.95,90.84,'sky','golden',[0,4.6,0],{r:[9.5,11.5],ang:[-24,16],h:[6.2,7.8],fov:[46,48]},{dof:3}),
+  SH('wings',85.07,87.95,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
+  SH('fly',87.95,90.84,'sky','golden',[0,4.6,0],{r:[8.2,9.6],ang:[-24,16],h:[6.2,7.8],fov:[46,48]},{dof:3}),
   SH('laugh',90.84,93.44,'sky','golden',[0,5.2,0],{r:[7.2,6.0],ang:[18,-10],h:[6.8,6.0],fov:[45,42]},{dof:5}),
   SH('callback',93.44,96.05,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',96.05,98.34,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
@@ -143,8 +143,8 @@ function castAt(S, f) {
         R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth', bob: Math.abs(Math.sin(f * 0.16 + i * 1.7)) * 0.045 });
   };
   switch (S.id) {
-    case 'hook': milo(-0.62, 1.05, { expr: 'shock', s: 1.12, R: 'point', L: 'mouth', look: 0.55, blink: 0 });
-      neigh(0.78, 0.45, { expr: 'nervous', ear: grow(lt, 0.55, 2.35, 0.35, 0.9), L: 'mouth', R: 'holdUp', look: -0.4 }); break;
+    case 'hook': milo(-0.38, 1.05, { expr: 'shock', s: 1.12, R: 'point', L: 'mouth', look: 0.55, blink: 0 });
+      neigh(0.68, 0.45, { expr: 'nervous', ear: grow(lt, 0.55, 2.35, 0.35, 0.9), L: 'mouth', R: 'holdUp', look: -0.4 }); break;
     case 'hook2': milo(-0.75, 0.7, { expr: 'grin', R: gest(f, 'point', 'up', 0.14), L: 'hip', look: 0.4 });
       neigh(0.85, 0.3, { expr: 'shock', ear: 2.45, L: 'mouth', R: 'mouth', blink: 0 }); ex(2, 2.1, -0.7, { ear: 1.6 }); break;
     case 'twist': neigh(0.45, 0.5, { expr: 'shock', ear: grow(lt, 2.45, 2.95, 0.7, 0.8), L: 'up', R: 'up', blink: 0, bob: Math.abs(Math.sin(f * 0.3)) * 0.06 });
@@ -154,7 +154,7 @@ function castAt(S, f) {
     case 'school': A.push(['student', -0.35, 0.25, { expr: 'nervous', ear: grow(lt, 0.5, 2.5, 0.55, 0.95), s: 1.18, R: 'holdUp', L: 'hang', look: 0.4 }]);
       ex(1, 1.05, -0.35, { expr: 'stern', ear: 0.9, L: 'cross', R: 'point', look: -0.5 });
       ex(8, -1.75, -0.6, { expr: 'shock', ear: 1.2, s: 1.1, L: 'mouth' }); ex(9, 2.15, -0.8, { expr: 'laugh', ear: 1.4, s: 1.1, R: 'point' }); break;
-    case 'school2': A.push(['student', 0, 0.35, { expr: 'shock', ear: 2.9, earFlap: Math.sin(f * 0.22) * 0.25, s: 1.18, L: 'up', R: 'up', blink: 0 }]);
+    case 'school2': A.push(['student', 0, 0.35, { expr: 'shock', ear: 2.9, earFlap: Math.sin(f * 0.22) * 0.25, s: 1.32, L: 'up', R: 'up', blink: 0 }]);
       milo(-1.9, -0.2, { expr: 'laugh', R: 'point', look: 0.6 }); ex(1, 1.85, -0.5, { expr: 'shock', ear: 0.9, L: 'mouth', R: 'mouth' });
       ex(8, -3.1, -1.1, { expr: 'shock', ear: 1.3, s: 1.1 }); ex(9, 3.15, -1.15, { expr: 'laugh', ear: 1.5, s: 1.1, R: 'up' }); break;
     case 'market': A.push(['seller', -0.55, -0.5, { expr: 'grin', ear: grow(lt, 0.7, 2.5, 0.6, 1.0), R: 'holdUp', L: 'wave', look: 0.3 }]);
@@ -227,7 +227,7 @@ function castAt(S, f) {
         L: 'up', R: 'point', bob: 0, s: 1.1 });
       neigh(0.95, 0.4, { expr: 'shock', ear: grow(lt, 0.62, 2.3, 1.35, 0.85), L: 'mouth', R: 'holdUp', blink: 0 }); break; }
     case 'cta': doc(-0.55, 0.8, { expr: 'wink', ear: 2.9, earFlap: Math.sin(f * 0.18) * 0.3, ground: 0.12, R: 'wave', L: 'thumb', s: 1.1 });
-      neigh(1.0, 0.35, { expr: 'laugh', ear: 2.45, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
+      neigh(0.72, 0.35, { expr: 'laugh', ear: 2.45, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
     default: milo(0, 0, { expr: 'grin', R: 'up' });
   }
   return A;
