@@ -1,0 +1,25 @@
+name: Probe Flightless Cormorant Stills 260
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: flightless-cormorant-engine/package-lock.json
+      - name: Install + stills
+        working-directory: flightless-cormorant-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.06 3.04 4.96 8.41 11.85 13.93 17.4 20.79 22.77 25.7 28.36 30.06 33.19 36.44 38.42 41.43 44.63 47.04 50.14 53.01 55.09 58.12 61.13 63.14 66.01 68.85 70.86 73.96 77.22 79.67 83.26 86.99 89.36 92.23 95.27 97.55
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flightless-cormorant-stills
+          path: flightless-cormorant-engine/out/still-*.jpg
+          retention-days: 2
