@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 1.02, acesMix: 0.88, warm: [1.07, 1.0, 0.90], bloom: 0.42, bloomThresh: 0.66, ao: 0.68 }; // CINEMA-252
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -973,6 +973,9 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU,
     float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
     c = c*gain*warm + lift;
     c = mix(c, aces(c*exposure), acesMix);
+    float l2 = dot(c, vec3(.299,.587,.114));
+    c = mix(c, c*c*(3.-2.*c), 0.22); // S-curve kontras film
+    c += (vec3(.012,.045,.055)*(1.-smoothstep(0.,.55,l2)) + vec3(.055,.028,-.012)*smoothstep(.45,1.,l2)) * .55; // split-tone
     vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
     c = mix(c, vec3(1.), flash);
     gl_FragColor = vec4(c,1.); }` }));

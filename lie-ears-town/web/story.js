@@ -13,11 +13,11 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.86, sun: '#fff1dc', sunI: 1.95, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.94, sun: '#ffffff', sunI: 1.7, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  day:    { az: 135, el: 37, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.74, sun: '#fff1dc', sunI: 2.35, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.15, vig: 0.36, shadowExt: 15, rimI: 1.50, bounceI: 0.4 },
+  golden: { az: 25, el: 15, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.78, sun: '#ffb46c', sunI: 2.85, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.17, vig: 0.39, shadowExt: 15, rimI: 1.60, bounceI: 0.45 },
+  indoor: { az: 120, el: 46, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.88, sun: '#ffe2b8', sunI: 2.3, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.13, vig: 0.41, shadowExt: 11, rimI: 1.30, bounceI: 0.55 },
+  clinic: { az: 120, el: 46, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.82, sun: '#ffffff', sunI: 2.05, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.13, vig: 0.35, shadowExt: 11, rimI: 1.35, bounceI: 0.5 },
+  night:  { az: 200, el: 30, sky: '#5a6aa8', ground: '#3c3450', hemi: 0.92, sun: '#b8c8ff', sunI: 2.2, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.19, vig: 0.39, shadowExt: 14, rimI: 1.65, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
@@ -80,7 +80,7 @@ function camRaw(S, f) {
   const drift = Math.sin(f * 0.010) * 0.032, bob = Math.sin(f * 0.0085 + 1.3) * 0.022;
   return { pos: [F[0] + Math.sin(ang) * r + drift, h + bob, F[2] + Math.cos(ang) * r],
     look: [F[0] + Math.sin(f * 0.0065) * 0.028, F[1] + Math.sin(f * 0.0095) * 0.014, F[2]],
-    fov: c.fov[0] + (c.fov[1] - c.fov[0]) * 0.6 * t,
+    fov: (c.fov[0] + (c.fov[1] - c.fov[0]) * 0.6 * t) * 0.96,
     roll: ((c.roll || [0, 0])[0] + ((c.roll || [0, 0])[1] - (c.roll || [0, 0])[0]) * 0.6 * t) + Math.sin(f * 0.0075) * 0.35,
     shadowAt: F };
 }
@@ -124,7 +124,7 @@ export const camAt = (f) => {
     shadowAt: cF, whip: 1 - v, flash: 0.62 * (1 - smooth(clamp(v * 2.3))) };
 };
 export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
-  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
+  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5) * 1.4, near: 1 }; };
 export const worldAt = (f) => { const S = shotAt(f);
   return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
 const MILO = { hat: 'cap', hatCol: '#159a8c', outfit: 'hoodie', top: '#f2b733', pants: '#2e3a5c', shoes: '#2b2b33' };
