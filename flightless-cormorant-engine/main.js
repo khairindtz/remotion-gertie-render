@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.77;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.83;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -197,7 +197,7 @@ function cormorant(parent,x,z,s=1,ry=0,mode='stand',y=0){
  // ekor pendek kaku
  for(let i=-1;i<=1;i++){const tail=box(0.12,0.035,0.72,MM.dark2,i*0.1,bodyY-0.24,-0.82,g);tail.rotation.x=0.34;tail.rotation.y=i*0.08}
  // leher panjang S + kepala
- const neckTop=swim?bodyY+0.6:bodyY+0.78;
+ const neckTop=swim?bodyY+0.62:bodyY+0.86;
  limbTube(g,[[0,bodyY+0.1,0.5],[0,bodyY+0.34,0.68],[0,bodyY+0.52,0.52],[0,neckTop-0.08,0.62]],0.095,MM.brown2);
  const headG=new THREE.Group();headG.position.set(0,neckTop,0.66);headG.scale.setScalar(1.02);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
@@ -254,11 +254,16 @@ function octopus(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
  for(let i=0;i<8;i++){const a=i/8*6.28;
   limbTube(g,[[Math.cos(a)*0.24,0.12,Math.sin(a)*0.24],[Math.cos(a)*0.52,-0.08,Math.sin(a)*0.52],[Math.cos(a)*0.72,0.06,Math.sin(a)*0.72]],0.055,MM.octo)}
  swimmers.push({g,y,ph:rnd()*6.28,fish:true});return g}
+function dryTree(parent,x,z,s=1){const tr=new THREE.Group();tr.position.set(x,0,z);tr.scale.setScalar(s);parent.add(tr);
+ limbTube(tr,[[0,0,0],[0.12,0.8,0.05],[-0.08,1.45,0]],0.09,M.trunk);
+ for(const [bx,bz,br] of [[0,0,0.85],[-0.62,0.15,0.58],[0.6,-0.1,0.62],[0.1,0.35,0.5]]){
+  const c1=sph(br,MM.olive,bx,1.85+br*0.35,bz,tr);c1.scale.y=0.62}
+ return tr}
 function volcano(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  // Perisai lava Galapagos: teras berlapis lebar-rendah tidak beraturan, BUKAN kerucut simetris.
- const tiers=[[8.6,0.55,0,0,MM.lavaD],[7.4,0.6,-0.7,0.3,MM.rock],[6.1,0.62,0.5,-0.2,MM.lavaL],[4.9,0.6,-0.4,0.25,MM.lavaD],[3.8,0.58,0.35,-0.15,MM.rock],[2.7,0.55,-0.2,0.1,MM.lavaL]];
+ const tiers=[[8.6,0.55,0,0,MM.lava],[7.4,0.6,-0.7,0.3,MM.lavaD],[6.1,0.62,0.5,-0.2,MM.lava],[4.9,0.6,-0.4,0.25,MM.dark2],[3.8,0.58,0.35,-0.15,MM.lava],[2.7,0.55,-0.2,0.1,MM.lavaD]];
  tiers.forEach(([r,h,ox,oz,m],i)=>{const t=cyl(r*0.86,r,h,m,ox,0.28+i*0.52,oz,g,26);
-  t.scale.z=0.6+((i*37)%10)/55;t.rotation.y=i*0.47;t.castShadow=false});
+  t.scale.z=0.58+((i*37)%10)/48;t.scale.x=1+((i*53)%10-5)/42;t.rotation.y=i*0.47;t.castShadow=false});
  // kaldera dangkal tidak beraturan: cekungan gelap + cincin batu pecah (bukan torus/cakram)
  const cal=cyl(1.15,1.45,0.3,MM.dark2,-0.15,3.32,0.05,g,20);cal.scale.z=0.68;cal.castShadow=false;
  for(let i=0;i<14;i++){const a=i/14*6.28+(i%3)*0.14;
@@ -275,7 +280,7 @@ function volcano(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
   const bk=sph(0.34+((i*31)%10)/26,i%3?MM.lavaD:MM.rock,bx,0.22,bz,g);bk.scale.y=0.6}
  for(let i=0;i<12;i++){const sx=-7.2+i*1.3+((i*37)%10)/20;
   const sh=sph(0.42+((i*47)%10)/30,i%2?MM.olive:MM.kelp,sx,0.4,4.35+((i*23)%10)/14,g);sh.scale.y=0.58}
- tree(g,-6.4,4.7,1.15);tree(g,6.8,4.5,1.3);tree(g,-8.6,3.4,0.95);tree(g,8.8,3.2,1.0);
+ dryTree(g,-6.6,4.9,0.85);dryTree(g,7.0,4.7,0.95);dryTree(g,-8.8,3.6,0.7);dryTree(g,9.0,3.4,0.75);
  return g}
 function shore(parent,opts={}){
  const ground=box(30,0.4,11,MM.lava,0,-0.22,0.8,parent);ground.castShadow=false;
@@ -301,7 +306,7 @@ function shore(parent,opts={}){
  for(let i=0;i<8;i++){const sh=sph(0.5+rnd()*0.55,i%2?MM.olive:MM.kelp,-12+i*3.4+(rnd()-0.5),0.42,4.6+rnd()*1.4,parent);sh.scale.y=0.62}
  for(let i=0;i<18;i++){const cx=-13.5+i*1.6,cl=box(1.7,0.75+((i*37)%10)/16,0.9,i%3?MM.lavaD:MM.rock,cx,0.12,-6.35-((i*29)%10)/22,parent);
   cl.rotation.y=((i*41)%10-5)/28;cl.rotation.z=((i*31)%10-5)/60}
- tree(parent,-10.6,-1.8,1.35);tree(parent,10.8,-1.4,1.5);tree(parent,-12.2,1.2,1.1);tree(parent,12.4,1.6,1.2);
+ dryTree(parent,-11.2,-2.2,1.0);dryTree(parent,11.4,-1.8,1.1);dryTree(parent,-12.6,0.8,0.85);dryTree(parent,12.8,1.2,0.9);
  volcano(parent,-11.5,-17.5,1.2);volcano(parent,12.5,-19.5,1.42);
  // burung jauh + kepiting merah
  for(let i=0;i<7;i++){const b=new THREE.Group();b.position.set(-9+i*3.1,6.4+(i%3)*0.9,-13-(i%2)*2.5);parent.add(b);
@@ -327,7 +332,7 @@ const setA=new THREE.Group();scene.add(setA);let hookBird=null,hookSnake=null,ho
  setAHide.push(cormorant(setA,-5.2,-5.4,1.1,1.35,'walk',0));
  setAHide.push(cormorant(setA,5.8,-5.8,0.95,-1.05,'stand',0));
  // HOOK tableau: cormorant utuh midground kanan sayap kering terbentang
- hookBird=cormorant(setA,0.95,-0.1,1.45,1.28,'hookdry',0);
+ hookBird=cormorant(setA,0.9,0.9,1.52,1.12,'hookdry',0);
  hookSnake=cormorant(setA,3.5,-3.4,0.92,-1.3,'stand',0);
  hookFg=new THREE.Group();setA.add(hookFg);
  for(let i=0;i<22;i++){const gx=-2.6+rnd()*6.2,gz=3.7+rnd()*1.6;
@@ -404,7 +409,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  cyl(0.055,0.055,0.85,MM.wood2,0,-0.95,0.1,panel,12);sph(0.085,MM.wood2,0,-1.38,0.1,panel);box(1.16,0.09,0.09,MM.wood2,0,0.68,0.02,panel);box(1.16,0.09,0.09,MM.wood2,0,-0.68,0.02,panel)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.34);P.y=1.12;
+ const P=c.root.position.clone().addScaledVector(f,0.54).addScaledVector(sd,0.16);P.y=1.12;
  panel.scale.setScalar(0.38);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.03);
  // mitten menutup gagang pusat panel (local 0,-0.95,0.1 x0.38) — kontak tengah terlihat
  arm(c,'Left',P.clone().addScaledVector(f,0.04).add(V(0,-0.36,0)),dirW(c,1,-0.4,0.3))}
@@ -504,7 +509,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(sp==='finn')bangAt=headC(finn).add(V(0.32,0.55,0));
   cardAt=CARDS[li];});}
 // Baris 4 dipecah dua shot visual (5,0dtk -> 2,5+2,5): paruh kedua OTS peta Fernandina+Isabela.
-SHOTS.push({t0:L(3)+2.42,li:3,fn:t=>{hideAll();if(hookBird){hookBird.visible=false;hookSnake.visible=false;hookFg.visible=false;setAHide.forEach(o=>o.visible=true)}
+SHOTS.splice(4,0,{t0:L(3)+2.42,li:3,fn:t=>{hideAll();if(hookBird){hookBird.visible=false;hookSnake.visible=false;hookFg.visible=false;setAHide.forEach(o=>o.visible=true)}
  const off=120,u=clamp((t-(L(3)+2.42))/2.58),eu=eio(u);
  duo(off-1.5,0.6,off+1.1,-0.2,0.55,-0.4);idle(maya,t);idle(finn,t);
  face(maya,'grin');face(finn,'wide');pointAt(maya,V(off-6.4,3.9,-8.9));holdPanel(maya);holdMagnifier(finn);
