@@ -348,7 +348,7 @@ function forest(parent,kind='day'){
   const hill=sph(8.5,i%2?MM.leaf3:MM.leaf,px,-ph*0.55,-30-i*1.4,parent);hill.castShadow=false;hill.scale.set(1.2,ph*0.16,0.5)}
  for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,15+rnd()*3.5,-35-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
- if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#1e4a5e',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
+ if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#35707e',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
   const moon=sph(1.0,MM.cream,7.5,10,-19,parent);moon.castShadow=false;
   for(let i=0;i<26;i++){const st=sph(0.09,MM.white,-18+rnd()*36,9.5+rnd()*8,-33-rnd()*6,parent);st.castShadow=false}}
  for(let i=0;i<12;i++){const lf=sph(0.045,MM.glow,-7+rnd()*14,1.4+rnd()*3.4,-4.5+rnd()*4,parent);
