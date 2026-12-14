@@ -167,7 +167,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='52px Anton, sans-serif';g.fillStyle='#0e5a6e';g.fillText('FLIGHTLESS',w/2,h*0.905);
  g.font='50px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('CORMORANT?!',w/2,h*0.972);});
 const MM={feather:mat('#cbbcb0',0.92,0,texFeatherC),dark:mat('#2a2422',0.92),dark2:mat('#1e1a18',0.95),
- brown:mat('#453322',0.95),brown2:mat('#4e3d2c',0.95),beak:mat('#c9a87c',0.45),beakTip:mat('#171717',0.4),
+ brown:mat('#453322',0.95),brown2:mat('#3e2f22',0.95),beak:mat('#c9a87c',0.45),beakTip:mat('#171717',0.4),
  eye:mat('#12c8c0',0.2),eyeD:mat('#101010',0.25),white:mat('#ffffff',0.85),leg:mat('#2e2a26',0.7),
  lava:mat('#ffffff',1,0,texLava),lavaD:mat('#3a322c',0.98),lavaL:mat('#6a5c4c',0.98),
  sea:mat('#ffffff',0.22,0.05,texSea),seaD:mat('#16687c',0.3),foam:mat('#eef8f4',0.85),
@@ -204,10 +204,10 @@ function cormorant(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const head=sph(0.17,MM.brown2,0,0.02,0,headG);head.scale.set(0.62,0.78,1.5);
  const crown=sph(0.15,MM.dark2,0,0.09,-0.08,headG);crown.scale.set(0.58,0.55,1.25);
  // paruh panjang berkait
- const upper=mesh(new THREE.ConeGeometry(0.052,0.7,12),MM.beak,0,0.035,0.5,headG);
+ const upper=mesh(new THREE.ConeGeometry(0.055,0.58,12),MM.beak,0,0.03,0.44,headG);
  upper.rotation.x=Math.PI/2+0.13;upper.scale.set(0.72,1,1);
- const hook=mesh(new THREE.ConeGeometry(0.03,0.17,10),MM.beakTip,0,-0.045,0.83,headG);hook.rotation.x=2.8;
- limbTube(headG,[[0,-0.045,0.16],[0,-0.06,0.46],[0,-0.075,0.74]],0.026,MM.beak);
+ const hook=mesh(new THREE.ConeGeometry(0.03,0.15,10),MM.beakTip,0,-0.05,0.71,headG);hook.rotation.x=2.8;
+ limbTube(headG,[[0,-0.04,0.16],[0,-0.055,0.4],[0,-0.07,0.62]],0.026,MM.beak);
  const throat=sph(0.075,MM.brown2,0,-0.1,0.14,headG);throat.scale.set(0.62,0.85,1.0);
  for(const sd of[-1,1]){
   sph(0.055,MM.eye,sd*0.098,0.07,0.15,headG);
@@ -489,7 +489,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak!==1&&li!==35)holdPanel(maya);
   if(li!==35&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off-2.6,-1.9,0.45);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  else if(li===35){place(guide,off-3.5,-2.5,0.45);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){const cx=[-4.6,-3.1,3.0,4.5,5.9];
    crowd.slice(1).forEach((c,i)=>{place(c,off+cx[i],-2.7-(i%2)*0.8,cx[i]<0?0.3:-0.3);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===35){place(maya,off-0.55,0.95,0.18);idle(maya,t);face(maya,'grin');wave(maya,t);
@@ -560,6 +560,9 @@ window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=
 function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
+ {const EXP={4:0.78,5:0.92,7:0.9,15:0.98,16:0.88,29:0.78};
+  const cur=EXP[li]||0.83,prv=li>0?(EXP[li-1]||0.83):cur;
+  renderer.toneMappingExposure=lerp(prv,cur,eio(clamp(prog(t,li)/0.25)))}
  if(talking(li,t)){if(sp==='maya'&&maya.root.visible)face(maya,'talk');if(sp==='finn'&&finn.root.visible)face(finn,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
  for(const s of swimmers){s.g.position.y=s.y+Math.sin(t*0.8+s.ph)*(s.fish?0.07:0.11);s.g.rotation.z=Math.sin(t*0.6+s.ph)*0.03}
