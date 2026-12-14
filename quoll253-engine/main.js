@@ -381,7 +381,7 @@ const TYPES=["hero", "whip", "ots", "crane", "snap", "dolly", "hero", "whip", "s
 for(let li=0;li<35;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
   const POSES=[[-0.95,0.45,1.1,-0.35,0.1,-0.16],[-1.3,0.05,0.8,-0.75,0.28,-0.3],[-0.65,-0.25,1.35,0.1,-0.12,-0.05],[-1.45,-0.55,0.65,0.3,0.35,-0.35],[-0.5,0.6,1.5,-0.2,-0.18,-0.1],[-1.15,0.7,0.95,-1.05,0.05,-0.28]];
-  const PS=(li===0||li===34)?POSES[0]:POSES[li%6];duo(off+PS[0],PS[1],off+PS[2],PS[3],PS[4],PS[5]);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===34){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  const PS=(li===0||li===34||SPEAKER[li]==='narr')?[-0.8,0.3,0.85,-0.2,0.1,-0.16]:POSES[li%6];duo(off+PS[0],PS[1],off+PS[2],PS[3],PS[4],PS[5]);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===34){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===34){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdPanel(maya);if(li!==34)holdMagnifier(finn);
@@ -390,7 +390,7 @@ for(let li=0;li<35;li++){const off=OFFS[li],type=TYPES[li];
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+0.9,1.95,5.2),V(off+0.6,1.85,4.1),V(off+0.2,1.75,-3.0),V(off+0.22,1.8,-3.3));
   else if(type==='crane'&&li===15)camCrane(t,li,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
-  else if(type==='crane')camCrane(t,li,V(off+0.35,2.65,5.5),V(off-0.05,1.95,4.55),V(off+0.05,1.25,-1.6),V(off+0.15,1.22,-1.9));
+  else if(type==='crane')camCrane(t,li,V(off+0.3,2.3,4.9),V(off-0.05,1.8,4.05),V(off+0.02,1.08,-1.5),V(off+0.1,1.05,-1.8));
   else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
   shadowR=type==='crane'?16:11;
