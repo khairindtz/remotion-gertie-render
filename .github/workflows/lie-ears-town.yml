@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 env:
   SLUG: lie-ears-town
-  TOTAL: 2950
+  TOTAL: 2745
   PER: 185
   NCHUNK: 16
 jobs:

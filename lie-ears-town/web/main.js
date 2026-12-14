@@ -709,7 +709,7 @@ function buildClinic() {
   for (let i = 0; i < 8; i++) { const d = add(box(0.55, 0.09, 0.4), i % 2 ? M.wood : toon({ color: '#b8564e' }),
       -0.9 + (i % 4) * 0.6, 0.9, -0.3 + Math.floor(i / 4) * 0.6, roofG, { cast: false });
     debris.push(d); }
-  anim((W2, f) => { const brk = W2.shot === 'wings' ? Math.min(1, Math.max(0, (W2.lt - 0.85) / 0.7)) : (W2.t > 88 ? 1 : 0);
+  anim((W2, f) => { const brk = W2.shot === 'wings' ? Math.min(1, Math.max(0, (W2.lt - 0.85) / 0.7)) : (W2.t > 81.9 ? 1 : 0);
     debris.forEach((d, i) => { d.position.y = 0.9 + brk * (0.7 + (i % 3) * 0.45);
       d.position.x = -0.9 + (i % 4) * 0.6 + brk * ((i % 4) - 1.5) * 0.55;
       d.rotation.z = brk * (i * 0.8); d.rotation.x = brk * i * 0.5; }); });
@@ -757,8 +757,38 @@ function buildMansion() {
   const g = setGroup('mansion');
   ground(g, M.grass);
   const drive = add(new THREE.PlaneGeometry(13, 12), M.stone, 1.5, 0.005, 2.2, g, { cast: false }); drive.rotation.x = -Math.PI / 2;
-  kiplingHouse(g, -1.6, -4.6, 1.28);
-  sign(g, ['MILO', 'MANSION'], 2.2, 1.05, -1.6, 6.9, -1.55, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
+  // MANSION-UPGRADE-252: skala lebih besar + sayap samping + portico pilar + gerbang + taman
+  kiplingHouse(g, -1.6, -5.1, 1.46);
+  for (const sx of [-1, 1]) { const wing = grp(g, -1.6 + sx * 5.15, 0, -5.3);
+    add(tbox(3.4, 4.4, 4.2, 2.2), texM(P.plaster(31, 42), 3, 3, '#f8f4ec'), 0, 2.2, 0, wing);
+    const wr = add(new THREE.ConeGeometry(2.75, 1.55, 4), texM(P.roof(9), 4, 2, '#9a8f84'), 0, 5.15, 0, wing);
+    wr.rotation.y = Math.PI / 4; wr.scale.set(1, 1, 0.82);
+    add(box(3.7, 0.18, 4.5), M.woodD, 0, 4.48, 0, wing);
+    for (const wy of [1.55, 3.35]) { add(box(0.95, 1.3, 0.1), M.red, 0, wy, 2.12, wing, { cast: false });
+      add(box(0.76, 1.12, 0.07), emissive('#ffe2a8', 0.92), 0, wy, 2.16, wing, { cast: false }); } }
+  { const port = grp(g, -1.38, 0, -1.05); // portico: 4 pilar putih + pedimen segitiga + tangga lebar
+    for (const px of [-2.05, -0.7, 0.7, 2.05]) { add(cyl(0.17, 0.2, 3.9, 14), M.white, px, 1.95, 0, port);
+      add(box(0.52, 0.22, 0.52), M.stone, px, 0.11, 0, port); add(box(0.5, 0.2, 0.5), M.white, px, 3.98, 0, port); }
+    add(box(5.1, 0.34, 1.15), M.white, 0, 4.22, 0, port);
+    const ped = add(new THREE.ConeGeometry(2.9, 1.05, 4), M.white, 0, 4.9, 0, port);
+    ped.rotation.y = Math.PI / 4; ped.scale.set(1.28, 1, 0.42);
+    add(sph(0.3, 16, 12), M.gold, 0, 4.72, 0.42, port, { cast: false });
+    for (let i = 0; i < 4; i++) add(box(4.6 - i * 0.35, 0.16, 0.5), M.stone, 0, 0.42 - i * 0.14, 0.75 + i * 0.42, port); }
+  for (const sx of [-1, 1]) { const gp = grp(g, sx * 3.55, 0, 3.55); // pilar gerbang + bola emas + pagar besi terbuka
+    add(tbox(0.62, 2.5, 0.62, 1.4), texM(P.stone(41, 8, 30, 55), 1, 3), 0, 1.25, 0, gp);
+    add(box(0.8, 0.2, 0.8), M.stone, 0, 2.6, 0, gp); add(sph(0.3, 16, 12), M.gold, 0, 3.0, 0, gp, { cast: false });
+    const gate = grp(gp, -sx * 0.3, 0, 0, sx * 0.85);
+    for (let i = 0; i < 6; i++) add(cyl(0.035, 0.035, 1.9, 8), M.iron, -sx * (0.35 + i * 0.42), 1.05, 0, gate, { cast: false });
+    add(box(2.7, 0.09, 0.09), M.iron, -sx * 1.4, 1.95, 0, gate, { cast: false });
+    add(box(2.7, 0.09, 0.09), M.iron, -sx * 1.4, 0.35, 0, gate, { cast: false }); }
+  for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { // topiary + petak bunga taman
+    const tx = sx * (4.6 + i * 1.5), tz = 1.9 - i * 1.35;
+    add(cyl(0.09, 0.12, 0.75, 8), M.trunk, tx, 0.38, tz, g);
+    add(sph(0.52 - i * 0.06, 16, 12), i % 2 ? M.bush : M.leaf, tx, 1.18, tz, g);
+    const bed = add(new THREE.CircleGeometry(0.62, 18), toon({ color: ['#e86a9a', '#f2c14e', '#e2453c'][i % 3] }),
+      sx * (3.9 + i * 1.45), 0.035, 0.4 - i * 1.2, g, { cast: false });
+    bed.rotation.x = -Math.PI / 2; bed.scale.set(1.35, 0.7, 1); bed.userData.ndSkip = true; }
+  sign(g, ['MILO', 'MANSION'], 2.5, 1.15, -1.6, 8.15, -1.7, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
   carProp(g, 2.05, 1.3, -0.32);
   // dua klinik cabang mini
   for (const [x, label] of [[-6.3, 'CLINIC 2'], [6.5, 'CLINIC 3']]) {
