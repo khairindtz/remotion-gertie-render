@@ -303,7 +303,7 @@ function shore(parent,opts={}){
     blades.setMatrixAt(bi,dummy.matrix);
     blades.setColorAt(bi,col.set(['#8a9a4a','#6e7a34','#c4b06a','#4a7a3e'][bi%4]));bi++}}
   blades.count=bi;blades.castShadow=true;blades.receiveShadow=true;parent.add(blades)}
- for(let i=0;i<8;i++){const sh=sph(0.5+rnd()*0.55,i%2?MM.olive:MM.kelp,-12+i*3.4+(rnd()-0.5),0.42,4.6+rnd()*1.4,parent);sh.scale.y=0.62}
+ for(let i=0;i<8;i++){const sh=sph(0.38+rnd()*0.4,i%2?MM.olive:MM.kelp,-12+i*3.4+(rnd()-0.5),0.34,-3.9-rnd()*0.8,parent);sh.scale.y=0.58}
  for(let i=0;i<18;i++){const cx=-13.5+i*1.6,cl=box(1.7,0.75+((i*37)%10)/16,0.9,i%3?MM.lavaD:MM.rock,cx,0.12,-6.35-((i*29)%10)/22,parent);
   cl.rotation.y=((i*41)%10-5)/28;cl.rotation.z=((i*31)%10-5)/60}
  dryTree(parent,-11.2,-2.2,1.0);dryTree(parent,11.4,-1.8,1.1);dryTree(parent,-12.6,0.8,0.85);dryTree(parent,12.8,1.2,0.9);
@@ -409,10 +409,10 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  cyl(0.055,0.055,0.85,MM.wood2,0,-0.95,0.1,panel,12);sph(0.085,MM.wood2,0,-1.38,0.1,panel);box(1.16,0.09,0.09,MM.wood2,0,0.68,0.02,panel);box(1.16,0.09,0.09,MM.wood2,0,-0.68,0.02,panel)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.54).addScaledVector(sd,0.16);P.y=1.12;
- panel.scale.setScalar(0.38);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.03);
+ const P=c.root.position.clone().addScaledVector(f,0.56).addScaledVector(sd,0.3);P.y=0.94;
+ panel.scale.setScalar(0.34);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.03);
  // mitten menutup gagang pusat panel (local 0,-0.95,0.1 x0.38) — kontak tengah terlihat
- arm(c,'Left',P.clone().addScaledVector(f,0.04).add(V(0,-0.36,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(f,0.035).add(V(0,-0.32,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Diego (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -494,10 +494,10 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
    crowd.slice(1).forEach((c,i)=>{place(c,off+cx[i],-2.7-(i%2)*0.8,cx[i]<0?0.3:-0.3);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===35){place(maya,off-0.55,0.95,0.18);idle(maya,t);face(maya,'grin');wave(maya,t);
    place(finn,off+1.35,0.1,-0.22);idle(finn,t);face(finn,'grin');panel.visible=false;magnifier.visible=false;
-   const eu2=camU(t,li);dofAp=0.0035;look(vl(V(off-0.15,1.35,6.6),V(off-0.05,1.28,6.05),eu2),vl(V(off+0.1,1.55,-2),V(off+0.12,1.6,-2.2),eu2),lerp(52,49,eu2))}
+   const eu2=camU(t,li);dofAp=0.0035;look(vl(V(off-0.2,1.25,5.5),V(off-0.1,1.18,5.05),eu2),vl(V(off+0.05,1.42,-2),V(off+0.08,1.46,-2.2),eu2),lerp(52,49,eu2))}
   else if(li===0){place(maya,-0.22,5.44,0.22);idle(maya,t);face(maya,'grin');finn.root.visible=false;pointAt(maya,V(1.9,1.15,-1.2));panel.visible=false;magnifier.visible=false;
    const hu=camU(t,li);dofAp=0.0035;look(vl(V(0.04,1.04,8.28),V(0.15,0.84,7.94),hu),vl(V(0.3,2.04,-2),V(0.33,1.99,-2),hu),lerp(59.5,57.6,hu))}
-  else if(li===6){camSnap(t,li,V(-0.4,1.9,2.6),V(-0.2,1.75,1.9),V(-1.65,1.35,-4.35),V(-1.6,1.4,-4.4))}else if(li===15){camSnap(t,li,V(40.6,2.0,0.6),V(40.9,1.8,-0.4),V(41.5,0.75,-5.5),V(41.55,0.8,-5.6))}else if(li===21){camCrane(t,li,V(off-1.8,4.6,6.4),V(off-0.9,3.4,4.6),V(off+1.4,0.9,-4.6),V(off+1.5,1.0,-4.7))}
+  else if(li===6){camSnap(t,li,V(-0.4,1.9,2.6),V(-0.2,1.75,1.9),V(-1.65,1.35,-4.35),V(-1.6,1.4,-4.4))}else if(li===15){camSnap(t,li,V(40.1,2.5,1.9),V(40.5,2.15,0.7),V(41.5,0.8,-5.5),V(41.55,0.85,-5.6))}else if(li===21){camCrane(t,li,V(off-1.8,4.6,6.4),V(off-0.9,3.4,4.6),V(off+1.4,0.9,-4.6),V(off+1.5,1.0,-4.7))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
