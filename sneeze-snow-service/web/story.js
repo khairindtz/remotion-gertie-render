@@ -125,7 +125,7 @@ export const camAt = (f) => {
                       (gateOut[2] + gateIn[2]) / 2 + 3];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
       // v9.1 profil Y halus (catmull menumpuk turun di akhir = dip luma 25,5/51,5/86)
-      pos[1] = Math.max(1.35, lerp(p.pos[1], c.pos[1], t) + Math.sin(t * Math.PI) * 6.8);
+      pos[1] = Math.max(1.35, lerp(p.pos[1], c.pos[1], t) + Math.pow(Math.sin(t * Math.PI), 0.6) * 9.0); // v9.3 di atas atap, dinding set antara tidak mengisi frame
     } else {
       const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 1.2 + dist * 0.3,
                     Math.max(p.pos[2], c.pos[2]) + 1.2];
@@ -136,7 +136,7 @@ export const camAt = (f) => {
     // tidak ada frame kosong dinding/tanah.
     let look;
     if (inter) { // v9 look selalu ke karakter tujuan, bukan atap/horizon kosong
-      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 1.4;
+      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 2.0;
     } else {
       const midLook = [c.look[0], 2.4, c.look[2]];
       look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
