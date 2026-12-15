@@ -848,16 +848,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const waistR = add(sph(0.20, 18, 12), varnishD, 0.30, -0.26, 0.01, inner); waistR.scale.set(0.55, 1.15, 0.55);
       const rim = add(new THREE.TorusGeometry(0.40, 0.028, 8, 36), varnishD, 0, -0.52, 0.13, inner, { cast: false }); rim.scale.set(1.02, 1.05, 1);
       for (const s of [-1, 1]) { // f-holes: lengkung hitam ramping di kedua sisi bridge
-        const fh = add(new THREE.TorusGeometry(0.16, 0.018, 6, 20, 2.0), ebony, s * 0.22, -0.30, 0.155, inner, { cast: false });
+        const fh = add(new THREE.TorusGeometry(0.17, 0.030, 6, 20, 2.0), ebony, s * 0.22, -0.30, 0.155, inner, { cast: false });
         fh.rotation.z = s > 0 ? 2.45 : 0.7; fh.scale.set(0.55, 1.25, 1);
         add(sph(0.026, 8, 6), ebony, s * 0.27, -0.13, 0.16, inner, { cast: false });
         add(sph(0.026, 8, 6), ebony, s * 0.17, -0.47, 0.16, inner, { cast: false });
       }
-      const bridge = add(box(0.34, 0.20, 0.035), maple, 0, -0.30, 0.17, inner);
+      const bridge = add(box(0.30, 0.13, 0.035), maple, 0, -0.30, 0.17, inner);
       add(box(0.10, 0.10, 0.04), varnishD, 0, -0.32, 0.175, inner, { cast: false });
       const tail = add(box(0.20, 0.42, 0.04), ebony, 0, -0.68, 0.15, inner); tail.rotation.x = 0.08;
       for (let i = 0; i < 4; i++) add(cyl(0.022, 0.022, 0.035, 10), M.steel, -0.06 + i * 0.04, -0.56, 0.19, inner, { cast: false }).rotation.x = Math.PI / 2;
-      const chin = add(cyl(0.17, 0.17, 0.035, 24), ebony, -0.20, -0.86, 0.15, inner); chin.rotation.x = Math.PI / 2; chin.scale.x = 1.25;
+      const chin = add(cyl(0.11, 0.11, 0.035, 24), ebony, -0.20, -0.86, 0.15, inner); chin.rotation.x = Math.PI / 2; chin.scale.x = 1.25;
       const finger = add(box(0.16, 0.78, 0.045), ebony, 0, 0.28, 0.16, inner); finger.rotation.x = -0.05;
       const neck = add(cyl(0.055, 0.075, 0.62, 12), varnishD, 0, 0.62, 0.06, inner);
       const pegbox = add(box(0.15, 0.34, 0.13), varnishD, 0, 1.02, 0.05, inner);
@@ -958,16 +958,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           x + lx, 0.03, z + lz, g, { cast: false }); blob.scale.set(bs, 1, bs * 0.7);
         items.push({ o, blob }); return o;
       };
-      const hall = reg(townHallProp(), 2.9, -4.6, -0.10, 2.2);
+      const hall = reg(townHallProp(), 3.5, -5.5, -0.10, 2.2);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#e88ca0', '#8e3a5c', 'FLOWERS'],
         ['#9ad8a8', '#2e7a4e', 'MARKET'], ['#f2e2c4', '#7a5230', 'SCHOOL']];
       const buildings = cols.map((c, i) => reg(leanBuilding(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
-        -4.6 + i * 2.05, -3.55 - (i % 2) * 0.55, (i - 2) * 0.05, 1.25));
+        -5.0 + i * 2.20, -4.55 - (i % 2) * 0.55, (i - 2) * 0.05, 1.25));
       const giant = reg(violinProp(1.55, true), -3.15, -1.15, 0.35, 1.5); giant.position.y = 1.55;
       const stand = reg(new THREE.Group(), -3.15, -1.15, 0, 0.9);
       add(cyl(0.05, 0.07, 1.5, 10), M.iron, 0, 0.75, 0, stand);
       add(tbox(1.15, 0.14, 0.7, 1), M.woodD, 0, 0.08, 0, stand);
-      const stage = reg(stageProp2(0.9), 0.1, -4.9, 0, 2.6);
+      const stage = reg(stageProp2(0.9), 0.1, -6.1, 0, 2.6);
       let dock = null;
       if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp(), 3.6, 0.9, -0.35, 2.0);
       const notes = [];
@@ -1019,7 +1019,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
-  violin: () => violinProp(0.78), sheet: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
+  violin: () => violinProp(0.50), sheet: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['LEANING CONCERT', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
