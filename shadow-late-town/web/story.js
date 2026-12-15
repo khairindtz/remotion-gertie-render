@@ -1,8 +1,8 @@
 // Video 310 shadow-late-town — ORISINAL. Bean-head kartu, bayangan terlambat 1 jam.
 // 41 komposisi, 10 sub-lokasi, camera flight kontinu, TANPA MUSIK, caption Anton 0,00dtk.
 export const FPS = 30, TOTAL = 2760;
-export const SETPOS = { street: [0, 0], school: [-30, -8], market: [-21, -23], rally: [2, -31],
-  home: [24, -22], office: [31, -6], clinic: [29, 13], clinicout: [13, 29], mansion: [-9, 31], sky: [-27, 15] };
+export const SETPOS = { street: [0, 0], school: [-17, -5], market: [-12, -13], rally: [1, -17],
+  home: [13, -12], office: [17, -3], clinic: [16, 7], clinicout: [7, 16], mansion: [-5, 17], sky: [-15, 8] };
 export const SETX = Object.fromEntries(Object.entries(SETPOS).map(([k, v]) => [k, v[0]]));
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
@@ -102,8 +102,8 @@ export const camAt = (f) => {
         roll: lerp(p.roll, c.roll, t), shadowAt: lerp3(p.shadowAt, c.shadowAt, t),
         whip: Math.sin(t * Math.PI) * 0.35 };
     }
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 12 + dist * 0.70,
-                  Math.max(p.pos[2], c.pos[2]) + 21];
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 8 + dist * 0.55,
+                  Math.max(p.pos[2], c.pos[2]) + 14];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [p.look[0] * 0.3 + c.look[0] * 0.7, 2.4, p.look[2] * 0.3 + c.look[2] * 0.7];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
