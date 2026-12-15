@@ -67,7 +67,7 @@ export const SHOTS = [
   SH('school3',77.22,79.76,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7}),
   SH('tiny',79.76,82.60,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
   SH('idea2',82.60,85.74,'street','golden',[-0.2, 1.45, 0.5],{r:[4.6, 3.9],ang:[16, -8],h:[1.75, 1.95],fov:[43, 40]},{dof:8}),
-  SH('wings',85.74,88.58,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
+  SH('wings',85.74,88.58,'clinic','clinic',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
   SH('fly',88.58,91.41,'street','golden',[0, 1.4, 0.5],{r:[7.2, 5.8],ang:[-24, 16],h:[3.0, 2.2],fov:[46, 48]},{dof:3}),
   SH('callback',91.41,93.95,'street','golden',[0, 1.8, 0.6],{r:[6.2, 4.6],ang:[-14, 8],h:[3.4, 2.2],fov:[45, 42]},{dof:6}),
   SH('laugh',93.95,97.09,'street','golden',[0, 1.45, 0.6],{r:[5.6, 4.6],ang:[18, -10],h:[2.2, 1.8],fov:[45, 42]},{dof:5}),
@@ -119,10 +119,10 @@ export const camAt = (f) => {
     let pos;
     if (inter) {
       const o = SETPOS[A.set], d = SETPOS[B.set];
-      const gateOut = [p.pos[0], 8.6, o[1] + 8.6], exitHi = [p.pos[0], 9.2, o[1] + 12.5];
-      const entryHi = [c.pos[0], 9.2, d[1] + 12.5], gateIn = [c.pos[0], 8.6, d[1] + 8.6];
+      const gateOut = [p.pos[0], 8.6, o[1] + 7.6], exitHi = [p.pos[0], 9.2, o[1] + 11.0];
+      const entryHi = [c.pos[0], 9.2, d[1] + 11.0], gateIn = [c.pos[0], 8.6, d[1] + 7.6];
       const cruise = [(gateOut[0] + gateIn[0]) / 2, 10.0,
-                      (gateOut[2] + gateIn[2]) / 2 + 9];
+                      (gateOut[2] + gateIn[2]) / 2 + 3];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
       // v9.1 profil Y halus (catmull menumpuk turun di akhir = dip luma 25,5/51,5/86)
       pos[1] = Math.max(1.35, lerp(p.pos[1], c.pos[1], t) + Math.sin(t * Math.PI) * 6.8);

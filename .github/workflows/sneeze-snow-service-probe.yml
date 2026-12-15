@@ -33,7 +33,7 @@ jobs:
           lines+=[f"jump {j:.1f} @{t:.1f}s {a:.1f}->{b:.1f}" for j,t,a,b in sorted(jumps,reverse=True)[:12]]
           lines+=[f"{i*0.5:.1f} {v:.1f}" for i,v in enumerate(luma)]
           open('luma.txt','w').write("\n".join(lines)); print("\n".join(lines[:13]))
-          sel=[300,720,750,1095,1830,1875,1890,1920,1980,2040]
+          sel=[300,525,750,1125,1830,1890,1980,2565,2580,2595]
           sheet=Image.new('RGB',(270*5,480*2))
           for k,f in enumerate(sel):
               im=Image.open(f'probe15/f{f:04d}.jpg').resize((270,480))
