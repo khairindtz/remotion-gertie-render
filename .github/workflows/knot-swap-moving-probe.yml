@@ -1,0 +1,47 @@
+name: Probe stills knot-swap-moving
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: knot-swap-moving
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: knot-swap-moving
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,43,132,216,299,394,494,583,661,739,817,895,979,1063,1141,1219,1297,1373,1448,1526,1605,1683,1758,1833,1912,1990,2068,2152,2235,2311,2386,2464,2542,2621,2699,2782,2866,97,186,264,353,453,553,631"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - name: Voice Piper multi + caption Anton (tanpa musik)
+        working-directory: knot-swap-moving
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          pip install -q piper-tts numpy
+          mkdir -p voice work
+          for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
+            b=$(basename $m)
+            curl -fsSL -o voice/$b.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx"
+            curl -fsSL -o voice/$b.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx.json"
+          done
+          python3 tools/voice_multi.py script.json voice.wav work/words.json
+          python3 tools/captions_big.py work/words.json captions.ass --keys "knot,knots,swap,swapped,buildings,town,hall,bakery,shoe,shoelace,tie,workshop"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knot-swap-moving-stills
+          path: |
+            knot-swap-moving/stills
+            knot-swap-moving/seq
+            knot-swap-moving/work/words.json
+            knot-swap-moving/captions.ass
+          retention-days: 3
