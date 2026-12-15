@@ -915,7 +915,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const p = trafficPole(s); p.position.set(x + lx, 0, z + lz); p.rotation.y = ry; g.add(p); poles.push(p);
       });
       const giant = trafficPole(1.5); giant.position.set(x + 0.8, 0, z - 4.8); giant.rotation.y = -0.15; g.add(giant); poles.push(giant);
-      const heroSignal = signalHead(1.5); heroSignal.position.set(x - 2.05, 1.85, z + 1.7); heroSignal.rotation.y = 0.3; g.add(heroSignal);
+      const heroSignal = signalHead(1.35); heroSignal.position.set(x - 0.15, 3.05, z - 1.1); heroSignal.rotation.y = 0.12; g.add(heroSignal); const heroPole = add(cyl(0.10, 0.13, 3.4, 14), pbr({ color: '#6a7078', roughness: 0.4, metalness: 0.8 }), x - 0.15, 1.7, z - 1.35, g); heroPole.userData.heroPole = true; g.userData.heroPole = heroPole;
       // zebra crosswalk di tanah (ref crosswalk: strip putih sejajar)
       const zebraMat = pbr({ color: '#eef1f4', roughness: 0.85, envMapIntensity: 0.4 });
       for (let i = 0; i < 6; i++) add(tbox(0.55, 0.03, 3.4, 1.0), zebraMat, x - 2.6 + i * 1.05, 0.02, z + 2.6, g, { cast: false });
@@ -934,7 +934,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         giant.visible = giantOn;
         heroSignal.visible = ['hook','hook2','twist','because','library2','broke','idea','clinic','machine','callback','cta'].includes(W2.shot);
         heroSignal.rotation.z = Math.sin(f * 0.07) * 0.04;
-        heroSignal.position.y = 1.85 + Math.sin(f * 0.06) * 0.05;
+        heroSignal.position.y = 3.05 + Math.sin(f * 0.06) * 0.03; if (g.userData.heroPole) g.userData.heroPole.visible = heroSignal.visible;
         // fase lampu: kedip tiap ~0,9 dtk ganti warna; crazy 0,3 dtk; settle hijau; quiet merah sabar
         let phase;
         if (settle) phase = 2;
