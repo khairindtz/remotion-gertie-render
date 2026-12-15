@@ -557,14 +557,16 @@ function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
   lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
-  // awan kecil persis di depan hidung Nilo saat hook/callback (ref cloud.jpg)
-  const noseC=grp(g,0.12,1.88,1.25);const ncM=pbr({color:'#ffffff',roughness:0.95});
-  const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
-  const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
-  const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
+  // hembusan napas kecil di samping mulut Theo + daun berputar (bukan awan menutup wajah)
+  const noseC=grp(g,0.55,1.72,1.25);
+  const puffM=pbr({color:'#ffffff',roughness:0.95,transparent:true,opacity:0.55});
+  const nb1=add(sph(0.16,16,12),puffM,0,0,0,noseC,{cast:false});nb1.scale.set(1.5,0.7,1);
+  const nb2=add(sph(0.11,14,10),puffM,0.20,0.05,0.02,noseC,{cast:false});
+  const sighCols=['#e8762b','#f2b53a','#7ab648'];
+  for(let i=0;i<8;i++){const lf=add(sph(0.09,10,8),pbr({color:sighCols[i%3],roughness:0.85}),Math.cos(i*0.8)*0.34,Math.sin(i*0.8)*0.22,0.05,noseC,{cast:false});lf.scale.set(1,0.18,0.58);lf.rotation.z=i*0.8;}
   anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
-   noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
+   noseC.visible=on;noseC.position.y=1.72+Math.sin(f*0.06)*0.05;noseC.position.x=0.55+Math.sin(f*0.04)*0.06;
+   noseC.rotation.z=Math.sin(f*0.05)*0.15;noseC.scale.setScalar(0.95+Math.sin(f*0.08)*0.08);});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
