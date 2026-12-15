@@ -23,10 +23,36 @@ jobs:
           timeout 1500 node render.mjs stills "0,38,118,198,278,358,438,518,598,677,757,837,917,997,1077,1157,1237,1316,1402,1487,1567,1647,1727,1807,1887,1967,2047,2125,2209,2294,2374,2454,2534,2614,2694,2774,2854,87,167,247,327,407,487,567"
           timeout 900 node render.mjs seq "0-10"
           ls stills | wc -l; ls seq | wc -l
+      - name: Contact sheet + luma di runner (artifact kecil, kuota lokal penuh)
+        working-directory: shadow-compass-lighthouse
+        run: |
+          pip install -q pillow
+          python3 - <<'PYEOF'
+          import os, statistics
+          from PIL import Image
+          names = sorted([n for n in os.listdir("stills") if n.endswith(".jpg")])
+          print("stills", len(names))
+          lumas, thumbs = [], []
+          for n in names:
+              im = Image.open(os.path.join("stills", n)).convert("RGB")
+              px = list(im.resize((54, 96)).convert("L").getdata())
+              lumas.append(sum(px) / len(px)); thumbs.append(im.resize((180, 320)))
+          print("LUMA min/med/max", round(min(lumas),1), round(statistics.median(lumas),1), round(max(lumas),1))
+          print("LUMA per still", [round(x) for x in lumas])
+          jumps = [abs(lumas[i+1]-lumas[i]) for i in range(len(lumas)-1)]
+          print("LUMA jump maks antar-still", round(max(jumps),1) if jumps else 0)
+          cols = 6; rows = (len(thumbs) + cols - 1) // cols
+          sheet = Image.new("RGB", (cols*180, rows*320), (20,20,20))
+          for i, t in enumerate(thumbs): sheet.paste(t, ((i%cols)*180, (i//cols)*320))
+          sheet.save("probe-contact.jpg", quality=72)
+          hook = Image.open(os.path.join("stills", names[0])).convert("RGB")
+          hook.resize((540, 960)).save("probe-hook.jpg", quality=80)
+          print("contact+hook OK", os.path.getsize("probe-contact.jpg"), os.path.getsize("probe-hook.jpg"))
+          PYEOF
       - uses: actions/upload-artifact@v4
         with:
           name: shadow-compass-lighthouse-stills
           path: |
-            shadow-compass-lighthouse/stills
-            shadow-compass-lighthouse/seq
+            shadow-compass-lighthouse/probe-contact.jpg
+            shadow-compass-lighthouse/probe-hook.jpg
           retention-days: 3
