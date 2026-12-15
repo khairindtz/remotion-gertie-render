@@ -85,11 +85,7 @@ export const transitionAt = (f) => {
   return null;
 };
 export const camAt = (f) => {
-  // Transisi 24 frame berpusat di batas shot. Set sama: orbit/push halus di dalam
-  // set (JANGAN terbang tinggi menembus dinding/atap interior). Set beda: drone
-  // film naik ke koridor langit sisi terbuka, menyorot rumah sepanjang jalan,
-  // turun ke karakter tujuan. Set lain disembunyikan main.js selama transisi
-  // supaya tidak ada dinding/atap set tetangga menutup frame.
+  // Transisi: set sama orbit halus; set beda drone film sisi terbuka. result->queue koridor dinaikkan (atap f1839).
   const tr = transitionAt(f);
   if (tr) {
     const p = camRaw(tr.prev, tr.b), c = camRaw(tr.next, Math.min(tr.next.b, tr.next.a + 21));
@@ -102,10 +98,10 @@ export const camAt = (f) => {
         roll: lerp(p.roll, c.roll, t), shadowAt: lerp3(p.shadowAt, c.shadowAt, t),
         whip: Math.sin(t * Math.PI) * 0.35 };
     }
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 12 + dist * 0.70,
-                  Math.max(p.pos[2], c.pos[2]) + 21];
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) +(tr.prev.id=='result'?20+dist*.9:12+dist*.7),
+                  Math.max(p.pos[2],c.pos[2])+(tr.prev.id=='result'?30:21)];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [p.look[0] * 0.3 + c.look[0] * 0.7, 2.4, p.look[2] * 0.3 + c.look[2] * 0.7];
+    const rf=tr.prev.id=='result';const midLook=[p.look[0]*(rf?.15:.3)+c.look[0]*(rf?.85:.7),rf?1.8:2.4,p.look[2]*(rf?.15:.3)+c.look[2]*(rf?.85:.7)];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
