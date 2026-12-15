@@ -16,10 +16,26 @@ export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.42, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#dff0f8', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  night:  { az: 200, el: 38, sky: '#6a7ab8', ground: '#4a4260', hemi: 1.12, sun: '#b8c8ff', sunI: 1.9, fog: '#4a5484', fogNear: 35, fogFar: 300, skyTop: '#2c3a6e', skyHor: '#7a7ab0', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
-export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+// Repair luma jump 41,5 (15 Des): blend preset cahaya antar-shot selaras camera flight
+// TRANS=16 frame di camAt, bukan hard-switch. Endpoint night/clinic diharmoniskan di atas.
+const hexLerp = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  return '#' + [16, 8, 0].map((s) => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, t)).toString(16).padStart(2, '0')).join(''); };
+export const lightFor = (S, f) => {
+  const i = SHOTS.indexOf(S), TRANS = 16;
+  if (i <= 0 || f === undefined || f - S.a >= TRANS) return { ...LIGHTS[S.light] };
+  const A = LIGHTS[SHOTS[i - 1].light], B = LIGHTS[S.light];
+  if (A === B) return { ...B };
+  const t = smooth((f - S.a + 1) / TRANS), out = { ...B };
+  for (const k of ['az', 'el', 'hemi', 'sunI', 'fogNear', 'fogFar', 'sat', 'vig', 'shadowExt', 'rimI', 'bounceI', 'sunSize'])
+    out[k] = lerp(A[k] ?? B[k] ?? 0, B[k] ?? A[k] ?? 0, t);
+  const DEF = { sunDisc: '#000000', rim: '#cfe4ff', bounce: '#ffd9b0' };
+  for (const k of ['sky', 'ground', 'sun', 'fog', 'skyTop', 'skyHor', 'sunDisc', 'rim', 'bounce'])
+    out[k] = hexLerp(A[k] || DEF[k] || B[k], B[k] || DEF[k] || A[k], t);
+  return out;
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -59,7 +75,8 @@ export const SHOTS = [
   SH('callback',89.32,91.85,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',91.92,94.46,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// Gap 1-2 frame antar-shot: TAHAN shot sebelumnya (dulu jatuh ke shot terakhir/cta = flash frame).
+export const shotAt = (f) => { let cur = SHOTS[0]; for (const s of SHOTS) { if (f >= s.a) cur = s; else break; } return cur; };
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));

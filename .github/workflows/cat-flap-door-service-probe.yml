@@ -10,19 +10,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install playwright-core
+      - name: Install playwright-core + ffmpeg
         working-directory: cat-flap-door-service
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Render frame per detik + seq transisi kritis (repair luma)
         working-directory: cat-flap-door-service
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,38,127,213,294,377,456,534,617,701,779,857,936,1014,1092,1170,1248,1326,1405,1480,1555,1634,1712,1790,1868,1946,2025,2103,2181,2259,2337,2415,2494,2569,2642,2717,2795,86,186,258,347,425,504,582,671,749"
-          timeout 900 node render.mjs seq "0-10"
+          timeout 1500 node render.mjs stills "0-2820" 30
+          timeout 900 node render.mjs seq "1826-1835,2218-2232,2296-2314,0-10"
           ls stills | wc -l; ls seq | wc -l
+          python3 - <<'PY'
+          import subprocess, glob, statistics, os
+          def luma(p):
+              d=subprocess.run(['ffmpeg','-v','error','-i',p,'-vf','scale=54:96,format=gray','-f','rawvideo','-'],capture_output=True).stdout
+              return sum(d)/len(d)
+          files=sorted(glob.glob('stills/f*.jpg'))
+          vals=[(int(os.path.basename(p)[1:5])//30, luma(p)) for p in files]
+          vs=[v for _,v in vals]
+          print(f"PROBE luma/detik n={len(vs)} median={statistics.median(vs):.1f} min={min(vs):.1f} max={max(vs):.1f}")
+          for j,t,a,b in sorted(((abs(vals[i][1]-vals[i-1][1]),vals[i][0],vals[i-1][1],vals[i][1]) for i in range(1,len(vals))),reverse=True)[:8]:
+              print(f"PROBE jump {j:.1f} t={t-1}->{t} {a:.1f}->{b:.1f}")
+          for p in sorted(glob.glob('seq/f*.jpg')):
+              print('SEQ', os.path.basename(p), round(luma(p),1))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: cat-flap-door-service-stills
