@@ -123,9 +123,9 @@ export const camAt = (f) => {
     let pos;
     if (inter) {
       const o = SETPOS[A.set], d = SETPOS[B.set];
-      const gateOut = [p.pos[0], 10.0, o[1] + 7.2], exitHi = [p.pos[0], 10.4, o[1] + 10.5];
-      const entryHi = [c.pos[0], 10.4, d[1] + 10.5], gateIn = [c.pos[0], 10.0, d[1] + 7.2];
-      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(13.5, 10.5 + dist * 0.05),
+      const gateOut = [p.pos[0], 10.8, o[1] + 7.2], exitHi = [p.pos[0], 11.2, o[1] + 10.5];
+      const entryHi = [c.pos[0], 11.2, d[1] + 10.5], gateIn = [c.pos[0], 10.8, d[1] + 7.2];
+      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(14.5, 11.5 + dist * 0.05),
                       (gateOut[2] + gateIn[2]) / 2 + 7];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
       pos[1] = Math.max(pos[1], 1.35);
