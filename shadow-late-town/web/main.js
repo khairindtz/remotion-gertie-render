@@ -242,11 +242,11 @@ function mountains(g, seed = 1, snowCap = true, zBase = -26) {
   for (let i = 0; i < 7; i++) { const x = -30 + i * 10 + (r() - 0.5) * 5, h = 9 + r() * 9, rad = 7 + r() * 6;
     add(new THREE.ConeGeometry(rad, h, 7), M.mount, x, h / 2 - 0.5, zBase - r() * 10, g, { cast: false });
     if (snowCap) add(new THREE.ConeGeometry(rad * 0.36, h * 0.36, 7), M.snow, x, h * 0.82 - 0.5, zBase - r() * 10, g, { cast: false }); } }
-function interior(g, wallMat, floorMat, w = 17, hgt = 6.4) {
+function interior(g, wallMat, floorMat, w = 17, hgt = 5.4) {
   const fl = add(new THREE.PlaneGeometry(w, 15), floorMat, 0, -0.01, -1, g, { cast: false }); fl.rotation.x = -Math.PI / 2;
   add(tbox(w, hgt, 0.3, 2.4), wallMat, 0, hgt / 2, -4.6, g, { cast: false });
-  add(tbox(0.3, hgt, 12, 2.4), wallMat, -w / 2, hgt / 2, 0.5, g, { cast: false });
-  add(tbox(0.3, hgt, 12, 2.4), wallMat, w / 2, hgt / 2, 0.5, g, { cast: false });
+  add(tbox(0.3, hgt, 7, 2.4), wallMat, -w / 2, hgt / 2, -1.2, g, { cast: false });
+  add(tbox(0.3, hgt, 7, 2.4), wallMat, w / 2, hgt / 2, -1.2, g, { cast: false });
   add(box(w, 0.25, 0.35), M.woodD, 0, hgt - 0.1, -4.55, g, { cast: false });
   // jendela bercahaya di dinding belakang
   for (const wx of [-4.6, 4.6]) { add(box(1.9, 2.5, 0.1), M.woodD, wx, 3.5, -4.42, g, { cast: false });
@@ -784,15 +784,15 @@ function buildClinicOut() {
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 6.0, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 4.2), M.stone, 0, 0.01, 1.4, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
   const clinic = grp(g, 0, 0, -5.2);
-  add(tbox(10.5, 6.2, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 3.1, 0, clinic);
-  add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 6.42, 0, clinic);
-  sign(clinic, ['CLOCK TOWER'], 3.6, 0.85, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  add(tbox(10.5, 4.6, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 2.3, 0, clinic);
+  add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 4.82, 0, clinic);
+  sign(clinic, ['CLOCK TOWER'], 3.6, 0.85, 0, 4.0, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   add(box(1.7, 2.9, 0.12), M.woodD, 0, 1.45, 1.84, clinic, { cast: false });
   add(box(1.45, 2.65, 0.08), M.glass, 0, 1.42, 1.88, clinic, { cast: false }).userData.ndSkip = true;
   for (const wx of [-3.6, -1.9, 1.9, 3.6]) { add(box(1.35, 1.8, 0.1), toon({ color: '#159a8c' }), wx, 2.5, 1.84, clinic, { cast: false });
     add(box(1.15, 1.6, 0.07), emissive('#d8f4ff', 0.95), wx, 2.5, 1.88, clinic, { cast: false }); }
-  const cross1 = add(box(0.34, 1.15, 0.14), emissive('#e2453c', 1.25), 4.55, 5.3, 1.9, clinic, { cast: false });
-  const cross2 = add(box(1.15, 0.34, 0.14), emissive('#e2453c', 1.25), 4.55, 5.3, 1.9, clinic, { cast: false });
+  const cross1 = add(box(0.34, 1.15, 0.14), emissive('#e2453c', 1.25), 4.55, 4.0, 1.9, clinic, { cast: false });
+  const cross2 = add(box(1.15, 0.34, 0.14), emissive('#e2453c', 1.25), 4.55, 4.0, 1.9, clinic, { cast: false });
   cross1.userData.ndSkip = cross2.userData.ndSkip = true;
   const awn = add(box(8.6, 0.08, 1.7), toon({ color: '#159a8c' }), 0, 3.75, 2.5, clinic); awn.rotation.x = 0.3;
   for (let i = 0; i < 9; i++) add(box(0.52, 0.1, 1.72), M.white, -3.9 + i * 0.98, 3.76, 2.5, clinic, { cast: false }).rotation.x = 0.3;
