@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['TUNE 1 STRING', 'TOWN LEANS!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['SEW 1 CLOUD', 'RAIN STOPS!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -525,7 +525,7 @@ function buildSchool() {
   const g = setGroup('school');
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['TUNE A STRING', 'BUILDINGS LEAN!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['SEW A CLOUD', 'RAIN STOPS!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['TOWN LEANS!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['CLOUD TOWN!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -655,13 +655,13 @@ function buildHome() {
 function buildOffice() {
   const g = setGroup('office');
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
-  sign(g, ['ELI & CO', 'TUNES DAILY!!'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
+  sign(g, ['NICO & CO', 'CLOUDS MENDED!!'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
     add(tbox(2.5, 0.09, 1.1, 1.4), toon({ color: '#e8e2d4' }), 0, 0.86, 0, d);
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['LEANS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['MEND ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -1091,11 +1091,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         x + 1.35, 0.04, z - 1.5, g, { cast: false });
       puddle.scale.z = 0.62;
       // awan robek utama + awan kedua (hujan warna) + awan raksasa latar
-      const cloud = reg(tornCloud(1.05), 1.35, -2.7, 0, 0, 4.55);
-      const cloud2 = reg(tornCloud(0.8, '#fdf3ff'), -2.9, -3.6, 0, 0, 5.3);
-      const giant = reg(tornCloud(1.65, '#eef4fb'), 0.4, -6.4, 0, 0, 7.0);
-      const cRain = reg(colorRain(1.1), -0.8, -3.1, 0, 0, 4.6);
-      const tangle = reg(tangledThread(1.25), -0.8, -3.2, 0, 0, 5.15);
+      const cloud = reg(tornCloud(1.28), 1.15, -2.7, 0, 0, 3.72);
+      const cloud2 = reg(tornCloud(0.9, '#fdf3ff'), -2.9, -3.6, 0, 0, 4.45);
+      const giant = reg(tornCloud(1.65, '#eef4fb'), 0.4, -6.4, 0, 0, 6.1);
+      const cRain = reg(colorRain(1.1), -0.8, -3.1, 0, 0, 3.95);
+      const tangle = reg(tangledThread(1.25), -0.8, -3.2, 0, 0, 4.35);
       // jarum terbang + jejak benang (bola kecil mengikuti fase tertunda)
       const needle = needleProp(0.95); g.add(needle);
       const trailMat = pbr({ color: '#d92b3a', roughness: 0.5, envMapIntensity: 0.9 });
@@ -1135,9 +1135,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         setCloud(cloud, mend, f, off);
         setCloud(cloud2, chaos ? 0.25 + k * 0.3 : Math.min(1, mend + 0.15), f, off + 2);
         setCloud(giant, chaos ? 0.12 + k * 0.25 : 0.85, f, off + 4);
-        cloud.position.y = 4.55 + Math.sin(f * 0.035 + off) * 0.12;
-        cloud2.position.y = 5.3 + Math.cos(f * 0.03 + off) * 0.14;
-        giant.position.y = 7.0 + Math.sin(f * 0.02 + off) * 0.18;
+        cloud.position.y = 3.72 + Math.sin(f * 0.035 + off) * 0.12;
+        cloud2.position.y = 4.45 + Math.cos(f * 0.03 + off) * 0.14;
+        giant.position.y = 6.1 + Math.sin(f * 0.02 + off) * 0.18;
         giant.visible = chaos || ['hats', 'queue', 'queue2', 'rally', 'lonely', 'rich'].includes(W2.shot);
         // hujan warna + benang kusut hanya saat dua awan terjahit jadi satu
         const colorOn = chaos || calm;
@@ -1154,7 +1154,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const needlePos = (ff) => {
           const a = ff * speed + off * 1.7;
           if (calm) return [x - 2.2 + Math.cos(a) * 1.15, 1.75 + Math.sin(a * 1.0) * 0.75, z + 0.15 + Math.sin(a) * 0.55];
-          return [x + 1.35 + Math.cos(a) * 1.55, 4.55 + Math.sin(a) * 1.05, z - 1.85 + Math.sin(a * 0.5) * 0.4];
+          return [x + 1.15 + Math.cos(a) * 1.7, 3.72 + Math.sin(a) * 1.0, z - 1.85 + Math.sin(a * 0.5) * 0.4];
         };
         const [nx, ny, nz] = needlePos(f);
         const [px2, py2] = needlePos(f + 4);
