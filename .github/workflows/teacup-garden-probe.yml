@@ -1,0 +1,32 @@
+name: Probe stills teacup-garden
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: teacup-garden
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: teacup-garden
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,37,115,195,275,355,435,515,594,678,763,843,923,1003,1082,1162,1242,1322,1402,1482,1562,1642,1721,1801,1881,1967,2052,2132,2217,2303,2383,2468,2554,2633,2713,2792,2870,85,164,245,324,404,484,564"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teacup-garden-stills
+          path: |
+            teacup-garden/stills
+            teacup-garden/seq
+          retention-days: 3
