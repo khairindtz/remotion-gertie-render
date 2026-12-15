@@ -925,13 +925,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     const BAL_COLS=['#d92b2b','#f2c14e','#3fa8d8','#4f9a5c','#e86a9a','#7a5fd0','#e8762b','#159a8c'];
     function balloonScene(setName,shots,x,z,opts={}){
       const g=grp(SETS[setName],0,0,0);const off=opts.off||0;
-      const roof=roofStop();roof.position.set(x+2.75,0,z-0.55);roof.scale.setScalar(0.92);g.add(roof);
-      add(cyl(0.85,0.95,0.14,24),pbr({color:'#b8a888',roughness:0.8}),x-1.85,0.07,z+0.55,g);
-      const padRing=add(new THREE.TorusGeometry(0.62,0.05,8,28),toon({color:'#ffd94e'}),x-1.85,0.16,z+0.55,g,{cast:false});
+      const roof=roofStop();roof.position.set(x+2.75,0,z-2.15);roof.scale.setScalar(0.92);g.add(roof);
+      add(cyl(0.85,0.95,0.14,24),pbr({color:'#b8a888',roughness:0.8}),x-2.2,0.07,z-1.05,g);
+      const padRing=add(new THREE.TorusGeometry(0.62,0.05,8,28),toon({color:'#ffd94e'}),x-2.2,0.16,z-1.05,g,{cast:false});
       padRing.rotation.x=Math.PI/2;
-      sign(g,['LIFT','PAD'],0.8,0.5,x-1.85,1.05,z+1.25,{bg:'#0c5a50',fg:'#ffffff',border:'#7dffb0'});
-      add(cyl(0.03,0.035,1.0,8),M.woodD,x-1.85,0.5,z+1.18,g,{cast:false});
-      const hero=balloonChair('#d92b2b',['#159a8c','#f2c14e'],0.58);hero.scale.setScalar(0.94);g.add(hero);
+      sign(g,['LIFT','PAD'],0.8,0.5,x-2.2,1.05,z-0.35,{bg:'#0c5a50',fg:'#ffffff',border:'#7dffb0'});
+      add(cyl(0.03,0.035,1.0,8),M.woodD,x-2.2,0.5,z-0.42,g,{cast:false});
+      const hero=balloonChair('#d92b2b',['#159a8c','#f2c14e'],0.58);hero.scale.setScalar(1.04);g.add(hero);
       const heroItems={};
       for(const [name,build] of Object.entries(ITEM_BUILD)){const it=build();it.visible=false;g.add(it);heroItems[name]=it;}
       const riders=[];const rcols=[['#e86a9a','#f2c14e'],['#3fa8d8','#d92b2b'],['#4f9a5c','#7a3a8c'],['#f2a81c','#159a8c'],['#7a5fd0','#e8762b']];
@@ -956,13 +956,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const mats=hero.userData.rider.userData.mats;
         mats.bodyMat.color.set(pioRide?'#e8762b':'#159a8c');mats.capMat.color.set(pioRide?'#d92b2b':'#f2c14e');
         const rise=0.5-0.5*Math.cos(Math.min(1,W2.k*1.12)*Math.PI);
-        hero.position.set(x-1.85+rise*2.55,0.14+rise*2.78+Math.sin(f*0.06)*0.045,z+0.55-rise*0.35);
+        hero.position.set(x-2.2+rise*4.05,0.14+rise*2.82+Math.sin(f*0.06)*0.045,z-1.05-rise*0.55);
         hero.rotation.z=Math.sin(f*0.05)*0.035;hero.rotation.y=Math.sin(f*0.04)*0.10;
         hero.userData.bal.rotation.z=Math.sin(f*0.07)*0.05;
         hero.userData.rider.rotation.z=Math.sin(f*0.09)*0.03;
         const itemName=SHOT_ITEM[W2.shot]||'balloon';
         for(const [name,it] of Object.entries(heroItems)){it.visible=name===itemName;
-          if(it.visible){it.position.set(x+0.15,3.55+Math.sin(f*0.08)*0.09,z+0.35);
+          if(it.visible){it.position.set(x+1.05,3.02+Math.sin(f*0.08)*0.09,z-0.5);
             it.scale.setScalar(name==='chairmini'?0.72:0.9);
             it.rotation.y=Math.sin(f*0.05)*0.35;it.rotation.z=Math.sin(f*0.07)*0.07;}}
         riders.forEach((t,i)=>{const cyc=(f/30*(skyFull?0.26:0.17)+t.phase)%1;
