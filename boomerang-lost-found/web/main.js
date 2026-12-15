@@ -1034,12 +1034,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const swarmItems = ['hat', 'key', 'umbrella2', 'glasses', 'purse', 'teapot', 'book', 'teddy'];
       for (let i = 0; i < 20; i++) {
         const rig = new THREE.Group(); g.add(rig);
-        const bm = boomerangMesh(0.8, TIP_COLS[i % 6]); rig.add(bm);
+        const bm = boomerangMesh(0.65, TIP_COLS[i % 6]); rig.add(bm);
         const it = ITEM_BUILD[swarmItems[i % swarmItems.length]]();
-        it.position.set(0, -0.66, 0.04); it.scale.setScalar(0.8); rig.add(it);
+        it.position.set(0, -0.58, 0.04); it.scale.setScalar(0.65); rig.add(it);
         add(cyl(0.010, 0.010, 0.45, 6), toon({ color: '#5a3d22' }), 0, -0.32, 0.02, rig, { cast: false });
-        swarm.push({ rig, bm, cx: x - 6.5 + (i * 1.37) % 13, cy: 3.4 + (i % 5) * 0.85,
-          cz: z - 3.5 + (i % 4) * 1.5, rx: 1.5 + (i % 3) * 0.5, phase: i * 0.53 + off * 0.07,
+        swarm.push({ rig, bm, cx: x - 6.5 + (i * 1.37) % 13, cy: 3.9 + (i % 5) * 0.8,
+          cz: z - 4.6 + (i % 4) * 1.1, rx: 1.3 + (i % 3) * 0.4, phase: i * 0.53 + off * 0.07,
           speed: 0.55 + (i % 4) * 0.10 });
       }
       crateStack(g, x - 3.6, z + 1.35);
@@ -1054,10 +1054,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const returning = ['hook', 'callback', 'fly', 'laugh', 'cta', 'result', 'lonely2'].includes(W2.shot);
         // hero: fase 0 = di tangan (lempar kosong) -> jauh -> kembali membawa benda;
         // shot returning mulai tepat saat kembali membawa benda (hook terbaca <1dtk)
-        const ph = (returning ? 0.82 : 0.0) + W2.k * 0.96;
+        const ph = (returning ? 0.10 : 0.0) + W2.k * 0.96;
         const ang = -Math.PI / 2 + (ph % 1) * Math.PI * 2;
-        const hx = x + 0.25 + Math.cos(ang) * 2.15;
-        const hy = 2.75 + Math.sin(ang) * 1.18;
+        const hx = x + 0.15 + Math.cos(ang) * 1.55;
+        const hy = 2.55 + Math.sin(ang) * 0.95;
         hero.position.set(hx, hy, z + 1.05 + Math.cos(ang * 2) * 0.22);
         heroBoom.rotation.z = f * 0.52;
         heroBoom.rotation.x = 0.45 + Math.sin(f * 0.09) * 0.12;
