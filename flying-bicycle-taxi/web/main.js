@@ -851,7 +851,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function featherWing(side, scale = 1, tint = '#fff6e8') {
       const pivot = new THREE.Group(), cols = [tint, '#ffe9c4', '#ffd98a', '#f7c873'];
-      for (let i = 0; i < 8; i++) { const len = (1.05 - i * 0.075) * scale, ang = 0.25 + i * 0.16;
+      for (let i = 0; i < 8; i++) { const len = (1.3 - i * 0.09) * scale, ang = 0.02 + i * 0.13;
         const f = add(sph(0.5, 12, 8), pbr({ color: cols[i % 4], roughness: 0.65 }), 0, 0, 0, pivot);
         f.scale.set(len, 0.13 * scale, 0.035 * scale);
         f.position.set(-Math.cos(ang) * len * 0.42, Math.sin(ang) * len * 0.42, side * (0.03 + i * 0.012));
@@ -965,15 +965,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const place = (bike, lx, lz, s, ry, hover, phase) => {
         bike.position.set(x + lx, 0, z + lz); bike.rotation.y = ry; bike.scale.setScalar(s);
         g.add(bike); bikes.push({ bike, lx: x + lx, ry, hover, phase }); };
-      place(bicycle(off, {}), 1.35, 0.95, 1.02, -0.32, 1.05, 0);
-      place(bicycle(off + 1, {}), -2.9, -0.9, 0.92, 0.35, 1.5, 1.7);
-      place(bicycle(off + 2, { variant: 'tandem' }), 3.1, -1.6, 0.9, -0.5, 1.9, 3.1);
-      place(bicycle(off + 3, { variant: 'unicycle' }), -3.4, 0.7, 0.85, 0.25, 1.3, 4.4);
-      place(bicycle(off + 4, { giantBell: true }), 0.4, -3.3, 1.25, -0.15, 2.2, 2.2);
+      place(bicycle(off, {}), 1.05, 0.15, 0.88, -0.18, 0.95, 0);
+      place(bicycle(off + 1, {}), -3.1, -1.2, 0.78, 0.35, 1.4, 1.7);
+      place(bicycle(off + 2, { variant: 'tandem' }), 3.3, -2.0, 0.76, -0.5, 1.8, 3.1);
+      place(bicycle(off + 3, { variant: 'unicycle' }), -3.6, 0.2, 0.72, 0.25, 1.2, 4.4);
+      place(bicycle(off + 4, { giantBell: true }), 0.4, -3.8, 1.0, -0.15, 2.0, 2.2);
       place(bicycle(off + 5, {}), -5.4, -2.4, 0.8, 0.55, 2.6, 5.3);
       place(bicycle(off + 6, {}), 5.6, -2.6, 0.82, -0.6, 2.8, 0.9);
-      place(bicycle(off + 7, {}), 2.2, 1.9, 0.72, -0.9, 0.8, 2.8);
-      const helmet = helmetProp(1.15); helmet.position.set(x - 0.55, 2.65, z + 0.9); helmet.visible = false; g.add(helmet);
+      place(bicycle(off + 7, {}), 2.6, 1.2, 0.6, -0.9, 0.7, 2.8);
+      const helmet = helmetProp(1.15); helmet.position.set(x - 0.55, 3.0, z + 0.6); helmet.visible = false; g.add(helmet);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot); g.visible = on; if (!on) return;
@@ -982,7 +982,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const callback = ['callback', 'cta'].includes(W2.shot);
         const groundShot = ['milo', 'tiny', 'soup', 'broke'].includes(W2.shot);
         let fly;
-        if (crazy) fly = 0.75 + 0.25 * Math.sin(W2.lt * 2.2);
+        if (['hook','hook2','twist'].includes(W2.shot)) fly = 0.88 + 0.12 * Math.sin(W2.lt * 2.0);
+        else if (crazy) fly = 0.75 + 0.25 * Math.sin(W2.lt * 2.2);
         else if (settle) fly = 0.35 + 0.65 * ease(W2.lt / 1.6);
         else if (callback) fly = ease((W2.lt - 0.25) / 0.9) * 0.8;
         else if (groundShot) fly = 0.18 * ease((W2.lt - 0.8) / 0.8);
@@ -1008,8 +1009,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         });
         helmet.visible = callback && setName === 'street';
         if (helmet.visible) {
-          helmet.scale.setScalar(Math.max(0.001, 1.15 * ease((W2.lt - 0.3) / 0.8)));
-          helmet.position.y = 2.65 + Math.sin(f * 0.14) * 0.08;
+          helmet.scale.setScalar(Math.max(0.001, 0.78 * ease((W2.lt - 0.3) / 0.8)));
+          helmet.position.y = 3.0 + Math.sin(f * 0.14) * 0.08;
           helmet.rotation.z = Math.sin(f * 0.1) * 0.14;
           helmet.userData.wings.forEach((w, wi) => { w.rotation.z = 0.5 + Math.sin(f * 0.45 + wi) * 0.4; });
         }
@@ -1031,7 +1032,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  helmet: () => helmetProp(0.72), minibell: () => bellProp(1.7),
+  helmet: () => helmetProp(0.52), minibell: () => bellProp(1.05),
   apple: () => appleProp(),
 };
 const heldObjs = {};
