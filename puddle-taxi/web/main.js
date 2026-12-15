@@ -870,8 +870,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         d.visible = false; drops.push(d);
       }
       // tiang bendera pasangan: warna sama = pasangan tetap
-      add(cyl(0.025, 0.03, 1.05, 8), M.brass, r * 0.95, 0.52, -r * 0.55, g);
-      const flag = add(box(0.34, 0.22, 0.03), toon({ color: pairCol }), r * 0.95 + 0.18, 0.92, -r * 0.55, g);
+      add(cyl(0.02, 0.025, 0.72, 8), M.brass, r * 1.12, 0.36, -r * 0.55, g);
+      const flag = add(box(0.26, 0.17, 0.03), toon({ color: pairCol }), r * 1.12 + 0.14, 0.64, -r * 0.55, g);
       g.userData = { ripples, drops, water, flag, r };
       return g;
     }
@@ -934,8 +934,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const off = opts.off || 0;
       // pasangan hero foreground: kiri <-> kanan, bingkai teal sama
-      const heroA = puddleMesh(1.05, PAIR_COLS[off % 6]); heroA.position.set(x - 1.55, 0, z + 0.75); g.add(heroA);
-      const heroB = puddleMesh(1.05, PAIR_COLS[off % 6]); heroB.position.set(x + 1.75, 0, z + 0.65); g.add(heroB);
+      const heroA = puddleMesh(0.92, PAIR_COLS[off % 6]); heroA.position.set(x - 1.05, 0, z + 0.35); g.add(heroA);
+      const heroB = puddleMesh(0.92, PAIR_COLS[off % 6]); heroB.position.set(x + 1.15, 0, z + 0.30); g.add(heroB);
       // pasangan latar + warga melompat teleport bolak-balik
       const pairs = [], hoppers = [];
       const cols = [['#e86a9a', '#f2c14e'], ['#3fa8d8', '#d92b2b'], ['#4f9a5c', '#7a3a8c'],
@@ -1008,7 +1008,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           const hop = Math.sin(Math.min(1, tt * 1.15) * Math.PI);
           const px = tt < 0.18 ? from[0] : tt > 0.82 ? to[0] : from[0] + (to[0] - from[0]) * ((tt - 0.18) / 0.64);
           const pz = tt < 0.18 ? from[1] : tt > 0.82 ? to[1] : from[1] + (to[1] - from[1]) * ((tt - 0.18) / 0.64);
-          h.o.position.set(px, hop * 0.85, pz);
+          h.o.position.set(px, hop * 0.55, pz);
           h.o.rotation.y = Math.atan2(to[0] - from[0], to[1] - from[1]) * 0.35;
           h.o.rotation.z = Math.sin(f * 0.2 + i) * 0.04;
           h.o.visible = !(i === 0 && ['hook', 'twist', 'tiny', 'fine'].includes(W2.shot));
