@@ -1,0 +1,25 @@
+name: Compress rooftop-picnic-service CRF26
+on:
+  workflow_dispatch:
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download final artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rooftop-picnic-service-1080p
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49530948125
+      - name: Compress CRF26
+        run: |
+          ls -la
+          ffmpeg -y -i rooftop-picnic-service-1080p-final-subbed.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart rooftop-picnic-service-1080p-final-subbed-crf26.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 rooftop-picnic-service-1080p-final-subbed-crf26.mp4
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: rooftop-picnic-service-1080p-crf26
+          path: rooftop-picnic-service-1080p-final-subbed-crf26.mp4
+          retention-days: 3
