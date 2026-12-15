@@ -1,0 +1,32 @@
+name: Probe stills rooftop-picnic-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: rooftop-picnic-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: rooftop-picnic-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,45,139,227,315,409,497,579,661,743,831,919,1002,1084,1166,1248,1331,1408,1486,1563,1640,1723,1805,1887,1969,2052,2134,2216,2298,2381,2463,2545,2627,2710,2792,2880,2968,101,195,277,371,465,547,629,0,10,20,30,40,2587,2597,2607,2617,2627"
+          timeout 900 node render.mjs seq "2587-2602"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rooftop-picnic-service-stills
+          path: |
+            rooftop-picnic-service/stills
+            rooftop-picnic-service/seq
+          retention-days: 3
