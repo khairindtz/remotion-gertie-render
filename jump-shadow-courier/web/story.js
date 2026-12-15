@@ -19,8 +19,14 @@ export const LIGHTS = {
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  // REPAIR 15 Des: library/school3 terjadi MALAM (setelah sunset+pajamas) tapi dulu
+  // pakai 'indoor' siang terang -> luma jump +43,6 @75dtk. Exposure matching akar:
+  // interior malam hangat redup (hemi/sun/bounce turun, langit/fog malam, gain <1),
+  // menjembatani broke(night ~98) -> library -> school3 -> tiny(golden ~102).
+  nightIndoor: { az: 120, el: 55, sky: '#b8a8c8', ground: '#5c4a3e', hemi: 0.8, sun: '#ffc890', sunI: 1.45, fog: '#6a5a6e', fogNear: 0.32, fogFar: 220, skyTop: '#2c2c50', skyHor: '#7a6a8a', sat: 1.1, vig: 0.34, shadowExt: 11, rimI: 1.1, rim: '#ffb0d8', bounceI: 0.38, gain: '#f2f2f2' },
 };
-export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+export const lightFor = (S) => ({ ...LIGHTS[S.light],
+  ...(S.gain ? { gain: S.gain } : {}), ...(S.hemi ? { hemi: S.hemi } : {}), ...(S.sunI ? { sunI: S.sunI } : {}) });
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),
@@ -49,8 +55,10 @@ export const SHOTS = [
   SH('market2',66.77,69.61,'market','night',[0.3, 1.4, 0],{r:[4.6, 3.8],ang:[18, -6],h:[1.7, 1.85],fov:[43, 40]},{dof:8}),
   SH('hats',69.61,72.44,'sky','night',[0, 1.4, 0.3],{r:[9.6, 8.4],ang:[-26, 14],h:[3.0, 2.3],fov:[47, 45]},{dof:3}),
   SH('broke',72.44,74.98,'street','night',[0, 1.25, 0.6],{r:[7.6, 6.5],ang:[24, -12],h:[2.7, 2.0],fov:[46, 44]},{dof:4}),
-  SH('library',74.98,78.12,'office','indoor',[0, 1.4, 0.2],{r:[6.6, 5.6],ang:[-20, 10],h:[2.2, 1.8],fov:[45, 43]},{dof:5}),
-  SH('school3',78.12,80.66,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7}),
+  SH('library',74.98,78.12,'office','nightIndoor',[0, 1.4, 0.2],{r:[6.6, 5.6],ang:[-20, 10],h:[2.2, 1.8],fov:[45, 43]},{dof:5}),
+  // school3 set lebih gelap dari office: exposure per-shot sedikit lebih tinggi agar
+  // tidak jatuh di bawah tiny(golden); tetap malam, bukan indoor siang.
+  SH('school3',78.12,80.66,'school','nightIndoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7, gain: '#ffffff', hemi: 0.92, sunI: 1.65}),
   SH('tiny',80.66,83.50,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
   SH('idea2',83.50,86.63,'street','golden',[-0.2, 1.45, 0.5],{r:[4.6, 3.9],ang:[16, -8],h:[1.75, 1.95],fov:[43, 40]},{dof:8}),
   SH('wings',86.63,89.77,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
