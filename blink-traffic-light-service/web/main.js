@@ -868,7 +868,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const poleMat = pbr({ color: '#6a7078', roughness: 0.4, metalness: 0.8, envMapIntensity: 1.1 });
       add(cyl(0.34, 0.44, 0.35, 20), poleMat, 0, 0.17, 0, g);           // base flens
       add(cyl(0.11, 0.14, 4.6, 16), poleMat, 0, 2.3, 0, g);             // tiang abu
-      const arm = add(cyl(0.09, 0.09, 1.7, 14), poleMat, 0.75, 4.55, 0, g); arm.rotation.z = Math.PI / 2 - 0.12;
+      const arm = add(cyl(0.09, 0.09, 1.7, 14), poleMat, 0.75, 4.62, 0, g); arm.rotation.z = Math.PI / 2; add(cyl(0.05, 0.05, 0.55, 10), poleMat, 1.45, 4.35, 0.1, g);
       const head = signalHead(0.92); head.position.set(1.45, 3.55, 0.1); g.add(head);
       // pedestrian box kuning di tiang (ref pedestrian-signal)
       const ped = new THREE.Group(); ped.position.set(0, 1.55, 0.28); g.add(ped);
@@ -910,12 +910,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const off = opts.off || 0;
       const poles = [];
-      const spots = [[-3.6, 1.0, 0.78, 0.5], [2.9, 1.2, 0.78, -0.5], [-5.0, -2.0, 0.95, 0.35], [4.6, -2.1, 0.95, -0.35], [-6.8, -0.2, 1.05, 0.2], [6.5, -0.3, 1.05, -0.2]];
+      const spots = [[-2.7, 0.7, 0.85, 0.45], [2.5, 0.9, 0.85, -0.45], [-4.4, -1.8, 0.95, 0.35], [4.2, -1.9, 0.95, -0.35], [-6.4, -0.2, 1.05, 0.2], [6.2, -0.3, 1.05, -0.2]];
       spots.forEach(([lx, lz, s, ry], i) => {
         const p = trafficPole(s); p.position.set(x + lx, 0, z + lz); p.rotation.y = ry; g.add(p); poles.push(p);
       });
       const giant = trafficPole(1.5); giant.position.set(x + 0.8, 0, z - 4.8); giant.rotation.y = -0.15; g.add(giant); poles.push(giant);
-      const heroSignal = signalHead(1.25); heroSignal.position.set(x - 2.8, 1.55, z + 1.1); heroSignal.rotation.y = 0.3; g.add(heroSignal);
+      const heroSignal = signalHead(1.5); heroSignal.position.set(x - 2.05, 1.85, z + 1.7); heroSignal.rotation.y = 0.3; g.add(heroSignal);
       // zebra crosswalk di tanah (ref crosswalk: strip putih sejajar)
       const zebraMat = pbr({ color: '#eef1f4', roughness: 0.85, envMapIntensity: 0.4 });
       for (let i = 0; i < 6; i++) add(tbox(0.55, 0.03, 3.4, 1.0), zebraMat, x - 2.6 + i * 1.05, 0.02, z + 2.6, g, { cast: false });
@@ -934,7 +934,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         giant.visible = giantOn;
         heroSignal.visible = ['hook','hook2','twist','because','library2','broke','idea','clinic','machine','callback','cta'].includes(W2.shot);
         heroSignal.rotation.z = Math.sin(f * 0.07) * 0.04;
-        heroSignal.position.y = 1.55 + Math.sin(f * 0.06) * 0.05;
+        heroSignal.position.y = 1.85 + Math.sin(f * 0.06) * 0.05;
         // fase lampu: kedip tiap ~0,9 dtk ganti warna; crazy 0,3 dtk; settle hijau; quiet merah sabar
         let phase;
         if (settle) phase = 2;
