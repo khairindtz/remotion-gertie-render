@@ -1065,7 +1065,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const itemName = SHOT_ITEM[W2.shot] || 'key';
         for (const [name, it] of Object.entries(heroItems)) {
           it.visible = carry && name === itemName;
-          if (it.visible) { const pop = Math.min(1, ((ph % 1) - 0.42) / 0.10 + (returning ? 1 : 0));
+          if (it.visible) { const pop = returning ? 1 : Math.max(0, Math.min(1, ((ph % 1) - 0.42) / 0.10));
             it.scale.setScalar(Math.max(0.01, pop) * (name === 'bigkey' ? 1 : 1.05));
             it.rotation.z = Math.sin(f * 0.11) * 0.14; it.rotation.y = Math.sin(f * 0.07) * 0.25; }
         }
