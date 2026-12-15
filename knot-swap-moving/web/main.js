@@ -994,8 +994,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // HERO: Town Hall <-> Bakery bertukar tempat di atas plinth, simpul raksasa tengah
       const plinthL = add(cyl(0.80, 0.90, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x - 2.15, 0.11, z + 0.15, g);
       const plinthR = add(cyl(0.80, 0.90, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x + 2.15, 0.11, z + 0.15, g);
-      const hall = townHallMini(0.70); g.add(hall);
-      const bake = bakeryMini(0.70); g.add(bake);
+      const hall = townHallMini(0.62); g.add(hall);
+      const bake = bakeryMini(0.62); g.add(bake);
       const heroKnot = ropeKnot(0.52); g.add(heroKnot);
       const heroItems = {};
       for (const [name, build] of Object.entries(ITEM_BUILD)) {
