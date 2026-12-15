@@ -1,0 +1,32 @@
+name: Probe stills backward-clock-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: backward-clock-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: backward-clock-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,194,272,356,439,518,596,674,752,827,903,981,1059,1137,1216,1291,1366,1442,1517,1593,1668,1746,1824,1908,1992,2070,2154,2243,2332,2415,2493,2572,2650,2728,2806,86,164,242,320,409,488,566"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backward-clock-service-stills
+          path: |
+            backward-clock-service/stills
+            backward-clock-service/seq
+          retention-days: 3
