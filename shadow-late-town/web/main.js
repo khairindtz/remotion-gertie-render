@@ -551,7 +551,7 @@ function buildStreet() {
   const shop = (x, label, bg, fg, awn) => { const s = grp(g, x, 0, -4.3);
     add(tbox(4.6, 3.9, 1.1, 2.2), texM(P.plaster(31, 42), 3, 2, '#f8f0e2'), 0, 1.95, 0, s);
     add(box(4.9, 0.32, 1.4), M.woodD, 0, 4.05, 0, s);
-    sign(s, [label], 2.7, 0.68, 0, 3.35, 0.6, { bg, fg, border: fg });
+    sign(s, [label], 2.0, 0.58, 0, 3.35, 0.6, { bg, fg, border: fg });
     for (const wx of [-1.25, 1.25]) { add(box(1.5, 1.7, 0.09), M.woodD, wx, 1.35, 0.57, s, { cast: false });
       add(box(1.3, 1.5, 0.06), emissive('#ffe9c0', 0.95), wx, 1.35, 0.6, s, { cast: false }); }
     const aw = add(box(4.5, 0.07, 1.25), toon({ color: awn }), 0, 2.55, 1.05, s); aw.rotation.x = 0.34;
@@ -577,7 +577,7 @@ function buildSchool() {
   lateShadow(g,-1.4,-0.1,1.0,3);lateShadow(g,2.2,-0.9,0.9,4);
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 3.4, 1.5, 0.3, 3.15, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['CLASSROOM', 'SHADOWS LATE!'], 1.9, 0.95, 0, 3.3, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.2, 0.95, -4.7, 3.55, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.2, 0.95, 4.7, 3.55, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -612,7 +612,7 @@ function buildMarket() {
     for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 2.9, 8), M.woodD, sx * 1.6, 1.45, -0.6, s);
     const roof = add(box(3.9, 0.08, 2.1), toon({ color: awn }), 0, 2.85, 0.05, s); roof.rotation.x = 0.28;
     for (let i = 0; i < 6; i++) add(box(0.38, 0.1, 2.12), M.white, -1.65 + i * 0.66, 2.86, 0.05, s, { cast: false }).rotation.x = 0.28;
-    sign(s, [label], 1.95, 0.5, 0, 2.25, 0.82, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
+    sign(s, [label], 1.6, 0.45, 0, 2.25, 0.82, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
     const cols = ['#e2453c', '#e8762b', '#f2c14e', '#4f9a5c', '#e86a9a'];
     for (let cI = 0; cI < 4; cI++) { add(box(0.72, 0.3, 0.6), M.woodD, -1.25 + cI * 0.84, 1.2, 0.25, s, { cast: false });
       for (let i = 0; i < 6; i++) add(sph(0.11, 12, 10), pbr({ color: cols[(cI + i) % 5], roughness: 0.3, envMapIntensity: 1.1 }),
@@ -663,7 +663,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['FIXED BY FRIDAY!'], 3.5, 0.8, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['FIXED BY FRIDAY!'], 2.8, 0.7, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -714,7 +714,7 @@ function buildOffice() {
   gearKey(g,-5.1,-3.1);
   clockTower(g,4.4,-3.6);lateShadow(g,-1.6,-0.1,1.05,11);lateShadow(g,2.2,-0.9,0.9,12);
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
-  sign(g, ['LIBRARY', 'NO QUESTIONS'], 3.0, 1.15, 0, 4.5, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
+  sign(g, ['LIBRARY', 'NO QUESTIONS'], 2.4, 1.0, 0, 4.5, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
     add(tbox(2.5, 0.09, 1.1, 1.4), toon({ color: '#e8e2d4' }), 0, 0.86, 0, d);
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
@@ -741,7 +741,7 @@ function buildClinic() {
   gearKey(g,-5.2,-3.2);
   clockTower(g,4.6,-3.4);lateShadow(g,0.6,0.1,1.15,13);lateShadow(g,3.0,-0.9,0.9,14);
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
-  sign(g, ['CLOCK TOWER'], 3.3, 0.8, 0, 4.65, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(g, ['CLOCK TOWER'], 2.6, 0.7, 0, 4.65, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['SHADOW', 'CHART'], 1.2, 1.6, -4.9, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['KNOCK', 'TWICE!'], 1.4, 1.1, 4.9, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
@@ -786,7 +786,7 @@ function buildClinicOut() {
   const clinic = grp(g, 0, 0, -5.2);
   add(tbox(10.5, 6.2, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 3.1, 0, clinic);
   add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 6.42, 0, clinic);
-  sign(clinic, ['CLOCK TOWER'], 4.6, 1.0, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(clinic, ['CLOCK TOWER'], 3.6, 0.85, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   add(box(1.7, 2.9, 0.12), M.woodD, 0, 1.45, 1.84, clinic, { cast: false });
   add(box(1.45, 2.65, 0.08), M.glass, 0, 1.42, 1.88, clinic, { cast: false }).userData.ndSkip = true;
   for (const wx of [-3.6, -1.9, 1.9, 3.6]) { add(box(1.35, 1.8, 0.1), toon({ color: '#159a8c' }), wx, 2.5, 1.84, clinic, { cast: false });

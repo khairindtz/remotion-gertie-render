@@ -80,7 +80,7 @@ function camRaw(S, f) {
 export const transitionAt = (f) => {
   for (let i = 0; i < SHOTS.length - 1; i++) {
     const b = SHOTS[i].b;
-    if (f >= b - 7 && f <= b + 17) return { prev: SHOTS[i], next: SHOTS[i + 1], b, t0: b - 7, t1: b + 17 };
+    if (f >= b - 9 && f <= b + 21) return { prev: SHOTS[i], next: SHOTS[i + 1], b, t0: b - 9, t1: b + 21 };
   }
   return null;
 };
@@ -92,7 +92,7 @@ export const camAt = (f) => {
   // supaya tidak ada dinding/atap set tetangga menutup frame.
   const tr = transitionAt(f);
   if (tr) {
-    const p = camRaw(tr.prev, tr.b), c = camRaw(tr.next, Math.min(tr.next.b, tr.next.a + 17));
+    const p = camRaw(tr.prev, tr.b), c = camRaw(tr.next, Math.min(tr.next.b, tr.next.a + 21));
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     const t = smooth((f - tr.t0) / (tr.t1 - tr.t0)), u = 1 - t;
     if (tr.prev.set === tr.next.set || dist < 3) {
@@ -102,12 +102,11 @@ export const camAt = (f) => {
         roll: lerp(p.roll, c.roll, t), shadowAt: lerp3(p.shadowAt, c.shadowAt, t),
         whip: Math.sin(t * Math.PI) * 0.35 };
     }
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 12 + dist * 0.70,
-                  Math.max(p.pos[2], c.pos[2]) + 21];
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 7 + dist * 0.38,
+                  Math.max(p.pos[2], c.pos[2]) + 11];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [p.look[0] * 0.25 + c.look[0] * 0.75, 1.6, p.look[2] * 0.25 + c.look[2] * 0.75];
-    const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
-    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 8,
+    const look = lerp3(p.look, c.look, t); look[1] += Math.sin(t * Math.PI) * 0.8;
+    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }
