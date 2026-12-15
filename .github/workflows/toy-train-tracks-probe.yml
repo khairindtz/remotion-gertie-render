@@ -1,0 +1,32 @@
+name: Probe stills toy-train-tracks
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: toy-train-tracks
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: toy-train-tracks
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,132,216,294,378,461,545,628,707,790,874,952,1030,1108,1187,1270,1351,1426,1505,1583,1661,1739,1823,1906,1985,2063,2141,2219,2297,2376,2459,2543,2621,2699,2783,2866,97,186,264,342,431,509,598"
+          timeout 900 node render.mjs seq "2380-2395"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toy-train-tracks-stills
+          path: |
+            toy-train-tracks/stills
+            toy-train-tracks/seq
+          retention-days: 3
