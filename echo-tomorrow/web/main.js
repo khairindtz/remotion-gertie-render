@@ -518,7 +518,7 @@ function buildStreet() {
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
-  sign(g, ['ONE BLOW', 'ONE BEACH!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
+  sign(g, ['ONE SHOUT', 'ONE ECHO!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
   add(cyl(0.05, 0.05, 2.5, 8), M.iron, -5.2, 1.25, 2.38, g);
 }
 function buildSchool() {
