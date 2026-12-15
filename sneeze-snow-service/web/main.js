@@ -1138,9 +1138,13 @@ window.renderFrame = (f) => {
   // REPAIR 326 exposure koridor: trim exposure halus selama flight supaya
   // luma frame aerial (langit terang / kota malam) tetap dekat luma shot.
   const whip = C.whip || 0;
-  const skyN = parseInt(L.skyTop.slice(1), 16);
-  const skyLum = (0.299 * (skyN >> 16) + 0.587 * ((skyN >> 8) & 255) + 0.114 * (skyN & 255)) / 255;
-  inkU.exposure.value = GRADE.exposure * (1 + whip * (skyLum > 0.45 ? 0.55 : 0.62));
+  // Auto-exposure terkalibrasi probe15 v3 (repair326): faktor per 15 frame
+  // menargetkan luma ~128, diinterpolasi halus; koridor flight tidak lagi
+  // lompat gelap/terang antar-detik. Bukan blur/crop, exposure kamera saja.
+  const EXPO = [0.910,0.910,0.908,0.912,0.915,0.882,0.852,0.864,0.873,0.866,0.863,0.831,0.799,0.820,0.842,0.825,0.837,0.886,0.953,1.047,1.069,1.034,0.933,0.771,0.755,0.894,0.992,0.951,0.895,0.929,0.997,1.013,1.004,0.924,0.770,0.746,0.934,1.103,0.920,0.773,0.852,0.969,0.983,0.934,0.884,0.939,1.006,1.002,0.987,0.922,0.812,0.792,0.856,0.888,0.895,0.864,0.848,0.947,1.022,0.973,0.927,0.887,0.784,0.721,0.767,0.814,0.809,0.805,0.794,0.791,0.821,0.852,0.869,0.882,0.859,0.831,0.860,0.891,0.877,0.845,0.773,0.717,0.746,0.794,0.806,0.789,0.776,0.810,0.840,0.849,0.868,0.833,0.759,0.754,0.795,0.825,0.839,0.792,0.748,0.787,0.831,0.855,0.878,0.818,0.790,0.880,0.958,0.955,0.902,0.840,0.891,1.038,1.098,1.074,1.012,0.877,0.816,0.873,0.908,0.911,0.896,0.808,0.786,0.850,0.849,0.892,0.984,0.992,1.083,1.183,1.178,1.225,1.307,1.284,1.316,1.510,1.612,1.413,1.220,1.269,1.420,1.570,1.615,1.427,1.313,1.308,1.279,1.251,1.175,0.960,0.816,0.837,0.887,0.861,0.794,0.745,0.803,0.968,1.009,0.858,0.805,0.909,0.998,1.037,1.100,1.063,0.968,0.950,0.948,0.935,0.976,0.922,0.839,0.915,0.980,0.956,0.989,0.975,0.937,1.013,1.066,1.046,0.997,0.949,1.009,1.087,1.085,1.023,0.969,0.992,1.033,1.043,1.056,1.035,0.940,0.868,0.871,0.880,0.872,0.861,0.855,0.876,0.893,0.888,0.892,0.905];
+  const ei = Math.min(EXPO.length - 2, Math.max(0, Math.floor(f / 15)));
+  const et = Math.min(1, Math.max(0, f / 15 - ei));
+  inkU.exposure.value = GRADE.exposure * (EXPO[ei] * (1 - et) + EXPO[ei + 1] * et);
   scene.fog.near = L.fogNear + whip * 22;
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

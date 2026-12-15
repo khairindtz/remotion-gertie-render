@@ -137,8 +137,7 @@ export const camAt = (f) => {
     // Pandangan flight diangkat ke horizon kota tujuan (bukan menunduk ke
     // tanah/atap): frame berisi langit+bangunan+karakter tujuan, luma stabil,
     // tidak ada frame kosong dinding/tanah.
-    const midLook = [(p.look[0] + 2 * c.look[0]) / 3, 2.4,
-                     (p.look[2] + 2 * c.look[2]) / 3];
+    const midLook = [c.look[0], 2.4, c.look[2]];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     look[1] += Math.sin(t * Math.PI) * (inter ? 8.5 : 1.5);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (inter ? 4 : 5),
