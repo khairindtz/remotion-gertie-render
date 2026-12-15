@@ -1,0 +1,32 @@
+name: Probe stills cat-flap-door-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: cat-flap-door-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: cat-flap-door-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,127,213,294,377,456,534,617,701,779,857,936,1014,1092,1170,1248,1326,1405,1480,1555,1634,1712,1790,1868,1946,2025,2103,2181,2259,2337,2415,2494,2569,2642,2717,2795,86,186,258,347,425,504,582,671,749"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-flap-door-service-stills
+          path: |
+            cat-flap-door-service/stills
+            cat-flap-door-service/seq
+          retention-days: 3
