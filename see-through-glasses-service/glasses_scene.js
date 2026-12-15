@@ -206,8 +206,8 @@
       const tower=reg(clockTowerProp(1.02),-3.35,-3.15,0.22,1.35);
       // pipa bocor kanan + kue walikota kiri
       const pipe=reg(pipeProp(1.12),3.05,-1.35,-0.45,0.8);
-      const cake=reg(cakeSliceProp(1.32),-3.25,-0.55,0.5,0.85,0.55);
-      add(cyl(0.55,0.65,0.55,18),M.woodD,x-3.25,0.27,z-0.55,g);
+      const cake=reg(cakeSliceProp(1.32),-2.55,-0.55,0.5,0.85,0.55);
+      add(cyl(0.55,0.65,0.55,18),M.woodD,x-2.55,0.27,z-0.55,g);
       // rak pajang kacamata + kotak kacamata berserakan (HARUS BANYAK)
       const stand1=reg(displayStandProp(1.0),4.5,1.6,-0.55,1.0);
       const stand2=reg(displayStandProp(0.85),-4.55,2.5,0.55,0.9);
@@ -272,7 +272,7 @@
         tower.userData.mh.rotation.z=-f*0.012;
         tower.userData.pane.material.opacity=(heartShot?0.36:0.26)+Math.sin(f*0.08)*0.04;
         if(!heartShot){tower.position.x=x-3.35;tower.position.z=z-3.15;}
-        if(heartShot){tower.position.x=x-2.55+Math.sin(f*0.02)*0.25; tower.position.z=z-1.85;}
+        if(heartShot){tower.position.x=x-2.0+Math.sin(f*0.02)*0.2; tower.position.z=z-1.85;}
         minis.forEach((gl,i)=>{gl.position.y=0.62+Math.sin(f*0.07+i*1.3+off)*0.12*amp;gl.rotation.y+=0.004*amp;});
         sparkMeshes.forEach(({b,a,rad,h,sp})=>{
           const aa=a-f*sp; b.position.set(x+Math.cos(aa)*rad,h+Math.sin(f*0.07+a*3)*0.3,z+Math.sin(aa)*rad*0.7);
