@@ -299,10 +299,10 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
  // topi terbang berputar ditiup angin lambaian + pusaran angin putih
  const flyCols=[['fedora','#b8282b','#f2b733'],['straw','#e8c87a','#159a8c'],['cap','#e86a9a','#ffffff'],['top','#3a3a5a','#e2453c'],['fedora','#159a8c','#24222a'],['cap','#f2b733','#2456c8'],['straw','#e8c87a','#7a3a6a'],['fedora','#7a4a9a','#ffe9a8']];
  const flyers=[];
- flyCols.forEach((hc,i)=>{const hp=hatProp(hc[0],hc[1],hc[2]);hp.scale.setScalar(1.05);sh.add(hp);flyers.push(hp);});
+ flyCols.forEach((hc,i)=>{const hp=hatProp(hc[0],hc[1],hc[2]);hp.scale.setScalar(0.60);sh.add(hp);flyers.push(hp);});
  const swirls=[];
- const swirlMat=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.75});
- for(let i=0;i<6;i++){const sw=add(new THREE.TorusGeometry(0.55+i*0.10,0.035,8,30,Math.PI*1.25),swirlMat,0,2.0,0.25,sh,{cast:false});
+ const swirlMat=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.45});
+ for(let i=0;i<6;i++){const sw=add(new THREE.TorusGeometry(0.42+i*0.08,0.020,8,30,Math.PI*1.25),swirlMat,0,2.0,0.25,sh,{cast:false});
   sw.rotation.x=Math.PI/2.3;swirls.push(sw);}
  // klip topi + tali dagu di tanah (dagangan penjual)
  for(let i=0;i<4;i++){const clip=grp(sh,1.15+i*0.42,0.06,1.05-(i%2)*0.3);clip.rotation.y=i*0.7;
@@ -310,12 +310,12 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
   const strap=add(new THREE.TorusGeometry(0.17,0.018,6,20,Math.PI),pbr({color:'#24222a',roughness:0.7}),0,0.05,0.16,clip,{cast:false});strap.rotation.x=Math.PI/2;}
  const word=sign(sh,['WAVE = WIND!'],1.55,0.46,0,3.45,0.25,{bg:'#0c5a50',fg:'#ffe9a8',border:'#f2b733'});
  anim((W2,f)=>{const big=['wings','fly','laugh','callback','cta','queue','queue2','hats','broke','hook','hook2','twist'].includes(W2.shot);
-  flyers.forEach((hp,i)=>{const rad=(big?1.85:1.25)+((i*29)%4)*0.26;
+  flyers.forEach((hp,i)=>{const rad=(big?2.35:1.70)+((i*29)%4)*0.30;
    const a2=f*(big?0.020:0.013)*(i%2?1:-1)+i*2.35+seed*1.7;
-   hp.position.set(Math.cos(a2)*rad,1.85+((i*37)%5)*0.34+Math.sin(f*0.07+i*1.9)*0.20,Math.sin(a2)*rad*0.58+0.25);
+   hp.position.set(Math.cos(a2)*rad,2.55+((i*37)%5)*0.30+Math.sin(f*0.07+i*1.9)*0.16,Math.sin(a2)*rad*0.50-0.55);
    hp.rotation.set(Math.sin(f*0.10+i)*0.85,-a2,Math.cos(f*0.08+i*1.3)*0.85);});
   swirls.forEach((sw,i)=>{sw.rotation.z=f*0.045*(i%2?1:-1)+i*1.05;
-   sw.position.y=1.55+i*0.30+Math.sin(f*0.06+i)*0.10;
+   sw.position.y=2.15+i*0.26+Math.sin(f*0.06+i)*0.10;
    sw.scale.setScalar((big?1.25:0.95)+Math.sin(f*0.05+i*1.4)*0.10);});
   word.position.y=3.45+Math.sin(f*0.05+seed)*0.08;word.rotation.y=Math.sin(f*0.03+seed)*0.12;
   stand.rotation.y=Math.sin(f*0.02+seed)*0.03;});
