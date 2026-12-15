@@ -996,25 +996,25 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const tb = toolboxProp(0.55); tb.position.set(0.95, 0.78, 0.25); tb.rotation.y = -0.4; tbl.add(tb);
       }
       // meja kerja hero foreground kanan: toolbox terbuka + rumah mini dibangun perkakas melayang
-      const bench = reg(workbenchProp(), 1.72, 0.72, -0.14, 1.9);
-      const heroBox = toolboxProp(0.92); heroBox.position.set(-0.82, 0.97, -0.05); heroBox.rotation.y = 0.18; bench.add(heroBox);
-      const heroHouse = miniHouse(0.92); heroHouse.position.set(0.78, 0.97, 0.02); heroHouse.rotation.y = -0.12; bench.add(heroHouse);
+      const bench = reg(workbenchProp(), 1.08, 0.30, -0.14, 1.9);
+      const heroBox = toolboxProp(0.76); heroBox.position.set(-0.98, 0.97, -0.08); heroBox.rotation.y = 0.18; bench.add(heroBox);
+      const heroHouse = miniHouse(1.02); heroHouse.position.set(0.52, 0.97, 0.05); heroHouse.rotation.y = -0.12; bench.add(heroHouse);
       // perkakas pekerja melayang (tanpa tangan!) di sekitar rumah mini
       const hammer = hammerProp(0.95); bench.add(hammer);
       const saw = sawProp(0.85); bench.add(saw);
       const driver = screwdriverProp(0.85); bench.add(driver);
       const wrench = wrenchProp(0.8); bench.add(wrench);
-      const plankCut = add(box(1.15, 0.09, 0.30), M.wood, 0.55, 1.02, 0.52, bench); plankCut.rotation.y = 0.2;
-      const screw = add(cyl(0.045, 0.02, 0.14, 10), M.chrome, 1.28, 1.72, 0.42, bench, { cast: false });
+      const plankCut = add(box(1.15, 0.09, 0.30), M.wood, 0.35, 1.02, 0.55, bench); plankCut.rotation.y = 0.2;
+      const screw = add(cyl(0.045, 0.02, 0.14, 10), M.chrome, 1.02, 1.78, 0.45, bench, { cast: false });
       // toolbox raksasa festival (eskalasi walikota)
-      const giantBox = reg(toolboxProp(2.15), 2.85, -2.15, -0.22, 2.3);
-      const giantHouse = reg(miniHouse(1.9, '#f7e8c8', '#2e5c6e'), 0.55, -2.55, 0.10, 1.7);
+      const giantBox = reg(toolboxProp(1.85), 2.55, -2.30, -0.22, 2.1);
+      const giantHouse = reg(miniHouse(1.9, '#f7e8c8', '#2e5c6e'), 0.35, -2.70, 0.10, 1.7);
       // toolbox kosong + terbalik dengan rumah miring aneh
-      const emptyBox = reg(toolboxProp(0.95, true), -2.55, 0.55, 0.35, 1.1);
-      const flipBox = reg(toolboxProp(0.95, true), -1.35, 1.15, -0.3, 1.1);
-      const crooked = reg(miniHouse(0.85, '#e8d8f7', '#5c3a8e'), -2.0, -0.75, 0.25, 1.0);
+      const emptyBox = reg(toolboxProp(0.80, true), -2.35, 0.15, 0.35, 1.0);
+      const flipBox = reg(toolboxProp(0.80, true), -1.25, 0.75, -0.3, 1.0);
+      const crooked = reg(miniHouse(0.85, '#e8d8f7', '#5c3a8e'), -1.85, -1.05, 0.25, 1.0);
       // twist: rumah mini berisi toolbox lebih kecil yang membuka
-      const nestedHouse = reg(miniHouse(1.05, '#fff2d8', '#c0453e'), 2.35, 0.95, -0.18, 1.15);
+      const nestedHouse = reg(miniHouse(1.05, '#fff2d8', '#c0453e'), 1.55, 0.55, -0.18, 1.15);
       const nestedBox = toolboxProp(0.42); nestedBox.position.set(0, 0.16, 0.78); nestedHouse.add(nestedBox);
       const tinyHouse = miniHouse(0.30, '#d8f2e8', '#159a8c'); tinyHouse.position.set(0.55, 0.10, 0.95); nestedHouse.add(tinyHouse);
       const sparks = [];
@@ -1036,29 +1036,29 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // palu memukul paku sendiri: ayun cepat, kontak di titik paku
         const strike = Math.pow(Math.abs(Math.sin(f * 0.34 + off)), 1.6);
         hammer.visible = building;
-        hammer.position.set(0.28, 2.28 - strike * 0.34, 0.48);
+        hammer.position.set(0.02, 2.42 - strike * 0.34, 0.50);
         hammer.rotation.set(0.25, -0.3, 0.55 - strike * 0.85);
         heroHouse.userData.nail.position.y = 1.12 - strike * 0.035;
         // gergaji maju-mundur memotong papan
         saw.visible = building;
-        saw.position.set(0.55 + Math.sin(f * 0.42 + off) * 0.30, 1.30, 0.55);
+        saw.position.set(0.35 + Math.sin(f * 0.42 + off) * 0.28, 1.28, 0.58);
         saw.rotation.set(0.15, 0.2, -0.10 + Math.sin(f * 0.42 + off) * 0.06);
         plankCut.visible = building;
         // obeng berputar di sekrup engsel pintu
         driver.visible = building;
-        driver.position.set(1.28, 2.05 + Math.sin(f * 0.2) * 0.03, 0.42);
+        driver.position.set(1.02, 2.12 + Math.sin(f * 0.2) * 0.03, 0.45);
         driver.rotation.set(0.2, 0, 0.12);
         driver.userData.inner.rotation.y = f * 0.55;
         screw.visible = building; screw.rotation.y = f * 0.55;
         // kunci pas memutar baut sudut
         wrench.visible = building;
-        wrench.position.set(1.52, 1.55, 0.30);
+        wrench.position.set(1.28, 1.58, 0.32);
         wrench.rotation.set(0.3, 0.4, Math.sin(f * 0.28 + off) * 0.7);
         // percikan bintang kecil di titik palu
         sparks.forEach((s, i) => {
           s.visible = building && strike > 0.82;
           const a = i / 8 * Math.PI * 2 + f * 0.1;
-          s.position.set(0.42 + Math.cos(a) * 0.22, 2.02 + Math.sin(a) * 0.16, 0.50);
+          s.position.set(0.16 + Math.cos(a) * 0.22, 2.16 + Math.sin(a) * 0.16, 0.52);
           s.scale.setScalar(0.7 + strike * 0.8);
         });
         heroBox.userData.lid.rotation.x = -1.92 + Math.sin(f * 0.05 + off) * 0.05;
