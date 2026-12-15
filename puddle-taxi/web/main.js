@@ -934,8 +934,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const off = opts.off || 0;
       // pasangan hero foreground: kiri <-> kanan, bingkai teal sama
-      const heroA = puddleMesh(0.92, PAIR_COLS[off % 6]); heroA.position.set(x - 1.05, 0, z + 0.35); g.add(heroA);
-      const heroB = puddleMesh(0.92, PAIR_COLS[off % 6]); heroB.position.set(x + 1.15, 0, z + 0.30); g.add(heroB);
+      const heroA = puddleMesh(0.72, PAIR_COLS[off % 6]); heroA.position.set(x - 0.62, 0, z + 0.35); g.add(heroA);
+      const heroB = puddleMesh(0.72, PAIR_COLS[off % 6]); heroB.position.set(x + 0.62, 0, z + 0.30); g.add(heroB);
       // pasangan latar + warga melompat teleport bolak-balik
       const pairs = [], hoppers = [];
       const cols = [['#e86a9a', '#f2c14e'], ['#3fa8d8', '#d92b2b'], ['#4f9a5c', '#7a3a8c'],
