@@ -873,7 +873,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(tbox(0.85,0.95,0.95,1.4),green,-0.75,0.95,0,g);add(tbox(1.0,0.1,1.1,1.4),black,-0.75,1.48,0,g);
       [-0.48,0.48].forEach(z=>add(tbox(0.42,0.42,0.04,1.2),emissive('#ffe2a8',1.1),-0.75,1.12,z,g,{cast:false}));
       add(tbox(2.6,0.14,0.9,1.4),black,0,0.42,0,g);
-      const cow=add(new THREE.ConeGeometry(0.5,0.7,4),pbr({color:'#c23a30',roughness:0.45}),1.55,0.32,0,g);
+      const cow=add(new THREE.ConeGeometry(0.34,0.5,4),pbr({color:'#c23a30',roughness:0.45}),1.48,0.28,0,g);
       cow.rotation.z=-Math.PI/2;cow.rotation.y=Math.PI/4;cow.scale.z=1.6;
       [[0.85,0.3],[0.05,0.42],[-0.8,0.42]].forEach(([x,r])=>[-0.42,0.42].forEach(z=>{const w=wheel(r,pbr({color:'#8a2f28',roughness:0.4,metalness:0.4}));w.position.set(x,r,z);g.add(w);wheels.push(w);}));
       for(let i=0;i<6;i++){const st=add(sph(0.16,12,10),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.75}),1.0,1.7,0,g,{cast:false});st.userData.ndSkip=true;steam.push(st);}
@@ -911,7 +911,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.scale.setScalar(scale);return g;}
     function trainScene(setName,shots,x,z){
       const g=grp(SETS[setName],0,0,0);
-      const toy=toyTrain(0.95);toy.position.set(x-2.55,0.16,z+1.15);toy.rotation.y=-0.35;g.add(toy);
+      const toy=toyTrain(1.05);toy.position.set(x-1.95,0.16,z+1.55);toy.rotation.y=-0.35;g.add(toy);
       const house=destHouse(1.15);house.position.set(x+3.1,0,z-2.5);house.rotation.y=-0.25;g.add(house);
       const paths={
         normal:[[x-2.1,0.05,z+1.0],[x-0.9,0.05,z+0.35],[x+0.7,0.05,z-0.5],[x+2.0,0.05,z-1.5],[x+2.75,0.05,z-2.15]],
@@ -932,7 +932,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const callback=['callback','cta'].includes(W2.shot);
         const mode=W2.shot==='school2'?'loop':W2.shot==='lonely'?'roof':W2.shot==='rich3'?'giant':'normal';
         toy.userData.key.userData.bow.rotation.z=ease((lt-0.15)/0.8)*12+f*(lt<1.4?0.35:0.02);
-        toy.position.x=x-2.55+ease(lt/2.2)*0.35;
+        toy.position.x=x-1.95+ease(lt/2.2)*0.3;
         toy.rotation.z=Math.sin(f*0.5)*0.012*(lt<1.6?1:0.3);
         toy.userData.wheels.forEach(w=>{w.rotation.z=-f*0.12;});
         const growP=ease((lt-0.3)/1.05);
