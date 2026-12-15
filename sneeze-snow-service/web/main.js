@@ -1140,7 +1140,7 @@ window.renderFrame = (f) => {
   const whip = C.whip || 0;
   const skyN = parseInt(L.skyTop.slice(1), 16);
   const skyLum = (0.299 * (skyN >> 16) + 0.587 * ((skyN >> 8) & 255) + 0.114 * (skyN & 255)) / 255;
-  inkU.exposure.value = GRADE.exposure * (1 + whip * (skyLum > 0.45 ? -0.10 : 0.12));
+  inkU.exposure.value = GRADE.exposure * (1 + whip * (skyLum > 0.45 ? 0.35 : 0.42));
   scene.fog.near = L.fogNear + whip * 22;
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
