@@ -928,7 +928,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const signs = [], posts = [];
       const off = opts.off || 0;
-      const spots = [[-2.55, 1.75, 0.62], [2.15, 1.85, 0.62], [-3.35, -1.55, 0.95], [3.05, -1.7, 0.95], [-5.6, 0.35, 1.05], [5.5, 0.25, 1.05]];
+      const spots = [[-3.45, 0.95, 0.58], [3.35, 1.05, 0.58], [-3.35, -1.55, 0.95], [3.05, -1.7, 0.95], [-5.6, 0.35, 1.05], [5.5, 0.25, 1.05]];
       spots.forEach(([lx, lz, s], i) => {
         const hs = hangingSign(SIGN_PAIRS[(i + off) % SIGN_PAIRS.length], s);
         hs.position.set(x + lx, 0, z + lz); hs.rotation.y = lx < 0 ? 0.18 : -0.18; g.add(hs); signs.push(hs);
@@ -936,9 +936,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       [[-4.35, -3.15, 0.92], [4.5, -3.3, 0.92]].forEach(([lx, lz, s]) => {
         const sp = arrowSignpost(s); sp.position.set(x + lx, 0, z + lz); g.add(sp); posts.push(sp);
       });
-      const heroSign = hangingSign(SIGN_PAIRS[off % SIGN_PAIRS.length], 1.28);
-      heroSign.position.set(x - 2.75, 0, z + 0.75); heroSign.rotation.y = 0.22; g.add(heroSign); signs.push(heroSign);
-      const giant = arrowSignpost(1.55); giant.position.set(x + 0.35, 0, z - 3.1); g.add(giant);
+      const heroSign = hangingSign(SIGN_PAIRS[off % SIGN_PAIRS.length], 1.05);
+      heroSign.position.set(x - 1.95, 0, z - 1.55); heroSign.rotation.y = 0.15; g.add(heroSign); signs.push(heroSign);
+      const giant = arrowSignpost(1.28); giant.position.set(x + 0.35, 0, z - 3.95); g.add(giant);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
