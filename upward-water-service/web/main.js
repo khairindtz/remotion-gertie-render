@@ -1032,7 +1032,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const mayorOn = ['rich3', 'lonely', 'lonely2'].includes(W2.shot);
         mayor.visible = mayorOn;
         if (mayorOn) {
-          mayor.position.set(x + 0.1 + Math.sin(f * 0.045) * 0.9, 3.0 + Math.sin(f * 0.16) * 0.14, z + 0.3);
+          mayor.position.set(x + 0.1 + Math.sin(f * 0.045) * 0.9, (W2.shot === 'lonely' ? 3.0 : 2.5) + Math.sin(f * 0.16) * 0.14, z + 0.3);
           mayor.rotation.z = Math.sin(f * 0.10) * 0.08;
           mayor.userData.arms.forEach((o) => { o.arm.rotation.z = Math.sin(f * 0.30 + (o.sd > 0 ? 0 : Math.PI)) * 0.85; });
         }
