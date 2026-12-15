@@ -879,9 +879,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       chamber.rotation.x = Math.PI / 2;
       const rim = add(new THREE.TorusGeometry(0.42, 0.045, 10, 40), metal, 0.28, 0, 0.17, g);
       // mouthpiece pipih memanjang + ujung miring
-      const mouth = add(tbox(0.85, 0.30, 0.30, 1.2), metal, -0.42, -0.05, 0, g);
+      const mouth = add(tbox(1.05, 0.30, 0.30, 1.2), metal, -0.55, -0.05, 0, g);
       mouth.rotation.z = 0.10;
-      const tip = add(tbox(0.22, 0.20, 0.28, 1.2), dark, -0.88, -0.10, 0, g);
+      const tip = add(tbox(0.30, 0.22, 0.30, 1.2), dark, -1.12, -0.10, 0, g);
       tip.rotation.z = 0.10;
       // slot jendela hitam di atas chamber + bibir labium
       add(tbox(0.34, 0.10, 0.36, 1.2), dark, 0.10, 0.40, 0, g, { cast: false });
@@ -898,9 +898,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function chimney(scale = 1, col = '#b85c48') {
       const g = new THREE.Group();
       const brick = pbr({ color: col, roughness: 0.9, envMapIntensity: 0.45 });
-      const mortar = pbr({ color: '#e3d5c0', roughness: 0.95 });
+      const mortar = pbr({ color: '#c9a98c', roughness: 0.95 });
       add(tbox(0.95, 2.6, 0.95, 1.4), brick, 0, 1.3, 0, g);
-      for (let i = 0; i < 6; i++) add(tbox(0.99, 0.07, 0.99, 1.4), mortar, 0, 0.35 + i * 0.42, 0, g, { cast: false });
+      for (let i = 0; i < 6; i++) add(tbox(0.97, 0.035, 0.97, 1.4), mortar, 0, 0.35 + i * 0.42, 0, g, { cast: false });
       add(tbox(1.18, 0.24, 1.18, 1.4), mortar, 0, 2.72, 0, g);
       // dua pot cerobong terakota + lubang gelap
       [-0.26, 0.26].forEach((lx) => {
@@ -937,7 +937,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const giant = chimney(1.65, '#b85c48');
       giant.position.set(x + 0.6, 0, z - 4.6); g.add(giant); chimneys.push(giant);
       const heroWhistle = peaWhistle(1.35);
-      heroWhistle.position.set(x - 2.7, 1.15, z + 1.1); heroWhistle.rotation.set(0, 0.35, 0.12); g.add(heroWhistle);
+      heroWhistle.position.set(x - 2.7, 1.15, z + 1.1); heroWhistle.rotation.set(0, -0.55, 0.12); g.add(heroWhistle);
       const birds = [], notes = [];
       for (let i = 0; i < 18; i++) {
         const b = paperBird(0.55 + (i % 4) * 0.14, PAPER_COLS[i % PAPER_COLS.length]);
