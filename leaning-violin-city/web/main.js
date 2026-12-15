@@ -564,7 +564,7 @@ function buildMarket() {
       for (let i = 0; i < 6; i++) add(sph(0.11, 12, 10), pbr({ color: cols[(cI + i) % 5], roughness: 0.3, envMapIntensity: 1.1 }),
         -1.45 + cI * 0.84 + (i % 3) * 0.2, 1.42 + Math.floor(i / 3) * 0.14, 0.15 + (i % 2) * 0.2, s, { cast: false }); }
     return s; };
-  stall(-0.6, -2.6, '#c0453e', 'SINGING STEPS');
+  stall(-0.6, -2.6, '#c0453e', 'LEANING TOWNS');
   stall(-5.6, -3.2, '#159a8c', 'FRUIT');
   stall(4.6, -3.2, '#e0a81c', 'BOUNCE FIRST');
   wideHatStand(g, 3.2, -1.2);
@@ -655,13 +655,13 @@ function buildHome() {
 function buildOffice() {
   const g = setGroup('office');
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
-  sign(g, ['NORA CO.', 'CLIMBS DAILY!'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
+  sign(g, ['ELI & CO', 'TUNES DAILY!!'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
     add(tbox(2.5, 0.09, 1.1, 1.4), toon({ color: '#e8e2d4' }), 0, 0.86, 0, d);
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['SALES ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['LEANS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -963,13 +963,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         ['#9ad8a8', '#2e7a4e', 'MARKET'], ['#f2e2c4', '#7a5230', 'SCHOOL']];
       const buildings = cols.map((c, i) => reg(leanBuilding(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
         -5.0 + i * 2.20, -4.55 - (i % 2) * 0.55, (i - 2) * 0.05, 1.25));
-      const giant = reg(violinProp(1.55, true), -3.15, -1.15, 0.35, 1.5); giant.position.y = 1.55;
-      const stand = reg(new THREE.Group(), -3.15, -1.15, 0, 0.9);
+      const giant = reg(violinProp(1.55, true),  2.45, -1.85, 0.35, 1.5); giant.position.y = 1.55;
+      const stand = reg(new THREE.Group(),  2.45, -1.85, 0, 0.9);
       add(cyl(0.05, 0.07, 1.5, 10), M.iron, 0, 0.75, 0, stand);
       add(tbox(1.15, 0.14, 0.7, 1), M.woodD, 0, 0.08, 0, stand);
       const stage = reg(stageProp2(0.9), 0.1, -6.1, 0, 2.6);
       let dock = null;
-      if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp(), 3.6, 0.9, -0.35, 2.0);
+      if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp(), 2.9, 1.9, -0.35, 2.0);
       const notes = [];
       for (let i = 0; i < 6; i++) { const n = grp(g, x - 2.8 + i * 1.05, 3.1 + (i % 3) * 0.4, z - 1.6 - (i % 2) * 0.7);
         const head = add(sph(0.11, 14, 10), toon({ color: ['#24222a', '#c0392b', '#2470c8'][i % 3] }), 0, 0, 0, n, { cast: false });
