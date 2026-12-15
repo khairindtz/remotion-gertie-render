@@ -138,7 +138,7 @@ function castAt(S, f) {
         R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth', bob: Math.abs(Math.sin(f * 0.16 + i * 1.7)) * 0.045 });
   };
   switch (S.id) {
-    case 'hook': milo(k < 0.47 ? -1.55 : 1.75, 1.25, { expr: 'shock', s: 1.12, R: 'up', L: 'up', blink: 0, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, });
+    case 'hook': milo(k < 0.47 ? -1.05 : 1.15, 0.95, { expr: 'shock', s: 1.12, R: 'up', L: 'up', blink: 0, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, });
       neigh(0.68, 0.45, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'holdUp', look: -0.4 }); break;
     case 'hook2': milo(-0.75, 0.7, { expr: 'grin', R: gest(f, 'point', 'up', 0.14), L: 'hip', });
       neigh(0.85, 0.3, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); ex(2, 2.1, -0.7, { ear: 0.35 }); break;
@@ -212,10 +212,10 @@ function castAt(S, f) {
     case 'wings': { const lift = smooth(clamp((lt - 0.75) / 1.7));
       doc(0, 0.25, { expr: 'shock', ear: 0.35, earFlap: 0, L: 'up', R: 'up', blink: 0, s: 1.05, });
       neigh(1.75, 0.55, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break; }
-    case 'fly': doc(k < 0.47 ? -1.55 : 1.75, 0.95, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'up', s: 1.12, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, }); break;
+    case 'fly': doc(k < 0.47 ? -1.05 : 1.15, 0.80, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'up', s: 1.12, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, }); break;
     case 'laugh': neigh(0.72, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); doc(-0.55, 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'wave', s: 1.22, }); break;
     case 'callback': { const down = smooth(clamp(k / 0.85));
-      doc(k < 0.47 ? -1.55 : 1.75, 1.25, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'point', s: 1.1, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, });
+      doc(k < 0.47 ? -1.05 : 1.15, 0.95, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'point', s: 1.1, yOff: Math.sin(Math.min(1, Math.max(0, (k - 0.34) / 0.26)) * Math.PI) * 0.75, });
       neigh(0.95, 0.4, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'holdUp', blink: 0 }); break; }
     case 'cta': doc(-0.55, 0.8, { expr: 'wink', ear: 0.35, earFlap: 0, R: 'wave', L: 'thumb', s: 1.1, });
       neigh(0.72, 0.35, { expr: 'laugh', ear: 0.35, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
