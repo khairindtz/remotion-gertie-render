@@ -5,7 +5,7 @@ env:
   SLUG: wow-hair-salon
   TOTAL: 3010
   PER: 192
-  NCHUNK: 17
+  NCHUNK: 16
 jobs:
   render:
     name: Render chunk ${{ matrix.chunk }}
