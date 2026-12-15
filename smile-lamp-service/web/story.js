@@ -14,10 +14,10 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4, gain: '#f0ece6' },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45, gain: '#e6ded2' },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, gain: '#ddd6ca' },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, gain: '#cfd6d4' },
   marketDay: { az: 135, el: 48, sky: '#b9cbe8', ground: '#7a7260', hemi: 0.96, sun: '#fff1dc', sunI: 2.12, fog: '#c4d6ee', fogNear: 0.32, fogFar: 420, skyTop: '#3570c4', skyHor: '#bcd4f0', sat: 1.1, vig: 0.3, shadowExt: 15, rimI: 1.05, bounceI: 0.36, gain: '#efe9dd' },
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
@@ -102,9 +102,9 @@ export const camAt = (f) => {
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     if (dist < 0.01) break;
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    let ctrl = [(p.pos[0] + c.pos[0]) / 2,
-                  Math.min(15, Math.max(p.pos[1], c.pos[1]) + 6.0 + dist * 0.25),
-                  Math.max(p.pos[2], c.pos[2]) + Math.min(10, 5 + dist * 0.15)];
+    let ctrl = [p.pos[0],
+                  Math.min(15, Math.max(p.pos[1], c.pos[1]) + 6.5 + dist * 0.22),
+                  c.pos[2]];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
     // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
