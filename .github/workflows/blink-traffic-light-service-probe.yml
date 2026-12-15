@@ -1,0 +1,32 @@
+name: Probe stills blink-traffic-light-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: blink-traffic-light-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: blink-traffic-light-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,121,205,283,367,450,528,612,701,785,863,947,1030,1108,1187,1265,1340,1416,1494,1572,1650,1734,1817,1896,1979,2063,2141,2219,2297,2381,2465,2543,2621,2699,2777,2856,86,175,253,331,420,498,577"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blink-traffic-light-service-stills
+          path: |
+            blink-traffic-light-service/stills
+            blink-traffic-light-service/seq
+          retention-days: 3
