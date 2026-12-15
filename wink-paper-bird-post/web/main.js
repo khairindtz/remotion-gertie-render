@@ -278,12 +278,12 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
  // sarang amplop: tumpukan amplop putih miring + cap merah (ref envelope-stamp.jpg)
  for(let i=0;i<7;i++){const env=grp(sh,-0.55+(i%3)*0.55,0.06+Math.floor(i/3)*0.10,0.55+((i*7)%3)*0.22);
   env.rotation.y=(i-3)*0.28;
-  add(box(0.78,0.045,0.52),i%2?paperS:paperM,0,0,0,env);
+  add(box(0.56,0.03,0.38),i%2?paperS:paperM,0,0,0,env);
   add(box(0.16,0.02,0.16),redM,0.26,0.035,-0.14,env,{cast:false});
-  const flap=add(box(0.78,0.02,0.26),paperS,0,0.03,0.10,env,{cast:false});flap.rotation.x=0.18;}
+  const flap=add(box(0.56,0.015,0.19),paperS,0,0.025,0.07,env,{cast:false});flap.rotation.x=0.18;}
  // kawanan burung kertas origami: badan kerucut lipat, sayap segitiga mengepak, paruh oranye, amplop kecil (ref origami-crane.jpg)
  const birds=[];
- for(let i=0;i<14;i++){const b=grp(sh,0,2.2,0);
+ for(let i=0;i<11;i++){const b=grp(sh,0,2.2,0);b.scale.setScalar(0.58);
   const body=add(new THREE.ConeGeometry(0.14,0.62,4),i%3?paperM:paperS,0,0,0,b);body.rotation.x=Math.PI/2;body.rotation.y=Math.PI/4;
   const head=add(new THREE.ConeGeometry(0.075,0.30,4),paperM,0,0.10,0.38,b);head.rotation.x=Math.PI/2.4;
   const beak=add(new THREE.ConeGeometry(0.035,0.16,8),pbr({color:'#e8762b',roughness:0.6}),0,0.13,0.56,b);beak.rotation.x=Math.PI/2;
@@ -295,9 +295,9 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
   add(box(0.07,0.015,0.07),redM,0.09,-0.145,-0.01,b,{cast:false});
   b.userData={wl,wr};birds.push(b);}
  anim((W2,f)=>{const big=['wings','fly','laugh','callback','cta','queue','queue2','hats','broke','hook','hook2','twist'].includes(W2.shot);
-  birds.forEach((b,i)=>{const rad=(big?1.55:1.05)+((i*29)%5)*0.22;
+  birds.forEach((b,i)=>{const rad=(big?1.95:1.45)+((i*29)%5)*0.26;
    const a2=f*(big?0.016:0.011)*(i%2?1:-1)+i*2.4+seed*1.7;
-   b.position.set(Math.cos(a2)*rad,1.55+((i*37)%5)*0.34+Math.sin(f*0.06+i*1.9)*0.16,Math.sin(a2)*rad*0.62+0.25);
+   b.position.set(Math.cos(a2)*rad,2.05+((i*37)%5)*0.36+Math.sin(f*0.06+i*1.9)*0.16,Math.sin(a2)*rad*0.55+0.15);
    b.rotation.y=-a2+(i%2?0:Math.PI);b.rotation.z=Math.sin(f*0.05+i)*0.18;
    const flap=Math.sin(f*0.55+i*2.1)*0.75;
    b.userData.wl.rotation.z=flap;b.userData.wr.rotation.z=-flap;});
@@ -568,7 +568,7 @@ function buildStreet() {
   const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
   const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
   anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
+   noseC.visible=false; // awan hidung baseline 324/326 tidak relevan burung kertasnoseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
    noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
