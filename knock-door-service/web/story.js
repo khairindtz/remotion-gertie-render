@@ -105,8 +105,8 @@ export const camAt = (f) => {
     let ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
                   Math.max(p.pos[2], c.pos[2]) + 4.5];
     // antar-set: terbang TINGGI di atas atap menyorot kota (probe1 f1206/f1821 frame dinding kosong luma199)
-    if (SHOTS[i].set !== SHOTS[i + 1].set) ctrl = [(p.pos[0] + c.pos[0]) / 2,
-      Math.max(p.pos[1], c.pos[1]) + 7.0 + dist * 0.42, Math.max(p.pos[2], c.pos[2]) + 8.0];
+    if (SHOTS[i].set !== SHOTS[i + 1].set) ctrl = [Math.max(p.pos[0], c.pos[0]) + 5.0,
+      Math.max(p.pos[1], c.pos[1]) + 8.0 + dist * 0.45, Math.max(p.pos[2], c.pos[2]) + 10.0];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
     // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
@@ -114,7 +114,9 @@ export const camAt = (f) => {
     if (SHOTS[i].id === 'school2') ctrl = [p.pos[0] - 1.0, 7.8, c.pos[2] - 0.5];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
-    const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
+    let look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
+    if (SHOTS[i].set !== SHOTS[i + 1].set) { const lt2 = smooth(clamp((t - 0.15) / 0.55));
+      look = [0, 1, 2].map((j) => lerp(look[j], c.look[j], lt2)); }
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
