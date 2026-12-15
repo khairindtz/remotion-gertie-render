@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   qa:
+    name: Contact + frame jump v8
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -18,22 +19,15 @@ jobs:
           path: dl
           run-id: 49538101011
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: QA jump luma freeze loudness
+      - name: Contact + frame jump
         run: |
-          ls -lh dl
-          V=$(ls dl/*.mp4 | head -1); echo "V=$V"
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "$V"
-          sha256sum "$V"
-          python3 - "$V" << 'EOF'
-          import subprocess, sys, statistics
-          v=sys.argv[1]
-          for fps in (1,2):
-              raw=subprocess.run(["ffmpeg","-v","error","-i",v,"-vf",f"fps={fps},scale=54:96","-pix_fmt","gray","-f","rawvideo","-"],capture_output=True).stdout
-              n=len(raw)//(54*96); luma=[sum(raw[i*54*96:(i+1)*54*96])/(54*96) for i in range(n)]
-              jumps=[abs(luma[i+1]-luma[i]) for i in range(n-1)]
-              top=sorted(range(len(jumps)),key=lambda i:-jumps[i])[:6]
-              print(f"fps={fps} frames={n} luma_mean={statistics.mean(luma):.1f} median={statistics.median(luma):.1f} min={min(luma):.1f}@{luma.index(min(luma))/fps:.1f}s max={max(luma):.1f}@{luma.index(max(luma))/fps:.1f}s JUMPmax={max(jumps):.1f}")
-              for j in top: print(f"  jump {jumps[j]:.1f} @{j/fps:.1f}->{(j+1)/fps:.1f}s luma {luma[j]:.1f}->{luma[j+1]:.1f}")
-          EOF
-          ffmpeg -i "$V" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
-          ffmpeg -i "$V" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I:|Peak:)" | tail -2
+          SRC=$(ls dl/*.mp4 | head -1); echo "SRC=$SRC"; sha256sum "$SRC"
+          ffmpeg -v error -y -i "$SRC" -vf "fps=1/3.4,scale=216:384,tile=6x5:margin=4:padding=4" -frames:v 1 qa-contact-v8.jpg
+          for T in 0.5 1.5 24.5 25.5 36.5 37.5 62.5 63.2 64 79.5 80.5 100; do ffmpeg -v error -y -ss $T -i "$SRC" -frames:v 1 -vf scale=270:480 f-$T.jpg; done
+          ffmpeg -v error -y -pattern_type glob -i 'f-*.jpg' -filter_complex tile=6x2:margin=4:padding=4 -frames:v 1 qa-frames-v8.jpg
+          ls -lh qa-*.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sneeze-snow-service-qa-v8
+          path: qa-*.jpg
+          retention-days: 3
