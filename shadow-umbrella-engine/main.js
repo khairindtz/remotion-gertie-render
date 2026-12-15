@@ -450,7 +450,7 @@ function houseRow(){const g=new THREE.Group();scene.add(g);
  for(let x=-10;x<64;x+=8){limbTube(g,[[x,0,-2.6],[x,3.1,-2.6],[x+0.7,3.35,-2.3]],0.05,MM.black);
   const lamp=sph(0.16,new THREE.MeshStandardMaterial({color:'#ffe9a8',emissive:'#ffca4a',emissiveIntensity:0.85,roughness:0.4}),x+0.78,3.22,-2.28,g);lamp.castShadow=false;
   mesh(new THREE.ConeGeometry(0.27,0.22,12),MM.black,x+0.78,3.42,-2.28,g);
-  tree(g,x+4,-3.4,0.95);}
+  tree(g,x+4,-5.6,0.8);}
  return g}
 houseRow();
 function makeUmbrella(col='#1e3a6e',s=1){const g=new THREE.Group();g.scale.setScalar(s);
@@ -548,7 +548,7 @@ function makeCoins(n=8){const g=new THREE.Group();for(let i=0;i<n;i++){const c=c
 const LIT={};function litAdd(name,obj){obj.visible=false;scene.add(obj);LIT[name]=obj;return obj}
 function litHide(){for(const k in LIT)LIT[k].visible=false}
 function show(name,x,z,ry=0,s=1,y=0){const o=LIT[name];o.visible=true;o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.setScalar(s);return o}
-function crowdAt(list,off,t){list.forEach((c,i)=>{place(c,off-3.4+i*1.55,-1.15-(i%2)*0.55,0.12);idle(c,t+i*0.3);face(c,i%2?'wide':'grin')})}
+function crowdAt(list,off,t){list.forEach((c,i)=>{place(c,off-2.1+i*1.08,-1.25-(i%2)*0.5,0.12);idle(c,t+i*0.3);face(c,i%2?'wide':'grin')})}
 
 
 litAdd('umbNavy',makeUmbrella('#1e3a6e',1.25));litAdd('umbTeal',makeUmbrella('#0e7a6a',1.15));
@@ -573,48 +573,48 @@ litAdd('rack',(()=>{const g=new THREE.Group();limbTube(g,[[-1.1,0,0],[-1.1,1.9,0
  const towel=box(0.6,0.8,0.06,mat('#ffffff',0.95),0,1.35,0.18,g);return g})());
 for(let i=0;i<5;i++)litAdd('sh'+i,makeShadowFig(0.92+((i*37)%3)*0.09));
 function literal(li,off,t,u){litHide();const eu=eio(u);
- const shadows=(n,x0=-3.2,z=-1.2)=>{for(let i=0;i<n;i++)show('sh'+i,off+x0+i*1.55,z-(i%2)*0.5,0.1)};
- const queue=()=>{shadows(3,-3.4,-1.0);crowdAt(crowd.slice(3,6),off+1.2,t)};
- const mayor=()=>{place(guide,off+2.9,-1.6,-0.25);idle(guide,t);face(guide,'embarrassed');show('podium',off+2.9,-0.9,0,1);show('sh0',off+1.7,-1.3,0.15,1.05)};
- const stall=()=>{show('signB',off+3.3,-2.5,-0.12,0.95);show('umbNavy',off+2.2,-1.6,0.2,1,2.15);show('umbTeal',off+3.1,-1.7,-0.2,1,2.05);show('table',off+2.6,-1.2,0)};
+ const shadows=(n,x0=-2.1,z=-1.2)=>{for(let i=0;i<n;i++)show('sh'+i,off+x0+i*1.08,z-(i%2)*0.5,0.1)};
+ const queue=()=>{shadows(3,-2.1,-1.0);crowdAt(crowd.slice(3,6),off+1.2,t)};
+ const mayor=()=>{place(guide,off+1.45,-1.6,-0.25);idle(guide,t);face(guide,'embarrassed');show('podium',off+1.45,-0.9,0,1);show('sh0',off+0.85,-1.3,0.15,1.05)};
+ const stall=()=>{show('signB',off+1.65,-2.5,-0.12,0.95);show('umbNavy',off+1.1,-1.6,0.2,1,2.15);show('umbTeal',off+0.755,-1.7,-0.2,1,2.05);show('table',off+1.3,-1.2,0)};
  switch(li){
-  case 0:show('sh0',off+2.6,-1.4,0.15,1.12);show('umbNavy',off+2.6,-1.4,0.1,1,2.95);show('clock',off-3.3,-2.6,0.15,0.95);break;
-  case 1:show('sh0',off+2.5,-1.3,0.1,1.08);show('signA',off-3.2,-2.4,0.15,0.9);break;
-  case 2:show('clock',off+2.8,-2.3,-0.12,1.1);show('sh0',off+1.9,-1.2,0.3,1.05);break;
-  case 3:show('clock',off+3.0,-2.4,-0.12,1.05);show('sh0',off-3.0+eu*2.2,-1.1,1.2,1.05);break;
-  case 4:show('clock',off-3.2,-2.5,0.15);show('sh0',off+2.7,-1.3,0.1,1.1);show('table',off+2.7,-0.8,0,0.85);break;
-  case 5:show('clock',off+2.9,-2.4,-0.1);show('sh0',off+2.0,-1.2,0.25);break;
-  case 6:shadows(5,-3.4,-1.15);break;
-  case 7:show('sh0',off+2.8,-1.5,0,1.12);show('podium',off+2.8,-0.85,0,1);shadows(2,-3.4,-1.2);break;
+  case 0:show('sh0',off+1.3,-1.4,0.15,1.12);show('umbNavy',off+1.3,-1.4,0.1,1,2.95);show('clock',off-1.65,-2.6,0.15,0.95);break;
+  case 1:show('sh0',off+1.25,-1.3,0.1,1.08);show('signA',off-1.6,-2.4,0.15,0.9);break;
+  case 2:show('clock',off+1.4,-2.3,-0.12,1.1);show('sh0',off+0.95,-1.2,0.3,1.05);break;
+  case 3:show('clock',off+0.75,-2.4,-0.12,1.05);show('sh0',off-1.5+eu*2.2,-1.1,1.2,1.05);break;
+  case 4:show('clock',off-1.6,-2.5,0.15);show('sh0',off+1.35,-1.3,0.1,1.1);show('table',off+1.35,-0.8,0,0.85);break;
+  case 5:show('clock',off+1.45,-2.4,-0.1);show('sh0',off+1.0,-1.2,0.25);break;
+  case 6:shadows(5,-2.1,-1.15);break;
+  case 7:show('sh0',off+1.4,-1.5,0,1.12);show('podium',off+1.4,-0.85,0,1);shadows(2,-2.1,-1.2);break;
   case 8:mayor();break;
-  case 9:show('bus',off+0.6,3.0,0,1);show('sh0',off-2.6,1.35,0.4,1.0);show('signA',off-3.4,-2.4,0.15,0.9);break;
-  case 10:show('bus',off+2.8,3.0,0,0.95);shadows(3,-3.4,0.4);crowdAt(crowd.slice(3,6),off-0.6,t);break;
-  case 11:show('bus',off-3.5+eu*7.5,3.05,0,0.95);shadows(2,-3.2,0.2);break;
-  case 12:show('table',off+2.6,-1.2,0);show('cake',off+2.6,-1.2,0,0.95,0.87);show('clock',off-3.3,-2.6,0.15,0.9);break;
-  case 13:show('table',off+2.6,-1.1,0);show('cake',off+2.6,-1.1,0,1,0.87);break;
-  case 14:show('table',off+2.5,-1.1,0);show('cake',off+2.9,-1.1,0,0.85,0.87);show('sh0',off+1.8,-1.0,0.5,1.02);break;
-  case 15:shadows(3,-1.2,-1.2);const r1=show('rain1',off+0.35,-1.2);r1.userData.tick(t);const r2=show('rain2',off+1.9,-1.45);r2.userData.tick(t+0.7);break;
-  case 16:show('sh0',off+2.6,-1.2,0.1,1.1);const r3=show('rain1',off+2.6,-1.2);r3.userData.tick(t);break;
-  case 17:show('sh0',off+2.6,-1.1,0.15,1.08);const r4=show('rain1',off+2.6,-1.1);r4.userData.tick(t);
-   {const pud=sph(0.7,new THREE.MeshStandardMaterial({color:'#7ab8cc',roughness:0.1}),off+2.6,0.05,-0.7,scene);pud.scale.set(1.6,0.08,0.9);pud.visible=false;}break;
-  case 18:stall();show('sh0',off+1.5,-0.9,0.2);show('umbRed',off+1.5,-0.9,0,0.9,2.8);break;
-  case 19:show('sh0',off+2.6,-1.2,0.1,1.08);show('umbNavy',off+2.6,-1.2,0,1,2.95);break;
-  case 20:show('sh0',off+2.6,-1.2,0.1,1.08);show('umbTeal',off+2.6,-1.2,0,1,2.95);const r5=show('rain1',off+0.8,-1.6);r5.userData.tick(t);break;
-  case 21:stall();show('coins',off+2.6,-1.1,0,1.5,0.9);show('sh0',off+1.4,-0.9,0.2);show('umbNavy',off+1.4,-0.9,0,0.9,2.8);break;
+  case 9:show('bus',off+0.6,-3.8,0,1.12);show('sh0',off-1.3,0.1,0.4,1.0);show('signA',off-1.7,-2.4,0.15,0.9);break;
+  case 10:show('bus',off+1.4,-3.8,0,1.05);shadows(3,-2.1,0.4);crowdAt(crowd.slice(3,6),off-0.6,t);break;
+  case 11:show('bus',off-3.5+eu*7.5,3.05,0,0.95);shadows(2,-2.1,0.2);break;
+  case 12:show('table',off+1.3,-1.2,0);show('cake',off+1.3,-1.2,0,0.95,0.87);show('clock',off-1.65,-2.6,0.15,0.9);break;
+  case 13:show('table',off+1.3,-1.1,0);show('cake',off+1.3,-1.1,0,1,0.87);break;
+  case 14:show('table',off+1.25,-1.1,0);show('cake',off+1.45,-1.1,0,0.85,0.87);show('sh0',off+0.9,-1.0,0.5,1.02);break;
+  case 15:shadows(3,-1.2,-1.2);const r1=show('rain1',off+0.35,-1.2);r1.userData.tick(t);const r2=show('rain2',off+0.95,-1.45);r2.userData.tick(t+0.7);break;
+  case 16:show('sh0',off+1.3,-1.2,0.1,1.1);const r3=show('rain1',off+1.3,-1.2);r3.userData.tick(t);break;
+  case 17:show('sh0',off+1.3,-1.1,0.15,1.08);const r4=show('rain1',off+1.3,-1.1);r4.userData.tick(t);
+   {const pud=sph(0.7,new THREE.MeshStandardMaterial({color:'#7ab8cc',roughness:0.1}),off+1.3,0.05,-0.7,scene);pud.scale.set(1.6,0.08,0.9);pud.visible=false;}break;
+  case 18:stall();show('sh0',off+0.75,-0.9,0.2);show('umbRed',off+0.75,-0.9,0,0.9,2.8);break;
+  case 19:show('sh0',off+1.3,-1.2,0.1,1.08);show('umbNavy',off+1.3,-1.2,0,1,2.95);break;
+  case 20:show('sh0',off+1.3,-1.2,0.1,1.08);show('umbTeal',off+1.3,-1.2,0,1,2.95);const r5=show('rain1',off+0.8,-1.6);r5.userData.tick(t);break;
+  case 21:stall();show('coins',off+1.3,-1.1,0,1.5,0.9);show('sh0',off+1.4,-0.9,0.2);show('umbNavy',off+1.4,-0.9,0,0.9,2.8);break;
   case 22:queue();stall();break;
-  case 23:shadows(5,-3.4,-1.0);show('coins',off-1.2,-0.5,0,1.2,0.75);show('table',off-1.2,-0.75,0,0.8);break;
-  case 24:show('umbSmall',off-3.1,-1.5,0,1,1.55);show('umbGold',off-1.7,-1.6,0,1,1.95);show('umbTeal',off-0.2,-1.6,0,1,2.2);show('umbNavy',off+1.4,-1.6,0,1,2.45);show('umbMayor',off+3.2,-1.7,0,1,3.15);break;
-  case 25:mayor();show('umbMayor',off+2.2,-1.5,0,1,3.3);break;
-  case 26:mayor();show('umbMayor',off+2.2,-1.5,0,1,3.3);shadows(2,-3.4,-1.2);break;
-  case 27:show('rack',off+2.6,-1.7,-0.08,1.1);stall();break;
-  case 28:stall();queue();show('coins',off+2.6,-1.1,0,1.6,0.9);break;
-  case 29:stall();show('notebook',off-2.9,-0.7,0.3,1.15,0.95);show('sh0',off+1.5,-0.9,0.2);break;
-  case 30:show('ban',off+2.8,-1.9,-0.1,1.1);stall();break;
-  case 31:show('ban',off+2.9,-2.0,-0.1,1.05);show('umbNavy',off-3.0,-1.6,0.4,0.9,1.15);break;
-  case 32:show('sh0',off+2.6,-1.2,0.1,1.1);show('umbRed',off+2.6,-1.2,0,1,3.0);show('coins',off+1.9,-0.6,0,1.2,0.8);show('table',off+1.9,-0.85,0,0.8);break;
-  case 33:shadows(3,-0.6,-1.1);show('coins',off+2.4,-0.7,0,1.7,0.9);show('table',off+2.4,-0.95,0);break;
-  case 34:stall();show('sh0',off+2.6,-0.75,0,1.05);show('coins',off+2.6,-1.05,0,1.4,0.92);break;
-  case 35:stall();show('sh0',off+2.7,-0.9,0.1,1.1);show('umbNavy',off+2.7,-0.9,0,0.95,2.95);crowdAt(crowd.slice(3,6),off-1.0,t);break;
+  case 23:shadows(5,-2.1,-1.0);show('coins',off-1.2,-0.5,0,1.2,0.75);show('table',off-1.2,-0.75,0,0.8);break;
+  case 24:show('umbSmall',off-1.55,-1.5,0,1,1.55);show('umbGold',off-1.7,-1.6,0,1,1.95);show('umbTeal',off-0.2,-1.6,0,1,2.2);show('umbNavy',off+1.4,-1.6,0,1,2.45);show('umbMayor',off+1.6,-1.7,0,1,3.15);break;
+  case 25:mayor();show('umbMayor',off+1.1,-1.5,0,1,3.3);break;
+  case 26:mayor();show('umbMayor',off+1.1,-1.5,0,1,3.3);shadows(2,-2.1,-1.2);break;
+  case 27:show('rack',off+1.3,-1.7,-0.08,1.1);stall();break;
+  case 28:stall();queue();show('coins',off+1.3,-1.1,0,1.6,0.9);break;
+  case 29:stall();show('notebook',off-1.45,-0.7,0.3,1.15,0.95);show('sh0',off+0.75,-0.9,0.2);break;
+  case 30:show('ban',off+1.4,-1.9,-0.1,1.1);stall();break;
+  case 31:show('ban',off+1.45,-2.0,-0.1,1.05);show('umbNavy',off-1.5,-1.6,0.4,0.9,1.15);break;
+  case 32:show('sh0',off+1.3,-1.2,0.1,1.1);show('umbRed',off+1.3,-1.2,0,1,3.0);show('coins',off+0.95,-0.6,0,1.2,0.8);show('table',off+0.95,-0.85,0,0.8);break;
+  case 33:shadows(3,-0.6,-1.1);show('coins',off+1.2,-0.7,0,1.7,0.9);show('table',off+1.2,-0.95,0);break;
+  case 34:stall();show('sh0',off+1.3,-0.75,0,1.05);show('coins',off+1.3,-1.05,0,1.4,0.92);break;
+  case 35:stall();show('sh0',off+1.35,-0.9,0.1,1.1);show('umbNavy',off+1.35,-0.9,0,0.95,2.95);crowdAt(crowd.slice(3,6),off-1.0,t);break;
  }}
 
 // panel orchid-mantis digenggam Nadia
@@ -703,7 +703,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   panel.visible=false; // grip hanya prop literal
   magnifier.visible=false; // Bram/Nina tidak memegang kamera terus
   if(off===48||off===32||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  else if(li===35){place(guide,off+1.255,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   literal(li,off,t,u);
   if(li===0){place(maya,0.02,3.15,0.16);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.7,-3.2));panel.visible=false;camHero(t,li,V(0.18,1.18,7.0),V(0.22,1.24,6.55),V(0.28,1.28,-2.2),V(0.32,1.32,-2.4))}
