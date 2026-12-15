@@ -979,20 +979,20 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // FIX 382b framing akar: biola raksasa + balai kota MASUK frame shot kunci
       // (rally/rich2/rich3/wings), stage geser kiri, dock terbaca di clinicout,
       // speaker PA besar, ikon nada melayang DIHAPUS.
-      const LAY = { rally: { gx: 1.35, gz: -1.9, gs: 1.65 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
-      const hall = reg(townHallProp(), 2.1, -6.7, -0.08, 2.4); hall.scale.setScalar(1.25);
+      const LAY = { rally: { gx: 0.55, gz: -1.55, gs: 1.65 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
+      const hall = reg(townHallProp(), 2.1, -4.0, -0.08, 2.4); hall.scale.setScalar(1.25);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#9ad8a8', '#2e7a4e', 'MARKET'],
         ['#f2e2c4', '#7a5230', 'SCHOOL'], ['#e88ca0', '#8e3a5c', 'FLOWERS']];
       const buildings = cols.map((c, i) => reg(leanBuilding(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
-        -5.6 + i * 2.15, -5.5 - (i % 2) * 0.5, (i - 2) * 0.05, 1.25));
+        -5.6 + i * 2.15, -3.6 - (i % 2) * 0.4, (i - 2) * 0.05, 1.25));
       const giant = reg(violinProp(LAY.gs || 1.5, true), LAY.gx, LAY.gz, 0.18, 1.5); giant.position.y = (LAY.gs || 1.5);
       const stand = reg(new THREE.Group(), LAY.gx, LAY.gz, 0, 0.9);
       add(cyl(0.05, 0.07, 1.5, 10), M.iron, 0, 0.75, 0, stand);
       add(tbox(1.15, 0.14, 0.7, 1), M.woodD, 0, 0.08, 0, stand);
       add(tbox(0.9, 0.12, 0.55, 1), M.woodD, 0, 1.42, 0, stand);
-      const stage = setName === 'clinicout' ? null : reg(stageProp2(0.82), -1.6, -6.4, 0, 2.4);
+      const stage = ['clinicout','clinic','rally'].includes(setName) ? null : reg(stageProp2(0.82), -1.6, -4.2, 0, 2.4);
       let dock = null;
-      if (setName === 'clinicout') dock = reg(dockProp(), 1.25, -1.75, 0.50, 2.0);
+      if (setName === 'clinicout') dock = reg(dockProp(), 1.25, -1.25, 0.50, 2.0);
       const spkL = reg(speakerProp(), -2.25, -2.95, 0.28, 0.55);
       const spkR = reg(speakerProp(), 2.95, -3.55, -0.30, 0.55);
       anim((W2, f) => {
