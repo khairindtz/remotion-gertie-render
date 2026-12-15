@@ -21,6 +21,36 @@ export const LIGHTS = {
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+// REPAIR 15 Des 2026 — akar luma jump 42,4 @72dtk: preset cahaya ganti INSTAN
+// night->indoor di frame 2160, di tengah camera flight 36 frame (b-10..b+26).
+// Fix akar (tanpa blur/crop): blend preset cahaya/exposure selaras flight.
+// Transisi kontras tinggi (night<->indoor/clinic/day) diblend 72 frame
+// berpusat di batas shot (adaptasi mata), transisi lain selaras jendela flight.
+const _hex = (h) => { h = String(h || '#000').replace('#', ''); if (h.length === 3) h = [...h].map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+const _mixHex = (a, b, t) => '#' + _hex(a).map((v, i) => Math.round(lerp(v, _hex(b)[i], t)).toString(16).padStart(2, '0')).join('');
+const _NUM = ['az', 'el', 'hemi', 'sunI', 'fogNear', 'fogFar', 'sunSize', 'sat', 'vig', 'shadowExt', 'rimI', 'bounceI'];
+const _COL = { sky: '#ffffff', ground: '#888888', sun: '#ffffff', fog: '#cccccc', skyTop: '#88aacc', skyHor: '#ddeeff',
+  sunDisc: '#000000', rim: '#cfe4ff', bounce: '#ffd9b0', gain: '#ffffff', lift: '#000000' };
+const _DEF = { sunSize: 0, sat: 1.08, vig: 0.22, shadowExt: 15, rimI: 0.9, bounceI: 0.4 };
+function blendLight(A, B, t) {
+  const out = { ...A };
+  for (const k of _NUM) out[k] = lerp(A[k] ?? _DEF[k] ?? 0, B[k] ?? _DEF[k] ?? 0, t);
+  for (const [k, d] of Object.entries(_COL)) out[k] = _mixHex(A[k] || d, B[k] || d, t);
+  return out;
+}
+export const lightAt = (f) => {
+  for (let i = 0; i < SHOTS.length - 1; i++) {
+    const p = SHOTS[i], c = SHOTS[i + 1];
+    if (p.light === c.light) continue;
+    const hi = (p.light === 'night') !== (c.light === 'night') &&
+      ['indoor', 'clinic', 'day'].includes(p.light === 'night' ? c.light : p.light);
+    const T0 = hi ? p.b - 36 : p.b - 10, T1 = hi ? p.b + 36 : p.b + 26;
+    if (f < T0 || f > T1) continue;
+    return blendLight(LIGHTS[p.light], LIGHTS[c.light], smooth((f - T0) / (T1 - T0)));
+  }
+  return lightFor(shotAt(f));
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),

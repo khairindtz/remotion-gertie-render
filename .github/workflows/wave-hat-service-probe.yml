@@ -15,14 +15,14 @@ jobs:
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+      - name: Probe repair luma jump - frame transisi 70-75dtk + hook + seq flight 70,8-73,2dtk
         working-directory: wave-hat-service
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,37,198,350,601,857,1117,1372,1614,1860,2116,2371,2609,2842,2918"
-          timeout 900 node render.mjs seq "0-76"
-          timeout 900 node render.mjs seq2 "2491-2529"
+          timeout 1500 node render.mjs stills "0,2100,2130,2145,2160,2175,2190,2220,2250"
+          timeout 900 node render.mjs seq "2124-2196" 6
+          timeout 900 node render.mjs seq2 "0-30" 10
       - uses: actions/upload-artifact@v4
         with:
           name: wave-hat-service-stills
