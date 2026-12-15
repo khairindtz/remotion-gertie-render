@@ -14,12 +14,30 @@ const talkAt = (who, f) => { const t = f / FPS;
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.3, fog: '#eec39c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#f7c184', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#d9ecf6', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  night:  { az: 200, el: 38, sky: '#6676b4', ground: '#443c58', hemi: 1.12, sun: '#b8c8ff', sunI: 1.9, fog: '#424c78', fogNear: 35, fogFar: 300, skyTop: '#27335f', skyHor: '#6668a0', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
-export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+const LIGHT_DEFAULTS = { sunDisc: '#000000', sunSize: 0, rim: '#cfe4ff', bounce: '#ffd9b0', gain: '#ffffff', lift: '#000000' };
+export const lightFor = (S) => ({ ...LIGHT_DEFAULTS, ...LIGHTS[S.light] });
+// Blend cahaya akar luma-jump (fix 15 Des 2026): preset TIDAK lagi ganti instan di batas shot.
+// Semua angka+warna diinterpolasi smoothstep 2,2 dtk terpusat di batas shot, selaras flight kamera,
+// supaya indoor->golden (67,5 dtk) dan clinic->night (75,3 dtk) berubah bertahap, bukan lompat.
+const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const mixCol = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b);
+  return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; };
+function blendLight(A, B, t) { const out = {};
+  for (const k of Object.keys(B)) {
+    if (k === 'az') { const d = ((B.az - A.az + 540) % 360) - 180; out.az = A.az + d * t; }
+    else if (typeof B[k] === 'number') out[k] = lerp(A[k] ?? B[k], B[k], t);
+    else out[k] = mixCol(A[k] || B[k], B[k], t);
+  } return out; }
+export const lightAt = (f) => { const HALF = 33; // 1,1 dtk sebelum + 1,1 dtk sesudah batas
+  for (let i = 1; i < SHOTS.length; i++) { const bnd = SHOTS[i].a;
+    if (f >= bnd - HALF && f <= bnd + HALF)
+      return blendLight(lightFor(SHOTS[i - 1]), lightFor(SHOTS[i]), smooth((f - (bnd - HALF)) / (2 * HALF))); }
+  return lightFor(shotAt(f)); };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -59,7 +77,10 @@ export const SHOTS = [
   SH('callback',91.32,93.86,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',93.93,96.47,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// Celah 2 frame antar-shot (jeda dialog) TAHAN shot sebelumnya — dulu jatuh ke shot terakhir (cta)
+// sehingga set asing berkedip 2 frame tiap transisi. Fix akar 15 Des 2026.
+export const shotAt = (f) => { let cur = SHOTS[0];
+  for (const s of SHOTS) { if (f >= s.a) cur = s; else break; } return cur; };
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
@@ -73,13 +94,13 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
+  const TRANS = 26; // flight pelan 0,87 dtk selaras blend cahaya, tanpa terbang ruang kosong/nembus dinding
   if (i > 0 && f - S.a < TRANS) {
     const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
     const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
     const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
-    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
-      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
+    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 4,
+      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 2, shadowAt: F, whip: Math.sin(t * Math.PI) };
   }
   return c;
 };
