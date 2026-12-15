@@ -887,17 +887,17 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const core = add(new THREE.CylinderGeometry(r * 0.55, r * 0.42, 1, 16, 1, true), waterCore, 0, 0.5, 0, g, { cast: false });
       core.renderOrder = 6;
       const crown = new THREE.Group(); g.add(crown);
-      const ring = add(new THREE.TorusGeometry(r * 1.25, r * 0.30, 10, 24), foamMat, 0, 0, 0, crown, { cast: false });
+      const ring = add(new THREE.TorusGeometry(r * 1.02, r * 0.17, 10, 24), foamMat, 0, 0, 0, crown, { cast: false });
       ring.rotation.x = Math.PI / 2;
       for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2;
-        const d = add(sph(r * 0.30, 10, 8), waterCore, Math.cos(a) * r * 1.45, r * 0.55, Math.sin(a) * r * 1.45, crown, { cast: false });
+        const d = add(sph(r * 0.24, 10, 8), waterCore, Math.cos(a) * r * 1.25, r * 0.50, Math.sin(a) * r * 1.25, crown, { cast: false });
         d.scale.set(0.8, 1.5, 0.8); d.rotation.z = Math.cos(a) * 0.7; d.rotation.x = -Math.sin(a) * 0.7; }
       const cap = add(sph(r * 1.05, 18, 12), waterCore, 0, r * 0.25, 0, crown, { cast: false }); cap.scale.set(1, 0.62, 1);
       const drops = [];
       for (let i = 0; i < 12; i++) { const a = i * 2.39996;
         const d = add(sph(r * 0.20, 8, 6), foamMat, Math.cos(a) * r * 0.62, 0, Math.sin(a) * r * 0.62, g, { cast: false });
         d.scale.set(0.75, 1.6, 0.75); drops.push({ d, ph: i / 12 }); }
-      const foam = add(new THREE.TorusGeometry(r * 1.15, r * 0.26, 8, 22), foamMat, 0, 0.03, 0, g, { cast: false });
+      const foam = add(new THREE.TorusGeometry(r * 0.95, r * 0.16, 8, 22), foamMat, 0, 0.03, 0, g, { cast: false });
       foam.rotation.x = Math.PI / 2;
       g.userData = { outer, core, crown, drops };
       return g;
@@ -949,7 +949,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const pipe = add(cyl(0.11, 0.11, 7.5, 14), M.chrome, x + 0.4, 0.13, z + 1.55, g); pipe.rotation.z = Math.PI / 2;
       [-2.6, -0.6, 1.4, 3.4].forEach((px) => { const fl = add(cyl(0.17, 0.17, 0.14, 14), M.brass, x + px, 0.13, z + 1.55, g); fl.rotation.z = Math.PI / 2; });
       const heroTap = faucetProp(1.05, HANDLE_COLS[off % 6]); heroTap.position.set(x + 1.25, 0, z + 0.95); g.add(heroTap);
-      const heroTower = waterTower(0.36); heroTower.position.set(x + 1.25, 2.18, z + 0.95); g.add(heroTower);
+      const heroTower = waterTower(0.43); heroTower.position.set(x + 1.25, 2.18, z + 0.95); g.add(heroTower);
       const tank = roofTank(0.95); tank.position.set(x + 3.1, 0, z - 0.9); g.add(tank);
       const tank2 = roofTank(0.7); tank2.position.set(x - 3.4, 0, z - 1.6); g.add(tank2);
       sign(g, ['UPWARD', 'WATER'], 1.7, 0.95, x - 2.9, 2.15, z + 0.9, { bg: '#24222a', fg: '#7dd4ff', border: '#7dd4ff' });
@@ -1010,8 +1010,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (W2.shot === 'fly') hf = 0.38 - W2.k * 0.30;
         if (W2.shot === 'laugh') hf = 0.30;
         if (W2.shot === 'cta') hf = 0.85;
-        const grow = Math.min(1, 0.25 + W2.k * 1.6);
-        setTower(heroTower, 3.4 * hf * grow, f, off * 0.13);
+        const grow = ['hook','hook2','twist','because','callback','cta','rich3','lonely'].includes(W2.shot) ? 1 : Math.min(1, 0.45 + W2.k * 1.4);
+        setTower(heroTower, 3.9 * hf * grow, f, off * 0.13);
         heroTap.userData.handle.rotation.x = Math.min(1, W2.k * 3) * Math.PI * 2.5 + Math.sin(f * 0.05) * 0.15;
         tappers.forEach((t, i) => {
           setTower(t.tw, (1.9 + Math.sin(f * 0.11 + i * 2.1) * 0.35) * hf * grow, f, t.phase);
@@ -1032,7 +1032,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const mayorOn = ['rich3', 'lonely', 'lonely2'].includes(W2.shot);
         mayor.visible = mayorOn;
         if (mayorOn) {
-          mayor.position.set(x + 0.9 + Math.sin(f * 0.045) * 1.5, 5.55 + Math.sin(f * 0.16) * 0.16, z - 0.6);
+          mayor.position.set(x + 0.6 + Math.sin(f * 0.045) * 1.2, 4.45 + Math.sin(f * 0.16) * 0.16, z - 0.2);
           mayor.rotation.z = Math.sin(f * 0.10) * 0.08;
           mayor.userData.arms.forEach((o) => { o.arm.rotation.z = Math.sin(f * 0.30 + (o.sd > 0 ? 0 : Math.PI)) * 0.85; });
         }
