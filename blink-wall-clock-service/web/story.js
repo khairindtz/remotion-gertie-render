@@ -17,9 +17,25 @@ export const LIGHTS = {
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  night:  { az: 200, el: 38, sky: '#7280bc', ground: '#4a4262', hemi: 1.24, sun: '#c4d2ff', sunI: 2.02, fog: '#4a568e', fogNear: 35, fogFar: 300, skyTop: '#2c386e', skyHor: '#7676b2', sat: 1.12, vig: 0.28, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.4, bounce: '#ff8a5c' },
 };
-export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+const hexLerp = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  return '#' + [16, 8, 0].map((sh) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * t).toString(16).padStart(2, '0')).join(''); };
+// Blend cahaya/exposure antar-shot 27 frame (0,9 dtk) seiring whip flight: cegah luma jump
+// saat preset berubah ekstrem (clinic terang <-> night). Repair 339: jump 49,5@77 / 40,5@74.
+export const lightFor = (S, f) => { const cur = { ...LIGHTS[S.light] };
+  if (f === undefined) return cur;
+  const i = SHOTS.indexOf(S); if (i <= 0) return cur;
+  const BLEND = 27, d = f - S.a; if (d >= BLEND) return cur;
+  const prev = LIGHTS[SHOTS[i - 1].light]; if (prev === LIGHTS[S.light]) return cur;
+  const t = smooth((d + 1) / BLEND);
+  const DEF = { rim: '#cfe4ff', bounce: '#ffd9b0', sunDisc: '#000000', gain: '#ffffff', lift: '#000000', rimI: 0.9, bounceI: 0.4, sunSize: 0, vig: 0.22 };
+  for (const k of new Set([...Object.keys(cur), ...Object.keys(DEF)])) {
+    const a = prev[k] ?? DEF[k], b = cur[k] ?? DEF[k];
+    if (typeof a === 'number' && typeof b === 'number') cur[k] = lerp(a, b, t);
+    else if (typeof a === 'string' && typeof b === 'string' && a[0] === '#' && b[0] === '#') cur[k] = hexLerp(a, b, t);
+  }
+  return cur; };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
