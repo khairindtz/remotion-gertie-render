@@ -28,7 +28,7 @@ export const SHOTS = [
   SH('because',7.99,10.58,'street','golden',[0,1.4,0.4],{r:[7.4,6.4],ang:[22,-12],h:[2.5,1.9],fov:[46,44]},{dof:4}),
   SH('school',10.65,13.24,'school','indoor',[0,1.3,0],{r:[5.6,4.7],ang:[-18,8],h:[1.9,1.65],fov:[44,42]},{dof:6}),
   SH('market',13.31,15.91,'market','day',[0,1.35,-0.3],{r:[6.2,5.2],ang:[-22,10],h:[2.0,1.7],fov:[45,43]},{dof:5}),
-  SH('rally',15.98,18.57,'rally','day',[0,1.55,-0.6],{r:[7.8,6.6],ang:[-16,12],h:[2.4,1.95],fov:[46,44]},{dof:4}),
+  SH('rally',15.98,18.57,'rally','day',[0.45,1.7,-0.7],{r:[8.6,7.4],ang:[-14,10],h:[2.6,2.1],fov:[47,45]},{dof:4}),
   SH('hats',18.64,21.23,'street','day',[0,1.4,0.3],{r:[9.6,8.4],ang:[-26,14],h:[3.0,2.3],fov:[47,45]},{dof:3}),
   SH('market2',21.30,23.89,'market','day',[0.3,1.4,0],{r:[4.6,3.8],ang:[18,-6],h:[1.7,1.85],fov:[43,40]},{dof:8}),
   SH('milo',23.96,26.56,'street','golden',[-0.2,1.35,0.5],{r:[4.8,4.0],ang:[-14,9],h:[1.6,1.8],fov:[43,41]},{dof:7}),
@@ -40,20 +40,20 @@ export const SHOTS = [
   SH('fired',39.94,42.53,'office','indoor',[0.45,1.5,-0.2],{r:[4.8,3.6],ang:[-14,6],h:[1.6,1.9],fov:[45,38],roll:[0,-3]},{dof:9}),
   SH('broke',42.60,45.19,'street','golden',[0,1.25,0.6],{r:[7.6,6.5],ang:[24,-12],h:[2.7,2.0],fov:[46,44]},{dof:4}),
   SH('idea',45.26,47.86,'street','day',[0,1.45,0.3],{r:[9.0,7.6],ang:[-24,12],h:[3.4,2.4],fov:[47,45]},{dof:3}),
-  SH('clinic',47.93,50.52,'clinic','clinic',[0,1.45,-0.5],{r:[7.8,6.6],ang:[-20,10],h:[2.5,1.95],fov:[46,44]},{dof:4}),
+  SH('clinic',47.93,50.52,'clinic','clinic',[0.3,1.6,-0.6],{r:[8.4,7.2],ang:[-18,9],h:[2.6,2.05],fov:[46,44]},{dof:4}),
   SH('machine',50.59,53.18,'clinic','clinic',[0.15,1.35,-0.4],{r:[6.0,5.0],ang:[20,-10],h:[2.1,1.75],fov:[45,43]},{dof:6}),
   SH('patient',53.25,55.84,'clinic','clinic',[0.5,1.4,0],{r:[4.7,4.0],ang:[-15,8],h:[1.75,1.6],fov:[43,41]},{dof:7}),
   SH('result',55.91,58.51,'clinic','clinic',[0.4,1.45,0],{r:[4.3,3.6],ang:[14,-7],h:[1.7,1.85],fov:[43,39]},{dof:9}),
-  SH('queue',58.58,61.17,'clinicout','day',[0,1.4,0.2],{r:[9.8,8.6],ang:[-26,12],h:[3.6,2.6],fov:[47,45]},{dof:3}),
-  SH('queue2',61.24,63.83,'clinicout','golden',[0,1.5,0],{r:[11.5,10.0],ang:[22,-14],h:[4.8,3.4],fov:[48,46]},{dof:2}),
+  SH('queue',58.58,61.17,'clinicout','day',[0.3,1.5,-0.2],{r:[10.2,9.0],ang:[-24,11],h:[3.7,2.7],fov:[47,45]},{dof:3}),
+  SH('queue2',61.24,63.83,'clinicout','golden',[0.3,1.55,-0.2],{r:[11.5,10.0],ang:[20,-12],h:[4.8,3.4],fov:[48,46]},{dof:2}),
   SH('school2',63.90,66.49,'school','indoor',[0.2,1.25,0],{r:[8.2,7.0],ang:[24,-14],h:[2.6,2.0],fov:[47,45]},{dof:4}),
   SH('rich',66.56,69.16,'mansion','golden',[0,1.6,-0.6],{r:[10.5,9.0],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
-  SH('rich2',69.23,71.82,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
-  SH('rich3',71.89,74.48,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
-  SH('lonely',74.55,77.15,'mansion','golden',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
+  SH('rich2',69.23,71.82,'clinic','clinic',[0.65,1.65,-0.5],{r:[6.4,5.6],ang:[13,-6],h:[1.95,1.75],fov:[44,42]},{dof:6}),
+  SH('rich3',71.89,74.48,'clinic','clinic',[0.6,1.7,-0.5],{r:[7.4,6.4],ang:[-16,9],h:[2.3,1.95],fov:[45,43]},{dof:5}),
+  SH('lonely',74.55,77.15,'mansion','golden',[0.5,1.7,-0.6],{r:[9.2,8.0],ang:[18,-10],h:[3.0,2.3],fov:[46,44]},{dof:4}),
   SH('lonely2',77.22,79.81,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',79.88,82.47,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
-  SH('wings',82.54,85.13,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
+  SH('wings',82.54,85.13,'clinic','clinic',[0.85,2.6,-0.8],{r:[7.6,9.4],ang:[-16,8],h:[2.4,4.2],fov:[45,48],roll:[0,3]},{dof:5}),
   SH('fly',85.20,87.80,'home','golden',[0,1.5,0],{r:[5.2,4.4],ang:[-24,16],h:[2.2,1.9],fov:[46,48]},{dof:3}),
   SH('laugh',87.87,90.46,'home','indoor',[0,1.5,0],{r:[5.0,4.3],ang:[18,-10],h:[2.1,1.9],fov:[45,42]},{dof:5}),
   SH('callback',90.53,93.12,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
@@ -200,10 +200,10 @@ function castAt(S, f) {
     case 'queue2': doc(0, 1.0, { expr: 'laugh', R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); crowd(9, -0.7, 12.5, 2.2); break;
     case 'rich': milo(-0.6, 0.75, { expr: 'grin', R: 'up', L: 'point', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
       neigh(1.35, 0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'wave' }); ex(2, -2.7, -0.6, { ear: 0.35 }); ex(5, 3.1, -0.7, { ear: 0.35 }); break;
-    case 'rich2': boss(0.6, 0.25, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', tilt: 5, look: -0.5 });
-      doc(-1.05, 0.45, { expr: 'smirk', L: 'cross', R: 'cross', look: 0.5 }); break;
+    case 'rich2': boss(1.05, 0.1, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'point', tilt: 5, look: 0.5 });
+      doc(-0.8, 0.45, { expr: 'smirk', L: 'cross', R: 'cross', look: 0.5 }); break;
     case 'rich3': doc(-0.7, 0.4, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 });
-      boss(0.95, -0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break;
+      boss(1.15, -0.35, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'point', blink: 0, look: 0.5 }); break;
     case 'lonely': milo(-0.25, 0.7, { expr: 'bored', ear: 0.35, L: 'hang', R: 'hang', tilt: 7, s: 1.02 }); break;
     case 'lonely2': neigh(0.85, 0.1, { expr: 'smile', ear: 0.35, R: 'point', L: 'hip', look: -0.5 });
       doc(-0.85, 0.45, { expr: 'think', L: 'chin', R: 'cross', look: 0.4 }); break;

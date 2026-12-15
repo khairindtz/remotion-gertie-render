@@ -842,11 +842,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const varnishD = pbr({ color: '#6e3013', roughness: 0.3, envMapIntensity: 1.1 });
       const ebony = pbr({ color: '#1c1714', roughness: 0.32, envMapIntensity: 0.9 });
       const maple = pbr({ color: '#d9a860', roughness: 0.55 });
-      const lower = add(sph(0.42, 28, 20), varnish, 0, -0.52, 0, inner); lower.scale.set(1.02, 1.05, 0.34);
-      const upper = add(sph(0.34, 26, 18), varnish, 0, 0.02, 0, inner); upper.scale.set(0.94, 1.0, 0.36);
-      const waistL = add(sph(0.20, 18, 12), varnishD, -0.30, -0.26, 0.01, inner); waistL.scale.set(0.55, 1.15, 0.55);
-      const waistR = add(sph(0.20, 18, 12), varnishD, 0.30, -0.26, 0.01, inner); waistR.scale.set(0.55, 1.15, 0.55);
-      const rim = add(new THREE.TorusGeometry(0.40, 0.028, 8, 36), varnishD, 0, -0.52, 0.13, inner, { cast: false }); rim.scale.set(1.02, 1.05, 1);
+      // proporsi vs ref-photos/violin.jpg (Stradivarius depan): badan ramping
+      // 356x208, waist dalam, leher/fingerboard panjang sempit, peg besar.
+      const lower = add(sph(0.42, 28, 20), varnish, 0, -0.52, 0, inner); lower.scale.set(0.90, 1.05, 0.34);
+      const upper = add(sph(0.34, 26, 18), varnish, 0, 0.02, 0, inner); upper.scale.set(0.84, 1.0, 0.36);
+      const waistL = add(sph(0.20, 18, 12), varnishD, -0.27, -0.26, 0.01, inner); waistL.scale.set(0.48, 1.15, 0.55);
+      const waistR = add(sph(0.20, 18, 12), varnishD, 0.27, -0.26, 0.01, inner); waistR.scale.set(0.48, 1.15, 0.55);
+      const rim = add(new THREE.TorusGeometry(0.40, 0.028, 8, 36), varnishD, 0, -0.52, 0.13, inner, { cast: false }); rim.scale.set(0.90, 1.05, 1);
       for (const s of [-1, 1]) { // f-holes: lengkung hitam ramping di kedua sisi bridge
         const fh = add(new THREE.TorusGeometry(0.17, 0.030, 6, 20, 2.0), ebony, s * 0.22, -0.30, 0.155, inner, { cast: false });
         fh.rotation.z = s > 0 ? 2.45 : 0.7; fh.scale.set(0.55, 1.25, 1);
@@ -855,15 +857,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       const bridge = add(box(0.30, 0.13, 0.035), maple, 0, -0.30, 0.17, inner);
       add(box(0.10, 0.10, 0.04), varnishD, 0, -0.32, 0.175, inner, { cast: false });
-      const tail = add(box(0.20, 0.42, 0.04), ebony, 0, -0.68, 0.15, inner); tail.rotation.x = 0.08;
+      const tail = add(box(0.15, 0.46, 0.04), ebony, 0, -0.70, 0.15, inner); tail.rotation.x = 0.08;
       for (let i = 0; i < 4; i++) add(cyl(0.022, 0.022, 0.035, 10), M.steel, -0.06 + i * 0.04, -0.56, 0.19, inner, { cast: false }).rotation.x = Math.PI / 2;
       const chin = add(cyl(0.11, 0.11, 0.035, 24), ebony, -0.20, -0.86, 0.15, inner); chin.rotation.x = Math.PI / 2; chin.scale.x = 1.25;
-      const finger = add(box(0.16, 0.78, 0.045), ebony, 0, 0.28, 0.16, inner); finger.rotation.x = -0.05;
+      const finger = add(box(0.13, 0.86, 0.045), ebony, 0, 0.32, 0.16, inner); finger.rotation.x = -0.05;
       const neck = add(cyl(0.055, 0.075, 0.62, 12), varnishD, 0, 0.62, 0.06, inner);
       const pegbox = add(box(0.15, 0.34, 0.13), varnishD, 0, 1.02, 0.05, inner);
       for (let i = 0; i < 4; i++) { const s = i % 2 ? 1 : -1;
         const peg = add(cyl(0.018, 0.018, 0.30, 8), ebony, s * 0.10, 0.92 + Math.floor(i / 2) * 0.17, 0.05, inner, { cast: false });
-        peg.rotation.z = Math.PI / 2; add(sph(0.045, 10, 8), ebony, s * 0.26, 0.92 + Math.floor(i / 2) * 0.17, 0.05, inner, { cast: false }); }
+        peg.rotation.z = Math.PI / 2; const knob = add(sph(0.06, 10, 8), ebony, s * 0.27, 0.92 + Math.floor(i / 2) * 0.17, 0.05, inner, { cast: false }); knob.scale.set(0.55, 1.15, 0.8); }
       const scroll = add(new THREE.TorusGeometry(0.11, 0.045, 10, 24, 4.6), varnish, 0, 1.28, 0.05, inner);
       add(sph(0.055, 12, 9), varnishD, 0, 1.28, 0.05, inner, { cast: false });
       for (let i = 0; i < 4; i++) { const sx = -0.055 + i * 0.037;
@@ -939,8 +941,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = new THREE.Group();
       for (let i = 0; i < 7; i++) add(tbox(3.6, 0.12, 0.42, 1.4), M.plank, 0, 0.32, -1.2 + i * 0.45, g);
       for (const px of [-1.6, 0, 1.6]) for (const pz of [-1.2, 1.3]) add(cyl(0.09, 0.11, 0.75, 10), M.woodD, px, 0.05, pz, g);
-      const water = add(box(7.5, 0.08, 3.4), pbr({ color: '#2470a8', roughness: 0.15, metalness: 0.1, envMapIntensity: 1.6 }), 0, 0.02, -3.1, g, { cast: false });
-      const boat = grp(g, 1.9, 0.18, -3.0, -0.25);
+      const water = add(box(7.5, 0.08, 2.8), pbr({ color: '#2470a8', roughness: 0.15, metalness: 0.1, envMapIntensity: 1.6 }), 0, 0.02, -2.55, g, { cast: false });
+      const boat = grp(g, 1.55, 0.18, -2.45, -0.25);
       const hull = add(sph(1.05, 22, 14), pbr({ color: '#c0453e', roughness: 0.45 }), 0, 0.18, 0, boat); hull.scale.set(1.55, 0.42, 0.62);
       add(tbox(2.5, 0.14, 1.05, 1.4), M.plank, 0, 0.48, 0, boat);
       add(cyl(0.045, 0.06, 2.5, 10), M.woodD, -0.2, 1.7, 0, boat);
@@ -950,6 +952,22 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(tbox(0.72, 0.72, 0.72, 1), M.plank, 1.45, 0.72, 0.95, g);
       g.userData = { boat, water }; return g;
     }
+    function speakerProp() { // PA speaker festival BESAR di tripod: kabinet+woofer+tweeter
+      const g = new THREE.Group();
+      for (const a of [0, 2.1, 4.2]) { const leg = add(cyl(0.035, 0.045, 1.5, 8), M.iron,
+        Math.cos(a) * 0.34, 0.62, Math.sin(a) * 0.34, g); leg.rotation.z = Math.cos(a) * 0.42; leg.rotation.x = -Math.sin(a) * 0.42; }
+      add(cyl(0.05, 0.05, 0.75, 10), M.iron, 0, 1.05, 0, g);
+      const cab = grp(g, 0, 1.92, 0); cab.rotation.x = -0.10;
+      add(tbox(0.72, 1.05, 0.52, 1.2), pbr({ color: '#24222a', roughness: 0.55 }), 0, 0, 0, cab);
+      add(box(0.62, 0.95, 0.04), pbr({ color: '#3a3f4a', roughness: 0.8 }), 0, 0, 0.27, cab, { cast: false });
+      const woof = add(cyl(0.24, 0.24, 0.06, 28), M.black, 0, -0.20, 0.30, cab, { cast: false }); woof.rotation.x = Math.PI / 2;
+      const cone = add(new THREE.ConeGeometry(0.17, 0.12, 24, 1, true), pbr({ color: '#5a6274', roughness: 0.6, side: THREE.DoubleSide }), 0, -0.20, 0.32, cab, { cast: false }); cone.rotation.x = -Math.PI / 2;
+      add(sph(0.07, 14, 10), M.steel, 0, -0.20, 0.34, cab, { cast: false }).scale.z = 0.5;
+      const tw = add(cyl(0.10, 0.10, 0.06, 20), M.black, 0, 0.33, 0.30, cab, { cast: false }); tw.rotation.x = Math.PI / 2;
+      add(sph(0.045, 12, 9), M.steel, 0, 0.33, 0.34, cab, { cast: false }).scale.z = 0.5;
+      add(box(0.5, 0.07, 0.04), emissive('#ffd94e', 0.9), 0, 0.50, 0.28, cab, { cast: false });
+      return g;
+    }
     function violinScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0); const off = opts.off || 0; const items = [];
       const reg = (o, lx, lz, ry = 0, bs = 1.4) => {
@@ -958,24 +976,25 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           x + lx, 0.03, z + lz, g, { cast: false }); blob.scale.set(bs, 1, bs * 0.7);
         items.push({ o, blob }); return o;
       };
-      const hall = reg(townHallProp(), 3.5, -5.5, -0.10, 2.2);
-      const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#e88ca0', '#8e3a5c', 'FLOWERS'],
-        ['#9ad8a8', '#2e7a4e', 'MARKET'], ['#f2e2c4', '#7a5230', 'SCHOOL']];
+      // FIX 382b framing akar: biola raksasa + balai kota MASUK frame shot kunci
+      // (rally/rich2/rich3/wings), stage geser kiri, dock terbaca di clinicout,
+      // speaker PA besar, ikon nada melayang DIHAPUS.
+      const LAY = { rally: { gx: 1.15, gz: -2.3 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
+      const hall = reg(townHallProp(), 2.1, -6.7, -0.08, 2.4); hall.scale.setScalar(1.12);
+      const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#9ad8a8', '#2e7a4e', 'MARKET'],
+        ['#f2e2c4', '#7a5230', 'SCHOOL'], ['#e88ca0', '#8e3a5c', 'FLOWERS']];
       const buildings = cols.map((c, i) => reg(leanBuilding(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
-        -5.0 + i * 2.20, -4.55 - (i % 2) * 0.55, (i - 2) * 0.05, 1.25));
-      const giant = reg(violinProp(1.55, true),  2.45, -1.85, 0.35, 1.5); giant.position.y = 1.55;
-      const stand = reg(new THREE.Group(),  2.45, -1.85, 0, 0.9);
+        -5.6 + i * 2.15, -5.0 - (i % 2) * 0.5, (i - 2) * 0.05, 1.25));
+      const giant = reg(violinProp(1.5, true), LAY.gx, LAY.gz, 0.18, 1.5); giant.position.y = 1.5;
+      const stand = reg(new THREE.Group(), LAY.gx, LAY.gz, 0, 0.9);
       add(cyl(0.05, 0.07, 1.5, 10), M.iron, 0, 0.75, 0, stand);
       add(tbox(1.15, 0.14, 0.7, 1), M.woodD, 0, 0.08, 0, stand);
-      const stage = reg(stageProp2(0.9), 0.1, -6.1, 0, 2.6);
+      add(tbox(0.9, 0.12, 0.55, 1), M.woodD, 0, 1.42, 0, stand);
+      const stage = setName === 'clinicout' ? null : reg(stageProp2(0.82), -0.85, -6.4, 0, 2.4);
       let dock = null;
-      if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp(), 2.9, 1.9, -0.35, 2.0);
-      const notes = [];
-      for (let i = 0; i < 6; i++) { const n = grp(g, x - 2.8 + i * 1.05, 3.1 + (i % 3) * 0.4, z - 1.6 - (i % 2) * 0.7);
-        const head = add(sph(0.11, 14, 10), toon({ color: ['#24222a', '#c0392b', '#2470c8'][i % 3] }), 0, 0, 0, n, { cast: false });
-        head.scale.set(1.25, 0.85, 0.55); head.rotation.z = -0.35;
-        add(cyl(0.02, 0.02, 0.44, 6), toon({ color: '#24222a' }), 0.12, 0.21, 0, n, { cast: false });
-        notes.push(n); }
+      if (setName === 'clinicout') dock = reg(dockProp(), 1.05, -2.05, 0.30, 2.0);
+      const spkL = reg(speakerProp(), -2.25, -2.95, 0.28, 0.55);
+      const spkR = reg(speakerProp(), 2.95, -3.55, -0.30, 0.55);
       anim((W2, f) => {
         const on = shots.includes(W2.shot); g.visible = on; if (!on) return;
         const chaos = ['rich2', 'rich3', 'lonely', 'rally', 'market2', 'school2', 'queue2'].includes(W2.shot);
@@ -993,13 +1012,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         hall.userData.hour.rotation.z = -0.8 - f * 0.0008;
         giant.rotation.z = Math.sin(f * 0.04 + off) * (chaos ? 0.10 : 0.045);
         giant.userData.bow.rotation.x = Math.sin(f * (chaos ? 0.22 : 0.11) + off) * 0.22;
-        stage.rotation.z = Math.sin(f * 0.03 + off) * (chaos ? 0.025 : 0.01) * ease;
+        if (stage) stage.rotation.z = Math.sin(f * 0.03 + off) * (chaos ? 0.025 : 0.01) * ease;
         if (dock) { dock.userData.boat.rotation.z = Math.sin(f * 0.05 + off) * 0.07;
           dock.userData.boat.position.y = 0.18 + Math.sin(f * 0.07 + off) * 0.05; }
-        notes.forEach((n, i) => {
-          n.position.y = 3.1 + (i % 3) * 0.4 + Math.abs(Math.sin(f * 0.08 + i * 1.6 + off)) * (chaos ? 0.55 : 0.26);
-          n.rotation.z = Math.sin(f * 0.06 + i * 2.1) * (chaos ? 0.5 : 0.2);
-        });
         items.forEach((it) => { it.blob.visible = it.o.visible; });
       });
     }
@@ -1019,7 +1034,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
-  violin: () => violinProp(0.50), sheet: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
+  violin: () => violinProp(0.40), sheet: () => paperProp(['♪', 'LEANING TOWN'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['LEANING CONCERT', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
