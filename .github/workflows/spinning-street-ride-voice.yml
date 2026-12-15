@@ -1,0 +1,44 @@
+name: Voice spinning-street-ride
+on:
+  workflow_dispatch:
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install piper + ffmpeg
+        run: |
+          pip install -q piper-tts numpy
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Download piper models
+        working-directory: spinning-street-ride
+        run: |
+          mkdir -p voice work
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en
+          curl -fsSL -o voice/en_US-ryan-medium.onnx $base/en_US/ryan/medium/en_US-ryan-medium.onnx
+          curl -fsSL -o voice/en_US-ryan-medium.onnx.json $base/en_US/ryan/medium/en_US-ryan-medium.onnx.json
+          curl -fsSL -o voice/en_US-joe-medium.onnx $base/en_US/joe/medium/en_US-joe-medium.onnx
+          curl -fsSL -o voice/en_US-joe-medium.onnx.json $base/en_US/joe/medium/en_US-joe-medium.onnx.json
+          curl -fsSL -o voice/en_GB-alan-medium.onnx $base/en_GB/alan/medium/en_GB-alan-medium.onnx
+          curl -fsSL -o voice/en_GB-alan-medium.onnx.json $base/en_GB/alan/medium/en_GB-alan-medium.onnx.json
+          ls -lh voice
+      - name: Voice + captions + mix (no music)
+        working-directory: spinning-street-ride
+        run: |
+          sed -i 's#../../red-paperclip-house/build/voice/#voice/#g' tools/voice_multi.py
+          printf '#!/bin/sh\nexec python3 -m piper "$@"\n' > /tmp/piper && chmod +x /tmp/piper
+          export PATH=/tmp:$PATH
+          python3 tools/voice_multi.py script.json voice.wav work/words.json
+          python3 tools/captions_big.py work/words.json captions.ass --keys "top,spun,street,turned,intersection,carousel,spinning,ride,coins,giant,first,feet,stopped,straightened"
+          python3 audio.py
+          ffmpeg -v error -y -i mix_raw.wav -c:a flac mix_raw.flac
+          ls -lh voice.wav captions.ass mix_raw.flac work/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spinning-street-ride-voice
+          path: |
+            spinning-street-ride/captions.ass
+            spinning-street-ride/mix_raw.flac
+            spinning-street-ride/work/words.json
+          retention-days: 3
