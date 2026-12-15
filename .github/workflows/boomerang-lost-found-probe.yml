@@ -1,0 +1,46 @@
+name: Probe stills boomerang-lost-found
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: boomerang-lost-found
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: boomerang-lost-found
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,43,132,216,299,383,461,539,623,707,785,863,947,1030,1108,1187,1265,1340,1416,1491,1566,1644,1723,1801,1879,1957,2035,2114,2192,2270,2348,2426,2505,2583,2661,2745,2828,97,186,264,353,431,509,587"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - name: Voice Piper multi + caption Anton (tanpa musik)
+        working-directory: boomerang-lost-found
+        run: |
+          pip install -q piper-tts numpy
+          mkdir -p voice work
+          for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
+            b=$(basename $m)
+            curl -fsSL -o voice/$b.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx"
+            curl -fsSL -o voice/$b.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx.json"
+          done
+          python3 tools/voice_multi.py script.json voice.wav work/words.json
+          python3 tools/captions_big.py work/words.json captions.ass --keys "boomerang,boomerangs,lost,umbrella,teddy,key,returns,remember,remembered,notebook,throw,found"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boomerang-lost-found-stills
+          path: |
+            boomerang-lost-found/stills
+            boomerang-lost-found/seq
+            boomerang-lost-found/work/words.json
+            boomerang-lost-found/captions.ass
+          retention-days: 3

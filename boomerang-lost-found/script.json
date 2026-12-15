@@ -1,0 +1,221 @@
+{
+ "dur": 95.81,
+ "lines": [
+  {
+   "who": "neighbor",
+   "a": 0.0,
+   "b": 2.9,
+   "text": "Theo threw it. It brought back his umbrella!"
+  },
+  {
+   "who": "hero",
+   "a": 2.97,
+   "b": 5.87,
+   "text": "In my town, boomerangs return carrying lost things!"
+  },
+  {
+   "who": "neighbor",
+   "a": 5.94,
+   "b": 8.47,
+   "text": "Wait, that is your childhood teddy bear?!"
+  },
+  {
+   "who": "hero",
+   "a": 8.54,
+   "b": 11.44,
+   "text": "Because every boomerang remembers exactly who threw it!"
+  },
+  {
+   "who": "student",
+   "a": 11.51,
+   "b": 14.05,
+   "text": "Mine brought back my missing homework today!"
+  },
+  {
+   "who": "seller",
+   "a": 14.12,
+   "b": 16.65,
+   "text": "Mine returned with my lost coin purse!"
+  },
+  {
+   "who": "politician",
+   "a": 16.72,
+   "b": 19.26,
+   "text": "Citizens, I have lost the city key!"
+  },
+  {
+   "who": "hero",
+   "a": 19.33,
+   "b": 22.23,
+   "text": "Keys, hats, glasses, toys, everything lost came home."
+  },
+  {
+   "who": "seller",
+   "a": 22.3,
+   "b": 24.84,
+   "text": "My purse came back completely full again!"
+  },
+  {
+   "who": "hero",
+   "a": 24.91,
+   "b": 27.44,
+   "text": "I'm Theo. I forget absolutely everything daily."
+  },
+  {
+   "who": "neighbor",
+   "a": 27.51,
+   "b": 30.05,
+   "text": "Theo, you forgot your own birthday twice."
+  },
+  {
+   "who": "neighbor",
+   "a": 30.12,
+   "b": 33.02,
+   "text": "You once lost your shoes while wearing them."
+  },
+  {
+   "who": "neighbor",
+   "a": 33.09,
+   "b": 35.62,
+   "text": "Throw it again, Theo. Find your lunch!"
+  },
+  {
+   "who": "hero",
+   "a": 35.69,
+   "b": 38.23,
+   "text": "Okay... please bring back something important today."
+  },
+  {
+   "who": "boss",
+   "a": 38.3,
+   "b": 40.84,
+   "text": "Theo, the mayor needs that key tonight."
+  },
+  {
+   "who": "boss",
+   "a": 40.91,
+   "b": 43.44,
+   "text": "Find the city key before the festival!"
+  },
+  {
+   "who": "hero",
+   "a": 43.51,
+   "b": 45.86,
+   "text": "Welcome to Theo's Lost-and-Found Boomerang Service!"
+  },
+  {
+   "who": "hero",
+   "a": 45.93,
+   "b": 48.47,
+   "text": "Five coins. One throw. One lost thing!"
+  },
+  {
+   "who": "hero",
+   "a": 48.54,
+   "b": 50.89,
+   "text": "Ready? Throw high. Catch what returns!"
+  },
+  {
+   "who": "hero",
+   "a": 50.96,
+   "b": 53.49,
+   "text": "See? It always brings your lost thing!"
+  },
+  {
+   "who": "neighbor",
+   "a": 53.56,
+   "b": 56.1,
+   "text": "It found my glasses from last winter!"
+  },
+  {
+   "who": "neighbor",
+   "a": 56.17,
+   "b": 58.71,
+   "text": "Best service ever! My hat is back!"
+  },
+  {
+   "who": "hero",
+   "a": 58.78,
+   "b": 61.31,
+   "text": "Soon the whole town queued with boomerangs."
+  },
+  {
+   "who": "hero",
+   "a": 61.38,
+   "b": 63.92,
+   "text": "Grandmas found teapots. Bakers found wedding rings."
+  },
+  {
+   "who": "student",
+   "a": 63.99,
+   "b": 66.52,
+   "text": "Then everyone threw boomerangs at once today!"
+  },
+  {
+   "who": "hero",
+   "a": 66.59,
+   "b": 69.13,
+   "text": "I got rich finding everyone's lost things."
+  },
+  {
+   "who": "boss",
+   "a": 69.2,
+   "b": 71.74,
+   "text": "Theo, the mayor throws at sunset tonight."
+  },
+  {
+   "who": "hero",
+   "a": 71.81,
+   "b": 74.34,
+   "text": "Then the sky filled with returning boomerangs!"
+  },
+  {
+   "who": "hero",
+   "a": 74.41,
+   "b": 76.95,
+   "text": "Hats, keys, umbrellas rained gently over town."
+  },
+  {
+   "who": "neighbor",
+   "a": 77.02,
+   "b": 79.56,
+   "text": "Theo, the mayor caught the city key!"
+  },
+  {
+   "who": "hero",
+   "a": 79.63,
+   "b": 82.16,
+   "text": "But my first boomerang never came back."
+  },
+  {
+   "who": "hero",
+   "a": 82.23,
+   "b": 84.77,
+   "text": "Wait... something is flying home to me!"
+  },
+  {
+   "who": "hero",
+   "a": 84.84,
+   "b": 87.37,
+   "text": "It brought my memory notebook back home!"
+  },
+  {
+   "who": "neighbor",
+   "a": 87.44,
+   "b": 89.98,
+   "text": "Theo, it remembered you all this time!"
+  },
+  {
+   "who": "hero",
+   "a": 90.05,
+   "b": 92.95,
+   "text": "Theo threw it. It brought back his umbrella!"
+  },
+  {
+   "who": "hero",
+   "a": 93.02,
+   "b": 95.56,
+   "text": "Subscribe, like, and share, then throw kindly!"
+  }
+ ]
+}
