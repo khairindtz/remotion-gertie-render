@@ -848,8 +848,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(tri(0.80, 0.60, 0.05), pbr({ color: '#5c9a42', roughness: 0.7 }), 0, -0.02, 0.03, inner, { cast: false });
       add(tri(0.74, 0.56, 0.05), pbr({ color: '#d94e3c', roughness: 0.45 }), 0, 0, 0.09, inner, { cast: false });
       add(tri(0.76, 0.58, 0.04), pbr({ color: '#f2b63c', roughness: 0.55 }), 0, 0.01, 0.15, inner, { cast: false });
-      add(tri(0.72, 0.56, 0.09), bread, 0, 0, 0.20, inner);
-      add(tri(0.78, 0.62, 0.06), crust, 0, 0, 0.30, inner);
+      add(tri(0.66, 0.50, 0.09), bread, 0, 0, 0.20, inner);
       g.scale.setScalar(scale); return g;
     }
     function cakeSliceProp(scale = 1) { // irisan kue lapis: spons coklat, krim putih, stroberi merah di atas
@@ -905,10 +904,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       spots.forEach((p, i) => {
         const kind = fruitKinds[i % fruitKinds.length];
         let fr;
-        if (kind === 'sandwich') fr = sandwichProp(0.62);
+        if (kind === 'sandwich') fr = sandwichProp(0.88);
         else if (kind === 'cake') fr = cakeSliceProp(0.66);
-        else if (kind === 'lunchbox') fr = lunchProp(0.52, ['#c0453e', '#2e9a8c', '#f2b63c', '#5a7ad0'][i % 4]);
-        else { fr = appleProp(); fr.scale.setScalar(2.1); }
+        else if (kind === 'lunchbox') fr = lunchProp(0.72, ['#c0453e', '#2e9a8c', '#f2b63c', '#5a7ad0'][i % 4]);
+        else { fr = appleProp(); fr.scale.setScalar(2.6); }
         fr.position.set(p[0], p[1], p[2]); fr.rotation.y = (i % 5) * 0.35 - 0.6;
         add(cyl(0.018, 0.018, 0.34, 6), M.woodD, p[0], p[1] + 0.34, p[2], g, { cast: false });
         g.add(fr); fruits.push(fr);
@@ -940,8 +939,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       };
       // hamparan rumput kebun + jalan tanah (foreground rumput, midground tokoh, background pohon/town)
       const lawn = reg(new THREE.Group(), 0, -1.2, 0, 0.01);
-      add(box(15, 0.10, 6.2), pbr({ color: '#6aa84c', roughness: 1 }), 0, 0.02, 0, lawn, { cast: false });
-      add(box(3.2, 0.08, 6.4), pbr({ color: '#d9bd8a', roughness: 1 }), 0.3, 0.05, 0, lawn, { cast: false });
+      add(box(15, 0.10, 6.2), pbr({ color: '#4e8a3c', roughness: 1 }), 0, 0.02, 0, lawn, { cast: false });
+      add(box(2.2, 0.08, 6.4), pbr({ color: '#c8a862', roughness: 1 }), 0.3, 0.05, 0, lawn, { cast: false });
       for (let i = 0; i < 40; i++) { // rumput berbilah + bunga kecil
         const gx = -6.8 + (i * 0.37) % 13.6, gz = -3.6 + (i % 7) * 0.95;
         const blade = add(new THREE.ConeGeometry(0.05, 0.34 + (i % 3) * 0.08, 5),
@@ -950,12 +949,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (i % 5 === 0) add(sph(0.055, 8, 6), pbr({ color: ['#ffd94e', '#f7c8d8', '#ffffff'][i % 3], roughness: 0.6 }),
           gx + 0.15, 0.18, gz + 0.12, lawn, { cast: false });
       }
-      const tree1 = reg(lunchTree(1.02), 2.55, -2.35, -0.15, 1.9);
+      const tree1 = reg(lunchTree(1.05), 1.95, -2.05, -0.15, 1.9);
       const tree2 = reg(lunchTree(0.82, ['apple', 'sandwich', 'apple', 'cake']), -3.35, -2.75, 0.2, 1.6);
       const tree3 = reg(lunchTree(0.68, ['cake', 'apple', 'sandwich']), -5.35, -1.35, 0.35, 1.3);
       const tree4 = reg(lunchTree(0.74, ['sandwich', 'cake', 'apple']), 5.15, -1.75, -0.3, 1.4);
       // pohon callback: menumbuhkan kotak bekal (twist akhir)
-      const seedTree = reg(lunchTree(0.95, ['lunchbox', 'apple', 'lunchbox', 'sandwich']), -2.35, -1.55, 0.12, 1.7);
+      const seedTree = reg(lunchTree(0.95, ['lunchbox', 'apple', 'lunchbox', 'sandwich']), -2.15, -1.85, 0.12, 1.7);
       // bekal raksasa walikota + bekal hero terbuka di tanah
       const giant = reg(lunchProp(2.05, '#c0453e'), 3.55, -3.35, -0.25, 1.6); giant.position.y = 0.85;
       const heroBox = reg(lunchProp(1.02), 1.85, 0.72, -0.3, 0.62); heroBox.position.y = 0.46;
@@ -965,11 +964,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const fallen = [];
       for (let i = 0; i < 9; i++) {
         let fr;
-        if (i % 3 === 0) fr = sandwichProp(0.6);
-        else if (i % 3 === 1) { fr = appleProp(); fr.scale.setScalar(2.0); }
+        if (i % 3 === 0) fr = sandwichProp(0.52);
+        else if (i % 3 === 1) { fr = appleProp(); fr.scale.setScalar(1.05); }
         else fr = cakeSliceProp(0.62);
         const o = reg(fr, -4.2 + i * 1.02, -0.35 - (i % 3) * 0.55, i * 0.7, 0.4);
-        o.position.y = 0.34; fallen.push(o);
+        o.position.y = 0.24; fallen.push(o);
       }
       // papan usaha + meja piknik pesta
       const board = reg(new THREE.Group(), -3.95, -3.85, 0.14, 1.3);
@@ -1010,7 +1009,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         fallen.forEach((o, i) => {
           const roll = (Math.sin(f * 0.045 + off) * 0.5 + 0.5) * (chaos ? 1.25 : 0.5);
           o.position.z = z - 0.35 - (i % 3) * 0.55 + roll * (0.5 + (i % 3) * 0.2);
-          o.position.y = 0.34 + Math.abs(Math.sin(f * 0.09 + i * 1.4 + off)) * (chaos ? 0.26 : 0.08);
+          o.position.y = 0.24 + Math.abs(Math.sin(f * 0.09 + i * 1.4 + off)) * (chaos ? 0.26 : 0.08);
           o.rotation.x = f * (chaos ? 0.05 : 0.02) + i * 1.3;
         });
         items.forEach((it) => { it.blob.visible = it.o.visible; });
