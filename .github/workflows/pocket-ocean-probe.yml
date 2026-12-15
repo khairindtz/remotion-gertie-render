@@ -1,0 +1,32 @@
+name: Probe stills pocket-ocean
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: pocket-ocean
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: pocket-ocean
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,48,138,213,294,375,450,528,606,684,763,841,919,997,1075,1151,1226,1302,1377,1452,1528,1606,1684,1762,1846,1930,2008,2091,2181,2264,2342,2426,2509,2593,2677,2766,2855,107,186,258,347,420,498,576"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-ocean-stills
+          path: |
+            pocket-ocean/stills
+            pocket-ocean/seq
+          retention-days: 3
