@@ -1,0 +1,32 @@
+name: Probe stills shadow-compass-lighthouse
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: shadow-compass-lighthouse
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: shadow-compass-lighthouse
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,118,198,278,358,438,518,598,677,757,837,917,997,1077,1157,1237,1316,1402,1487,1567,1647,1727,1807,1887,1967,2047,2125,2209,2294,2374,2454,2534,2614,2694,2774,2854,87,167,247,327,407,487,567"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-compass-lighthouse-stills
+          path: |
+            shadow-compass-lighthouse/stills
+            shadow-compass-lighthouse/seq
+          retention-days: 3
