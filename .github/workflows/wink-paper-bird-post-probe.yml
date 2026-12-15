@@ -1,0 +1,33 @@
+name: Probe stills wink-paper-bird-post
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: wink-paper-bird-post
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: wink-paper-bird-post
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,311,562,804,1050,1310,1566,1817,2076,2323,2587,2852"
+          timeout 900 node render.mjs seq "0-38"
+          timeout 900 node render.mjs seq2 "2545-2583"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wink-paper-bird-post-stills
+          path: |
+            wink-paper-bird-post/stills
+            wink-paper-bird-post/seq
+            wink-paper-bird-post/seq2
+          retention-days: 3
