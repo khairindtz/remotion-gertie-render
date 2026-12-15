@@ -946,7 +946,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         else if (callback) open = ease((W2.lt - 0.3) / 0.75);
         else open = ease((W2.lt - 0.35) / 0.6) - 0.55 * ease((W2.lt - 1.45) / 0.5) + 0.55 * ease((W2.lt - 2.05) / 0.55);
         open = Math.max(0, Math.min(1, open));
-        const giantOn = ['rich3', 'lonely', 'lonely2', 'wings', 'queue2', 'callback', 'because', 'hats'].includes(W2.shot);
+        const giantOn = ['hook','hook2','twist','rich3', 'lonely', 'lonely2', 'wings', 'queue2', 'callback', 'because', 'hats','library2','clinic','machine'].includes(W2.shot);
         wins.forEach((w, i) => {
           w.visible = w !== giant || giantOn;
           const o = Math.max(0, Math.min(1, open + Math.sin(f * 0.06 + i * 1.7) * 0.03));
@@ -973,7 +973,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  squeegee: () => squeegee(0.78), miniwindow: () => miniWindow(0.85),
+  squeegee: () => squeegee(0.58), miniwindow: () => miniWindow(0.85),
   apple: () => appleProp(),
 };
 const heldObjs = {};
