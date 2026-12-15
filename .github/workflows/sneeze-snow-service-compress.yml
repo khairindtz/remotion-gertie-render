@@ -1,0 +1,37 @@
+name: Compress sneeze-snow-service CRF30
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compress:
+    name: Transcode CRF30 from artifact run 49497712729
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: sneeze-snow-service-1080p
+          path: dl
+          run-id: 49497712729
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Transcode CRF30 audio copy (tanpa render ulang)
+        run: |
+          ls -lh dl
+          SRC=$(ls dl/*.mp4 | head -1)
+          echo "SRC=$SRC"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$SRC"
+          ffmpeg -v error -y -i "$SRC" -map 0:v -map 0:a -c:v libx264 -preset medium -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart sneeze-snow-service-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 sneeze-snow-service-1080p-final-subbed.mp4
+          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          sha256sum sneeze-snow-service-1080p-final-subbed.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sneeze-snow-service-1080p-crf30
+          path: sneeze-snow-service-1080p-final-subbed.mp4
+          retention-days: 3
