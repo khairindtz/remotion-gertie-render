@@ -125,7 +125,7 @@ export const camAt = (f) => {
       const o = SETPOS[A.set], d = SETPOS[B.set];
       const gateOut = [p.pos[0], 10.0, o[1] + 7.2], exitHi = [p.pos[0], 10.4, o[1] + 10.5];
       const entryHi = [c.pos[0], 10.4, d[1] + 10.5], gateIn = [c.pos[0], 10.0, d[1] + 7.2];
-      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(15, 11 + dist * 0.07),
+      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(13.5, 10.5 + dist * 0.05),
                       (gateOut[2] + gateIn[2]) / 2 + 7];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
       pos[1] = Math.max(pos[1], 1.35);
@@ -137,9 +137,10 @@ export const camAt = (f) => {
     // Pandangan flight diangkat ke horizon kota tujuan (bukan menunduk ke
     // tanah/atap): frame berisi langit+bangunan+karakter tujuan, luma stabil,
     // tidak ada frame kosong dinding/tanah.
-    const midLook = [(p.look[0] + 2 * c.look[0]) / 3, inter ? 7.5 : 3.2,
+    const midLook = [(p.look[0] + 2 * c.look[0]) / 3, 2.4,
                      (p.look[2] + 2 * c.look[2]) / 3];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
+    look[1] += Math.sin(t * Math.PI) * (inter ? 8.5 : 1.5);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (inter ? 4 : 5),
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
