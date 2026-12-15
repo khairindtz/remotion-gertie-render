@@ -13,13 +13,37 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: .74, sun: '#ffffff', sunI: 1.42, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', expo: 0.99, sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', expo: 1.04, sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', expo: 0.94, sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: .74, sun: '#ffffff', sunI: 1.42, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', expo: 0.96, sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   night:  { az: 200, el: 38, sky: '#8296cc', ground: '#5c5178', hemi: 1.30, sun: '#d4e0ff', sunI: 2.10, fog: '#5a68a0', fogNear: 35, fogFar: 300, skyTop: '#36447e', skyHor: '#8a8ac0', sat: 1.12, vig: .24, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.55, bounce: '#ff8a5c' },
 };
-export const lightFor=(S,f)=>{const c=LIGHTS[S.light],i=SHOTS.indexOf(S);if(f==null||i<1||f-S.a>23)return{...c};const p=LIGHTS[SHOTS[i-1].light];if(p===c)return{...c};const t=smooth((f-S.a+1)/24),o={...c},h=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16));for(const k in c){const a=p[k],b=c[k];if(+b===b&&+a===a)o[k]=lerp(a,b,t);else if(b[0]=='#'&&a&&a[0]=='#'){const A=h(a),B=h(b);o[k]='#'+A.map((v,j)=>Math.round(lerp(v,B[j],t)).toString(16).padStart(2,'0')).join('')}}return o}; // blend cahaya 24f ikut flight, fix luma jump malam-klinik
+// REPAIR 391 (15Des): blend light/exposure 36f berpusat di batas shot (14f sebelum
+// batas termasuk 2f gap + 22f sesudah), semua kunci termasuk yang absen di preset
+// (sunDisc/rim/bounce/expo) diblend dari default — tidak ada pop warna/flash.
+const LIGHT_DEF = { sunDisc: '#000000', sunSize: 0, rim: '#cfe4ff', bounce: '#ffd9b0', gain: '#ffffff', lift: '#000000', expo: 1 };
+export const lightFor = (S, f) => {
+  const i = SHOTS.indexOf(S);
+  if (f == null) return { ...LIGHT_DEF, ...LIGHTS[S.light] };
+  // batas terdekat: akhir shot ini (menuju berikutnya) atau awal shot ini
+  let pi = i - 1, ci = i, B = S.a;
+  if (i < SHOTS.length - 1 && f > SHOTS[i + 1].a - 15) { pi = i; ci = i + 1; B = SHOTS[i + 1].a; }
+  if (pi < 0 || f < B - 14 || f > B + 21) return { ...LIGHT_DEF, ...LIGHTS[S.light] };
+  const p = { ...LIGHT_DEF, ...LIGHTS[SHOTS[pi].light] }, c = { ...LIGHT_DEF, ...LIGHTS[SHOTS[ci].light] };
+  if (SHOTS[pi].light === SHOTS[ci].light) return c;
+  const t = smooth((f - (B - 14)) / 36), o = { ...c };
+  const h = (x) => [1, 3, 5].map((j) => parseInt(x.slice(j, j + 2), 16));
+  for (const k of new Set([...Object.keys(p), ...Object.keys(c)])) {
+    const a = p[k], b = c[k];
+    if (typeof a === 'number' && typeof b === 'number') o[k] = lerp(a, b, t);
+    else if (typeof a === 'string' && a[0] === '#' && typeof b === 'string' && b[0] === '#') {
+      const A = h(a), Bv = h(b);
+      o[k] = '#' + A.map((v, j) => Math.round(lerp(v, Bv[j], t)).toString(16).padStart(2, '0')).join('');
+    }
+  }
+  return o;
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.50,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -59,7 +83,10 @@ export const SHOTS = [
   SH('callback',87.75,90.25,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',90.32,92.91,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// REPAIR 391: gap 2f antar shot MENAHAN shot sebelumnya (kamera+aktor+cahaya
+// lanjut bergerak). Fallback lama ke shot terakhir = 2-frame color wipe tiap
+// transisi (luma dip ~70, jump 56,1) — akar cacat, bukan ditambal.
+export const shotAt = (f) => { let cur = SHOTS[0]; for (const s of SHOTS) { if (f >= s.a) cur = s; else break; } return cur; };
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
@@ -73,13 +100,15 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
+  const TRANS = 20; // REPAIR 391: flight koridor 20f di set baru, look+pos diblend dari shot lama, karakter/kejadian selalu di frame
   if (i > 0 && f - S.a < TRANS) {
     const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
     const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
     const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
-    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
-      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
+    const lookPrev = p.look.map((v, j) => v - pF[j]), lookCur = c.look.map((v, j) => v - F[j]);
+    const look = lerp3(lookPrev, lookCur, t).map((v, j) => v + F[j]);
+    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 4,
+      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 2, shadowAt: F, whip: Math.sin(t * Math.PI) };
   }
   return c;
 };
