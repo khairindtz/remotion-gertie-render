@@ -1053,7 +1053,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
-  marble: () => marbleProp(0.40, '#1246a8', '#e84393'), sheet: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
+  marble: () => marbleProp(0.30, '#1246a8', '#e84393'), sheet: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['MARBLE RUN', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
