@@ -12,6 +12,8 @@ jobs:
           name: rooftop-picnic-service-1080p
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: 49530948125
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Compress CRF26
         run: |
           ls -la
