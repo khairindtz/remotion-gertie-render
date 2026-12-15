@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['TUNE 1 STRING', 'TOWN LEANS!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['ROLL 1 MARBLE', 'TRACKS APPEAR!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -525,7 +525,7 @@ function buildSchool() {
   const g = setGroup('school');
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['TUNE A STRING', 'BUILDINGS LEAN!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['ROLL A MARBLE', 'STREETS DELIVER!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['TOWN LEANS!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['MARBLE TOWN!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -661,7 +661,7 @@ function buildOffice() {
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['LEANS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['ROLL ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -837,7 +837,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     // Kelereng kaca asli: bola kaca bening glossy, swirl/cat-eye warna di dalam, highlight putih.
     function marbleProp(scale = 1, colA = '#2470c8', colB = '#ffd94e') {
       const g = new THREE.Group(); const inner = grp(g, 0, 0, 0);
-      const glass = pbr({ color: '#cfe8f2', roughness: 0.06, metalness: 0.0, envMapIntensity: 2.0, transparent: true, opacity: 0.55 });
+      const glass = pbr({ color: '#cfe8f2', roughness: 0.06, metalness: 0.0, envMapIntensity: 2.0, transparent: true, opacity: 0.34 });
       add(sph(0.55, 36, 26), glass, 0, 0, 0, inner, { cast: false });
       // swirl cat-eye: pita melengkung warna di dalam kaca (ciri kelereng asli)
       for (let i = 0; i < 3; i++) {
@@ -845,7 +845,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           pbr({ color: i % 2 ? colB : colA, roughness: 0.25, envMapIntensity: 1.2 }), 0, 0, 0, inner, { cast: false });
         sw.rotation.set(i * 1.05, i * 0.7, i * 0.45); sw.scale.set(1, 1, 0.55);
       }
-      const core = add(sph(0.16, 18, 12), pbr({ color: colA, roughness: 0.2, envMapIntensity: 1.3 }), 0, 0, 0, inner, { cast: false });
+      const core = add(sph(0.24, 18, 12), pbr({ color: colA, roughness: 0.2, envMapIntensity: 1.3 }), 0, 0, 0, inner, { cast: false });
       core.scale.set(1, 0.72, 0.72);
       const hl = add(sph(0.10, 12, 9), emissive('#ffffff', 1.6), -0.30, 0.34, 0.42, inner, { cast: false });
       hl.scale.set(1, 0.65, 0.4);
@@ -991,8 +991,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const giant = reg(marbleProp(1.35, '#c0392b', '#ffd94e'), 2.55, -1.95, 0, 0.9);
       giant.position.y = 5.95; // kelereng raksasa walikota di atas corong
       const jar = reg(marbleJar(1.15), -2.75, -1.55, 0.4, 1.0);
-      const rampA = reg(trackRamp(4.6, '#e8a13a'), -0.6, -2.35, 0.12, 1.8); rampA.position.y = 2.05; rampA.rotation.z = -0.16;
-      const rampB = reg(trackRamp(4.2, '#2e9e8b'), 0.4, -1.15, -0.10, 1.7); rampB.position.y = 1.05; rampB.rotation.z = 0.15;
+      const rampA = reg(trackRamp(4.6, '#e8a13a'), -0.6, -3.25, 0.12, 1.8); rampA.position.y = 2.05; rampA.rotation.z = -0.16;
+      const rampB = reg(trackRamp(4.2, '#2e9e8b'), 0.4, -2.45, -0.10, 1.7); rampB.position.y = 1.05; rampB.rotation.z = 0.15;
       const stage = reg(stageProp2(0.9), 0.1, -6.1, 0, 2.6);
       let dock = null;
       if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp(), 2.9, 1.9, -0.35, 2.0);
@@ -1018,7 +1018,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           } else if (i < 5) { // ramp zigzag
             const dir = i === 3 ? 1 : -1;
             const u = dir > 0 ? t : 1 - t;
-            m.position.set(x - 0.6 + (u - 0.5) * 4.3, (i === 3 ? 2.62 - u * 0.72 : 1.62 - (1 - u) * 0.62), z - (i === 3 ? 2.35 : 1.15));
+            m.position.set(x - 0.6 + (u - 0.5) * 4.3, (i === 3 ? 2.62 - u * 0.72 : 1.62 - (1 - u) * 0.62), z - (i === 3 ? 3.25 : 2.45));
           } else { // lantai menuju toples
             m.position.set(x + 2.2 - t * 4.6, 0.24 + Math.abs(Math.sin(f * 0.14)) * 0.05, z - 0.55 + Math.sin(t * 6.28) * 0.35);
           }
@@ -1053,7 +1053,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
-  marble: () => marbleProp(0.62), sheet: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
+  marble: () => marbleProp(0.40, '#1246a8', '#e84393'), sheet: () => paperProp(['MARBLE RUN', '5 COINS'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['MARBLE RUN', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
