@@ -966,7 +966,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const trigger = picnicBasket(1.12, true);
       trigger.position.set(x + 1.22, 0.02, z + 1.25); trigger.rotation.y = -0.35; g.add(trigger);
       const hat = mayorHatPicnic(1.35);
-      hat.position.set(x + 1.5, 0, z + 1.15); hat.visible = false; g.add(hat);
+      hat.position.set(x + 1.15, 0, z + 1.05); hat.visible = false; g.add(hat);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
