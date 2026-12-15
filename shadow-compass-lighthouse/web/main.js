@@ -918,7 +918,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(new THREE.ConeGeometry(0.62, 0.62, 24), pbr({ color: '#2b2b33', roughness: 0.55 }), 0, 1.14, 0, lamp);
       add(sph(0.09, 12, 9), M.brass, 0, 1.52, 0, lamp, { cast: false });
       const beamPivot = grp(g, 0, H + 0.67, 0);
-      const beamMat = new THREE.MeshBasicMaterial({ color: '#ffe9a8', transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const beamMat = new THREE.MeshBasicMaterial({ color: '#ffe9a8', transparent: true, opacity: 0.24, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
       for (const s of [1, -1]) {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(1.55, 9.5, 24, 1, true), beamMat);
         cone.position.set(s * 4.75, -0.55, 0); cone.rotation.z = s > 0 ? Math.PI / 2 + 0.115 : -Math.PI / 2 - 0.115;
@@ -935,7 +935,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function sc386_shadowArrow(scale = 1) {
       const g = new THREE.Group();
-      const mat = new THREE.MeshBasicMaterial({ color: '#22303e', transparent: true, opacity: 0.42, depthWrite: false });
+      const mat = new THREE.MeshBasicMaterial({ color: '#22303e', transparent: true, opacity: 0.55, depthWrite: false });
       const body = new THREE.Mesh(new THREE.CircleGeometry(0.30, 20), mat);
       body.rotation.x = -Math.PI / 2; body.scale.set(1, 2.6, 1); body.position.set(0, 0.045, 0.55); g.add(body);
       const head = new THREE.Mesh(new THREE.CircleGeometry(0.24, 20), mat);
@@ -1004,7 +1004,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           x + lx, 0.03, z + lz, g, { cast: false }); blob.scale.set(bs, 1, bs * 0.7);
         items.push({ o, blob }); return o;
       };
-      const tower = reg(sc386_lighthouseProp(), 3.1, -5.2, -0.12, 1.5);
+      const tower = reg(sc386_lighthouseProp(), 2.35, -4.35, -0.12, 1.5); tower.scale.setScalar(1.18);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#e88ca0', '#8e3a5c', 'FLOWERS'],
         ['#9ad8a8', '#2e7a4e', 'MARKET'], ['#f2e2c4', '#7a5230', 'SCHOOL']];
       const houses = cols.map((c, i) => reg(sc386_houseRow(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
@@ -1021,7 +1021,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       const rollers = [
         { o: reg(sc386_lostKeyProp(1.15), -2.5, 0.9, 0.4, 0.55), home: -4.6, y: 0.28, spin: 1.0 },
-        { o: reg(sc386_topHatProp(1.05), 0.4, 1.25, -0.3, 0.55), home: -1.2, y: 0.05, spin: 0.7 },
+        { o: reg(sc386_topHatProp(0.78), 0.4, 0.55, -0.3, 0.45), home: -1.2, y: 0.05, spin: 0.7 },
         { o: reg(sc386_lostUmbrellaProp(1.0), 2.6, 0.75, 0.2, 0.7), home: 1.4, y: 0.30, spin: 0.85 },
       ];
       rollers.forEach((r) => { r.x0 = r.o.position.x; r.z0 = r.o.position.z; r.o.position.y = r.y; });
@@ -1069,7 +1069,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
-  compass: () => sc386_compassProp(0.85), sheet: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
+  compass: () => sc386_compassProp(0.68), sheet: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['SHADOW COMPASS', '5 COINS'], '#ffe9a8', '#1c3a5c'),
   apple: () => appleProp(),
 };
