@@ -1,0 +1,39 @@
+name: QA sneeze-snow-service v8 CRF30
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: sneeze-snow-service-1080p-crf30
+          path: dl
+          run-id: 49538101011
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: QA jump luma freeze loudness
+        run: |
+          ls -lh dl
+          V=$(ls dl/*.mp4 | head -1); echo "V=$V"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "$V"
+          sha256sum "$V"
+          python3 - "$V" << 'EOF'
+          import subprocess, sys, statistics
+          v=sys.argv[1]
+          for fps in (1,2):
+              raw=subprocess.run(["ffmpeg","-v","error","-i",v,"-vf",f"fps={fps},scale=54:96","-pix_fmt","gray","-f","rawvideo","-"],capture_output=True).stdout
+              n=len(raw)//(54*96); luma=[sum(raw[i*54*96:(i+1)*54*96])/(54*96) for i in range(n)]
+              jumps=[abs(luma[i+1]-luma[i]) for i in range(n-1)]
+              top=sorted(range(len(jumps)),key=lambda i:-jumps[i])[:6]
+              print(f"fps={fps} frames={n} luma_mean={statistics.mean(luma):.1f} median={statistics.median(luma):.1f} min={min(luma):.1f}@{luma.index(min(luma))/fps:.1f}s max={max(luma):.1f}@{luma.index(max(luma))/fps:.1f}s JUMPmax={max(jumps):.1f}")
+              for j in top: print(f"  jump {jumps[j]:.1f} @{j/fps:.1f}->{(j+1)/fps:.1f}s luma {luma[j]:.1f}->{luma[j+1]:.1f}")
+          EOF
+          ffmpeg -i "$V" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          ffmpeg -i "$V" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I:|Peak:)" | tail -2
