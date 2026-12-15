@@ -54,8 +54,8 @@ def roll():return mixs(noise(0.9,0.3,0.12,0.6),tone(140,90,0.9,0.22,0.5))
 CUES=[]
 for i,ln in enumerate(S["lines"]):
  a=float(ln["a"])
- CUES.append((pop() if i==0 else whoosh(),a+0.02,0.9 if i==0 else 0.45))
- CUES.append((shake(),a+0.55,0.6));CUES.append((grow(),a+1.35,0.5));CUES.append((splash(),a+1.95,0.4))
+ fn=[pop,whoosh,shake,grow,splash,roll,cheer][i%7] if i>0 else pop
+ CUES.append((fn(),a+0.02,0.55))  # SATU SFX per transisi
 sfx=np.zeros(N,np.float32)
 for sig,t0,g in CUES:
  i=int(t0*SR);j=min(N,i+len(sig))
