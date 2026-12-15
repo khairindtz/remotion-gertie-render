@@ -1,0 +1,32 @@
+name: Probe stills echo-tomorrow
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: echo-tomorrow
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: echo-tomorrow
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,360,438,517,595,674,753,831,910,992,1078,1161,1243,1325,1404,1486,1569,1651,1737,1823,1906,1984,2063,2145,2227,2306,2388,2475,2561,2643,2722,2800,2883,86,165,243,329,408,487,565"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echo-tomorrow-stills
+          path: |
+            echo-tomorrow/stills
+            echo-tomorrow/seq
+          retention-days: 3
