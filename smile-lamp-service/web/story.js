@@ -102,19 +102,20 @@ export const camAt = (f) => {
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     if (dist < 0.01) break;
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    let ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
-                  Math.max(p.pos[2], c.pos[2]) + 4.5];
+    let ctrl = [(p.pos[0] + c.pos[0]) / 2,
+                  Math.min(15, Math.max(p.pos[1], c.pos[1]) + 6.0 + dist * 0.25),
+                  Math.max(p.pos[2], c.pos[2]) + Math.min(10, 5 + dist * 0.15)];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
     // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
     // melewati ujung dinding (z<-14), baru masuk depan market dari selatan.
     if (SHOTS[i].id === 'school2') ctrl = [p.pos[0] - 1.0, 7.8, c.pos[2] - 0.5];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
+    const midLook = [(p.look[0] + c.look[0]) / 2, 2.4, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
+      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI), fromSet: SHOTS[i].set, toSet: SHOTS[i + 1].set };
   }
   return camRaw(shotAt(f), f);
 };

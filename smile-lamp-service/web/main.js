@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.865, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.845, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -1120,7 +1120,8 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
+    g.visible = C.fromSet ? (name === C.fromSet || name === C.toSet)
+      : name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
