@@ -589,7 +589,7 @@ function literal(li,off,t,u){litHide();const eu=eio(u);
   case 8:mayor();break;
   case 9:show('bus',off+0.6,-3.8,0,1.12);show('sh0',off-1.3,0.1,0.4,1.0);show('signA',off-1.7,-2.4,0.15,0.9);break;
   case 10:show('bus',off+1.4,-3.8,0,1.05);shadows(3,-2.1,0.4);crowdAt(crowd.slice(3,6),off-0.6,t);break;
-  case 11:show('bus',off-3.5+eu*7.5,3.05,0,0.95);shadows(2,-2.1,0.2);break;
+  case 11:show('bus',off-2.6+eu*5.2,-4.5,0,0.92);shadows(2,-2.1,0.2);break;
   case 12:show('table',off+1.3,-1.2,0);show('cake',off+1.3,-1.2,0,0.95,0.87);show('clock',off-1.65,-2.6,0.15,0.9);break;
   case 13:show('table',off+1.3,-1.1,0);show('cake',off+1.3,-1.1,0,1,0.87);break;
   case 14:show('table',off+1.25,-1.1,0);show('cake',off+1.45,-1.1,0,0.85,0.87);show('sh0',off+0.9,-1.0,0.5,1.02);break;
