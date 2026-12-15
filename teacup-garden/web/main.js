@@ -879,15 +879,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       const steam = [];
       for (let i = 0; i < 3; i++) {
-        const s = add(new THREE.TorusGeometry(0.10 + i * 0.035, 0.022, 8, 22, Math.PI * 1.3),
-          new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.55, depthWrite: false }),
+        const s = add(sph(0.075 + i * 0.03, 12, 9),
+          new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.5, depthWrite: false }),
           -0.08 + i * 0.08, 0.52 + i * 0.20, 0, cupG, { cast: false });
-        s.rotation.z = 0.7 + i * 0.5; steam.push(s);
+        s.scale.y = 1.35; steam.push(s);
       }
       // aliran teh menuang dari bibir kiri cangkir
-      const stream = add(cyl(0.020, 0.030, 0.95, 10),
-        pbr({ color: '#d98a2e', roughness: 0.1, transparent: true, opacity: 0.9, envMapIntensity: 1.6 }),
-        -0.52, -0.18, 0.05, cupG, { cast: false });
+      const stream = add(cyl(0.011, 0.018, 0.72, 8),
+        pbr({ color: '#b45a1e', roughness: 0.1, transparent: true, opacity: 0.8, envMapIntensity: 1.6 }),
+        -0.50, -0.08, 0.05, cupG, { cast: false });
       stream.rotation.z = 0.30;
       const splash = add(sph(0.09, 12, 8), pbr({ color: '#e8a84e', roughness: 0.15, transparent: true, opacity: 0.85 }),
         -0.66, -0.62, 0.05, cupG, { cast: false }); splash.scale.y = 0.4;
@@ -912,9 +912,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const a = -0.8 + i * 0.32;
         add(sph(0.05, 10, 8), pbr({ color: '#e86a9a', roughness: 0.4 }), Math.sin(a) * 0.36, -0.05 + (i % 2) * 0.14, Math.cos(a) * 0.315, g, { cast: false }).scale.z = 0.4;
       }
-      const stream = add(cyl(0.016, 0.024, 0.55, 8),
-        pbr({ color: '#d98a2e', roughness: 0.1, transparent: true, opacity: 0.9 }), -0.70, 0.12, 0, g, { cast: false });
-      stream.rotation.z = 0.22; g.userData = { stream };
+      g.userData = {};
       g.scale.setScalar(scale); return g;
     }
     function cupProp(scale = 1) {
@@ -1054,12 +1052,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       for (let i = 0; i < 46; i++) {
         const gx = -5 + ((i * 37 + off * 13) % 100) / 10, gz = 2.1 - ((i * 53) % 52) / 10;
-        const tuft = add(new THREE.ConeGeometry(0.09, 0.34, 5), i % 2 ? M.leaf2 : M.leaf, x + gx, 0.16, z + gz, g, { cast: false });
+        const tuft = add(new THREE.ConeGeometry(0.055, 0.20, 5), i % 2 ? M.leaf2 : M.leaf, x + gx, 0.09, z + gz, g, { cast: false });
         tuft.rotation.z = ((i * 29) % 10 - 5) * 0.05;
       }
       const sugar = [];
       for (let i = 0; i < 42; i++) {
-        const cube = add(box(0.10, 0.10, 0.10), M.paper,
+        const cube = add(box(0.15, 0.15, 0.15), i % 3 ? M.paper : toon({ color: '#f2a0c0' }),
           x - 3.6 + ((i * 41) % 72) / 10, 2 + (i % 7) * 0.55, z - 0.4 - ((i * 31) % 30) / 10, g, { cast: false });
         cube.rotation.set(i, i * 1.7, i * 0.6); sugar.push(cube);
       }
