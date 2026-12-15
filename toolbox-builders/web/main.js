@@ -952,7 +952,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(2.75, 0.12, 0.10), M.wood, 0, 0.22, -0.55, g);
       add(tbox(2.6, 0.08, 0.95, 1.6), M.plank, 0, 0.30, 0, g); // rak bawah
       for (let i = 0; i < 4; i++) add(box(0.85, 0.09, 0.22), M.wood, -0.9 + (i % 2) * 0.1, 0.40 + i * 0.10, -0.15, g); // papan lumber
-      sign(g, ['TOOLBOX BUILDERS'], 2.35, 0.34, 0, 0.62, 0.70, { bg: '#1c3a5c', fg: '#ffd94e', border: '#ffd94e' });
+      sign(g, ['TOOLBOX BUILDERS'], 1.85, 0.28, 0, 0.62, 0.70, { bg: '#1c3a5c', fg: '#ffd94e', border: '#ffd94e' });
       return g;
     }
     function townBuilding(w, h, col, roofCol, signTxt) {
@@ -996,7 +996,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const tb = toolboxProp(0.55); tb.position.set(0.95, 0.78, 0.25); tb.rotation.y = -0.4; tbl.add(tb);
       }
       // meja kerja hero foreground kanan: toolbox terbuka + rumah mini dibangun perkakas melayang
-      const bench = reg(workbenchProp(), 1.08, 0.30, -0.14, 1.9);
+      const bench = reg(workbenchProp(), 0.55, -0.95, -0.10, 1.9);
       const heroBox = toolboxProp(0.76); heroBox.position.set(-0.98, 0.97, -0.08); heroBox.rotation.y = 0.18; bench.add(heroBox);
       const heroHouse = miniHouse(1.02); heroHouse.position.set(0.52, 0.97, 0.05); heroHouse.rotation.y = -0.12; bench.add(heroHouse);
       // perkakas pekerja melayang (tanpa tangan!) di sekitar rumah mini
@@ -1010,11 +1010,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const giantBox = reg(toolboxProp(1.85), 2.55, -2.30, -0.22, 2.1);
       const giantHouse = reg(miniHouse(1.9, '#f7e8c8', '#2e5c6e'), 0.35, -2.70, 0.10, 1.7);
       // toolbox kosong + terbalik dengan rumah miring aneh
-      const emptyBox = reg(toolboxProp(0.80, true), -2.35, 0.15, 0.35, 1.0);
-      const flipBox = reg(toolboxProp(0.80, true), -1.25, 0.75, -0.3, 1.0);
+      const emptyBox = reg(toolboxProp(0.80, true), -2.05, -0.55, 0.35, 1.0);
+      const flipBox = reg(toolboxProp(0.80, true), -1.05, -0.05, -0.3, 1.0);
       const crooked = reg(miniHouse(0.85, '#e8d8f7', '#5c3a8e'), -1.85, -1.05, 0.25, 1.0);
       // twist: rumah mini berisi toolbox lebih kecil yang membuka
-      const nestedHouse = reg(miniHouse(1.05, '#fff2d8', '#c0453e'), 1.55, 0.55, -0.18, 1.15);
+      const nestedHouse = reg(miniHouse(1.05, '#fff2d8', '#c0453e'), 1.20, -0.75, -0.18, 1.15);
       const nestedBox = toolboxProp(0.42); nestedBox.position.set(0, 0.16, 0.78); nestedHouse.add(nestedBox);
       const tinyHouse = miniHouse(0.30, '#d8f2e8', '#159a8c'); tinyHouse.position.set(0.55, 0.10, 0.95); nestedHouse.add(tinyHouse);
       const sparks = [];
