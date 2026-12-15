@@ -16,9 +16,9 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#b08a64', skyHor: '#eedcb8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.0, sun: '#ffffff', sunI: 1.8, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  night:  { az: 200, el: 38, sky: '#93a4d8', ground: '#5c5474', hemi: 1.45, sun: '#c8d8ff', sunI: 2.25, fog: '#5a628e', fogNear: 0.32, fogFar: 300, skyTop: '#333f74', skyHor: '#7d79b2', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 // REPAIR 326 (luma jump 66,2): cahaya TIDAK snap di batas shot. Blend penuh
@@ -27,18 +27,14 @@ export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const mixHex = (a, b, t) => '#' + hexRgb(a).map((v, i) => Math.round(lerp(v, hexRgb(b)[i], t)).toString(16).padStart(2, '0')).join('');
 const LIGHT_DEFAULTS = { sunDisc: '#000000', sunSize: 0, rim: '#cfe4ff', bounce: '#ffd9b0', gain: '#ffffff', lift: '#000000' };
-export const lightAt = (f) => {
-  for (let i = 0; i < SHOTS.length - 1; i++) {
-    const b = SHOTS[i].b, T0 = b - 24, T1 = b + 48;
-    if (f < T0 || f > T1) continue;
-    const A = { ...LIGHT_DEFAULTS, ...LIGHTS[SHOTS[i].light] }, B = { ...LIGHT_DEFAULTS, ...LIGHTS[SHOTS[i + 1].light] };
-    if (SHOTS[i].light === SHOTS[i + 1].light) return A;
-    const t = smooth((f - T0) / (T1 - T0)), out = {};
-    for (const k of Object.keys(B)) out[k] = typeof B[k] === 'number' ? lerp(A[k], B[k], t) : mixHex(A[k], B[k], t);
-    return out;
-  }
-  return { ...LIGHT_DEFAULTS, ...lightFor(shotAt(f)) };
-};
+export const lightAt=(f)=>{ // v9 blend antar titik-tengah shot, lintas flight/cut terang
+  const mix=(A0,B0,t)=>{const A={...LIGHT_DEFAULTS,...A0},B={...LIGHT_DEFAULTS,...B0},o={};
+    for(const k of Object.keys(B))o[k]=typeof B[k]==='number'?lerp(A[k],B[k],t):mixHex(A[k],B[k],t);return o;};
+  let i=SHOTS.findIndex(sh=>f>=sh.a&&f<=sh.b);if(i<0)i=SHOTS.length-1;
+  const mid=j=>(SHOTS[j].a+SHOTS[j].b)/2;
+  if(f<mid(i)&&i>0)return mix(LIGHTS[SHOTS[i-1].light],LIGHTS[SHOTS[i].light],smooth(clamp((f-mid(i-1))/Math.max(1,mid(i)-mid(i-1)))));
+  if(f>=mid(i)&&i<SHOTS.length-1)return mix(LIGHTS[SHOTS[i].light],LIGHTS[SHOTS[i+1].light],smooth(clamp((f-mid(i))/Math.max(1,mid(i+1)-mid(i)))));
+  return {...LIGHT_DEFAULTS,...LIGHTS[SHOTS[i].light]};};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),
@@ -116,16 +112,16 @@ export const camAt = (f) => {
     const dist = Math.hypot(cStart.pos[0] - pEnd.pos[0], cStart.pos[2] - pEnd.pos[2]);
     if (dist < 0.01) continue;
     const inter = dist >= 8;
-    const T0 = inter ? b - 16 : b - 10, T1 = inter ? b + 38 : b + 26;
+    const T0 = inter ? b - 20 : b - 10, T1 = inter ? b + 44 : b + 26;
     if (f < T0 || f > T1) continue;
     const p = camRaw(A, Math.max(A.a, T0)), c = camRaw(B, Math.min(B.b, T1));
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
     let pos;
     if (inter) {
       const o = SETPOS[A.set], d = SETPOS[B.set];
-      const gateOut = [p.pos[0], 10.8, o[1] + 7.2], exitHi = [p.pos[0], 11.2, o[1] + 10.5];
-      const entryHi = [c.pos[0], 11.2, d[1] + 10.5], gateIn = [c.pos[0], 10.8, d[1] + 7.2];
-      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(14.5, 11.5 + dist * 0.05),
+      const gateOut = [p.pos[0], 7.6, o[1] + 7.2], exitHi = [p.pos[0], 8.0, o[1] + 10.5];
+      const entryHi = [c.pos[0], 8.0, d[1] + 10.5], gateIn = [c.pos[0], 7.6, d[1] + 7.2];
+      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(9.2, 8.0 + dist * 0.03),
                       (gateOut[2] + gateIn[2]) / 2 + 7];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
       pos[1] = Math.max(pos[1], 1.35);
@@ -138,15 +134,8 @@ export const camAt = (f) => {
     // tanah/atap): frame berisi langit+bangunan+karakter tujuan, luma stabil,
     // tidak ada frame kosong dinding/tanah.
     let look;
-    if (inter) {
-      // Pandangan flight = arah terbang menuju set tujuan (horizon kota),
-      // bukan titik tanah di bawah kamera. Blend masuk dari look asal,
-      // blend keluar ke look tujuan saat turun masuk gerbang.
-      const dx = c.look[0] - pos[0], dz = c.look[2] - pos[2];
-      const dl = Math.max(1, Math.hypot(dx, dz));
-      const ahead = [pos[0] + dx / dl * 18, pos[1] - 2.2, pos[2] + dz / dl * 18];
-      look = lerp3(p.look, ahead, smooth(clamp(t / 0.18)));
-      look = lerp3(look, c.look, smooth(clamp((t - 0.68) / 0.32)));
+    if (inter) { // v9 look selalu ke karakter tujuan, bukan atap/horizon kosong
+      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 1.1;
     } else {
       const midLook = [c.look[0], 2.4, c.look[2]];
       look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
@@ -310,9 +299,11 @@ const OUTFIT_OF = (kind) => kind === 'milo' ? MILO : kind === 'doc' ? MILO_DOC :
 const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === 'neigh' ? 'neighbor'
   : kind === 'boss' ? 'boss' : kind === 'student' ? 'student' : kind === 'seller' ? 'seller'
   : kind === 'poli' ? 'politician' : null;
-export const actorsAt = (f, T) => { const S = shotAt(f);
-  return castAt(S, f).map(([kind, dx, dz, o], i) =>
-    actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
+export const actorsAt=(f,T)=>{const S=shotAt(f); // v9 kedua cast saat flight antar-set
+  const one=(Sh,off)=>castAt(Sh,f).map(([kind,dx,dz,o],i)=>actor(T,f,OUTFIT_OF(kind),WHO_OF(kind),Sh.set,dx,dz,{seed:3+(i+off)*7,...o}));
+  for(let i=0;i<SHOTS.length-1;i++){const A=SHOTS[i],B=SHOTS[i+1];
+    if(A.set!==B.set&&f>=A.b-20&&f<=A.b+44)return[...one(A,0),...one(B,20)];}
+  return one(S,0);};
 const HELD = { hook: ['homework', 'neigh', 'R', 'holdUp'], patient: ['homework', 'boss', 'R', 'holdUp'],
   machine: ['icepack', 'doc', 'L', 'holdUp'], laugh: ['homework', 'milo', 'R', 'holdUp'],
   callback2: ['homework', 'milo', 'R', 'holdUp'], soup2: ['soup', 'milo', 'R', 'holdUp'],

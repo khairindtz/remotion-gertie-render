@@ -10,28 +10,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install playwright-core
+      - name: Install playwright-core + PIL
         working-directory: sneeze-snow-service
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Probe repair326 still tengah + sampel 15f se-video + seq transisi terburuk
+          python3 -c "import PIL" || sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+      - name: Probe v9 transisi bermasalah + luma step15 se-video
         working-directory: sneeze-snow-service
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
-          echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,38,212,378,616,880,1153,1418,1682,1937,2193,2435,2614,2865,3039"
-          timeout 2400 node render.mjs probe15 "0-3081" 15
-          timeout 900 node render.mjs seq "1960-2030" 3
-          timeout 900 node render.mjs seq2 "2290-2360" 3
-          timeout 900 node render.mjs seq3 "316-386" 3
+          timeout 2400 node render.mjs probe15 "0-3081" 15 0.85
+          python3 - <<'EOF'
+          from PIL import Image
+          import os, statistics
+          fs=sorted(os.listdir('probe15')); luma=[]
+          for fn in fs:
+              im=Image.open(f'probe15/{fn}').convert('L').resize((54,96))
+              px=list(im.getdata()); luma.append(sum(px)/len(px))
+          jumps=[(abs(luma[i+1]-luma[i]),i*0.5,luma[i],luma[i+1]) for i in range(len(luma)-1)]
+          lines=[f"n={len(luma)} mean={statistics.mean(luma):.1f} median={statistics.median(luma):.1f} min={min(luma):.1f}@{luma.index(min(luma))*0.5} max={max(luma):.1f}@{luma.index(max(luma))*0.5}"]
+          lines+=[f"jump {j:.1f} @{t:.1f}s {a:.1f}->{b:.1f}" for j,t,a,b in sorted(jumps,reverse=True)[:12]]
+          lines+=[f"{i*0.5:.1f} {v:.1f}" for i,v in enumerate(luma)]
+          open('luma.txt','w').write("\n".join(lines)); print("\n".join(lines[:13]))
+          sel=[300,720,750,1095,1830,1875,1890,1920,1980,2040]
+          sheet=Image.new('RGB',(270*5,480*2))
+          for k,f in enumerate(sel):
+              im=Image.open(f'probe15/f{f:04d}.jpg').resize((270,480))
+              sheet.paste(im,((k%5)*270,(k//5)*480))
+          sheet.save('probe-contact.jpg',quality=82)
+          EOF
       - uses: actions/upload-artifact@v4
         with:
           name: sneeze-snow-service-stills
           path: |
-            sneeze-snow-service/stills
-            sneeze-snow-service/seq
-            sneeze-snow-service/seq2
-            sneeze-snow-service/seq3
-            sneeze-snow-service/probe15
-          retention-days: 3
+            sneeze-snow-service/probe-contact.jpg
+            sneeze-snow-service/luma.txt
+          retention-days: 2
