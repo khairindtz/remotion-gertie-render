@@ -1,0 +1,32 @@
+name: Probe stills clap-lamp-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: clap-lamp-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: clap-lamp-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,13,45,43,132,221,310,394,472,550,634,717,796,874,957,1041,1119,1197,1276,1351,1426,1505,1583,1666,1750,1828,1906,1985,2063,2141,2219,2303,2386,2465,2543,2621,2699,2783,2866,97,186,275,364,442,520,598"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clap-lamp-service-stills
+          path: |
+            clap-lamp-service/stills
+            clap-lamp-service/seq
+          retention-days: 3
