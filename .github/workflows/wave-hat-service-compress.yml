@@ -1,0 +1,30 @@
+name: Compress wave-hat-service final
+on:
+  workflow_dispatch:
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wave-hat-service-1080p
+          run-id: 49490937276
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-encode crf26 + verify source sha
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ls -la
+          echo "8d8f2850c50cbc41d97c88729e7846302b01b0f9b967962324707cc6a467f156  wave-hat-service-1080p-final-subbed.mp4" | sha256sum -c -
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 wave-hat-service-1080p-final-subbed.mp4
+          ffmpeg -v error -y -i wave-hat-service-1080p-final-subbed.mp4 -c:v libx264 -preset slow -crf 26 -maxrate 3500k -bufsize 7000k -pix_fmt yuv420p -c:a copy -movflags +faststart wave-hat-service-1080p-final-subbed-c.mp4
+          mv wave-hat-service-1080p-final-subbed-c.mp4 wave-hat-service-1080p-final-subbed.mp4
+          sha256sum wave-hat-service-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 wave-hat-service-1080p-final-subbed.mp4
+          ffmpeg -i wave-hat-service-1080p-final-subbed.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
+          ffmpeg -i wave-hat-service-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wave-hat-service-1080p-c
+          path: wave-hat-service-1080p-final-subbed.mp4
+          retention-days: 3
