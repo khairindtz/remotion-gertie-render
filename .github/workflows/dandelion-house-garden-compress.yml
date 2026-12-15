@@ -1,0 +1,45 @@
+name: Compress dandelion-house-garden CRF26
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: dandelion-house-garden-1080p
+          run-id: 49529197819
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - name: Compress CRF26 + QA
+        run: |
+          ls -l dl
+          ffmpeg -v error -y -i dl/dandelion-house-garden-1080p-final-subbed.mp4 -c:v libx264 -preset medium -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart dandelion-house-garden-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 dandelion-house-garden-1080p-final-subbed.mp4
+          ffmpeg -i dandelion-house-garden-1080p-final-subbed.mp4 -map 0:a -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+          ffmpeg -i dandelion-house-garden-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          python3 - <<'PYEOF'
+          import subprocess, statistics
+          p=subprocess.Popen(["ffmpeg","-v","error","-i","dandelion-house-garden-1080p-final-subbed.mp4","-vf","fps=1,scale=108:192,format=gray","-f","rawvideo","-"],stdout=subprocess.PIPE)
+          lumas=[]; n=108*192
+          while True:
+              buf=p.stdout.read(n)
+              if len(buf)<n: break
+              lumas.append(sum(buf)/n)
+          p.wait()
+          print(len(lumas),"luma/dtk min/med/max",round(min(lumas),1),round(statistics.median(lumas),1),round(max(lumas),1))
+          print("jump maks",round(max(abs(lumas[i]-lumas[i-1]) for i in range(1,len(lumas))),1),
+                "jump>40",[(i,round(abs(lumas[i]-lumas[i-1]),1)) for i in range(1,len(lumas)) if abs(lumas[i]-lumas[i-1])>40])
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dandelion-house-garden-final-small
+          path: dandelion-house-garden-1080p-final-subbed.mp4
+          retention-days: 3
