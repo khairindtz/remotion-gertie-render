@@ -1058,7 +1058,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // kursi hero di bawah aktor duduk; hook/callback/fly benar-benar berjalan pergi
         const pos = HERO_CHAIR_POS[W2.shot] || [0, 0.5];
         let hx = pos[0], hz = pos[1] - 0.18;
-        if (W2.shot === 'hook' || W2.shot === 'callback') hx = -1.15 + W2.k * 1.55;
+        if (W2.shot === 'hook' || W2.shot === 'callback') hx = -0.55 + W2.k * 1.30;
         if (W2.shot === 'fly') hx = -1.6 + W2.k * 2.2;
         hero.position.set(hx, Math.abs(Math.sin(f * 0.30)) * (calm ? 0.02 : 0.05), hz);
         hero.rotation.y = (W2.shot === 'hook' || W2.shot === 'fly') ? 0.35 : 0.08;

@@ -138,7 +138,7 @@ function castAt(S, f) {
         R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth', bob: Math.abs(Math.sin(f * 0.16 + i * 1.7)) * 0.045 });
   };
   switch (S.id) {
-    case 'hook': milo(-1.15 + k * 1.55, 1.05, { expr: 'shock', s: 1.12, R: 'point', L: 'hip', blink: 0, pose: 'sit', ground: 0.95, bob: 0.02, });
+    case 'hook': milo(-0.55 + k * 1.30, 1.05, { expr: 'shock', s: 1.12, R: 'point', L: 'hip', blink: 0, pose: 'sit', ground: 0.95, bob: 0.02, });
       neigh(0.68, 0.45, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'holdUp', look: -0.4 }); break;
     case 'hook2': milo(-0.75, 0.7, { expr: 'grin', R: gest(f, 'point', 'up', 0.14), L: 'hip', pose: 'sit', ground: 0.95, bob: 0.02, });
       neigh(0.85, 0.3, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); ex(2, 2.1, -0.7, { ear: 0.35 }); break;
@@ -215,7 +215,7 @@ function castAt(S, f) {
     case 'fly': doc(lerp(-1.6, 0.6, k), 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'up', roll: Math.sin(f * 0.08) * 0.08, s: 1.12, pose: 'sit', ground: 0.95, bob: 0.02, }); break;
     case 'laugh': neigh(0.72, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); doc(-0.55, 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'wave', s: 1.22, pose: 'sit', ground: 0.95, bob: 0.02, }); break;
     case 'callback': { const down = smooth(clamp(k / 0.85));
-      doc(-1.15 + k * 1.55, 0.85, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'point', s: 1.1, pose: 'sit', ground: 0.95, bob: 0.02, });
+      doc(-0.55 + k * 1.30, 0.85, { expr: 'laugh', ear: 0.35, earFlap: 0, L: 'up', R: 'point', s: 1.1, pose: 'sit', ground: 0.95, bob: 0.02, });
       neigh(0.95, 0.4, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'holdUp', blink: 0 }); break; }
     case 'cta': doc(-0.55, 0.8, { expr: 'wink', ear: 0.35, earFlap: 0, R: 'wave', L: 'thumb', s: 1.1, pose: 'sit', ground: 0.95, bob: 0.02, });
       neigh(0.72, 0.35, { expr: 'laugh', ear: 0.35, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
