@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['IT RETURNS!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['BUILDINGS SWAP!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -992,11 +992,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const off = opts.off || 0;
       // HERO: Town Hall <-> Bakery bertukar tempat di atas plinth, simpul raksasa tengah
-      const plinthL = add(cyl(0.95, 1.05, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x - 1.85, 0.11, z + 0.9, g);
-      const plinthR = add(cyl(0.95, 1.05, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x + 1.85, 0.11, z + 0.9, g);
-      const hall = townHallMini(0.92); g.add(hall);
-      const bake = bakeryMini(0.92); g.add(bake);
-      const heroKnot = ropeKnot(1.15); g.add(heroKnot);
+      const plinthL = add(cyl(0.80, 0.90, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x - 2.15, 0.11, z + 0.15, g);
+      const plinthR = add(cyl(0.80, 0.90, 0.22, 24), pbr({ color: '#b8a888', roughness: 0.8 }), x + 2.15, 0.11, z + 0.15, g);
+      const hall = townHallMini(0.70); g.add(hall);
+      const bake = bakeryMini(0.70); g.add(bake);
+      const heroKnot = ropeKnot(0.52); g.add(heroKnot);
       const heroItems = {};
       for (const [name, build] of Object.entries(ITEM_BUILD)) {
         const it = build(); it.visible = false; g.add(it); heroItems[name] = it;
@@ -1025,8 +1025,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           cz: z - 4.8 + (i % 4) * 1.1, rx: 1.6 + (i % 3) * 0.5, phase: i * 0.53 + off * 0.07,
           speed: 0.16 + (i % 4) * 0.03 });
       }
-      ropeStack(g, x - 3.9, z + 1.5);
-      ropeStack(g, x + 2.9, z + 1.7);
+      ropeStack(g, x - 4.4, z + 1.1);
+      ropeStack(g, x + 3.4, z + 1.3);
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
         g.visible = on; if (!on) return;
@@ -1034,21 +1034,21 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // swap hero: k 0..1 satu pertukaran penuh; ease lembut, melengkung naik
         const sw = 0.5 - 0.5 * Math.cos(Math.min(1, W2.k * 1.08) * Math.PI);
         const arc = Math.sin(sw * Math.PI);
-        hall.position.set(x - 1.85 + sw * 3.7, 0.22 + arc * 1.15, z + 0.9 - arc * 0.55);
-        bake.position.set(x + 1.85 - sw * 3.7, 0.22 + arc * 1.35, z + 0.9 + arc * 0.55);
+        hall.position.set(x - 2.15 + sw * 4.3, 0.22 + arc * 1.05, z + 0.15 - arc * 0.5);
+        bake.position.set(x + 2.15 - sw * 4.3, 0.22 + arc * 1.25, z + 0.15 + arc * 0.5);
         hall.rotation.y = Math.sin(sw * Math.PI) * 0.35;
         bake.rotation.y = -Math.sin(sw * Math.PI) * 0.35;
         hall.rotation.z = Math.sin(f * 0.06) * 0.02 * (0.3 + arc);
         bake.rotation.z = Math.cos(f * 0.055) * 0.02 * (0.3 + arc);
-        heroKnot.position.set(x, 1.55 + Math.sin(f * 0.07) * 0.10, z + 1.55);
+        heroKnot.position.set(x, 2.35 + Math.sin(f * 0.07) * 0.08, z + 0.55);
         heroKnot.rotation.y = f * 0.012;
         const pop = 1 + Math.sin(Math.min(1, W2.k * 1.08) * Math.PI) * 0.22;
-        heroKnot.scale.setScalar(1.15 * pop);
+        heroKnot.scale.setScalar(0.52 * pop);
         const itemName = SHOT_ITEM[W2.shot] || 'knot';
         for (const [name, it] of Object.entries(heroItems)) {
           it.visible = name === itemName;
-          if (it.visible) { it.position.set(x, 3.05 + Math.sin(f * 0.08) * 0.08, z + 1.35);
-            it.scale.setScalar(name === 'shoe' ? 1.15 : 1.25);
+          if (it.visible) { it.position.set(x, 3.35 + Math.sin(f * 0.08) * 0.08, z + 0.45);
+            it.scale.setScalar(name === 'shoe' ? 0.95 : 1.0);
             it.rotation.y = Math.sin(f * 0.05) * 0.35; it.rotation.z = Math.sin(f * 0.07) * 0.08; }
         }
         knotters.forEach((t, i) => {
