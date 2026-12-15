@@ -19,7 +19,7 @@ export const LIGHTS = {
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, gain: '#ddd6ca' },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, gain: '#cfd6d4' },
   marketDay: { az: 135, el: 48, sky: '#b9cbe8', ground: '#7a7260', hemi: 0.96, sun: '#fff1dc', sunI: 2.12, fog: '#c4d6ee', fogNear: 0.32, fogFar: 420, skyTop: '#3570c4', skyHor: '#bcd4f0', sat: 1.1, vig: 0.3, shadowExt: 15, rimI: 1.05, bounceI: 0.36, gain: '#efe9dd' },
-  night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c', gain: '#ddd8ce' },
+  night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 // Exposure crossfade: preset cahaya diinterpolasi sepanjang jendela transisi
@@ -108,14 +108,14 @@ export const camAt = (f) => {
     // rally2->hats2: bow selatan menabrak panggung rally gelap; lurus utara.
     if (SHOTS[i].id === 'rally2') ctrl = [p.pos[0], 12, c.pos[2]];
     // idea->clinic: timur dulu di selatan clinic, lalu masuk depan interior.
-    if (SHOTS[i].id === 'idea') ctrl = [c.pos[0], 12, p.pos[2]];
+    if (SHOTS[i].id === 'idea') ctrl = [c.pos[0], 8, p.pos[2]];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
     // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
     // melewati ujung dinding (z<-14), baru masuk depan market dari selatan.
     if (SHOTS[i].id === 'school2') ctrl = [p.pos[0] - 1.0, 7.8, c.pos[2] - 0.5];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [(p.look[0] + c.look[0]) / 2, 2.4, (p.look[2] + c.look[2]) / 2];
+    const midLook = [(p.look[0] + c.look[0]) / 2, 1.7, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
