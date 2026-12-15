@@ -1045,8 +1045,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       crateStack(g, x - 3.6, z + 1.35);
       crateStack(g, x + 2.55, z + 1.55);
       // bumerang cadangan di tanah dekat kaki (grip/standby terbaca)
-      for (let i = 0; i < 3; i++) { const bm = boomerangMesh(0.9, TIP_COLS[(i + off + 2) % 6]);
-        bm.position.set(x - 1.9 + i * 0.55, 0.10, z + 2.15); bm.rotation.set(-1.25, 0, i * 0.7); g.add(bm); }
+      for (let i = 0; i < 3; i++) { const bm = boomerangMesh(0.6, TIP_COLS[(i + off + 2) % 6]);
+        bm.position.set(x - 1.9 + i * 0.55, 0.08, z + 1.55); bm.rotation.set(-1.25, 0, i * 0.7); g.add(bm); }
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
         g.visible = on; if (!on) return;
@@ -1056,7 +1056,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // shot returning mulai tepat saat kembali membawa benda (hook terbaca <1dtk)
         const ph = (returning ? 0.16 : 0.0) + W2.k * 0.96;
         const ang = -Math.PI / 2 + (ph % 1) * Math.PI * 2;
-        const hx = x - 0.05 + Math.cos(ang) * 1.35;
+        const hx = x - 0.45 + Math.cos(ang) * 1.35;
         const hy = 2.35 + Math.sin(ang) * 0.80;
         hero.position.set(hx, hy, z + 1.05 + Math.cos(ang * 2) * 0.22);
         heroBoom.rotation.z = f * 0.52;
