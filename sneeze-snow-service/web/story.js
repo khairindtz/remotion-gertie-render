@@ -21,6 +21,24 @@ export const LIGHTS = {
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+// REPAIR 326 (luma jump 66,2): cahaya TIDAK snap di batas shot. Blend penuh
+// (warna+angka+arah matahari) selama 72 frame mengelilingi batas, jadi
+// exposure/sky/fog berubah gradual seperti senja/fajar, bukan lompat.
+const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const mixHex = (a, b, t) => '#' + hexRgb(a).map((v, i) => Math.round(lerp(v, hexRgb(b)[i], t)).toString(16).padStart(2, '0')).join('');
+const LIGHT_DEFAULTS = { sunDisc: '#000000', sunSize: 0, rim: '#cfe4ff', bounce: '#ffd9b0', gain: '#ffffff', lift: '#000000' };
+export const lightAt = (f) => {
+  for (let i = 0; i < SHOTS.length - 1; i++) {
+    const b = SHOTS[i].b, T0 = b - 24, T1 = b + 48;
+    if (f < T0 || f > T1) continue;
+    const A = { ...LIGHT_DEFAULTS, ...LIGHTS[SHOTS[i].light] }, B = { ...LIGHT_DEFAULTS, ...LIGHTS[SHOTS[i + 1].light] };
+    if (SHOTS[i].light === SHOTS[i + 1].light) return A;
+    const t = smooth((f - T0) / (T1 - T0)), out = {};
+    for (const k of Object.keys(B)) out[k] = typeof B[k] === 'number' ? lerp(A[k], B[k], t) : mixHex(A[k], B[k], t);
+    return out;
+  }
+  return { ...LIGHT_DEFAULTS, ...lightFor(shotAt(f)) };
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),
@@ -72,24 +90,53 @@ function camRaw(S, f) {
     fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.35,
     shadowAt: F };
 }
+// REPAIR 326 koridor flight: antar-set lewat GERBANG SELATAN terbuka tiap set
+// (naik di atas atap/dinding 6,4-9,8 di z+7,2, cruise tinggi menyorot kota,
+// turun masuk gerbang selatan set tujuan). Tidak menembus dinding/atap,
+// tidak menyapu backdrop tetangga, jendela 54 frame lebih gentler dari 36.
+// Satu set: lengkung kecil saja, tidak mundur ke backdrop tetangga.
+const catmull = (pts, t) => {
+  const P = [pts[0], ...pts, pts[pts.length - 1]], seg = [];
+  let total = 0;
+  for (let i = 0; i < P.length - 3; i++) {
+    const l = Math.hypot(P[i + 2][0] - P[i + 1][0], P[i + 2][1] - P[i + 1][1], P[i + 2][2] - P[i + 1][2]);
+    seg.push(l); total += l;
+  }
+  let d = t * total, i = 0;
+  while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; }
+  const u = seg[i] ? clamp(d / seg[i]) : 0;
+  return [0, 1, 2].map((j) => { const p0 = P[i][j], p1 = P[i + 1][j], p2 = P[i + 2][j], p3 = P[i + 3][j];
+    return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+      + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u); });
+};
 export const camAt = (f) => {
-  // Transisi 24 frame berpusat di batas shot: kamera mundur ke sisi terbuka set,
-  // naik melengkung di atas atap menyorot rumah-rumah sepanjang jalan, lalu turun
-  // masuk sisi terbuka set tujuan. Jalur benar: tidak menembus dinding/atap,
-  // tidak teleport, tidak frame kosong (set tetangga dalam satu kota rapat).
   for (let i = 0; i < SHOTS.length - 1; i++) {
-    const b = SHOTS[i].b, T0 = b - 10, T1 = b + 26;
+    const A = SHOTS[i], B = SHOTS[i + 1], b = A.b;
+    const pEnd = camRaw(A, b), cStart = camRaw(B, Math.min(B.b, B.a + 26));
+    const dist = Math.hypot(cStart.pos[0] - pEnd.pos[0], cStart.pos[2] - pEnd.pos[2]);
+    if (dist < 0.01) continue;
+    const inter = dist >= 8;
+    const T0 = inter ? b - 16 : b - 10, T1 = inter ? b + 38 : b + 26;
     if (f < T0 || f > T1) continue;
-    const p = camRaw(SHOTS[i], b), c = camRaw(SHOTS[i + 1], Math.min(SHOTS[i + 1].b, SHOTS[i + 1].a + 26));
-    const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
-    if (dist < 0.01) break;
+    const p = camRaw(A, Math.max(A.a, T0)), c = camRaw(B, Math.min(B.b, T1));
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 4.6 + dist * 0.48,
-                  Math.max(p.pos[2], c.pos[2]) + 7.5];
-    const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [(p.look[0] + c.look[0]) / 2, 2.6, (p.look[2] + c.look[2]) / 2];
+    let pos;
+    if (inter) {
+      const o = SETPOS[A.set], d = SETPOS[B.set];
+      const gateOut = [p.pos[0], 10.0, o[1] + 7.2], exitHi = [p.pos[0], 10.4, o[1] + 10.5];
+      const entryHi = [c.pos[0], 10.4, d[1] + 10.5], gateIn = [c.pos[0], 10.0, d[1] + 7.2];
+      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(18, 12 + dist * 0.09),
+                      (gateOut[2] + gateIn[2]) / 2 + 7];
+      pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
+      pos[1] = Math.max(pos[1], 1.35);
+    } else {
+      const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 1.2 + dist * 0.3,
+                    Math.max(p.pos[2], c.pos[2]) + 1.2];
+      pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
+    }
+    const midLook = [(p.look[0] + c.look[0]) / 2, 2.4, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
-    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
+    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (inter ? 4 : 5),
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }

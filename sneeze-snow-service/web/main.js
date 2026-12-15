@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, SETPOS, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, SETPOS, shotAt, camAt, dofAt, lightAt, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -1133,13 +1133,27 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
+  // REPAIR 326 exposure koridor: trim exposure halus selama flight supaya
+  // luma frame aerial (langit terang / kota malam) tetap dekat luma shot.
+  const whip = C.whip || 0;
+  const skyN = parseInt(L.skyTop.slice(1), 16);
+  const skyLum = (0.299 * (skyN >> 16) + 0.587 * ((skyN >> 8) & 255) + 0.114 * (skyN & 255)) / 255;
+  inkU.exposure.value = GRADE.exposure * (1 + whip * (skyLum > 0.45 ? -0.10 : 0.12));
+  scene.fog.near = L.fogNear + whip * 22;
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
-  for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
+  // Culling arah+radius (REPAIR 326): set tetangga yang backdrop-nya tumpang
+  // tindih koridor flight (mis. cityRow sky di depan school) tidak dirender
+  // saat berada di belakang kamera; set di depan tetap terlihat s/d 80 unit
+  // supaya tidak ada pop-in di tengah flight.
+  const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+  for (const [name, g] of Object.entries(SETS)) {
+    const dx = SETPOS[name][0] - camera.position.x, dz = SETPOS[name][1] - camera.position.z;
+    const distC = Math.hypot(dx, dz);
+    g.visible = name === S.set || (distC < 80 && (dx * fwd.x + dz * fwd.z) > -0.25 * distC);
+  }
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);

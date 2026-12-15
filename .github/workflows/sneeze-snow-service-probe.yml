@@ -15,14 +15,16 @@ jobs:
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+      - name: Probe repair326 still tengah + sampel 15f se-video + seq transisi terburuk
         working-directory: sneeze-snow-service
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
           timeout 1500 node render.mjs stills "0,38,212,378,616,880,1153,1418,1682,1937,2193,2435,2614,2865,3039"
-          timeout 900 node render.mjs seq "0-38"
-          timeout 900 node render.mjs seq2 "2594-2632"
+          timeout 2400 node render.mjs probe15 "0-3081" 15
+          timeout 900 node render.mjs seq "1960-2030" 3
+          timeout 900 node render.mjs seq2 "2290-2360" 3
+          timeout 900 node render.mjs seq3 "316-386" 3
       - uses: actions/upload-artifact@v4
         with:
           name: sneeze-snow-service-stills
@@ -30,4 +32,6 @@ jobs:
             sneeze-snow-service/stills
             sneeze-snow-service/seq
             sneeze-snow-service/seq2
+            sneeze-snow-service/seq3
+            sneeze-snow-service/probe15
           retention-days: 3
