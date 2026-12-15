@@ -6,32 +6,46 @@ permissions:
   contents: read
 jobs:
   compress:
-    name: Transcode CRF30 from artifact run 49497712729
+    name: Transcode CRF30 + QA v9 from artifact run 49591922811
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Install ffmpeg
+      - name: Install ffmpeg + PIL
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          python3 -c "import PIL" || sudo apt-get install -y -qq python3-pil
       - uses: actions/download-artifact@v4
         with:
           name: sneeze-snow-service-1080p
           path: dl
-          run-id: 49497712729
+          run-id: 49591922811
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Transcode CRF30 audio copy (tanpa render ulang)
+      - name: Transcode CRF30 audio copy + QA fps1/fps2
         run: |
           ls -lh dl
-          SRC=$(ls dl/*.mp4 | head -1)
-          echo "SRC=$SRC"
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$SRC"
+          SRC=$(ls dl/*.mp4 | head -1); echo "SRC=$SRC"
           ffmpeg -v error -y -i "$SRC" -map 0:v -map 0:a -c:v libx264 -preset medium -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart sneeze-snow-service-1080p-final-subbed.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 sneeze-snow-service-1080p-final-subbed.mp4
-          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
-          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
-          sha256sum sneeze-snow-service-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 sneeze-snow-service-1080p-final-subbed.mp4 | tee qa.txt
+          python3 - <<'EOF' | tee -a qa.txt
+          import subprocess, statistics
+          v='sneeze-snow-service-1080p-final-subbed.mp4'
+          for fps in (1,2):
+              raw=subprocess.run(['ffmpeg','-v','error','-i',v,'-vf',f'fps={fps},scale=54:96','-pix_fmt','gray','-f','rawvideo','-'],capture_output=True).stdout
+              n=len(raw)//(54*96); luma=[sum(raw[i*54*96:(i+1)*54*96])/(54*96) for i in range(n)]
+              jumps=[(abs(luma[i+1]-luma[i]),i/fps,luma[i],luma[i+1]) for i in range(n-1)]
+              print(f"fps{fps} mean={statistics.mean(luma):.1f} median={statistics.median(luma):.1f} min={min(luma):.1f} max={max(luma):.1f} JUMPmax={max(jumps)[0]:.1f}@{max(jumps)[1]:.1f}s")
+              for j,t,a,b in sorted(jumps,reverse=True)[:6]: print(f"  jump {j:.1f} @{t:.1f}s {a:.1f}->{b:.1f}")
+          EOF
+          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" | tee -a qa.txt || echo "freeze/black bersih" | tee -a qa.txt
+          ffmpeg -i sneeze-snow-service-1080p-final-subbed.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2 | tee -a qa.txt
+          ffmpeg -v error -y -i sneeze-snow-service-1080p-final-subbed.mp4 -vf "fps=1,scale=180:-1,tile=10x11" -frames:v 1 qa-contact.jpg
+          sha256sum sneeze-snow-service-1080p-final-subbed.mp4 | tee -a qa.txt
+          ls -lh sneeze-snow-service-1080p-final-subbed.mp4 qa-contact.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: sneeze-snow-service-1080p-crf30
-          path: sneeze-snow-service-1080p-final-subbed.mp4
+          path: |
+            sneeze-snow-service-1080p-final-subbed.mp4
+            qa-contact.jpg
+            qa.txt
           retention-days: 3
