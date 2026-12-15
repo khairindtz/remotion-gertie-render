@@ -904,13 +904,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g = grp(SETS[setName], 0, 0, 0);
       const off = opts.off || 0;
       const doors = [];
-      const spots = [[-3.9, 0.9, 0.72, 0.45], [3.1, 1.1, 0.72, -0.45], [-5.4, -2.2, 0.9, 0.3], [4.9, -2.3, 0.9, -0.3], [-7.0, -0.4, 1.0, 0.18], [6.8, -0.5, 1.0, -0.18]];
+      const spots = [[-2.45, 1.9, 0.62, 0.5], [2.45, 1.9, 0.62, -0.5], [-3.6, 0.2, 0.78, 0.35], [3.6, 0.2, 0.78, -0.35], [-4.8, -1.8, 0.92, 0.2], [4.8, -1.8, 0.92, -0.2]];
       spots.forEach(([lx, lz, s, ry], i) => {
         const d = panelDoor(s, DOOR_COLS[(i + off) % DOOR_COLS.length]);
         d.position.set(x + lx, 0, z + lz); d.rotation.y = ry; g.add(d); doors.push(d);
       });
-      const giant = panelDoor(1.45, '#b8282b'); giant.position.set(x + 0.9, 0, z - 5.0); giant.rotation.y = -0.12; g.add(giant); doors.push(giant);
-      const heroDoor = panelDoor(1.05, '#e8762b'); heroDoor.position.set(x - 3.0, 0, z + 0.6); heroDoor.rotation.y = 0.32; g.add(heroDoor); doors.push(heroDoor);
+      const giant = panelDoor(1.15, '#b8282b'); giant.position.set(x + 2.9, 0, z - 2.6); giant.rotation.y = -0.12; g.add(giant); doors.push(giant);
+      const heroDoor = panelDoor(0.88, '#e8762b'); heroDoor.position.set(x - 2.15, 0, z + 1.35); heroDoor.rotation.y = 0.32; g.add(heroDoor); doors.push(heroDoor);
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
         g.visible = on; if (!on) return;
