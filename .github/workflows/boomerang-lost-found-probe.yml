@@ -26,6 +26,7 @@ jobs:
       - name: Voice Piper multi + caption Anton (tanpa musik)
         working-directory: boomerang-lost-found
         run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           pip install -q piper-tts numpy
           mkdir -p voice work
           for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
