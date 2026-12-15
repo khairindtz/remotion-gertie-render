@@ -962,15 +962,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // garis benang utama: dari spool pemicu melengkung ke atap seberang (jalan pintas)
       const lines = [];
       const lineDefs = [
-        [[1.02, 1.25, 1.35], [0.2, 2.5, 0.6], [-1.2, 2.9, -0.2], [-2.5, 2.2, -1.2]],
-        [[-2.4, 1.6, 0.9], [-0.8, 3.2, 0.1], [1.0, 3.4, -0.7], [2.7, 2.3, -1.6]],
-        [[-3.6, 2.4, -0.4], [-1.4, 1.7, 0.9], [1.2, 1.9, 0.7], [3.7, 2.6, -0.5]],
-        [[0.4, 3.9, -2.9], [-0.6, 2.8, -1.2], [0.6, 2.2, 0.4], [1.8, 1.5, 1.5]],
+        [[1.35, 1.5, 0.9], [0.4, 3.1, 0.2], [-1.2, 3.5, -0.4], [-2.6, 2.8, -1.3]],
+        [[-2.6, 2.7, 0.6], [-0.8, 3.9, -0.2], [1.0, 4.0, -0.9], [2.8, 3.0, -1.7]],
+        [[-3.8, 3.2, -0.6], [-1.6, 2.9, 0.4], [1.4, 3.1, 0.2], [3.9, 3.4, -0.7]],
+        [[0.4, 4.4, -3.0], [-0.8, 3.8, -1.5], [0.8, 3.4, -0.2], [2.0, 2.7, 0.8]],
         [[-4.2, 3.1, -0.2], [-2.0, 4.0, -1.4], [1.6, 4.1, -1.8], [4.1, 3.2, -0.3]],
-        [[-1.8, 0.9, 1.8], [0.0, 1.6, 1.1], [1.9, 1.1, 1.7], [3.2, 1.8, 0.6]],
+        [[-2.2, 2.5, 1.2], [-0.2, 3.2, 0.7], [1.9, 2.8, 1.0], [3.4, 3.3, 0.2]],
       ];
       lineDefs.forEach((pts, i) => {
-        const ln = threadLine(pts.map((p) => [x + p[0], p[1], z + p[2]]), THREAD_COLS[(i + off) % 6], i === 0 ? 0.06 : 0.042);
+        const ln = threadLine(pts.map((p) => [x + p[0], p[1], z + p[2]]), THREAD_COLS[(i + off) % 6], i === 0 ? 0.04 : 0.028);
         g.add(ln); lines.push(ln);
       });
       // penunggang kancing meluncur di garis utama + garis kedua
@@ -978,15 +978,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       [[0, '#e8762b', '#159a8c', '#2e5aa8'], [1, '#159a8c', '#e2453c', '#e2453c'], [2, '#7c4dff', '#f2a81c', '#159a8c']].forEach(([li, col, hat, btn], i) => {
         const rg = new THREE.Group();
         const plat = buttonPlatform(1, btn); rg.add(plat);
-        const fig = riderFigure(col, hat); fig.position.y = 0.2; rg.add(fig);
+        const fig = riderFigure(col, hat); fig.position.y = 0.2; fig.scale.setScalar(0.82); rg.add(fig);
         g.add(rg); riders.push({ rg, li, phase: i * 0.33 });
       });
-      const trigger = threadSpool(1.55, '#e2453c');
-      trigger.position.set(x + 1.02, 0.02, z + 1.35); trigger.rotation.y = -0.35; g.add(trigger);
+      const trigger = threadSpool(1.05, '#e2453c');
+      trigger.position.set(x + 1.55, 0.02, z + 0.75); trigger.rotation.y = -0.35; g.add(trigger);
       const triggerScissors = scissors(1.05);
-      triggerScissors.position.set(x + 1.75, 1.35, z + 1.5); triggerScissors.rotation.z = -0.9; g.add(triggerScissors);
-      const mayorSpool = threadSpool(2.1, '#f2a81c');
-      mayorSpool.position.set(x + 2.35, 0, z + 0.55); mayorSpool.visible = false; g.add(mayorSpool);
+      triggerScissors.position.set(x + 2.05, 1.15, z + 0.9); triggerScissors.rotation.z = -0.9; g.add(triggerScissors);
+      const mayorSpool = threadSpool(1.5, '#f2a81c');
+      mayorSpool.position.set(x + 2.5, 0, z + 0.2); mayorSpool.visible = false; g.add(mayorSpool);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
@@ -999,7 +999,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         else if (settle) open = 0.4 + 0.6 * ease(W2.lt / 1.6);
         else if (callback) open = ease((W2.lt - 0.2) / 0.8);
         else open = ease((W2.lt - 0.3) / 0.75);
-        const lineCount = crazy ? 6 : settle ? 3 : Math.max(1, Math.round(1 + open * 3));
+        const lineCount = crazy ? 6 : settle ? 3 : Math.max(1, Math.round(1 + open * 2));
         lines.forEach((ln, i) => {
           ln.visible = i < lineCount;
           if (!ln.visible) return;
@@ -1027,12 +1027,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         trigger.rotation.y = -0.35 + snip * 1.4 + Math.sin(f * 0.03) * 0.03;
         trigger.position.y = 0.02 + Math.sin(Math.min(1, snip) * Math.PI) * 0.07;
         triggerScissors.rotation.z = -0.9 + Math.sin(Math.min(1, W2.lt / 0.9) * Math.PI) * 0.35;
-        triggerScissors.position.y = 1.35 + Math.sin(f * 0.05) * 0.04;
+        triggerScissors.position.y = 1.15 + Math.sin(f * 0.05) * 0.04;
         const mayorOn = ['wings', 'fly', 'laugh', 'callback'].includes(W2.shot);
         mayorSpool.visible = mayorOn;
         if (mayorOn) {
           const ho = ease((W2.lt - 0.2) / 0.9);
-          mayorSpool.scale.setScalar(2.1 * Math.max(0.001, ho));
+          mayorSpool.scale.setScalar(1.5 * Math.max(0.001, ho));
           mayorSpool.rotation.y = Math.sin(f * 0.025) * 0.1;
         }
       });
