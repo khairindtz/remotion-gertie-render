@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   compress:
-    name: Transcode CRF30 + QA v9 from artifact run 49591922811
+    name: Transcode CRF30 + QA v9 from artifact run 49601615484
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -18,7 +18,7 @@ jobs:
         with:
           name: sneeze-snow-service-1080p
           path: dl
-          run-id: 49591922811
+          run-id: 49601615484
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Transcode CRF30 audio copy + QA fps1/fps2
         run: |
