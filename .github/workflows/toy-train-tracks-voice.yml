@@ -1,0 +1,42 @@
+name: Voice toy-train-tracks
+on:
+  workflow_dispatch:
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install piper + ffmpeg + models
+        working-directory: toy-train-tracks
+        run: |
+          pip install -q piper-tts numpy
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          mkdir -p voice work
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/en
+          curl -sL -o voice/en_US-ryan-medium.onnx $B/en_US/ryan/medium/en_US-ryan-medium.onnx
+          curl -sL -o voice/en_US-ryan-medium.onnx.json $B/en_US/ryan/medium/en_US-ryan-medium.onnx.json
+          curl -sL -o voice/en_US-joe-medium.onnx $B/en_US/joe/medium/en_US-joe-medium.onnx
+          curl -sL -o voice/en_US-joe-medium.onnx.json $B/en_US/joe/medium/en_US-joe-medium.onnx.json
+          curl -sL -o voice/en_GB-alan-medium.onnx $B/en_GB/alan/medium/en_GB-alan-medium.onnx
+          curl -sL -o voice/en_GB-alan-medium.onnx.json $B/en_GB/alan/medium/en_GB-alan-medium.onnx.json
+          ls -la voice
+      - name: Voice + captions + mix (TANPA MUSIK)
+        working-directory: toy-train-tracks
+        run: |
+          python3 tools/voice_multi.py script.json voice.wav work/words.json
+          python3 tools/captions_big.py work/words.json captions.ass --keys "toy,train,tracks,grew,passengers,key,home,giant,upside,subscribe"
+          python3 audio.py
+          ffmpeg -v error -y -i mix_raw.wav -c:a flac mix_raw.flac
+          ls -la voice.wav captions.ass mix_raw.flac work/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toy-train-tracks-voice
+          path: |
+            toy-train-tracks/captions.ass
+            toy-train-tracks/mix_raw.flac
+            toy-train-tracks/work/words.json
+          retention-days: 3
