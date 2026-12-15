@@ -1,0 +1,32 @@
+name: Probe stills puddle-taxi
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: puddle-taxi
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: puddle-taxi
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,43,127,202,277,356,434,512,590,668,747,825,903,981,1059,1137,1216,1291,1366,1442,1523,1606,1684,1763,1846,1930,2008,2086,2164,2243,2321,2399,2477,2555,2634,2717,2801,97,175,247,326,404,482,560"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puddle-taxi-stills
+          path: |
+            puddle-taxi/stills
+            puddle-taxi/seq
+          retention-days: 3
