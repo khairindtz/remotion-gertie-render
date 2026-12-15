@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['1 BLOW = BEACH', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['1 SHOUT = ECHO', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -682,7 +682,7 @@ function buildClinic() {
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
   sign(g, ['ECHO POST'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['ECHO', 'TICKETS'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
-  sign(g, ['5 COINS', 'PER BEACH!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
+  sign(g, ['5 COINS', 'PER ECHO!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
   const treat = grp(g, 1.1, 0, -2.0);
@@ -954,8 +954,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const post2=reg(postboxProp(0.85),2.9,-0.5,-0.2,0.5);
       const clock=reg(clockProp(1.15),2.05,0.9,-0.15,0.6,0.55);
       const megaLean=reg(megaphoneProp(1.15),-3.1,1.3,0.5,0.7,0.35); megaLean.rotation.z=0.15;
-      const lunch=reg(lunchboxProp(1.5),1.55,1.25,-0.3,1.0,0.45);
-      const lunchRings=reg(echoRingsProp(0.95),2.15,0.9,0,0,1.75);
+      const lunch=reg(lunchboxProp(1.9),0.85,1.75,-0.25,1.1,0.35);
+      const lunchRings=reg(echoRingsProp(1.05),1.55,1.35,0,0,1.85);
       const giant=reg(megaphoneProp(2.6,'#fde8d8'),-1.35,-2.1,0.35,1.4,1.15); giant.rotation.z=0.22;
       const giantRings=reg(echoRingsProp(1.7),0.6,-2.0,0,0,2.6);
       const sun=reg((()=>{ const m=new THREE.Group();
@@ -997,7 +997,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         giant.visible=giantRings.visible=['rich2','rich3','lonely'].includes(W2.shot);
         animRings(rings,f,0); animRings(rings2,f,0.4); animRings(rings3,f,0.7);
         animRings(lunchRings,f,0.2); animRings(giantRings,f,0.1);
-        lunch.position.y=0.45+Math.sin(f*0.06+off)*0.04; lunch.rotation.z=Math.sin(f*0.05+off)*0.03;
+        lunch.position.y=0.35+Math.sin(f*0.06+off)*0.04; lunch.rotation.z=Math.sin(f*0.05+off)*0.03;
         giant.rotation.z=0.22+Math.sin(f*0.045+off)*0.04;
         megaLean.rotation.z=0.15+Math.sin(f*0.05+off)*0.03;
         clock.userData.min.rotation.z=0.35+Math.sin(f*0.03+off)*0.5;
