@@ -112,19 +112,20 @@ export const camAt = (f) => {
     const dist = Math.hypot(cStart.pos[0] - pEnd.pos[0], cStart.pos[2] - pEnd.pos[2]);
     if (dist < 0.01) continue;
     const inter = dist >= 8;
-    const T0 = inter ? b - 20 : b - 10, T1 = inter ? b + 44 : b + 26;
+    const T0 = inter ? b - 24 : b - 10, T1 = inter ? b + 50 : b + 26;
     if (f < T0 || f > T1) continue;
     const p = camRaw(A, Math.max(A.a, T0)), c = camRaw(B, Math.min(B.b, T1));
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
     let pos;
     if (inter) {
       const o = SETPOS[A.set], d = SETPOS[B.set];
-      const gateOut = [p.pos[0], 7.6, o[1] + 7.2], exitHi = [p.pos[0], 8.0, o[1] + 10.5];
-      const entryHi = [c.pos[0], 8.0, d[1] + 10.5], gateIn = [c.pos[0], 7.6, d[1] + 7.2];
-      const cruise = [(gateOut[0] + gateIn[0]) / 2, Math.min(9.2, 8.0 + dist * 0.03),
-                      (gateOut[2] + gateIn[2]) / 2 + 7];
+      const gateOut = [p.pos[0], 8.6, o[1] + 8.6], exitHi = [p.pos[0], 9.2, o[1] + 12.5];
+      const entryHi = [c.pos[0], 9.2, d[1] + 12.5], gateIn = [c.pos[0], 8.6, d[1] + 8.6];
+      const cruise = [(gateOut[0] + gateIn[0]) / 2, 10.0,
+                      (gateOut[2] + gateIn[2]) / 2 + 9];
       pos = catmull([p.pos, gateOut, exitHi, cruise, entryHi, gateIn, c.pos], t);
-      pos[1] = Math.max(pos[1], 1.35);
+      // v9.1 profil Y halus (catmull menumpuk turun di akhir = dip luma 25,5/51,5/86)
+      pos[1] = Math.max(1.35, lerp(p.pos[1], c.pos[1], t) + Math.sin(t * Math.PI) * 6.8);
     } else {
       const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 1.2 + dist * 0.3,
                     Math.max(p.pos[2], c.pos[2]) + 1.2];
@@ -135,7 +136,7 @@ export const camAt = (f) => {
     // tidak ada frame kosong dinding/tanah.
     let look;
     if (inter) { // v9 look selalu ke karakter tujuan, bukan atap/horizon kosong
-      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 1.1;
+      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 1.4;
     } else {
       const midLook = [c.look[0], 2.4, c.look[2]];
       look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
@@ -302,7 +303,7 @@ const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === '
 export const actorsAt=(f,T)=>{const S=shotAt(f); // v9 kedua cast saat flight antar-set
   const one=(Sh,off)=>castAt(Sh,f).map(([kind,dx,dz,o],i)=>actor(T,f,OUTFIT_OF(kind),WHO_OF(kind),Sh.set,dx,dz,{seed:3+(i+off)*7,...o}));
   for(let i=0;i<SHOTS.length-1;i++){const A=SHOTS[i],B=SHOTS[i+1];
-    if(A.set!==B.set&&f>=A.b-20&&f<=A.b+44)return[...one(A,0),...one(B,20)];}
+    if(A.set!==B.set&&f>=A.b-24&&f<=A.b+50)return[...one(A,0),...one(B,20)];}
   return one(S,0);};
 const HELD = { hook: ['homework', 'neigh', 'R', 'holdUp'], patient: ['homework', 'boss', 'R', 'holdUp'],
   machine: ['icepack', 'doc', 'L', 'holdUp'], laugh: ['homework', 'milo', 'R', 'holdUp'],
