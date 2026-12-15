@@ -980,7 +980,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const palette = [['#e8b4a0', '#c0453e'], ['#a8c8e0', null], ['#f2d492', '#8a5a34'],
         ['#b8d8a8', '#3e7a4a'], ['#e8a8b8', null], ['#c8b8e0', '#5a4a8a']];
       for (const side of [-1, 1]) {
-        const hinge = grp(g, x, 0.06, z - 2.55);
+        const hinge = grp(g, x, 0.06, z - 3.45);
         const slab = add(tbox(5.9, 0.16, 3.6, 1.4),
           pbr({ color: '#fdf6df', roughness: 0.85, envMapIntensity: 0.5 }), side * 2.95, 0.02, 0, hinge);
         add(box(5.9, 0.05, 3.6), pbr({ color: '#9ec86a', roughness: 0.9 }), side * 2.95, 0.12, 0, hinge, { cast: false });
@@ -1002,8 +1002,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         [[0.7, 1.55], [3.1, 1.55], [5.3, 1.55], [0.55, -0.2]].forEach(([lx, lz], i) => {
           const t = grp(hinge, side * lx, 0.14, lz);
           add(cyl(0.07, 0.10, 0.62, 8), M.trunk, 0, 0.31, 0, t);
-          add(sph(0.42, 14, 10), i % 2 ? M.leaf : M.leaf2, 0, 0.92, 0, t);
-          add(sph(0.30, 12, 9), M.bush, 0.24, 0.72, 0.1, t);
+          add(sph(0.30, 14, 10), i % 2 ? M.leaf : M.leaf2, 0, 0.82, 0, t);
+          add(sph(0.20, 12, 9), M.bush, 0.18, 0.66, 0.1, t);
         });
         [[1.9, 1.55], [4.5, 1.55]].forEach(([lx, lz]) => {
           const l = grp(hinge, side * lx, 0.14, lz);
@@ -1025,8 +1025,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const compass = compassProp(1.0); compass.position.set(x - 2.7, 0.55, z + 3.0);
       compass.rotation.x = -0.5; g.add(compass);
       // walikota kembar bertemu di seberang lipatan (eskalasi)
-      const mayorA = mayorTwin(); mayorA.position.set(x - 1.05, 0.55, z - 0.9); mayorA.rotation.y = 0.85; g.add(mayorA);
-      const mayorB = mayorTwin(); mayorB.position.set(x + 1.05, 0.55, z - 0.9); mayorB.rotation.y = -0.85; g.add(mayorB);
+      const mayorA = mayorTwin(); mayorA.position.set(x - 1.05, 0.55, z - 0.35); mayorA.scale.setScalar(1.35); mayorA.rotation.y = 0.85; g.add(mayorA);
+      const mayorB = mayorTwin(); mayorB.position.set(x + 1.05, 0.55, z - 0.35); mayorB.scale.setScalar(1.35); mayorB.rotation.y = -0.85; g.add(mayorB);
       // bangau origami terbang + lembar peta melayang
       const cranes = [];
       for (let i = 0; i < 3; i++) {
@@ -1034,7 +1034,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       const sheets = [];
       for (let i = 0; i < 4; i++) {
-        const s = mapPanel(1.15, 0.85, 3); g.add(s); sheets.push(s);
+        const s = mapPanel(0.85, 0.62, 3); g.add(s); sheets.push(s);
       }
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
@@ -1044,7 +1044,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const target = FOLD[W2.shot] ?? 0.5;
         const prev = idx > 0 ? FOLD[ORDER[idx - 1]] : target;
         const fold = prev + (target - prev) * ease(Math.min(1, W2.k * 1.6));
-        const ang = fold * 0.46 + Math.sin(f * 0.035 + off) * 0.012;
+        const ang = fold * 0.33 + Math.sin(f * 0.035 + off) * 0.012;
         halves.forEach(({ hinge, side, car, car2 }) => {
           hinge.rotation.z = side * ang;
           car.position.x = side * (3.6 + Math.sin(f * 0.02 + off + side) * 0.55);
@@ -1094,7 +1094,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  map: () => foldedMapProp(0.85), pin: () => pinProp(0.85), compass: () => compassProp(0.9),
+  map: () => foldedMapProp(0.55), pin: () => pinProp(0.85), compass: () => compassProp(0.9),
   apple: () => appleProp(),
 };
 const heldObjs = {};
