@@ -1,0 +1,32 @@
+name: Probe stills pinwheel-orchard
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: pinwheel-orchard
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: pinwheel-orchard
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,124,209,295,386,471,551,631,711,791,871,956,1041,1121,1201,1281,1359,1438,1518,1598,1678,1757,1837,1917,1997,2077,2157,2237,2317,2397,2476,2556,2636,2716,2796,2876,87,179,258,349,440,520,600"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinwheel-orchard-stills
+          path: |
+            pinwheel-orchard/stills
+            pinwheel-orchard/seq
+          retention-days: 3
