@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightAt, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -1032,7 +1032,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const mayorOn = ['rich3', 'lonely', 'lonely2'].includes(W2.shot);
         mayor.visible = mayorOn;
         if (mayorOn) {
-          mayor.position.set(x + 0.1 + Math.sin(f * 0.045) * 0.9, 3.85 + Math.sin(f * 0.16) * 0.14, z + 0.3);
+          mayor.position.set(x + 0.1 + Math.sin(f * 0.045) * 0.9, 3.0 + Math.sin(f * 0.16) * 0.14, z + 0.3);
           mayor.rotation.z = Math.sin(f * 0.10) * 0.08;
           mayor.userData.arms.forEach((o) => { o.arm.rotation.z = Math.sin(f * 0.30 + (o.sd > 0 ? 0 : Math.PI)) * 0.85; });
         }
@@ -1245,7 +1245,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

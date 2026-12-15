@@ -1,10 +1,10 @@
-name: Probe stills upward-water-service
+name: Probe upward-water-service stills
 on:
   workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,35 +15,14 @@ jobs:
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+      - name: Render stills transisi lonely
         working-directory: upward-water-service
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
-          echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,38,116,194,278,361,439,518,596,674,752,830,909,987,1065,1143,1221,1299,1378,1453,1528,1607,1685,1763,1841,1919,1997,2076,2154,2232,2316,2399,2478,2556,2634,2712,2790,86,164,242,331,409,488,566"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
-      - name: Voice Piper multi + caption Anton (tanpa musik)
-        continue-on-error: true
-        working-directory: upward-water-service
-        run: |
-          set -x
-          pip install -q piper-tts numpy
-          mkdir -p voice work
-          for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
-            b=$(basename $m)
-            curl -fsSL -o voice/$b.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx"
-            curl -fsSL -o voice/$b.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx.json"
-          done
-          python3 tools/voice_multi.py script.json voice.wav work/words.json
-          python3 tools/captions_big.py work/words.json captions.ass --keys "tap,water,upward,climbed,climbs,tower,towers,rooftop,tank,dry,rain,mayor,coins,sky"
+          node render.mjs probe "2100,2160,2190,2195,2205,2220,2240,2265,2272,2280,2300"
+          ls -la probe
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: upward-water-service-stills
-          path: |
-            upward-water-service/stills
-            upward-water-service/seq
-            upward-water-service/work/words.json
-            upward-water-service/captions.ass
-          retention-days: 3
+          name: upward-water-service-probe
+          path: upward-water-service/probe/*.jpg
+          retention-days: 2

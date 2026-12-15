@@ -17,9 +17,25 @@ export const LIGHTS = {
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
+  dusk:   { az: 60, el: 34, sky: '#e2d4ec', ground: '#96755c', hemi: 1.06, sun: '#ffd2a2', sunI: 2.35, fog: '#eccdb2', fogNear: 45, fogFar: 380, skyTop: '#7d94d4', skyHor: '#f6d2a6', sat: 1.1, vig: 0.26, shadowExt: 14, rimI: 1.2, bounceI: 0.48, lift: '#120d07' },
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+const hexRgb = (h) => { h = (h || '#000000').replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+const rgbHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+export const lightAt = (f) => { // QA 359: exposure flight-matching, cahaya blend smooth antar-set (bukan snap)
+  const S = shotAt(f), i = SHOTS.indexOf(S), cur = LIGHTS[S.light];
+  if (i === 0 || f - S.a >= 16) return { ...cur };
+  const prev = LIGHTS[SHOTS[i - 1].light], k = smooth((f - S.a + 1) / 16), out = { ...cur };
+  for (const key of Object.keys(cur)) {
+    const a = prev[key], b = cur[key];
+    if (typeof b === 'number' && typeof a === 'number') out[key] = lerp(a, b, k);
+    else if (typeof b === 'string' && b.startsWith('#')) out[key] = rgbHex(lerp3(hexRgb(a), hexRgb(b), k));
+  }
+  for (const key of ['rim', 'bounce', 'gain', 'lift', 'sunDisc'])
+    if (cur[key] === undefined && prev[key] !== undefined) out[key] = rgbHex(lerp3(hexRgb(prev[key]), hexRgb(key === 'gain' ? '#ffffff' : '#000000'), k));
+  return out;
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -50,7 +66,7 @@ export const SHOTS = [
   SH('rich',65.33,67.87,'mansion','golden',[0,1.6,-0.6],{r:[10.5,9.0],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
   SH('rich2',67.94,70.47,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
   SH('rich3',70.54,73.08,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
-  SH('lonely',73.15,75.69,'mansion','night',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
+  SH('lonely',73.15,75.69,'mansion','dusk',[0,1.5,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
   SH('lonely2',75.76,78.66,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',78.73,81.26,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',81.33,83.87,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
