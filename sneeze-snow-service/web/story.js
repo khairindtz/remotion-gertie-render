@@ -137,7 +137,7 @@ export const camAt = (f) => {
     // tidak ada frame kosong dinding/tanah.
     let look;
     if (inter) { // v9 look selalu ke karakter tujuan, bukan atap/horizon kosong
-      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 4.5;
+      look = lerp3(p.look, c.look, smooth(t)); look[1] += Math.sin(t * Math.PI) * 2.6;
     } else {
       const midLook = [c.look[0], 2.4, c.look[2]];
       look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
