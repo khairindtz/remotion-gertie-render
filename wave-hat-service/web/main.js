@@ -584,7 +584,7 @@ function buildStreet() {
   const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
   const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
   const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
-  anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
+  anim((W2,f)=>{const on=false; // awan hidung warisan dimatikan: menutupi wajah pembicara (probe2)
    noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
    noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
   ground(g, M.grass);
