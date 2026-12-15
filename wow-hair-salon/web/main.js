@@ -288,21 +288,23 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
  for(let i=0;i<5;i++)add(box(0.72,0.02,0.04),M.iron,0,0.20,0.08+i*0.07,foot,{cast:false});
  // rambut raksasa mengalir: untaian tube melengkung menyapu lantai
  // (ref long-hair.jpg kepang panjang hitam berkilau)
- const hairCols=['#2b1a0e','#4a2c14','#6a3a1e','#8a5a22','#c8942e','#3a2414','#e86a9a'];
+ const hairCols=['#2b1a0e','#4a2c14','#6a3a1e','#8a5a22','#c8942e'];
  const strands=[];
- for(let i=0;i<7;i++){const ox=-0.45+i*0.17, col=hairCols[(i+seed)%7];
-  const wv=(i%2?0.16:-0.16);
+ for(let i=0;i<5;i++){const ox=-0.40+i*0.20, col=hairCols[(i+seed)%5];
+  const wv=(i%2?0.07:-0.07);
   const pts=[new THREE.Vector3(ox,3.2,-0.25),new THREE.Vector3(ox+0.42+wv,2.6,0.05),
    new THREE.Vector3(ox+0.95-wv,1.95,0.35),new THREE.Vector3(ox+1.35+wv,1.2,0.6),
    new THREE.Vector3(ox+1.75-wv,0.55,0.85),new THREE.Vector3(ox+2.2,0.13,1.05)];
-  const tube=add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),42,0.042+(i%3)*0.014,8),
+  const tube=add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),42,0.055+(i%3)*0.016,10),
    pbr({color:col,roughness:0.38,envMapIntensity:1.15}),0,0,0,sh);
   strands.push(tube);}
  // kepang emas di lantai (jembatan rambut akhir cerita): bola berselang
- const braid=grp(sh,0,0,0);
- for(let i=0;i<11;i++){const bx=-1.55+i*0.32,bz=1.55+Math.sin(i*0.9)*0.16;
-  const seg=add(sph(0.115,14,10),pbr({color:i%2?'#c8942e':'#a8761e',roughness:0.45,envMapIntensity:1.05}),bx,0.10,bz,braid);
-  seg.scale.set(1.35,0.62,0.95);seg.rotation.y=(i%2?0.5:-0.5);}
+ const braidPts=[];for(let i=0;i<=10;i++)braidPts.push(new THREE.Vector3(-1.6+i*0.34,0.10,1.55+Math.sin(i*1.4)*0.13));
+ add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(braidPts),48,0.095,10),
+  pbr({color:'#c8942e',roughness:0.42,envMapIntensity:1.1}),0,0,0,sh);
+ for(let i=0;i<9;i++){const ring=add(new THREE.TorusGeometry(0.10,0.028,8,18),
+   pbr({color:'#8a5a22',roughness:0.5}),-1.43+i*0.34,0.10,1.55+Math.sin((i+0.5)*1.4)*0.13,sh,{cast:false});
+  ring.rotation.y=Math.PI/2.4;}
  // tiang barber merah-putih-biru berputar (ref barber-pole.jpg)
  const pole=grp(sh,1.85,0,-0.75);
  add(cyl(0.30,0.36,0.16,20),M.chrome,0,0.08,0,pole);
