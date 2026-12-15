@@ -979,7 +979,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // FIX 382b framing akar: biola raksasa + balai kota MASUK frame shot kunci
       // (rally/rich2/rich3/wings), stage geser kiri, dock terbaca di clinicout,
       // speaker PA besar, ikon nada melayang DIHAPUS.
-      const LAY = { rally: { gx: -1.45, gz: -1.15, gs: 1.65 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
+      const LAY = { rally: { gx: -1.6, gz: 0.4, gs: 1.5 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
       const hall = reg(townHallProp(), 2.1, -4.0, -0.08, 2.4); hall.scale.setScalar(1.25);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#9ad8a8', '#2e7a4e', 'MARKET'],
         ['#f2e2c4', '#7a5230', 'SCHOOL'], ['#e88ca0', '#8e3a5c', 'FLOWERS']];
@@ -993,8 +993,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stage = ['clinicout','clinic','rally'].includes(setName) ? null : reg(stageProp2(0.82), -1.6, -4.2, 0, 2.4);
       let dock = null;
       if (setName === 'clinicout') dock = reg(dockProp(), 1.25, -1.25, 0.50, 2.0);
-      const spkL = reg(speakerProp(), -1.85, -2.6, 0.28, 0.55);
-      const spkR = reg(speakerProp(), 2.6, -3.2, -0.30, 0.55);
+      const spkL = reg(speakerProp(), -1.35, -1.6, 0.28, 0.55);
+      const spkR = reg(speakerProp(), 2.2, -2.2, -0.30, 0.55);
       anim((W2, f) => {
         const on = shots.includes(W2.shot); g.visible = on; if (!on) return;
         const chaos = ['rich2', 'rich3', 'lonely', 'rally', 'market2', 'school2', 'queue2'].includes(W2.shot);
