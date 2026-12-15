@@ -971,16 +971,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const grand = reg(grandfatherClock(1.0)); grand.position.set(x - 4.3, 0, z - 3.2); grand.rotation.y = 0.28; g.add(grand);
       const cuckoo = reg(cuckooClock(1.05)); cuckoo.position.set(x - 2.2, 3.1, z - 4.3); cuckoo.rotation.y = 0.15; g.add(cuckoo);
       // jam raksasa menara latar (hook/twist/festival/callback)
-      const giant = reg(wallClock(1.9, '#5a3d22', true)); giant.position.set(x + 0.9, 3.6, z - 5.2); giant.rotation.y = -0.10; g.add(giant);
+      const giant = reg(wallClock(1.65, '#5a3d22', true)); giant.position.set(x + 0.9, 3.15, z - 5.2); giant.rotation.y = -0.10; g.add(giant);
       add(tbox(1.1, 3.4, 1.1, 1.1), M.stone, x + 0.9, 1.2, z - 5.7, g);
       const roof = add(new THREE.ConeGeometry(1.25, 1.5, 4), toon({ color: '#8e3a2e' }), x + 0.9, 6.15, z - 5.7, g);
       roof.rotation.y = Math.PI / 4;
       // jam hero foreground kiri, dekat karakter hook
-      const heroClock = reg(wallClock(1.25, '#d92b2b')); heroClock.position.set(x - 2.7, 1.65, z + 1.15); heroClock.rotation.y = 0.32; g.add(heroClock);
-      add(cyl(0.08, 0.11, 1.7, 12), M.woodD, x - 2.7, 0.85, z + 1.0, g);
+      const heroClock = reg(wallClock(1.25, '#d92b2b')); heroClock.position.set(x - 2.15, 1.55, z + 0.9); heroClock.rotation.y = 0.32; g.add(heroClock);
+      add(cyl(0.08, 0.11, 1.7, 12), M.woodD, x - 2.15, 0.8, z + 0.75, g);
       const alarms = [];
-      [[-1.9, 3.3, '#d92b2b'], [0.6, 3.7, '#1c6ea8'], [2.9, 3.3, '#e0a81c'], [-4.2, 2.2, '#159a5c']].forEach(([lx, lz, col], i) => {
-        const a = reg(alarmClock(0.62, col)); a.position.set(x + lx, 0.62, z + lz); a.rotation.y = (i - 1.5) * 0.3; g.add(a); alarms.push(a);
+      [[-1.9, 2.7, '#d92b2b'], [0.6, 3.0, '#1c6ea8'], [2.9, 2.7, '#e0a81c'], [-4.2, 2.0, '#159a5c']].forEach(([lx, lz, col], i) => {
+        const a = reg(alarmClock(0.52, col)); a.position.set(x + lx, 0.52, z + lz); a.rotation.y = (i - 1.5) * 0.3; g.add(a); alarms.push(a);
       });
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
@@ -1029,7 +1029,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  alarm: () => alarmClock(0.85), pocket: () => pocketWatch(0.95),
+  alarm: () => alarmClock(0.55), pocket: () => pocketWatch(0.62),
   apple: () => appleProp(),
 };
 const heldObjs = {};
