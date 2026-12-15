@@ -965,8 +965,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       giant.position.set(x + 0.3, 0, z - 2.9); g.add(giant); houses.push(giant);
       const trigger = picnicBasket(1.12, true);
       trigger.position.set(x + 1.22, 0.02, z + 1.25); trigger.rotation.y = -0.35; g.add(trigger);
-      const hat = mayorHatPicnic(1.15);
-      hat.position.set(x + 2.35, 0, z + 0.55); hat.visible = false; g.add(hat);
+      const hat = mayorHatPicnic(1.35);
+      hat.position.set(x + 1.5, 0, z + 1.15); hat.visible = false; g.add(hat);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
@@ -1000,7 +1000,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         hat.visible = hatOn;
         if (hatOn) {
           const ho = ease((W2.lt - 0.2) / 0.9);
-          hat.scale.setScalar(1.15 * Math.max(0.001, ho));
+          hat.scale.setScalar(1.35 * Math.max(0.001, ho));
           hat.rotation.y = Math.sin(f * 0.025) * 0.08;
           hat.userData.mini.rotation.y = (1 - ho) * 1.2;
         }
