@@ -1002,10 +1002,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       });
       const roofLoaf = loafHouse(0.78, '#d98e35');
       roofLoaf.position.set(x + 1.6, 3.55, z - 4.55); roofLoaf.rotation.y = 0.08; g.add(roofLoaf);
-      const mayorCroissant = croissantProp(1.55);
-      mayorCroissant.position.set(x + 0.55, 0.05, z - 1.55); mayorCroissant.rotation.y = -0.35; g.add(mayorCroissant);
-      const steamMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.34, depthWrite: false });
-      for (let i = 0; i < 14; i++) {
+      const mayorCroissant = croissantProp(1.85);
+      mayorCroissant.position.set(x + 0.35, 0.05, z - 1.15); mayorCroissant.rotation.y = -0.35; g.add(mayorCroissant);
+      const steamMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.10, depthWrite: false });
+      for (let i = 0; i < 8; i++) {
         const s = add(sph(0.16 + (i % 4) * 0.05, 10, 8), steamMat.clone(),
           x + (i % 5 - 2) * 1.15, 2.2, z - 2.0 - (i % 3) * 0.8, g, { cast: false });
         s.scale.y = 1.45; steams.push({ s, ph: i * 0.37, bx: s.position.x, bz: s.position.z });
@@ -1032,13 +1032,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (mayorOn) {
           const slide = W2.shot === 'wings' ? ease(Math.min(1, W2.lt / 1.6)) : 0;
           mayorCroissant.rotation.z = Math.sin(f * 0.07) * 0.035 * (1 - slide);
-          mayorCroissant.position.x = x + 0.55 + slide * 1.15;
+          mayorCroissant.position.x = x + 0.35 + slide * 1.15;
         }
         steams.forEach(({ s, ph, bx, bz }, i) => {
           const t = ((f * 0.006 + ph) % 1);
           s.position.set(bx + Math.sin(f * 0.03 + i) * 0.14, 2.05 + t * 1.65, bz);
-          s.material.opacity = 0.34 * (1 - t) * (0.35 + 0.65 * growK);
-          const sc = 0.75 + t * 0.9; s.scale.set(sc, sc * 1.45, sc);
+          s.material.opacity = 0.13 * (1 - t) * (0.35 + 0.65 * growK);
+          const sc = 0.42 + t * 0.5; s.scale.set(sc, sc * 1.45, sc);
         });
       });
     }
@@ -1058,7 +1058,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  loaf: () => smallLoaf(0.85), pin: () => rollingPin(0.72),
+  loaf: () => smallLoaf(0.52), pin: () => rollingPin(0.72),
   apple: () => appleProp(),
 };
 const heldObjs = {};
