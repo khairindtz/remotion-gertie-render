@@ -108,7 +108,7 @@ export const camAt = (f) => {
                   Math.max(p.pos[2], c.pos[2]) + Math.min(10, 5 + dist * 0.15)];
     // rally2->hats2: bow selatan menabrak panggung rally gelap; lurus utara.
     if (SHOTS[i].id === 'rally2') ctrl = [p.pos[0] + 1.5, 14, c.pos[2]];
-    if (SHOTS[i].id === 'idea2') ctrl = [c.pos[0], 11, p.pos[2]];
+    if (SHOTS[i].id === 'idea2') ctrl = [p.pos[0], 13, c.pos[2]];
     // idea->clinic: timur dulu di selatan clinic, lalu masuk depan interior.
     if (SHOTS[i].id === 'idea') ctrl = [c.pos[0], 8, p.pos[2]];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
