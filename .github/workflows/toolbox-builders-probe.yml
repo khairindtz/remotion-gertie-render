@@ -1,0 +1,39 @@
+name: Probe stills toolbox-builders
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: toolbox-builders
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Generate voice+caption+mix (Piper, tanpa musik)
+        working-directory: toolbox-builders
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          bash gen_audio.sh
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: toolbox-builders
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,118,197,275,355,435,515,595,675,754,834,914,994,1074,1154,1234,1314,1393,1473,1553,1633,1713,1793,1873,1953,2032,2112,2192,2272,2352,2432,2512,2592,2672,2752,2831,87,167,245,324,404,484,564"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toolbox-builders-stills
+          path: |
+            toolbox-builders/stills
+            toolbox-builders/seq
+            toolbox-builders/work/words.json
+            toolbox-builders/captions.ass
+          retention-days: 3
