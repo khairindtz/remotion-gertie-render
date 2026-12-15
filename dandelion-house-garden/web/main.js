@@ -1017,7 +1017,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // hero: dandelion raksasa kanan + rumah mini hook kiri + biji besar melayang
       const giant = reg(seedHeadProp(1.75, 110), 1.75, -1.45, 0, 0.7);
       const heroHouse = reg(miniHouseProp(1.35, '#fdf6ec', '#b8562e'), -2.15, -1.2, 0.3, 1.4);
-      const heroSeed = seedProp(1.5); heroSeed.visible = false; g.add(heroSeed);
+      const heroSeed = seedProp(1.05); heroSeed.visible = false; g.add(heroSeed);
       const can = reg(wateringCanProp(0.68), -2.3, 1.15, 0.5, 0.4);
       // gudang Finn + tree house tumbuh di atasnya (callback)
       const shed = grp(g, x - 2.7, 0, z - 2.9);
