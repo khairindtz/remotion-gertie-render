@@ -137,7 +137,7 @@ function doorknob() { // kuningan wajah senyum (ref 03)
   smile.rotation.z = Math.PI;
   add(sph(0.03, 10, 8), pbr({ color: '#a87c3e', roughness: 0.3, metalness: 0.9 }), 0, -0.005, 0.24, g, { cast: false });
   return g; }
-function keyProp(scale = 1) {
+function lostKeyProp(scale = 1) {
   const g = new THREE.Group();
   add(new THREE.TorusGeometry(0.11, 0.032, 10, 24), M.gold, 0, 0.17, 0, g);
   add(cyl(0.032, 0.032, 0.34, 12), M.gold, 0, -0.08, 0, g);
@@ -836,7 +836,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     // Ref: lighthouse.jpg (menara garis merah-putih, lamp room, gallery railing, atap kerucut),
     // brass-key.jpg, umbrella.jpg, top-hat.jpg, dock.jpg, market-stall.jpg, shadow-pavement.jpg.
     // Berkas cahaya: cone transparan opacity rendah berputar pelan kontinu (tanpa flash/luma jump).
-    function compassProp(scale = 1) {
+    function sc386_compassProp(scale = 1) {
       const g = new THREE.Group(); const inner = grp(g, 0, 0, 0); inner.rotation.x = -0.35;
       const brass = pbr({ color: '#c9973f', roughness: 0.28, metalness: 0.85, envMapIntensity: 1.4 });
       const body = add(cyl(0.30, 0.30, 0.09, 36), brass, 0, 0, 0, inner); body.rotation.x = Math.PI / 2;
@@ -855,7 +855,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.035, 0.04, 0.22, 10), M.woodD, 0, -0.38, 0, inner);
       g.userData = { needle, inner }; g.scale.setScalar(scale); return g;
     }
-    function keyProp(scale = 1) {
+    function sc386_lostKeyProp(scale = 1) {
       const g = new THREE.Group();
       const brass = pbr({ color: '#d9a84e', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3 });
       add(new THREE.TorusGeometry(0.16, 0.045, 10, 28), brass, -0.30, 0, 0, g);
@@ -865,7 +865,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.07, 0.07, 0.07, 14), brass, -0.08, 0, 0, g).rotation.z = Math.PI / 2;
       g.scale.setScalar(scale); return g;
     }
-    function hatProp(scale = 1) {
+    function sc386_topHatProp(scale = 1) {
       const g = new THREE.Group();
       const felt = pbr({ color: '#2b2b33', roughness: 0.85 });
       add(cyl(0.42, 0.44, 0.045, 32), felt, 0, 0.02, 0, g);
@@ -874,7 +874,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.26, 0.26, 0.03, 32), pbr({ color: '#3a3a44', roughness: 0.8 }), 0, 0.57, 0, g, { cast: false });
       g.scale.setScalar(scale); return g;
     }
-    function umbrellaProp(scale = 1) {
+    function sc386_lostUmbrellaProp(scale = 1) {
       const g = new THREE.Group();
       add(new THREE.ConeGeometry(0.62, 0.34, 24, 1, true),
         pbr({ color: '#c0392b', roughness: 0.55, side: THREE.DoubleSide }), 0, 0.62, 0, g);
@@ -888,7 +888,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       hook.rotation.z = Math.PI;
       g.scale.setScalar(scale); return g;
     }
-    function lighthouseProp() {
+    function sc386_lighthouseProp() {
       const g = new THREE.Group();
       const white = pbr({ color: '#f4efe4', roughness: 0.65, envMapIntensity: 0.5 });
       const red = pbr({ color: '#c0392b', roughness: 0.6, envMapIntensity: 0.5 });
@@ -933,7 +933,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(0.16, 0.5, 0.16), M.stone, 0.45, 1.75, -0.2, cottage);
       g.userData = { beamPivot, lens }; return g;
     }
-    function shadowArrow(scale = 1) {
+    function sc386_shadowArrow(scale = 1) {
       const g = new THREE.Group();
       const mat = new THREE.MeshBasicMaterial({ color: '#22303e', transparent: true, opacity: 0.42, depthWrite: false });
       const body = new THREE.Mesh(new THREE.CircleGeometry(0.30, 20), mat);
@@ -944,7 +944,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       tip.rotation.x = Math.PI / 2; tip.position.set(0, 0.047, 1.55); g.add(tip);
       g.scale.setScalar(scale); return g;
     }
-    function houseRow(w, h, col, roofCol, signTxt) {
+    function sc386_houseRow(w, h, col, roofCol, signTxt) {
       const pivot = new THREE.Group(); const g = grp(pivot, 0, 0, 0);
       add(tbox(w, h, 1.5, 1.8), pbr({ color: col, roughness: 0.72, envMapIntensity: 0.5 }), 0, h / 2, 0, g);
       add(tbox(w + 0.22, 0.22, 1.72, 1.2), M.cream, 0, h + 0.08, 0, g);
@@ -962,7 +962,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if (signTxt) sign(g, [signTxt], Math.min(2.2, w * 0.95), 0.42, 0, h - 0.28, 0.84, { bg: '#fdfaf2', fg: '#24222a', border: '#1c3a5c' });
       return pivot;
     }
-    function festivalStage(scale = 1) {
+    function sc386_festivalStage(scale = 1) {
       const g = new THREE.Group();
       add(tbox(5.6, 0.42, 2.6, 2.2), M.plank, 0, 0.21, 0, g);
       add(tbox(5.6, 0.16, 0.18, 1), M.darkRed, 0, 0.48, 1.28, g);
@@ -981,7 +981,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const grip = add(cyl(0.045, 0.045, 0.30, 10), M.woodD, 0.42, 0, 0.16, wheel); grip.rotation.x = Math.PI / 2;
       g.userData = { wheel }; g.scale.setScalar(scale); return g;
     }
-    function dockProp2() {
+    function sc386_dockProp2() {
       const g = new THREE.Group();
       for (let i = 0; i < 7; i++) add(tbox(3.6, 0.12, 0.42, 1.4), M.plank, 0, 0.32, -1.2 + i * 0.45, g);
       for (const px of [-1.6, 0, 1.6]) for (const pz of [-1.2, 1.3]) add(cyl(0.09, 0.11, 0.75, 10), M.woodD, px, 0.05, pz, g);
@@ -996,7 +996,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(tbox(0.72, 0.72, 0.72, 1), M.plank, 1.45, 0.72, 0.95, g);
       g.userData = { boat }; return g;
     }
-    function lighthouseScene(setName, shots, x, z, opts = {}) {
+    function sc386_lighthouseScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0); const off = opts.off || 0; const items = [];
       const reg = (o, lx, lz, ry = 0, bs = 1.4) => {
         o.position.set(x + lx, 0, z + lz); o.rotation.y = ry; g.add(o);
@@ -1004,25 +1004,25 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           x + lx, 0.03, z + lz, g, { cast: false }); blob.scale.set(bs, 1, bs * 0.7);
         items.push({ o, blob }); return o;
       };
-      const tower = reg(lighthouseProp(), 3.1, -5.2, -0.12, 1.5);
+      const tower = reg(sc386_lighthouseProp(), 3.1, -5.2, -0.12, 1.5);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#e88ca0', '#8e3a5c', 'FLOWERS'],
         ['#9ad8a8', '#2e7a4e', 'MARKET'], ['#f2e2c4', '#7a5230', 'SCHOOL']];
-      const houses = cols.map((c, i) => reg(houseRow(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
+      const houses = cols.map((c, i) => reg(sc386_houseRow(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
         -5.2 + i * 2.05, -4.55 - (i % 2) * 0.55, (i - 2) * 0.05, 1.25));
-      const stage = reg(festivalStage(0.9), -0.6, -6.3, 0, 2.6);
+      const stage = reg(sc386_festivalStage(0.9), -0.6, -6.3, 0, 2.6);
       let dock = null;
-      if (setName === 'clinicout' || setName === 'hats') dock = reg(dockProp2(), 2.9, 1.9, -0.35, 2.0);
+      if (setName === 'clinicout' || setName === 'hats') dock = reg(sc386_dockProp2(), 2.9, 1.9, -0.35, 2.0);
       const shadows = [];
       const homeAngles = [-0.9, -0.45, 0.1, 0.55, 1.0, 2.6];
       for (let i = 0; i < 6; i++) {
-        const s = shadowArrow(0.9 + (i % 3) * 0.18);
+        const s = sc386_shadowArrow(0.9 + (i % 3) * 0.18);
         s.position.set(x - 3.4 + i * 1.35, 0, z - 0.9 + (i % 2) * 1.15);
         g.add(s); shadows.push(s);
       }
       const rollers = [
-        { o: reg(keyProp(1.15), -2.5, 0.9, 0.4, 0.55), home: -4.6, y: 0.28, spin: 1.0 },
-        { o: reg(hatProp(1.05), 0.4, 1.25, -0.3, 0.55), home: -1.2, y: 0.05, spin: 0.7 },
-        { o: reg(umbrellaProp(1.0), 2.6, 0.75, 0.2, 0.7), home: 1.4, y: 0.30, spin: 0.85 },
+        { o: reg(sc386_lostKeyProp(1.15), -2.5, 0.9, 0.4, 0.55), home: -4.6, y: 0.28, spin: 1.0 },
+        { o: reg(sc386_topHatProp(1.05), 0.4, 1.25, -0.3, 0.55), home: -1.2, y: 0.05, spin: 0.7 },
+        { o: reg(sc386_lostUmbrellaProp(1.0), 2.6, 0.75, 0.2, 0.7), home: 1.4, y: 0.30, spin: 0.85 },
       ];
       rollers.forEach((r) => { r.x0 = r.o.position.x; r.z0 = r.o.position.z; r.o.position.y = r.y; });
       anim((W2, f) => {
@@ -1053,23 +1053,23 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.forEach((it) => { it.blob.visible = it.o.visible; });
       });
     }
-    lighthouseScene('street', ['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'], 0, 0.55, { off: 0 });
-    lighthouseScene('school', ['school','school2'], 0.3, 0.2, { off: 1 });
-    lighthouseScene('market', ['market','market2'], 0.2, -0.1, { off: 2 });
-    lighthouseScene('rally', ['rally'], 0.4, -0.3, { off: 3 });
-    lighthouseScene('home', ['soup','fly','laugh'], 0, 0.3, { off: 4 });
-    lighthouseScene('office', ['office','fired'], -0.2, 0.1, { off: 5 });
-    lighthouseScene('clinic', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.3, 0.15, { off: 6 });
-    lighthouseScene('clinicout', ['queue','queue2'], 0, 0.5, { off: 0 });
-    lighthouseScene('mansion', ['rich','lonely'], 0.6, 0.4, { off: 7 });
-    lighthouseScene('sky', [], 0, 0.4);
+    sc386_lighthouseScene('street', ['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'], 0, 0.55, { off: 0 });
+    sc386_lighthouseScene('school', ['school','school2'], 0.3, 0.2, { off: 1 });
+    sc386_lighthouseScene('market', ['market','market2'], 0.2, -0.1, { off: 2 });
+    sc386_lighthouseScene('rally', ['rally'], 0.4, -0.3, { off: 3 });
+    sc386_lighthouseScene('home', ['soup','fly','laugh'], 0, 0.3, { off: 4 });
+    sc386_lighthouseScene('office', ['office','fired'], -0.2, 0.1, { off: 5 });
+    sc386_lighthouseScene('clinic', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.3, 0.15, { off: 6 });
+    sc386_lighthouseScene('clinicout', ['queue','queue2'], 0, 0.5, { off: 0 });
+    sc386_lighthouseScene('mansion', ['rich','lonely'], 0.6, 0.4, { off: 7 });
+    sc386_lighthouseScene('sky', [], 0, 0.4);
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
 const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
-  compass: () => compassProp(0.85), sheet: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
+  compass: () => sc386_compassProp(0.85), sheet: () => paperProp(['HOME', 'SHADOW MAP'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['SHADOW COMPASS', '5 COINS'], '#ffe9a8', '#1c3a5c'),
   apple: () => appleProp(),
 };
