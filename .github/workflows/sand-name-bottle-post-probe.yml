@@ -1,0 +1,32 @@
+name: Probe stills sand-name-bottle-post
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: sand-name-bottle-post
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: sand-name-bottle-post
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,37,115,194,273,352,432,512,591,669,748,826,906,986,1066,1146,1225,1304,1382,1462,1542,1622,1702,1782,1862,1942,2021,2100,2178,2258,2338,2418,2498,2578,2658,2736,2815,85,164,242,322,401,481,561"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sand-name-bottle-post-stills
+          path: |
+            sand-name-bottle-post/stills
+            sand-name-bottle-post/seq
+          retention-days: 3
