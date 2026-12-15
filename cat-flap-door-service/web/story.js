@@ -17,7 +17,7 @@ export const LIGHTS = {
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.42, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#dff0f8', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#6a7ab8', ground: '#4a4260', hemi: 1.12, sun: '#b8c8ff', sunI: 1.9, fog: '#4a5484', fogNear: 35, fogFar: 300, skyTop: '#2c3a6e', skyHor: '#7a7ab0', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  night:  { az: 200, el: 38, sky: '#6a7ab8', ground: '#4a4260', hemi: 1.16, sun: '#b8c8ff', sunI: 1.9, fog: '#4a5484', fogNear: 35, fogFar: 300, skyTop: '#303e74', skyHor: '#8484ba', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 // Repair luma jump 41,5 (15 Des): blend preset cahaya antar-shot selaras camera flight
 // TRANS=16 frame di camAt, bukan hard-switch. Endpoint night/clinic diharmoniskan di atas.
