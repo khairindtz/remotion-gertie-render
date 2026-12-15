@@ -1,0 +1,47 @@
+name: Probe stills balloon-chair-lift
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: balloon-chair-lift
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: balloon-chair-lift
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,10,20,30,40,50,60,70,43,132,221,316,410,499,588,672,750,828,906,990,1079,1163,1241,1319,1397,1476,1554,1637,1721,1799,1877,1956,2034,2112,2196,2279,2357,2435,2519,2603,2681,2759,2843,2926,97,186,275,375,464,553,642"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - name: Voice Piper multi + caption Anton (tanpa musik)
+        working-directory: balloon-chair-lift
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          pip install -q piper-tts numpy
+          mkdir -p voice work
+          for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
+            b=$(basename $m)
+            curl -fsSL -o voice/$b.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx"
+            curl -fsSL -o voice/$b.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$m.onnx.json"
+          done
+          python3 tools/voice_multi.py script.json voice.wav work/words.json
+          python3 tools/captions_big.py work/words.json captions.ass --keys "balloon,chair,roof,rooftop,float,lift,Pio,minute,giant,leaking,traffic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balloon-chair-lift-stills
+          path: |
+            balloon-chair-lift/stills
+            balloon-chair-lift/seq
+            balloon-chair-lift/work/words.json
+            balloon-chair-lift/captions.ass
+          retention-days: 3
