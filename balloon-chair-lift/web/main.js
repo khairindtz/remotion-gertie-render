@@ -878,7 +878,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       p.userData.mats={bodyMat,capMat};return p;}
     function balloonChair(balloonCol='#d92b2b',riderCols=null,balloonR=0.55){
       const g=new THREE.Group();g.add(woodChair());
-      const bal=balloonMesh(balloonCol,balloonR);bal.position.set(0,1.85,0);g.add(bal);
+      const bal=balloonMesh(balloonCol,balloonR);bal.position.set(0,2.02,0);g.add(bal);
       [-0.26,0.26].forEach(sx=>{const s=stringTube([[0,1.14,0],[sx*0.55,1.30,-0.10],[sx,1.28,-0.29]]);s.castShadow=true;g.add(s);
         const bow=add(new THREE.TorusGeometry(0.055,0.02,8,14),toon({color:'#e86a9a'}),sx,1.28,-0.30,g,{cast:false});bow.rotation.y=0.6;});
       g.add(stringTube([[0,1.14,0],[0.10,1.24,0.12],[0.0,1.24,-0.28]]));
@@ -931,7 +931,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       padRing.rotation.x=Math.PI/2;
       sign(g,['LIFT','PAD'],0.8,0.5,x-2.2,1.05,z-0.35,{bg:'#0c5a50',fg:'#ffffff',border:'#7dffb0'});
       add(cyl(0.03,0.035,1.0,8),M.woodD,x-2.2,0.5,z-0.42,g,{cast:false});
-      const hero=balloonChair('#d92b2b',['#159a8c','#f2c14e'],0.58);hero.scale.setScalar(0.88);g.add(hero);
+      const hero=balloonChair('#d92b2b',['#159a8c','#f2c14e'],0.50);hero.scale.setScalar(0.88);g.add(hero);
       const heroItems={};
       for(const [name,build] of Object.entries(ITEM_BUILD)){const it=build();it.visible=false;g.add(it);heroItems[name]=it;}
       const riders=[];const rcols=[['#e86a9a','#f2c14e'],['#3fa8d8','#d92b2b'],['#4f9a5c','#7a3a8c'],['#f2a81c','#159a8c'],['#7a5fd0','#e8762b']];
@@ -962,7 +962,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         hero.userData.bal.rotation.z=Math.sin(f*0.07)*0.05;
         hero.userData.rider.rotation.z=Math.sin(f*0.09)*0.03;
         const itemName=SHOT_ITEM[W2.shot]||'balloon';
-        for(const [name,it] of Object.entries(heroItems)){it.visible=name===itemName;
+        for(const [name,it] of Object.entries(heroItems)){it.visible=name===itemName&&!['hook','hook2','twist','callback'].includes(W2.shot);
           if(it.visible){it.position.set(x+0.95,2.28+Math.sin(f*0.08)*0.09,z-0.5);
             it.scale.setScalar(name==='chairmini'?0.72:0.9);
             it.rotation.y=Math.sin(f*0.05)*0.35;it.rotation.z=Math.sin(f*0.07)*0.07;}}
