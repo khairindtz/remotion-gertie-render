@@ -913,7 +913,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function lampScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0);
       const lamps = [], boards = [];
-      const spots = [[-1.8, 1.2, 0.58], [1.95, 1.3, 0.58], [-2.7, -1.3, 0.95], [2.6, -1.5, 0.95], [-4.7, 0.2, 1.05], [4.6, 0.1, 1.05]];
+      const spots = [[-1.0, 1.05, 0.5], [1.12, 1.15, 0.5], [-1.5, -1.7, 0.9], [1.45, -1.9, 0.9], [-2.9, -0.6, 1.0], [2.8, -0.7, 1.0]];
       spots.forEach(([lx, lz, s]) => {
         const lamp = victorianLamp(s);
         lamp.position.set(x + lx, 0, z + lz); lamp.rotation.y = lx < 0 ? 0.18 : -0.18; g.add(lamp); lamps.push(lamp);
@@ -923,7 +923,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         g.add(bd); boards.push(bd);
       });
       const heroLamp = victorianLamp(1.12);
-      heroLamp.position.set(x - 1.5, 0, z - 2.1); heroLamp.rotation.y = 0.15; g.add(heroLamp); lamps.push(heroLamp);
+      heroLamp.position.set(x - 1.15, 0, z - 2.6); heroLamp.rotation.y = 0.15; g.add(heroLamp); lamps.push(heroLamp);
       const giant = victorianLamp(1.45); giant.position.set(x + 0.35, 0, z - 3.95); g.add(giant);
       const ON = new THREE.Color('#ffc46b'), OFF = new THREE.Color('#5a5148');
       const BON = new THREE.Color('#fff3d0'), BOFF = new THREE.Color('#6a6258');
