@@ -137,9 +137,21 @@ export const camAt = (f) => {
     // Pandangan flight diangkat ke horizon kota tujuan (bukan menunduk ke
     // tanah/atap): frame berisi langit+bangunan+karakter tujuan, luma stabil,
     // tidak ada frame kosong dinding/tanah.
-    const midLook = [c.look[0], 2.4, c.look[2]];
-    const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
-    look[1] += Math.sin(t * Math.PI) * (inter ? 8.5 : 1.5);
+    let look;
+    if (inter) {
+      // Pandangan flight = arah terbang menuju set tujuan (horizon kota),
+      // bukan titik tanah di bawah kamera. Blend masuk dari look asal,
+      // blend keluar ke look tujuan saat turun masuk gerbang.
+      const dx = c.look[0] - pos[0], dz = c.look[2] - pos[2];
+      const dl = Math.max(1, Math.hypot(dx, dz));
+      const ahead = [pos[0] + dx / dl * 18, pos[1] - 2.2, pos[2] + dz / dl * 18];
+      look = lerp3(p.look, ahead, smooth(clamp(t / 0.18)));
+      look = lerp3(look, c.look, smooth(clamp((t - 0.68) / 0.32)));
+    } else {
+      const midLook = [c.look[0], 2.4, c.look[2]];
+      look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
+      look[1] += Math.sin(t * Math.PI) * 1.5;
+    }
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (inter ? 4 : 5),
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
