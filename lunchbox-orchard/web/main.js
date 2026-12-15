@@ -893,14 +893,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const br = add(cyl(0.05, 0.11, 1.25, 8), trunkM, Math.cos(a) * 0.55, 2.55, Math.sin(a) * 0.55, g);
         br.rotation.z = Math.cos(a) * 0.75; br.rotation.x = -Math.sin(a) * 0.75; }
       const leafCols = ['#4e8a3c', '#5c9a42', '#7ab54e', '#3f7a3a'];
-      const puffs = [[0, 3.55, 0, 1.35], [-0.95, 3.05, 0.25, 0.95], [0.95, 3.10, -0.2, 1.0],
-        [-0.55, 3.95, -0.45, 0.9], [0.60, 4.0, 0.4, 0.92], [0, 3.0, 0.85, 0.85], [0.15, 3.15, -0.9, 0.88]];
+      const puffs = [[0, 3.85, 0, 1.15], [-0.85, 3.4, 0.2, 0.82], [0.85, 3.45, -0.2, 0.86],
+        [-0.5, 4.2, -0.4, 0.78], [0.55, 4.25, 0.35, 0.8], [0, 3.35, 0.7, 0.72], [0.15, 3.45, -0.8, 0.76]];
       puffs.forEach((p, i) => { const s = add(sph(p[3], 18, 14),
         pbr({ color: leafCols[i % 4], roughness: 0.85 }), p[0], p[1], p[2], g); s.scale.y = 0.82; });
       const fruits = [];
-      const spots = [[-1.15, 2.75, 0.75], [1.2, 2.85, 0.55], [-0.45, 3.35, 1.05], [0.55, 3.45, 0.95],
-        [0, 2.6, 1.05], [-1.35, 3.4, -0.1], [1.4, 3.55, 0.05], [-0.8, 4.15, 0.55], [0.85, 4.25, 0.45],
-        [0.1, 4.55, 0.35], [-0.25, 2.95, -0.95], [0.7, 3.0, -0.85]];
+      const spots = [[-1.15, 2.15, 1.05], [1.2, 2.25, 0.9], [-0.45, 2.75, 1.25], [0.55, 2.85, 1.15],
+        [0, 2.0, 1.25], [-1.35, 2.9, 0.45], [1.4, 3.0, 0.5], [-0.8, 3.6, 0.85], [0.85, 3.7, 0.8],
+        [0.1, 4.0, 0.7], [-0.25, 2.4, -0.7], [0.7, 2.5, -0.6]];
       spots.forEach((p, i) => {
         const kind = fruitKinds[i % fruitKinds.length];
         let fr;
@@ -925,7 +925,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       add(box(1.15, 0.07, 0.88), M.woodD, 0, -0.34, 0, g);
       const sw = sandwichProp(0.55); sw.position.set(-0.28, 0.28, 0.05); sw.rotation.z = 0.3; g.add(sw);
-      const ap = appleProp(); ap.scale.setScalar(1.5); ap.position.set(0.30, 0.30, 0.10); g.add(ap);
+      const ap = appleProp(); ap.scale.setScalar(1.0); ap.position.set(0.30, 0.28, 0.10); g.add(ap);
       const ck = cakeSliceProp(0.5); ck.position.set(0.02, 0.24, -0.18); g.add(ck);
       g.scale.setScalar(scale); return g;
     }
@@ -1031,7 +1031,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['~ ~', 'LUNCH MENU'], '#fdfaf2', '#24222a'),
-  lunchbox: () => lunchProp(0.62), sandwich: () => sandwichProp(0.72), sheet: () => paperProp(['~ ~', 'LUNCH MENU'], '#fdfaf2', '#24222a'),
+  lunchbox: () => lunchProp(0.54), sandwich: () => sandwichProp(0.54), sheet: () => paperProp(['~ ~', 'LUNCH MENU'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['LUNCHBOX ORCHARD', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
