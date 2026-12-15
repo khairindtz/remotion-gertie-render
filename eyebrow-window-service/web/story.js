@@ -19,7 +19,7 @@ export const LIGHTS = {
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   // FIX luma-jump 15Des: night lama skyTop #1c2450 terlalu gelap diapit clinic terang
   // (jump 1fps -44,8 @77 / +50,8 @80 > gerbang 40). Sekarang twilight terang hangat.
-  night:  { az: 200, el: 38, sky: '#8a9ad0', ground: '#5c5470', hemi: 1.12, sun: '#c8d4ff', sunI: 2.0, fog: '#6a76a8', fogNear: 35, fogFar: 300, skyTop: '#5468b0', skyHor: '#9a8ac0', sat: 1.14, vig: 0.28, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.4, bounce: '#ff8a5c' },
+  night:  { az: 200, el: 38, sky: '#9aaad8', ground: '#6c6480', hemi: 1.18, sun: '#d0dcff', sunI: 2.1, fog: '#7a86b8', fogNear: 35, fogFar: 300, skyTop: '#6478c0', skyHor: '#b09cc8', sat: 1.14, vig: 0.28, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.4, bounce: '#ff8a5c' },
 };
 // FIX akar: preset cahaya di-BLEND 45 frame (1,5 dtk) mengikuti camera flight antar-shot,
 // bukan ganti instan di batas shot. Semua field numerik + warna hex diinterpolasi smooth.
@@ -29,7 +29,7 @@ const hexLerp = (a, b, t) => {
   return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], t)).toString(16).padStart(2, '0')).join('');
 };
 export const lightFor = (S, f = S.a + 999) => {
-  const cur = LIGHTS[S.light], i = SHOTS.indexOf(S), TRANS = 45;
+  const cur = LIGHTS[S.light], i = SHOTS.indexOf(S), TRANS = 30;
   if (i <= 0 || f - S.a >= TRANS) return { ...cur };
   const prev = LIGHTS[SHOTS[i - 1].light];
   if (prev === cur) return { ...cur };
