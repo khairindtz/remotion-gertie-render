@@ -1,0 +1,32 @@
+name: Probe stills wow-hair-salon
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: wow-hair-salon
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: wow-hair-salon
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,32,198,373,646,915,1179,1421,1677,1932,2188,2434,2676,2887,2963"
+          timeout 900 node render.mjs seq2 "2554-2592"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wow-hair-salon-stills
+          path: |
+            wow-hair-salon/stills
+            wow-hair-salon/seq
+            wow-hair-salon/seq2
+          retention-days: 3
