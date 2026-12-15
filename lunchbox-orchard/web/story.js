@@ -103,7 +103,11 @@ export const camAt = (f) => {
   const TRANS = 20; // REPAIR 391: flight koridor 20f di set baru, look+pos diblend dari shot lama, karakter/kejadian selalu di frame
   if (i > 0 && f - S.a < TRANS) {
     const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
-    const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
+    let relPrev = p.pos.map((v, j) => v - pF[j]); const relCur = c.pos.map((v, j) => v - F[j]);
+    // koridor flight: jangan mulai terlalu dekat (karakter terpotong tepi di
+    // transisi closeup->wide, mis. tiny->soup) — tarik relPrev ke >=0,85x jarak shot baru
+    const lp = Math.hypot(...relPrev), lc = Math.hypot(...relCur);
+    if (lp < lc * 0.85) relPrev = relPrev.map((v) => v * (lc * 0.85 / lp));
     const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
     const lookPrev = p.look.map((v, j) => v - pF[j]), lookCur = c.look.map((v, j) => v - F[j]);
     const look = lerp3(lookPrev, lookCur, t).map((v, j) => v + F[j]);
