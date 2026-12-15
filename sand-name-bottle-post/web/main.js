@@ -564,7 +564,7 @@ function buildMarket() {
       for (let i = 0; i < 6; i++) add(sph(0.11, 12, 10), pbr({ color: cols[(cI + i) % 5], roughness: 0.3, envMapIntensity: 1.1 }),
         -1.45 + cI * 0.84 + (i % 3) * 0.2, 1.42 + Math.floor(i / 3) * 0.14, 0.15 + (i % 2) * 0.2, s, { cast: false }); }
     return s; };
-  stall(-0.6, -2.6, '#c0453e', 'LEANING TOWNS');
+  stall(-0.6, -2.6, '#c0453e', 'BOTTLE POST');
   stall(-5.6, -3.2, '#159a8c', 'FRUIT');
   stall(4.6, -3.2, '#e0a81c', 'BOUNCE FIRST');
   wideHatStand(g, 3.2, -1.2);
@@ -904,7 +904,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       lip.rotation.z = Math.PI / 2;
       for (let i = 0; i < 14; i++) {
         const fx = -w / 2 + 0.3 + i * (w - 0.6) / 13;
-        add(sph(0.20 + (i % 3) * 0.07, 12, 9), M.paper, fx, 1.32 + Math.sin(i * 1.7) * 0.10, 0.62, g, { cast: false });
+        add(sph(0.13 + (i % 3) * 0.05, 12, 9), M.paper, fx, 1.32 + Math.sin(i * 1.7) * 0.10, 0.62, g, { cast: false });
         add(sph(0.15, 10, 8), M.paper, fx + 0.18, 0.16, 0.95, g, { cast: false });
       }
       return g;
@@ -937,15 +937,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const tower = reg(lifeguardTower(), -3.55, -2.9, 0.18, 1.7);
       const umb1 = reg(beachUmbrella('#c0453e', '#fdf6e8'), 3.15, -2.35, 0, 1.25);
       const umb2 = reg(beachUmbrella('#2470a8', '#ffd94e'), -5.3, -1.55, 0, 1.1); umb2.scale.setScalar(0.85);
-      const name1 = reg(sandName('FINN', 3.1), 0.55, 0.85, -0.06, 1.7);
+      const name1 = reg(sandName('FINN', 2.5), -1.85, 0.55, -0.06, 1.7);
       const name2 = reg(sandName('MAYOR', 4.6), 0.2, -3.15, 0.04, 2.3);
       // armada botol bergelinding di pasir (chaos naik di shot festival/pasar)
       const bottles = [];
       for (let i = 0; i < 11; i++) {
-        const b = reg(bottleProp(0.52 + (i % 3) * 0.10), -4.6 + i * 0.92, -0.55 - (i % 4) * 0.62, i * 0.7, 0.42);
+        const b = reg(bottleProp(0.36 + (i % 3) * 0.07), -4.6 + i * 0.92, -0.55 - (i % 4) * 0.62, i * 0.7, 0.42);
         b.position.y = 0.30; b.rotation.z = Math.PI / 2 - 0.16; bottles.push(b);
       }
-      const heroBottle = reg(bottleProp(0.95), 1.95, 0.55, -0.25, 0.6); heroBottle.position.y = 0.72;
+      const heroBottle = reg(bottleProp(0.72), 1.95, 0.55, -0.25, 0.6); heroBottle.position.y = 0.72;
       // papan layanan + peta pulang (twist akhir)
       const board = reg(new THREE.Group(), 3.85, -3.6, -0.14, 1.3);
       add(cyl(0.06, 0.08, 2.2, 10), M.woodD, -1.05, 1.1, 0, board); add(cyl(0.06, 0.08, 2.2, 10), M.woodD, 1.05, 1.1, 0, board);
