@@ -102,8 +102,8 @@ export const camAt = (f) => {
         roll: lerp(p.roll, c.roll, t), shadowAt: lerp3(p.shadowAt, c.shadowAt, t),
         whip: Math.sin(t * Math.PI) * 0.35 };
     }
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 7 + dist * 0.38,
-                  Math.max(p.pos[2], c.pos[2]) + 11];
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 12 + dist * 0.70,
+                  Math.max(p.pos[2], c.pos[2]) + 21];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const look = lerp3(p.look, c.look, t); look[1] += Math.sin(t * Math.PI) * 0.8;
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,

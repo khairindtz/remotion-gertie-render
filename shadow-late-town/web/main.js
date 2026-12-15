@@ -557,9 +557,9 @@ function buildStreet() {
     const aw = add(box(4.5, 0.07, 1.25), toon({ color: awn }), 0, 2.55, 1.05, s); aw.rotation.x = 0.34;
     for (let i = 0; i < 6; i++) add(box(0.42, 0.09, 1.27), M.white, -1.9 + i * 0.76, 2.56, 1.05, s, { cast: false }).rotation.x = 0.34;
     return s; };
-  shop(-3.4, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
-  shop(1.6, 'SHADOWS?', '#1c3a5c', '#ffffff', '#159a8c');
-  shop(6.2, 'LIBRARY', '#1e6a3e', '#ffffff', '#e0a81c');
+  shop(-3.9, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
+  shop(0.9, 'SHADOWS?', '#1c3a5c', '#ffffff', '#159a8c');
+  shop(5.7, 'LIBRARY', '#1e6a3e', '#ffffff', '#e0a81c');
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
   const ct = table(g, 1.55, 1.75, 1.7, 0.95, 0.8, M.white);
