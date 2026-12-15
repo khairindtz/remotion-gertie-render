@@ -1,0 +1,32 @@
+name: Probe stills folding-city-map
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: folding-city-map
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: folding-city-map
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,127,202,277,356,434,512,590,668,752,836,914,992,1070,1148,1227,1305,1383,1461,1539,1617,1696,1774,1857,1947,2030,2108,2192,2276,2354,2432,2510,2588,2667,2750,2834,97,175,247,326,404,482,560,638,716"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: folding-city-map-stills
+          path: |
+            folding-city-map/stills
+            folding-city-map/seq
+          retention-days: 3
