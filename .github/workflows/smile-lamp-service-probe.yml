@@ -20,7 +20,7 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 2400 node render.mjs stills "2493,2520,2535,2545,2550,2560,2587"
+          timeout 2400 node render.mjs stills "2493,2520,2535,2545,2550,2560,2587,2620,2640,2655,2682"
       - uses: actions/upload-artifact@v4
         with:
           name: smile-lamp-service-stills
