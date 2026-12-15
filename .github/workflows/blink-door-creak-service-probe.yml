@@ -20,13 +20,11 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,35,116,199,277,356,434,512,596,679,757,836,914,992,1070,1148,1227,1302,1377,1455,1534,1612,1695,1779,1857,1941,2025,2103,2181,2256,2337,2421,2499,2577,2655,2731,2806,80,169,247,326,404,482,560"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
+          timeout 1500 node render.mjs stills "0,70,71,72,73,2145,2160,2175,2190,2205,2220,2235,2250,2265,2280,2295,2310,2325,2340,2355,2370,2385"
+          ls stills | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: blink-door-creak-service-stills
           path: |
             blink-door-creak-service/stills
-            blink-door-creak-service/seq
           retention-days: 3
