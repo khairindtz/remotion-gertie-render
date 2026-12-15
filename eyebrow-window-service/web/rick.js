@@ -64,7 +64,7 @@ const FACES = {
   laugh:     { eyes: ["chev", "chev"], brows: [[-6, -4, 8], [-6, -4, 8]],   mouth: "open" },
   wink:      { eyes: ["wink", "dot"],  brows: [[0, -2, 7], [-6, -8, 9]],    mouth: "grin" },
   poker:     { eyes: ["half", "half"], brows: [[13, 13, 0], [13, 13, 0]],     mouth: "flat" },
-  browraise: { eyes: ["ring", "ring"], brows: [[-13, -11, 11], [-13, -11, 11]], mouth: "flat" },
+  browraise: { eyes: ["ring", "ring"], brows: [[-4, -2, 10], [-4, -2, 10]], mouth: "flat" },
 };
 const RMOUTH = {
   small: (g, x, y) => line(g, [[x - 9, y + 2], [x + 9, y + 2]], 6.5, FC),
