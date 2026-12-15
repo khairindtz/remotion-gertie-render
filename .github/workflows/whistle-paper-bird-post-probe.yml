@@ -1,0 +1,32 @@
+name: Probe stills whistle-paper-bird-post
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: whistle-paper-bird-post
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: whistle-paper-bird-post
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,121,205,288,378,467,556,639,723,807,885,963,1041,1119,1197,1276,1354,1432,1510,1588,1666,1750,1834,1912,1996,2079,2157,2236,2319,2408,2492,2575,2659,2737,2815,2894,86,175,253,342,431,520,609"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whistle-paper-bird-post-stills
+          path: |
+            whistle-paper-bird-post/stills
+            whistle-paper-bird-post/seq
+          retention-days: 3
