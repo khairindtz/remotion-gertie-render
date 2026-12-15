@@ -1,0 +1,32 @@
+name: Probe stills thread-shortcut-tailor
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: thread-shortcut-tailor
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: thread-shortcut-tailor
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,45,139,227,309,397,485,568,650,732,826,919,1002,1090,1177,1260,1342,1420,1497,1579,1661,1739,1816,1899,1981,2058,2131,2208,2290,2373,2455,2537,2615,2692,2774,2862,2950,101,195,277,359,453,536,618,0,10,20,30,40,2580,2590,2600,2610,2620"
+          timeout 900 node render.mjs seq "2580-2595"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thread-shortcut-tailor-stills
+          path: |
+            thread-shortcut-tailor/stills
+            thread-shortcut-tailor/seq
+          retention-days: 3
