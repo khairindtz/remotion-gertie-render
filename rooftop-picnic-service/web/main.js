@@ -932,7 +932,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(tbox(1.5, 0.26, 0.34, 1.2), wickerDk, -0.68, 1.05, 0.95, g, { cast: false });
       const fc = ['#e2453c', '#ffd94e', '#ff8ab8', '#ffffff'];
       for (let i = 0; i < 7; i++) add(sph(0.075, 9, 7), pbr({ color: fc[(i + idx) % 4], roughness: 0.55 }), -1.28 + i * 0.2, 1.24 + (i % 2) * 0.05, 0.98, g, { cast: false });
-      const picnic = picnicSet(1); picnic.position.set(-0.15, 3.11, 0); g.add(picnic);
+      const picnic = picnicSet(1.3); picnic.position.set(-0.15, 3.11, 0); g.add(picnic);
       g.scale.setScalar(scale); g.userData = { picnic };
       return g;
     }
@@ -955,16 +955,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function picnicScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0);
       const houses = []; const off = opts.off || 0;
-      const spots = [[-2.85, 1.35, 0.62], [2.55, 1.45, 0.62], [-3.9, -1.9, 0.92], [3.6, -2.0, 0.92], [-6.3, -0.1, 1.02], [6.2, -0.2, 1.02]];
+      const spots = [[-1.95, 0.75, 0.58], [1.9, 0.85, 0.58], [-2.7, -1.7, 0.82], [2.6, -1.8, 0.82], [-4.4, -0.3, 0.98], [4.3, -0.4, 0.98]];
       spots.forEach(([lx, lz, s], i) => {
         const h = roofHouse(i + off, s);
         h.position.set(x + lx, 0, z + lz); h.rotation.y = lx < 0 ? 0.17 : -0.17; g.add(h); houses.push(h); });
-      const heroHouse = roofHouse(off, 1.14);
-      heroHouse.position.set(x - 3.15, 0, z + 0.35); heroHouse.rotation.y = 0.2; g.add(heroHouse); houses.push(heroHouse);
-      const giant = roofHouse(off + 2, 1.7);
-      giant.position.set(x + 0.45, 0, z - 4.1); g.add(giant); houses.push(giant);
-      const trigger = picnicBasket(1.25, true);
-      trigger.position.set(x + 1.55, 0.02, z + 1.5); trigger.rotation.y = -0.35; g.add(trigger);
+      const heroHouse = roofHouse(off, 0.92);
+      heroHouse.position.set(x - 2.15, 0, z + 0.1); heroHouse.rotation.y = 0.2; g.add(heroHouse); houses.push(heroHouse);
+      const giant = roofHouse(off + 2, 1.18);
+      giant.position.set(x + 0.35, 0, z - 3.3); g.add(giant); houses.push(giant);
+      const trigger = picnicBasket(1.4, true);
+      trigger.position.set(x + 1.02, 0.02, z + 1.35); trigger.rotation.y = -0.35; g.add(trigger);
       const hat = mayorHatPicnic(1.15);
       hat.position.set(x + 2.35, 0, z + 0.55); hat.visible = false; g.add(hat);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
