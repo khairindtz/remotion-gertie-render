@@ -945,8 +945,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const boat = grp(g, 1.55, 0.18, -2.45, -0.25);
       const hull = add(sph(1.05, 22, 14), pbr({ color: '#c0453e', roughness: 0.45 }), 0, 0.18, 0, boat); hull.scale.set(1.55, 0.42, 0.62);
       add(tbox(2.5, 0.14, 1.05, 1.4), M.plank, 0, 0.48, 0, boat);
-      add(cyl(0.045, 0.06, 2.5, 10), M.woodD, -0.2, 1.7, 0, boat);
-      const sail = add(new THREE.ConeGeometry(0.85, 1.9, 3), M.paper, 0.28, 1.75, 0, boat); sail.scale.z = 0.12; sail.rotation.z = 0.12;
+      add(cyl(0.045, 0.06, 3.4, 10), M.woodD, -0.2, 2.15, 0, boat);
+      const sail = add(new THREE.ConeGeometry(0.95, 2.6, 3), M.paper, 0.32, 2.3, 0, boat); sail.scale.z = 0.12; sail.rotation.z = 0.12;
       for (const bx of [-1.45, -1.05]) { add(cyl(0.24, 0.28, 0.62, 14), M.wood, bx, 0.68, 0.9, g);
         add(new THREE.TorusGeometry(0.26, 0.025, 6, 18), M.iron, bx, 0.82, 0.9, g, { cast: false }).rotation.x = Math.PI / 2; }
       add(tbox(0.72, 0.72, 0.72, 1), M.plank, 1.45, 0.72, 0.95, g);
@@ -979,20 +979,20 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // FIX 382b framing akar: biola raksasa + balai kota MASUK frame shot kunci
       // (rally/rich2/rich3/wings), stage geser kiri, dock terbaca di clinicout,
       // speaker PA besar, ikon nada melayang DIHAPUS.
-      const LAY = { rally: { gx: 1.15, gz: -2.3 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
-      const hall = reg(townHallProp(), 2.1, -6.7, -0.08, 2.4); hall.scale.setScalar(1.12);
+      const LAY = { rally: { gx: 1.35, gz: -1.9, gs: 1.65 }, clinicout: { gx: -2.05, gz: -2.7 } }[setName] || { gx: 1.5, gz: -2.6 };
+      const hall = reg(townHallProp(), 2.1, -6.7, -0.08, 2.4); hall.scale.setScalar(1.25);
       const cols = [['#f2c14e', '#c0453e', 'BAKERY'], ['#7ab5d8', '#2e5c6e', 'BOOKS'], ['#9ad8a8', '#2e7a4e', 'MARKET'],
         ['#f2e2c4', '#7a5230', 'SCHOOL'], ['#e88ca0', '#8e3a5c', 'FLOWERS']];
       const buildings = cols.map((c, i) => reg(leanBuilding(1.75, 2.9 + (i % 3) * 0.85, c[0], c[1], c[2]),
-        -5.6 + i * 2.15, -5.0 - (i % 2) * 0.5, (i - 2) * 0.05, 1.25));
-      const giant = reg(violinProp(1.5, true), LAY.gx, LAY.gz, 0.18, 1.5); giant.position.y = 1.5;
+        -5.6 + i * 2.15, -5.5 - (i % 2) * 0.5, (i - 2) * 0.05, 1.25));
+      const giant = reg(violinProp(LAY.gs || 1.5, true), LAY.gx, LAY.gz, 0.18, 1.5); giant.position.y = (LAY.gs || 1.5);
       const stand = reg(new THREE.Group(), LAY.gx, LAY.gz, 0, 0.9);
       add(cyl(0.05, 0.07, 1.5, 10), M.iron, 0, 0.75, 0, stand);
       add(tbox(1.15, 0.14, 0.7, 1), M.woodD, 0, 0.08, 0, stand);
       add(tbox(0.9, 0.12, 0.55, 1), M.woodD, 0, 1.42, 0, stand);
-      const stage = setName === 'clinicout' ? null : reg(stageProp2(0.82), -0.85, -6.4, 0, 2.4);
+      const stage = setName === 'clinicout' ? null : reg(stageProp2(0.82), -1.6, -6.4, 0, 2.4);
       let dock = null;
-      if (setName === 'clinicout') dock = reg(dockProp(), 1.05, -2.05, 0.30, 2.0);
+      if (setName === 'clinicout') dock = reg(dockProp(), 1.25, -1.75, 0.50, 2.0);
       const spkL = reg(speakerProp(), -2.25, -2.95, 0.28, 0.55);
       const spkR = reg(speakerProp(), 2.95, -3.55, -0.30, 0.55);
       anim((W2, f) => {
@@ -1024,9 +1024,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     violinScene('rally', ['rally'], 0.4, -0.3, { off: 3 });
     violinScene('home', ['soup','fly','laugh'], 0, 0.3, { off: 4 });
     violinScene('office', ['office','fired'], -0.2, 0.1, { off: 5 });
-    violinScene('clinic', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.3, 0.15, { off: 6 });
+    violinScene('clinic', ['clinic','machine','patient','result','rich','rich2','rich3','lonely','lonely2','fine','wings'], 0.3, 0.15, { off: 6 });
     violinScene('clinicout', ['queue','queue2'], 0, 0.5, { off: 0 });
-    violinScene('mansion', ['rich','lonely'], 0.6, 0.4, { off: 7 });
+    violinScene('mansion', [], 0.6, 0.4, { off: 7 }); // rich/lonely pindah clinic: menara miring+speaker terbaca, mansion menutupi
     violinScene('sky', [], 0, 0.4);
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
