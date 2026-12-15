@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['FLIP TRUE', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['BLINK TRUE', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -913,17 +913,17 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function lampScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0);
       const lamps = [], boards = [];
-      const spots = [[-3.45, 0.95, 0.62], [3.35, 1.05, 0.62], [-3.35, -1.55, 1.0], [3.05, -1.7, 1.0], [-5.6, 0.35, 1.1], [5.5, 0.25, 1.1]];
+      const spots = [[-1.8, 1.2, 0.58], [1.95, 1.3, 0.58], [-2.7, -1.3, 0.95], [2.6, -1.5, 0.95], [-4.7, 0.2, 1.05], [4.6, 0.1, 1.05]];
       spots.forEach(([lx, lz, s]) => {
         const lamp = victorianLamp(s);
         lamp.position.set(x + lx, 0, z + lz); lamp.rotation.y = lx < 0 ? 0.18 : -0.18; g.add(lamp); lamps.push(lamp);
       });
-      [[-4.35, -3.15, 0.95], [4.5, -3.3, 0.95]].forEach(([lx, lz, s]) => {
+      [[-3.9, -3.15, 0.95], [4.0, -3.3, 0.95]].forEach(([lx, lz, s]) => {
         const bd = marqueeBoard(s); bd.position.set(x + lx, 0, z + lz); bd.rotation.y = lx < 0 ? 0.22 : -0.22;
         g.add(bd); boards.push(bd);
       });
       const heroLamp = victorianLamp(1.12);
-      heroLamp.position.set(x - 1.95, 0, z - 1.55); heroLamp.rotation.y = 0.15; g.add(heroLamp); lamps.push(heroLamp);
+      heroLamp.position.set(x - 1.5, 0, z - 2.1); heroLamp.rotation.y = 0.15; g.add(heroLamp); lamps.push(heroLamp);
       const giant = victorianLamp(1.45); giant.position.set(x + 0.35, 0, z - 3.95); g.add(giant);
       const ON = new THREE.Color('#ffc46b'), OFF = new THREE.Color('#5a5148');
       const BON = new THREE.Color('#fff3d0'), BOFF = new THREE.Color('#6a6258');

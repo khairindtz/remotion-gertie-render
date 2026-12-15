@@ -194,8 +194,8 @@ const rickBody = (g, o, opts = {}) => {
     mouth: (s) => [sh(s), [s * (BW + 34), bodyTop + 90], [s * 44, hcy + 56]],
     cross: (s) => [sh(s), [s * (BW + 10), bodyTop + 110], [-s * 26, bodyTop + 96]],
     thumb: (s) => [sh(s), [s * (BW + 44), bodyTop + 80], [s * (BW + 70), bodyTop + 34]],
-    clapOpen: (s) => [sh(s), [s * (BW + 34), bodyTop + 96], [s * 62, bodyTop + 62]],
-    clapShut: (s) => [sh(s), [s * (BW + 20), bodyTop + 110], [s * 9, bodyTop + 58]],
+    clapOpen: (s) => [sh(s), [s * (BW + 42), bodyTop + 78], [s * 74, bodyTop + 22]],
+    clapShut: (s) => [sh(s), [s * (BW + 26), bodyTop + 92], [s * 10, bodyTop + 18]],
   };
   const front = new Set(["hold", "chin", "mouth", "cross", "clapOpen", "clapShut"]);
   const armPts = (s, pose) => { if (pose && typeof pose === 'object') { const A = (ARM[pose.a] ?? ARM.hang)(s), B = (ARM[pose.b] ?? ARM.hang)(s), t = pose.t; return A.map((p, i) => [p[0] + (B[i][0] - p[0]) * t, p[1] + (B[i][1] - p[1]) * t]); } return (ARM[pose] ?? ARM.hang)(s); };
