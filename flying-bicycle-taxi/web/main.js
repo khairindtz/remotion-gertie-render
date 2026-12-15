@@ -965,7 +965,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const place = (bike, lx, lz, s, ry, hover, phase) => {
         bike.position.set(x + lx, 0, z + lz); bike.rotation.y = ry; bike.scale.setScalar(s);
         g.add(bike); bikes.push({ bike, lx: x + lx, ry, hover, phase }); };
-      place(bicycle(off, {}), 1.05, 0.15, 0.88, -0.18, 0.95, 0);
+      place(bicycle(off, {}), 1.3, -0.55, 0.85, -0.18, 0.95, 0);
       place(bicycle(off + 1, {}), -3.1, -1.2, 0.78, 0.35, 1.4, 1.7);
       place(bicycle(off + 2, { variant: 'tandem' }), 3.3, -2.0, 0.76, -0.5, 1.8, 3.1);
       place(bicycle(off + 3, { variant: 'unicycle' }), -3.6, 0.2, 0.72, 0.25, 1.2, 4.4);
