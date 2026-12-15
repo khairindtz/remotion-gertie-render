@@ -206,8 +206,8 @@
       const tower=reg(clockTowerProp(1.02),-3.35,-3.15,0.22,1.35);
       // pipa bocor kanan + kue walikota kiri
       const pipe=reg(pipeProp(1.12),3.05,-1.35,-0.45,0.8);
-      const cake=reg(cakeSliceProp(1.32),-2.55,-0.55,0.5,0.85,0.55);
-      add(cyl(0.55,0.65,0.55,18),M.woodD,x-2.55,0.27,z-0.55,g);
+      const cake=reg(cakeSliceProp(1.32),2.55,0.55,0.5,0.85,0.55);
+      add(cyl(0.55,0.65,0.55,18),M.woodD,x+2.55,0.27,z+0.55,g);
       // rak pajang kacamata + kotak kacamata berserakan (HARUS BANYAK)
       const stand1=reg(displayStandProp(1.0),4.5,1.6,-0.55,1.0);
       const stand2=reg(displayStandProp(0.85),-4.55,2.5,0.55,0.9);
