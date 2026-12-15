@@ -856,16 +856,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function streetDisc(R = 3.4) {
       const g = new THREE.Group(); const spin = new THREE.Group(); g.add(spin);
-      const disc = add(cyl(R, R+0.12, 0.16, 48), M.asphalt, 0, 0.02, 0, spin);
+      const disc = add(cyl(R, R+0.12, 0.16, 48), pbr({color:'#5a6470',roughness:0.85,envMapIntensity:0.35}), 0, 0.02, 0, spin);
       const curb = add(new THREE.TorusGeometry(R+0.05, 0.09, 10, 56), toon({color:'#d8d2c4'}), 0, 0.10, 0, spin); curb.rotation.x = Math.PI/2;
       const rimRing = add(new THREE.TorusGeometry(R-0.25, 0.045, 8, 56), woodM('#c22e2e'), 0, 0.115, 0, spin); rimRing.rotation.x = Math.PI/2;
       // zebra cross dua arah + garis tengah kuning (ref crosswalk)
       for (let i=-2;i<=2;i++){
-        add(box(0.42,0.03,1.5), M.white, i*0.85, 0.115, R-1.05, spin, {cast:false});
-        add(box(1.5,0.03,0.42), M.white, R-1.05, 0.115, i*0.85, spin, {cast:false});
-        add(box(0.55,0.03,0.16), toon({color:'#f2c14e'}), i*1.05, 0.115, 0, spin, {cast:false});
-        add(box(0.16,0.03,0.55), toon({color:'#f2c14e'}), 0, 0.115, i*1.05, spin, {cast:false});
+        add(box(0.44,0.03,1.35), M.white, i*0.88, 0.115, R-1.15, spin, {cast:false});
+        add(box(0.62,0.03,0.15), toon({color:'#f2c14e'}), i*1.12, 0.115, -0.55, spin, {cast:false});
       }
+      add(box(R*1.55,0.03,0.12), M.white, 0, 0.115, R-1.95, spin, {cast:false});
       // tiang korsel + atap payung + lampu keliling (ref carousel)
       const pole = add(cyl(0.09,0.11,3.1,16), M.brass, 0, 1.65, -R+0.55, spin);
       const roof = add(new THREE.ConeGeometry(1.55, 0.75, 24), woodM('#c22e2e'), 0, 3.55, -R+0.55, spin);
@@ -898,7 +897,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const reg = (o, dx, dz, ry, s, phase) => { o.position.set(x+dx, 0, z+dz); o.rotation.y = ry; g.add(o);
         items.push({o, phase, baseY:0}); return o; };
       const disc = streetDisc(3.45); disc.position.set(x, 0, z-0.35); g.add(disc);
-      const heroTop = reg(topProp(1.55), 1.55, 0.95, -0.2, 1, 0);       // gasing hero foreground kanan
+      const heroTop = reg(topProp(1.35), 1.18, 1.28, -0.2, 1, 0);       // gasing hero foreground kanan
       const top2 = reg(topProp(1.05, ['#2e5aa8','#e86a9a','#f2b733']), -2.55, 0.55, 0.3, 1, 1.7);
       const top3 = reg(topProp(0.8, ['#159a8c','#c22e2e','#f6f2ea']), 2.85, -1.15, 0.1, 1, 3.1);
       const booth = reg(ticketBooth(), -3.55, -1.55, 0.28, 1, 0);
