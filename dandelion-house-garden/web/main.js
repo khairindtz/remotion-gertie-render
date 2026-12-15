@@ -683,7 +683,7 @@ function buildClinic() {
   sign(g, ['DANDELION HOUSE GARDEN'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['SEED', 'TICKETS'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['5 COINS', 'PER HOUSE!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
-  clinicMachine(g, -0.95, -2.15);
+  // mesin klinik warisan dicabut: set klinik = rumah kaca kebun
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
   const treat = grp(g, 1.1, 0, -2.0);
   add(tbox(1.05, 0.22, 1.0, 1.2), toon({ color: '#3fa8d8' }), 0, 0.72, 0, treat);
@@ -849,8 +849,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (spread) { dir.y = Math.abs(dir.y) * 0.55 + 0.45; dir.normalize(); }
         const L = len * (0.82 + r() * 0.3);
         const fil = add(cyl(0.005, 0.002, L, 4), fm, cx + dir.x * L / 2, cy + dir.y * L / 2, cz + dir.z * L / 2, g, { cast: false });
-        fil.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-        add(sph(0.016, 6, 5), fm, cx + dir.x * L, cy + dir.y * L, cz + dir.z * L, g, { cast: false });
+        fil.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); fil.userData.ndSkip = true;
+        add(sph(0.016, 6, 5), fm, cx + dir.x * L, cy + dir.y * L, cz + dir.z * L, g, { cast: false }).userData.ndSkip = true;
       }
     }
     function seedHeadProp(scale = 1, filN = 70) {
@@ -1015,20 +1015,20 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         houses.push({ o: ph, base: 0.85 }, { o: ph2, base: 0.6 });
       }
       // hero: dandelion raksasa kanan + rumah mini hook kiri + biji besar melayang
-      const giant = reg(seedHeadProp(2.05, 110), 2.05, -1.15, 0, 0.7);
+      const giant = reg(seedHeadProp(1.75, 110), 1.75, -1.45, 0, 0.7);
       const heroHouse = reg(miniHouseProp(1.35, '#fdf6ec', '#b8562e'), -2.15, -1.2, 0.3, 1.4);
       const heroSeed = seedProp(1.5); heroSeed.visible = false; g.add(heroSeed);
-      const can = reg(wateringCanProp(1.0), -1.35, 1.55, 0.5, 0.55);
+      const can = reg(wateringCanProp(0.68), -2.3, 1.15, 0.5, 0.4);
       // gudang Finn + tree house tumbuh di atasnya (callback)
       const shed = grp(g, x - 2.7, 0, z - 2.9);
       add(tbox(2.2, 1.7, 1.8, 1.4), pbr({ color: '#a8763e', roughness: 0.9 }), 0, 0.85, 0, shed);
       for (const s of [-1, 1]) { const slab = add(box(1.45, 0.09, 2.0), pbr({ color: '#6a4a2c', roughness: 0.95 }), s * 0.58, 2.02, 0, shed); slab.rotation.z = s * -0.62; }
       add(box(0.62, 1.15, 0.07), pbr({ color: '#5c4030', roughness: 0.9 }), 0, 0.58, 0.92, shed, { cast: false });
       sign(shed, ['FINN SHED'], 1.5, 0.42, 0, 1.55, 0.93, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
-      const treeHouse = reg(treeHouseProp(0.95), 2.55, -2.75, -0.25, 1.9);
+      const treeHouse = reg(treeHouseProp(1.05), 1.85, -2.35, -0.25, 1.9);
       // biji parasut melayang turun berputar (inti premis, terlihat tiap shot)
       const seeds = [];
-      for (let i = 0; i < 22; i++) { const s = seedProp(0.85 + (i % 3) * 0.22); s.visible = false; g.add(s); seeds.push(s); }
+      for (let i = 0; i < 22; i++) { const s = seedProp(1.15 + (i % 3) * 0.28); s.visible = false; g.add(s); seeds.push(s); }
       const sparkM = pbr({ color: '#ffd94e', emissive: '#d8a010', emissiveIntensity: 1.8, roughness: 0.3 });
       const sparks = [];
       for (let i = 0; i < 24; i++) { const s = add(sph(0.045, 8, 6), sparkM, 0, 0, 0, g, { cast: false }); sparks.push(s); }
@@ -1075,8 +1075,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (W2.shot === 'fly') {
           const k = Math.min(1, Math.max(0.15, (W2.lt - 0.2) / 2.0));
           const e = k * k * (3 - 2 * k);
-          treeHouse.scale.setScalar(0.95 * (0.3 + 0.7 * e));
-        } else treeHouse.scale.setScalar(0.95);
+          treeHouse.scale.setScalar(1.05 * (0.3 + 0.7 * e));
+        } else treeHouse.scale.setScalar(1.05);
         heroSeed.visible = heroShot || treeShot;
         if (heroSeed.visible) {
           const ph = ((f * 0.006 + off * 0.13) % 1);
