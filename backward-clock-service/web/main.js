@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.82, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.78, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -868,21 +868,21 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const trimMat = pbr({ color: '#8a7c62', roughness: 0.8 });
       // badan menara batu bertingkat menyempit (ref Aylesbury)
       add(tbox(1.7, 0.5, 1.7, 1.4), trimMat, 0, 0.25, 0, g);
-      add(tbox(1.35, 2.6, 1.35, 1.4), stoneMat, 0, 1.8, 0, g);
-      add(tbox(1.5, 0.22, 1.5, 1.4), trimMat, 0, 3.2, 0, g);
-      add(tbox(1.12, 1.15, 1.12, 1.4), stoneMat, 0, 3.88, 0, g);
+      add(tbox(1.35, 1.9, 1.35, 1.4), stoneMat, 0, 1.45, 0, g);
+      add(tbox(1.5, 0.22, 1.5, 1.4), trimMat, 0, 2.48, 0, g);
+      add(tbox(1.12, 1.0, 1.12, 1.4), stoneMat, 0, 3.05, 0, g);
       // jendela celah sempit + pintu lengkung gelap
-      add(tbox(0.22, 0.7, 0.08, 1.2), pbr({ color: '#2e2a24', roughness: 0.9 }), 0, 2.1, 0.69, g, { cast: false });
+      add(tbox(0.22, 0.7, 0.08, 1.2), pbr({ color: '#2e2a24', roughness: 0.9 }), 0, 1.75, 0.69, g, { cast: false });
       add(tbox(0.55, 1.0, 0.08, 1.2), pbr({ color: '#3a2c20', roughness: 0.9 }), 0, 0.85, 0.69, g, { cast: false });
       const arch = add(cyl(0.28, 0.28, 0.08, 20), pbr({ color: '#3a2c20', roughness: 0.9 }), 0, 1.35, 0.69, g, { cast: false });
       arch.rotation.x = Math.PI / 2;
       // muka jam besar di tingkat atas
-      const face = clockFace(0.46, idx); face.position.set(0, 3.92, 0.58); g.add(face);
+      const face = clockFace(0.46, idx); face.position.set(0, 3.08, 0.58); g.add(face);
       // atap runcing + bola emas + penangkal petir
-      const spire = add(new THREE.ConeGeometry(0.92, 1.5, 4), pbr({ color: '#5c6670', roughness: 0.6, metalness: 0.3 }), 0, 5.2, 0, g);
+      const spire = add(new THREE.ConeGeometry(0.92, 1.25, 4), pbr({ color: '#5c6670', roughness: 0.6, metalness: 0.3 }), 0, 4.18, 0, g);
       spire.rotation.y = Math.PI / 4;
-      add(sph(0.11, 12, 10), M.gold, 0, 6.0, 0, g);
-      add(cyl(0.018, 0.018, 0.55, 6), M.gold, 0, 6.3, 0, g, { cast: false });
+      add(sph(0.11, 12, 10), M.gold, 0, 4.88, 0, g);
+      add(cyl(0.018, 0.018, 0.5, 6), M.gold, 0, 5.15, 0, g, { cast: false });
       g.scale.setScalar(scale);
       g.userData = { face };
       return g;
@@ -933,10 +933,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const t = clockTower(i + off, s);
         t.position.set(x + lx, 0, z + lz); t.rotation.y = lx < 0 ? 0.14 : -0.14; g.add(t); clocks.push(t);
       });
-      const heroAlarm = alarmClock(1.5);
-      heroAlarm.position.set(x - 2.6, 0, z + 0.9); heroAlarm.rotation.y = 0.22; g.add(heroAlarm); clocks.push(heroAlarm);
-      const giant = clockTower(off + 2, 1.55);
-      giant.position.set(x + 0.5, 0, z - 4.2); g.add(giant); clocks.push(giant);
+      const heroAlarm = alarmClock(1.35);
+      heroAlarm.position.set(x - 2.15, 0, z + 0.9); heroAlarm.rotation.y = 0.22; g.add(heroAlarm); clocks.push(heroAlarm);
+      const giant = clockTower(off + 2, 1.3);
+      giant.position.set(x + 1.15, 0, z - 4.6); g.add(giant); clocks.push(giant);
       const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
