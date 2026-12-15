@@ -962,7 +962,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // garis benang utama: dari spool pemicu melengkung ke atap seberang (jalan pintas)
       const lines = [];
       const lineDefs = [
-        [[1.35, 1.5, 0.9], [0.4, 3.1, 0.2], [-1.2, 3.5, -0.4], [-2.6, 2.8, -1.3]],
+        [[1.25, 1.35, 1.0], [0.3, 2.45, 0.35], [-1.2, 3.2, -0.35], [-2.6, 2.8, -1.3]],
         [[-2.6, 2.7, 0.6], [-0.8, 3.9, -0.2], [1.0, 4.0, -0.9], [2.8, 3.0, -1.7]],
         [[-3.8, 3.2, -0.6], [-1.6, 2.9, 0.4], [1.4, 3.1, 0.2], [3.9, 3.4, -0.7]],
         [[0.4, 4.4, -3.0], [-0.8, 3.8, -1.5], [0.8, 3.4, -0.2], [2.0, 2.7, 0.8]],
@@ -982,7 +982,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         g.add(rg); riders.push({ rg, li, phase: i * 0.33 });
       });
       const trigger = threadSpool(1.05, '#e2453c');
-      trigger.position.set(x + 1.55, 0.02, z + 0.75); trigger.rotation.y = -0.35; g.add(trigger);
+      trigger.position.set(x + 1.3, 0.02, z + 1.0); trigger.rotation.y = -0.35; g.add(trigger);
       const triggerScissors = scissors(1.05);
       triggerScissors.position.set(x + 2.05, 1.15, z + 0.9); triggerScissors.rotation.z = -0.9; g.add(triggerScissors);
       const mayorSpool = threadSpool(1.5, '#f2a81c');
