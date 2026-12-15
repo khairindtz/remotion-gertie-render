@@ -1012,9 +1012,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const heroBoom = boomerangMesh(1.25, TIP_COLS[off % 6]); hero.add(heroBoom);
       const heroItems = {};
       for (const [name, build] of Object.entries(ITEM_BUILD)) {
-        const it = build(); it.position.set(0, -0.78, 0.05); it.visible = false; hero.add(it); heroItems[name] = it;
+        const it = build(); it.position.set(-0.62, -0.88, 0.35); it.visible = false; hero.add(it); heroItems[name] = it;
       }
-      const string = add(cyl(0.012, 0.012, 0.55, 6), toon({ color: '#5a3d22' }), 0, -0.38, 0.03, hero, { cast: false });
+      const string = add(cyl(0.012, 0.012, 0.85, 6), toon({ color: '#5a3d22' }), -0.31, -0.44, 0.18, hero, { cast: false }); string.rotation.z = 0.62;
       // warga latar melempar: bumerang loop kecil + benda kembali
       const throwers = [];
       const cols = [['#e86a9a', '#f2c14e'], ['#3fa8d8', '#d92b2b'], ['#4f9a5c', '#7a3a8c'],
