@@ -24,8 +24,10 @@ jobs:
           timeout 900 node render.mjs seq "0-10"
           ls stills | wc -l; ls seq | wc -l
       - name: Voice Piper multi + caption Anton (tanpa musik)
+        continue-on-error: true
         working-directory: upward-water-service
         run: |
+          set -x
           pip install -q piper-tts numpy
           mkdir -p voice work
           for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
@@ -36,6 +38,7 @@ jobs:
           python3 tools/voice_multi.py script.json voice.wav work/words.json
           python3 tools/captions_big.py work/words.json captions.ass --keys "tap,water,upward,climbed,climbs,tower,towers,rooftop,tank,dry,rain,mayor,coins,sky"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: upward-water-service-stills
           path: |

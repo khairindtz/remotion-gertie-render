@@ -59,6 +59,7 @@ jobs:
       - name: Voice Piper multi + caption Anton (tanpa musik)
         working-directory: upward-water-service
         run: |
+          set -x
           pip install -q piper-tts numpy
           mkdir -p voice work
           for m in "en/en_US/ryan/medium/en_US-ryan-medium" "en/en_US/joe/medium/en_US-joe-medium" "en/en_GB/alan/medium/en_GB-alan-medium"; do
