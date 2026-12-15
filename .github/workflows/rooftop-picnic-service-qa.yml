@@ -1,0 +1,52 @@
+name: QA rooftop-picnic-service
+on:
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download canonical final artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rooftop-picnic-service-1080p
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49530948125
+      - name: QA probes and frames
+        run: |
+          set -x
+          mkdir -p qa/frames
+          F=rooftop-picnic-service-1080p-final-subbed.mp4
+          ls -la "$F" | tee qa/files.txt
+          sha256sum "$F" | tee qa/sha256.txt
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=index,codec_name,codec_type,width,height,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels -of json "$F" | tee qa/ffprobe.json
+          ffmpeg -i "$F" -af ebur128 -f null - 2> qa/ebur128.txt || true
+          grep -E "^[[:space:]]+I:" qa/ebur128.txt | tail -1 | tee qa/loudness.txt || true
+          ffmpeg -i "$F" -af volumedetect -f null - 2> qa/volumedetect.txt || true
+          grep -E "mean_volume|max_volume" qa/volumedetect.txt | tee qa/volume.txt || true
+          ffmpeg -i "$F" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2> qa/freeze-black.txt || true
+          grep -E "freeze_start|freeze_end|black_start|black_end" qa/freeze-black.txt | tee qa/freeze-black-summary.txt || echo "freeze/black bersih" | tee qa/freeze-black-summary.txt
+          ffmpeg -v info -i "$F" -vf "fps=1,scale=108:192,signalstats,metadata=print:key=lavfi.signalstats.YAVG" -an -f null - 2> qa/luma-raw.txt || true
+          grep "lavfi.signalstats.YAVG" qa/luma-raw.txt > qa/luma-yavg.txt || true
+          python3 - <<'PYEOF' | tee qa/luma-summary.txt
+          import re, statistics
+          vals=[]
+          for line in open('qa/luma-yavg.txt'):
+              m=re.search(r'YAVG=([0-9.]+)',line)
+              if m: vals.append(float(m.group(1)))
+          print('luma_seconds',len(vals))
+          if vals:
+              print('luma_min',round(min(vals),2),'luma_median',round(statistics.median(vals),2),'luma_max',round(max(vals),2))
+              jumps=[(i,round(vals[i]-vals[i-1],2)) for i in range(1,len(vals)) if abs(vals[i]-vals[i-1])>40]
+              print('luma_jumps_gt40',jumps)
+              print('luma_values',[round(v,1) for v in vals])
+          PYEOF
+          for T in 0 0.5 1.5 7 10 13.5 16.5 19 29 41 47 52 62 68 73 79 84 87.5 90 93 96 99; do ffmpeg -v error -y -ss $T -i "$F" -frames:v 1 -vf scale=540:960 qa/frames/t${T}.jpg; done
+          ffmpeg -v error -y -i "$F" -vf "fps=1/3,scale=270:480,tile=6x6" -frames:v 1 qa/qa-contact.jpg
+          ls -la qa qa/frames
+      - name: Upload QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: rooftop-picnic-service-qa
+          path: qa
+          retention-days: 3
