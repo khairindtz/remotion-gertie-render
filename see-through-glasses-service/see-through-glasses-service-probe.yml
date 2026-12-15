@@ -1,0 +1,32 @@
+name: Probe stills see-through-glasses-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: see-through-glasses-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: see-through-glasses-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,352,431,509,593,677,755,834,913,996,1080,1159,1243,1326,1410,1499,1582,1661,1740,1818,1902,1986,2065,2143,2222,2300,2379,2463,2546,2625,2704,2782,2861,86,165,243,322,401,479,558"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: see-through-glasses-service-stills
+          path: |
+            see-through-glasses-service/stills
+            see-through-glasses-service/seq
+          retention-days: 3
