@@ -104,6 +104,9 @@ export const camAt = (f) => {
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
     let ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
                   Math.max(p.pos[2], c.pos[2]) + 4.5];
+    // antar-set: terbang TINGGI di atas atap menyorot kota (probe1 f1206/f1821 frame dinding kosong luma199)
+    if (SHOTS[i].set !== SHOTS[i + 1].set) ctrl = [(p.pos[0] + c.pos[0]) / 2,
+      Math.max(p.pos[1], c.pos[1]) + 7.0 + dist * 0.42, Math.max(p.pos[2], c.pos[2]) + 8.0];
     // school2->market: jalur lurus terhalang dinding timur interior sekolah
     // (x=-21.5, z -13.5..-1.5, tinggi 6.4) yang memenuhi frame pucat di
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
