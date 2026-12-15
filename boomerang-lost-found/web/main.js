@@ -1054,10 +1054,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const returning = ['hook', 'callback', 'fly', 'laugh', 'cta', 'result', 'lonely2'].includes(W2.shot);
         // hero: fase 0 = di tangan (lempar kosong) -> jauh -> kembali membawa benda;
         // shot returning mulai tepat saat kembali membawa benda (hook terbaca <1dtk)
-        const ph = (returning ? 0.10 : 0.0) + W2.k * 0.96;
+        const ph = (returning ? 0.16 : 0.0) + W2.k * 0.96;
         const ang = -Math.PI / 2 + (ph % 1) * Math.PI * 2;
-        const hx = x + 0.15 + Math.cos(ang) * 1.55;
-        const hy = 2.55 + Math.sin(ang) * 0.95;
+        const hx = x - 0.05 + Math.cos(ang) * 1.35;
+        const hy = 2.35 + Math.sin(ang) * 0.80;
         hero.position.set(hx, hy, z + 1.05 + Math.cos(ang * 2) * 0.22);
         heroBoom.rotation.z = f * 0.52;
         heroBoom.rotation.x = 0.45 + Math.sin(f * 0.09) * 0.12;
@@ -1084,7 +1084,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           t.rig.visible = t.p.visible;
         });
         swarm.forEach((s, i) => {
-          const target = skyFull ? 1 : 0.30;
+          const target = skyFull ? 1 : 0.15;
           const a = f / 30 * s.speed * Math.PI * 2 + s.phase * Math.PI * 2;
           s.rig.position.set(s.cx + Math.cos(a) * s.rx, s.cy + Math.sin(a) * 0.62, s.cz);
           s.bm.rotation.z = f * 0.5 + i * 1.3;
