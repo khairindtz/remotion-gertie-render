@@ -543,14 +543,14 @@ function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
   lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
-  // awan kecil persis di depan hidung Nilo saat hook/callback (ref cloud.jpg)
-  const noseC=grp(g,0.12,1.88,1.25);const ncM=pbr({color:'#ffffff',roughness:0.95});
-  const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
-  const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
-  const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
+  // gulungan bayangan gelap berikat kuningan melayang di samping Lazlo saat hook/callback
+  const noseC=grp(g,0.55,1.55,1.15);
+  const roll1=add(cyl(0.16,0.16,0.95,18),pbr({color:'#1c1830',roughness:0.85}),0,0,0,noseC);roll1.rotation.z=1.15;
+  const band1=add(cyl(0.175,0.175,0.09,18),pbr({color:'#c9a24a',roughness:0.4,metalness:0.6}),0.18,0.22,0,noseC);band1.rotation.z=1.15;
+  const tag1=add(box(0.34,0.22,0.03),M.white,0.42,-0.28,0.1,noseC,{cast:false});tag1.rotation.z=-0.3;
   anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
-   noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
+   noseC.visible=on;noseC.position.y=1.55+Math.sin(f*0.06)*0.08;noseC.position.x=0.55+Math.sin(f*0.04)*0.06;
+   noseC.rotation.z=Math.sin(f*0.05)*0.12;});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
@@ -569,7 +569,7 @@ function buildStreet() {
     return s; };
   shop(-3.4, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
   shop(1.6, 'SHADOW COURIER!', '#1c3a5c', '#ffffff', '#159a8c');
-  shop(6.2, 'SLEEP SHOP', '#1e6a3e', '#ffffff', '#e0a81c');
+  shop(6.2, 'JUMP SHOP', '#1e6a3e', '#ffffff', '#e0a81c');
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
   const ct = table(g, 1.55, 1.75, 1.7, 0.95, 0.8, M.white);
@@ -958,7 +958,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
-  homework: () => paperProp(['SLEEP', 'TICKET'], '#fdfaf2', '#24222a'),
+  homework: () => paperProp(['SHADOW', 'TAG'], '#fdfaf2', '#24222a'),
   apple: () => appleProp(),
 };
 const heldObjs = {};
