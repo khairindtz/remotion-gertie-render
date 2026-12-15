@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.83, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -548,13 +548,13 @@ function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
   lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
-  // awan kecil persis di depan hidung Nilo saat hook/callback (ref cloud.jpg)
-  const noseC=grp(g,0.12,1.88,1.25);const ncM=pbr({color:'#ffffff',roughness:0.95});
-  const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
-  const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
-  const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
+  // semburan kepingan salju kecil di depan hidung Soren saat hook/callback (ref snowfall.jpg)
+  const noseC=grp(g,0.12,1.95,1.25);const ncM=pbr({color:'#ffffff',roughness:0.92});
+  for(let fi=0;fi<11;fi++){const fl=grp(noseC,Math.sin(fi*2.4)*0.42,Math.cos(fi*1.9)*0.30,Math.sin(fi*1.3)*0.12);
+   add(sph(0.045,10,8),ncM,0,0,0,fl,{cast:false});
+   for(let a2=0;a2<3;a2++){const bar=add(box(0.17,0.022,0.022),ncM,0,0,0,fl,{cast:false});bar.rotation.z=a2*Math.PI/3+fi;}}
   anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
+   noseC.visible=on;noseC.position.y=1.95+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
    noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
