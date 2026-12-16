@@ -1,0 +1,32 @@
+name: Probe stills iron-road-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: iron-road-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: iron-road-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,206,292,378,465,551,637,723,805,884,962,1041,1120,1198,1277,1355,1438,1520,1599,1677,1756,1838,1921,1999,2078,2160,2242,2321,2403,2490,2572,2650,2733,2815,2898,86,172,258,344,431,517,603"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iron-road-service-stills
+          path: |
+            iron-road-service/stills
+            iron-road-service/seq
+          retention-days: 3
