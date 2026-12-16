@@ -872,9 +872,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.07,0.07,1.0,12),pbr({color:'#3a3f46',roughness:0.4,metalness:0.7}),0,0.5,0,g);
       add(cyl(0.45,0.52,0.08,20),pbr({color:'#3a3f46',roughness:0.5,metalness:0.6}),0,0.04,0,g);
       const pole=add(cyl(0.045,0.045,2.6,10),pbr({color:'#7a5230',roughness:0.8}),-0.55,1.9,-0.4,g,{cast:false});
-      const umb=add(new THREE.ConeGeometry(1.35,0.5,10),pbr({color:'#1e7a5a',roughness:0.8,envMapIntensity:0.5}),-0.85,3.35,-0.7,g);
+      const umb=add(new THREE.ConeGeometry(1.05,0.42,10),pbr({color:'#1e7a5a',roughness:0.8,envMapIntensity:0.5}),-1.25,3.55,-1.15,g);
       for(let i=0;i<10;i++){ const a=i/10*Math.PI*2;
-        add(sph(0.07,8,6),pbr({color:'#f6f3ee',roughness:0.7}),-0.55+Math.cos(a)*1.58,2.92,-0.4+Math.sin(a)*1.58,g,{cast:false}); }
+        add(sph(0.06,8,6),pbr({color:'#f6f3ee',roughness:0.7}),-1.25+Math.cos(a)*1.0,3.38,-1.15+Math.sin(a)*1.0,g,{cast:false}); }
       // menara piring jatuh-memantul di atas meja: tumpukan utuh naik-turun lembut
       const tower=new THREE.Group(); tower.position.set(0.15,1.08,0.1); g.add(tower);
       for(let i=0;i<7;i++){ const p=plateProp(1.0,i%2?'#e2453c':'#2e5aa8');
@@ -895,11 +895,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(7.4,0.10,0.9),pbr({color:'#4a5058',roughness:0.9}),0,0.05,1.75,g,{cast:false});
       for(let i=0;i<5;i++) add(box(0.5,0.03,0.13),pbr({color:'#ffd94e',roughness:0.6}),-2.8+i*1.4,0.115,1.75,g,{cast:false});
       const tables=[];
-      for(let i=0;i<3;i++){ const t=new THREE.Group(); t.position.set(-2.4+i*2.4,0.14,-0.55); g.add(t);
+      for(let i=0;i<3;i++){ const t=new THREE.Group(); t.position.set(-2.4+i*2.4,0.14,-0.95); g.add(t);
         add(cyl(0.62,0.62,0.07,22),pbr({color:'#ffffff',roughness:0.4}),0,0.95,0,t);
         add(cyl(0.05,0.05,0.95,10),pbr({color:'#3a3f46',roughness:0.4,metalness:0.7}),0,0.48,0,t,{cast:false});
         add(cyl(0.3,0.36,0.06,16),pbr({color:'#3a3f46',roughness:0.5,metalness:0.6}),0,0.03,0,t,{cast:false});
-        const umb=add(new THREE.ConeGeometry(1.05,0.42,9),pbr({color:['#1e7a5a','#e2453c','#2e5aa8'][i],roughness:0.8}),0,2.15,0,t);
+        const umb=add(new THREE.ConeGeometry(0.82,0.36,9),pbr({color:['#1e7a5a','#e2453c','#2e5aa8'][i],roughness:0.8}),0,2.45,0,t);
         add(cyl(0.035,0.035,1.3,8),pbr({color:'#7a5230',roughness:0.8}),0,1.55,0,t,{cast:false});
         const p=plateProp(0.72,i%2?'#e2453c':'#2e5aa8'); p.position.set(0.18,1.0,0.12); t.add(p);
         tables.push(t); }
@@ -1013,13 +1013,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const tower=reg(towerProp(0.80),-2.05,-0.15,0.20,1.4);
       const towerGiant=reg(towerProp(1.05),1.15,-1.7,-0.14,1.9);
-      const cafe=reg(cafeRowProp(0.82),1.05,0.75,-0.14,2.4);
+      const cafe=reg(cafeRowProp(0.82),1.05,0.25,-0.14,2.4);
       const river=reg(riverBridgeProp(0.86),0.25,-0.85,0.10,2.8);
       const cart=reg(cartProp(1.0),2.35,0.55,-0.30,1.25);
       const cartRiver=reg(cartProp(0.56),0.2,-0.75,0.05,0.75);
-      const apron=reg(apronProp(1.05),2.25,0.35,-0.22,1.2);
-      const apronBig=reg(apronProp(1.35),2.05,0.55,-0.18,1.5);
-      const spoonBig=reg(spoonProp(1.6),2.75,1.15,-0.3,0.75);
+      const apron=reg(apronProp(1.0),1.55,0.65,-0.22,1.15);
+      const apronBig=reg(apronProp(1.25),1.25,0.95,-0.18,1.4);
+      const spoonBig=reg(spoonProp(1.4),1.95,1.25,-0.3,0.65);
       // papan jasa Oops Catch + kerucut
       const sign=reg((()=>{ const t=new THREE.Group();
         add(box(1.5,1.9,0.55),pbr({color:'#159a8c',roughness:0.6,envMapIntensity:0.7}),0,0.95,0,t);
