@@ -837,7 +837,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     // library.jpg gedung batu kolom+arkade; market-cart/school/spoon.
     function halo(s=1,col='#ffd94e'){ const m=new THREE.Mesh(sph(0.62,20,14),
       new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.07,depthWrite:false}));
-      m.scale.setScalar(s); return m; }
+      m.scale.setScalar(s); m.visible=false; return m; }
     function glowBook(s=1,label='LOST'){ const g=new THREE.Group();
       const cover=pbr({color:'#5e2230',roughness:0.62,envMapIntensity:0.7,emissive:'#8a4a12',emissiveIntensity:0.12});
       const pages=pbr({color:'#fdf3d8',roughness:0.9,emissive:'#ffca3e',emissiveIntensity:0.35});
@@ -867,7 +867,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<10;i++){ const vx=-0.68+(i%5)*0.34;
         add(sph(0.165,12,9),pbr({color:veg[i%5],roughness:0.55,envMapIntensity:0.7}),vx,1.28,((i/5)|0)?0.24:-0.24,g,{cast:false}).scale.y=0.85;
         add(cyl(0.028,0.04,0.18,7),pbr({color:'#2e7d32',roughness:0.9}),vx,1.46,((i/5)|0)?0.24:-0.24,g,{cast:false}); }
-      const key=glowKey(0.85); key.position.set(0.1,1.62,0.30); key.rotation.z=0.5; g.add(key); g.userData.key=key;
+      const key=glowKey(1.05); key.position.set(-0.35,1.78,0.42); key.rotation.z=0.5; g.add(key); g.userData.key=key;
       const wheels=[];
       for(const s of [-1,1]){ const w=new THREE.Group(); w.position.set(s*0.62,0.36,0.56); g.add(w);
         add(cyl(0.36,0.36,0.09,24),pbr({color:'#3a2a22',roughness:0.7}),0,0,0,w).rotation.x=Math.PI/2;
@@ -943,7 +943,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(building) g.add(building);
       const cart=cartProp(0.92); cart.position.set(1.55,0.12,-0.55); cart.rotation.y=-0.25; g.add(cart);
       const bk=glowBook(giant?0.9:0.78); bk.position.set(-1.95,0.85,-0.55); bk.rotation.z=0.18; g.add(bk);
-      const key=glowKey(giant?1.0:0.85); key.position.set(-0.75,0.85,0.75); key.rotation.z=0.65; g.add(key);
+      const key=glowKey(giant?1.0:0.9); key.position.set(-1.55,0.95,1.0); key.rotation.z=0.4; g.add(key);
       // benda hilang kecil bercahaya: payung, sendok, buku mini, kunci mini
       const umb=new THREE.Group(); const canopy=add(new THREE.ConeGeometry(0.62,0.42,14),pbr({color:'#2e9fd8',roughness:0.6,emissive:'#1c6ea8',emissiveIntensity:0.7}),0,0.55,0,umb);
       add(cyl(0.035,0.035,0.95,8),pbr({color:'#5a4632',roughness:0.8}),0,0,0,umb,{cast:false});
@@ -1008,7 +1008,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const schoolGlow=reg(glowClusterProp(0.74,['SCHOOL','GLOWS!'],'school'),-0.85,-1.05,0.06,2.2);
       const cart2=reg(cartProp(0.9),2.65,0.35,-0.3,0.9);
       const pocket=reg(pocketProp(0.72),1.35,0.85,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.46),0.15,0.95,-0.15,0.9);
+      const pocketBig=reg(pocketProp(0.42),-0.55,0.95,-0.15,0.9);
       const skyClouds=[];
       for(const [cx,cy,cz,cs] of [[-3.8,5.6,-4.6,1.1],[0.6,6.2,-5.0,1.35],[4.2,5.4,-4.4,1.0]]){
         const c=new THREE.Group(); const wm=pbr({color:'#ffffff',roughness:0.95,emissive:'#dfeef7',emissiveIntensity:0.18});
@@ -1045,11 +1045,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(cl.userData.book){ cl.userData.book.position.y=0.95+Math.sin(f*0.08+phase)*0.07*k;
           cl.userData.book.rotation.z=0.18+Math.sin(f*0.06+phase)*0.06;
           if(cl.userData.book.userData.halo) cl.userData.book.userData.halo.material.opacity=0.04+0.05*pulse; }
-        if(cl.userData.key){ cl.userData.key.position.y=0.75+Math.sin(f*0.10+phase+1)*0.09*k;
-          cl.userData.key.rotation.z=0.65+Math.sin(f*0.07+phase)*0.10;
+        if(cl.userData.key){ cl.userData.key.position.y=0.95+Math.sin(f*0.10+phase+1)*0.09*k;
+          cl.userData.key.rotation.z=0.4+Math.sin(f*0.07+phase)*0.10;
           if(cl.userData.key.userData.halo) cl.userData.key.userData.halo.material.opacity=0.04+0.05*pulse; }
         if(cl.userData.cart&&cl.userData.cart.userData.key)
-          cl.userData.cart.userData.key.position.y=1.62+Math.sin(f*0.11+phase)*0.06*k;
+          cl.userData.cart.userData.key.position.y=1.78+Math.sin(f*0.11+phase)*0.06*k;
         if(cl.userData.umb) cl.userData.umb.rotation.z=0.5+Math.sin(f*0.07+phase)*0.08; };
       anim((W2,f)=>{ const on=shots.includes(W2.shot); g.visible=on; if(!on) return;
         const homeOn=['fine','wings','fly','laugh'].includes(W2.shot);
