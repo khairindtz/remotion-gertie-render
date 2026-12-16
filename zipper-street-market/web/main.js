@@ -951,19 +951,19 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function jacketProp(scale=1){
       const g=new THREE.Group();
       const cloth=pbr({color:'#2e7d6b',roughness:0.92,envMapIntensity:0.4});
-      add(box(1.7,2.2,0.34),cloth,0,1.35,0,g);
-      for(const s of [-1,1]){ const sl=add(box(0.5,1.7,0.4),cloth,s*1.05,1.45,0,g); sl.rotation.z=s*0.22;
-        add(box(0.52,0.28,0.42),pbr({color:'#f2b705',roughness:0.8}),s*1.22,0.68,0,g,{cast:false}); }
-      add(box(1.0,0.4,0.4),pbr({color:'#f2b705',roughness:0.85}),0,2.62,0,g); // kerah
+      add(box(1.35,1.85,0.32),cloth,0,1.25,0,g);
+      for(const s of [-1,1]){ const sl=add(box(0.42,1.45,0.38),cloth,s*0.85,1.32,0,g); sl.rotation.z=s*0.22;
+        add(box(0.44,0.26,0.40),pbr({color:'#f2b705',roughness:0.8}),s*1.0,0.66,0,g,{cast:false}); }
+      add(box(0.85,0.36,0.38),pbr({color:'#f2b705',roughness:0.85}),0,2.32,0,g); // kerah
       // ritsleting tengah vertikal: pita + gigi + slider
-      add(box(0.30,2.1,0.06),pbr({color:'#1c3a5c',roughness:0.92}),0,1.35,0.20,g,{cast:false});
+      add(box(0.28,1.8,0.06),pbr({color:'#1c3a5c',roughness:0.92}),0,1.25,0.19,g,{cast:false});
       const teeth=new THREE.Group(); teeth.position.set(0,0,0.24); teeth.rotation.z=Math.PI/2; g.add(teeth);
-      zipperTeeth(teeth,2.0,0.13,0,0);
-      const sl=sliderProp(0.62); sl.position.set(0,1.95,0.30); sl.rotation.z=-Math.PI/2; g.add(sl);
+      zipperTeeth(teeth,1.7,0.13,0,0);
+      const sl=sliderProp(0.62); sl.position.set(0,1.80,0.30); sl.rotation.z=-Math.PI/2; g.add(sl);
       // saku terbuka berisi pasar mungil (callback)
-      add(box(0.78,0.62,0.10),pbr({color:'#256355',roughness:0.92}),-0.48,0.72,0.22,g,{cast:false});
-      add(box(0.70,0.10,0.12),pbr({color:'#f2b705',roughness:0.8}),-0.48,1.04,0.24,g,{cast:false});
-      const mini=new THREE.Group(); mini.position.set(-0.48,0.95,0.30); g.add(mini);
+      add(box(0.72,0.58,0.10),pbr({color:'#256355',roughness:0.92}),-0.36,0.92,0.21,g,{cast:false});
+      add(box(0.66,0.10,0.12),pbr({color:'#f2b705',roughness:0.8}),-0.36,1.22,0.23,g,{cast:false});
+      const mini=new THREE.Group(); mini.position.set(-0.36,1.18,0.30); mini.scale.setScalar(1.35); g.add(mini);
       const awnCols=['#e2453c','#159a8c','#f2b705'];
       for(let i=0;i<3;i++){ const sx=-0.26+i*0.26;
         add(box(0.2,0.2,0.16),pbr({color:'#a9743f',roughness:0.9}),sx,0.10,0,mini,{cast:false});
@@ -1006,10 +1006,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stallA=reg(marketStallProp(1.0,'#e2453c'),-2.55,-0.75,0.32,1.15);
       const stallB=reg(marketStallProp(0.92,'#159a8c'),2.75,-0.85,-0.30,1.05);
       const stallC=reg(marketStallProp(0.85,'#f2b705'),-3.35,0.55,0.45,0.95);
-      const train=reg(trainProp(0.76),1.05,-0.75,-0.14,1.9);
+      const train=reg(trainProp(0.70),0.35,-1.15,-0.14,1.75);
       const trainTiny=reg(trainProp(0.54),2.05,0.45,-0.35,1.2);
-      const jacket=reg(jacketProp(1.2),2.05,-0.55,-0.25,1.45);
-      const jacketBig=reg(jacketProp(1.6),2.0,-0.95,-0.20,1.9);
+      const jacket=reg(jacketProp(1.15),1.85,-0.65,-0.25,1.35);
+      const jacketBig=reg(jacketProp(1.3),1.8,-0.85,-0.20,1.55);
       // kerucut lalu lintas + gerbang tiket stasiun
       const cone=reg((()=>{ const t=new THREE.Group();
         add(box(0.55,0.07,0.55),pbr({color:'#e8762b',roughness:0.7}),0,0.035,0,t);
@@ -1080,12 +1080,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           street.userData.gap.material.emissiveIntensity=0.30+0.18*(0.5+0.5*Math.sin(f*0.03+off)); }
         if(streetGiant.visible){ streetGiant.userData.slider.position.x=Math.sin(f*0.013+off)*2.1;
           streetGiant.userData.mini.position.y=0.08+0.12*(0.5+0.5*Math.cos(f*0.018+off)); }
-        if(train.visible){ train.position.x=x+1.05+Math.sin(f*0.015+off)*0.75;
+        if(train.visible){ train.position.x=x+0.35+Math.sin(f*0.015+off)*0.6;
           train.position.y=Math.abs(Math.sin(f*0.06+off))*0.025;
           train.rotation.y=-0.14+Math.cos(f*0.015+off)*0.05; }
         if(trainTiny.visible){ trainTiny.position.x=x+2.05+Math.sin(f*0.022+off)*0.55;
           trainTiny.position.y=0.30+Math.abs(Math.sin(f*0.05+off))*0.10; }
-        if(jacketBig.visible) jacketBig.userData.mini.position.y=0.95+Math.sin(f*0.03+off)*0.05;
+        if(jacketBig.visible) jacketBig.userData.mini.position.y=1.18+Math.sin(f*0.03+off)*0.05;
         glow.visible=!calm;
         if(glow.visible) glowList.forEach((p,i)=>{ const u=(f*0.013+i/14)%1;
           const src=streetGiant.visible?streetGiant:(homeOn?jacketBig:street);
