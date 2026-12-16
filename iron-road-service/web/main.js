@@ -846,13 +846,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // soleplate baja runcing di depan (+x), kontak rata di y=0
       add(box(1.25,0.11,0.72),silver,-0.18,0.055,0,g);
       const nose=add(new THREE.ConeGeometry(0.36,0.62,20),silver,0.72,0.055,0,g);
-      nose.rotation.z=-Math.PI/2; nose.scale.set(1,1,0.30);
+      nose.rotation.z=-Math.PI/2; nose.scale.set(0.30,1,1);
       // lubang uap soleplate (sisi terlihat)
       for(let i=0;i<7;i++) add(cyl(0.028,0.028,0.02,8),dark,-0.68+i*0.2,0.055,0.365,g,{cast:false}).rotation.x=Math.PI/2;
       // badan ungu + tangki air tembus + tutup putih
       add(box(1.18,0.34,0.62),purple,-0.2,0.28,0,g);
       const bnose=add(new THREE.ConeGeometry(0.31,0.55,18),purple,0.62,0.28,0,g);
-      bnose.rotation.z=-Math.PI/2; bnose.scale.set(1,1,0.62);
+      bnose.rotation.z=-Math.PI/2; bnose.scale.set(0.55,1,1);
       add(box(0.55,0.2,0.5),pbr({color:'#7fd4f2',roughness:0.15,transparent:true,opacity:0.75,envMapIntensity:1.3}),0.18,0.42,0,g,{cast:false});
       add(box(1.05,0.14,0.54),white,-0.24,0.52,0,g);
       // handle loop: tiang depan-belakang + palang genggam melengkung
@@ -869,7 +869,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.scale.setScalar(scale); return g;
     }
     function ironHeldProp(scale=1){ const g=new THREE.Group(); const inner=ironProp(0.82);
-      inner.position.y=-0.98; inner.rotation.z=-0.14; g.add(inner); g.scale.setScalar(scale); return g; }
+      inner.position.y=-0.72; inner.rotation.z=-0.14; g.add(inner); g.scale.setScalar(scale); return g; }
     function roadProp(scale=1){
       const g=new THREE.Group();
       const asphalt=pbr({color:'#3d434c',roughness:0.92,envMapIntensity:0.35});
@@ -909,7 +909,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<6;i++) add(box(0.16,0.02,0.95),pbr({color:'#3d434c',roughness:0.85}),-1.15+i*0.4,1.075,0,g,{cast:false});
       for(let i=0;i<3;i++) add(box(2.3,0.02,0.13),pbr({color:'#3d434c',roughness:0.85}),-0.15,1.078,-0.32+i*0.32,g,{cast:false});
       const tip=add(new THREE.ConeGeometry(0.475,0.7,18),pbr({color:'#f4f6f8',roughness:0.85}),1.32,1.02,0,g);
-      tip.rotation.z=-Math.PI/2; tip.scale.set(1,1,0.2);
+      tip.rotation.z=-Math.PI/2; tip.scale.set(0.2,1,1);
       for(const sx of [-0.75,0.55]) for(const sz of [-0.34,0.34]){
         const leg=add(cyl(0.035,0.035,1.25,10),steel,sx,0.5,sz,g); leg.rotation.z=sx<0?0.42:-0.42; }
       for(const sx of [-1.0,0.82]) add(cyl(0.04,0.04,0.85,10),steel,sx,0.05,0,g,{cast:false}).rotation.x=Math.PI/2;
@@ -1003,18 +1003,18 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // jalan bergelombang + setrika meluncur meratakan (kontak soleplate-jalan terlihat)
-      const road=reg(roadProp(1.0),1.15,-1.05,-0.30,2.6);
-      const glide=ironProp(0.95); glide.position.set(0,0.10,0); glide.rotation.y=0; road.add(glide);
+      const road=reg(roadProp(1.0),1.0,-0.55,-0.22,2.6);
+      const glide=ironProp(0.8); glide.position.set(0,0.10,0); glide.rotation.y=0; road.add(glide);
       const ironSmall=reg(ironProp(0.95),-2.55,0.45,0.35,0.75);
       const ironGiant=reg(ironProp(2.05),2.3,-1.5,-0.22,1.7);
-      const hill=reg(hillProp(0.95),-2.7,-1.5,0.15,1.8);
-      const mountain=reg(mountainProp(0.92),3.1,-2.5,-0.1,2.0);
-      const board=reg(boardProp(0.95),-1.35,0.85,0.28,1.35);
-      const shirt=shirtProp(0.92); shirt.position.set(-0.25,1.10,0); shirt.rotation.y=0.12; board.add(shirt);
+      const hill=reg(hillProp(0.95),-2.4,-1.15,0.15,1.8);
+      const mountain=reg(mountainProp(1.05),2.65,-1.95,-0.1,2.0);
+      const board=reg(boardProp(0.85),-2.05,0.15,0.28,1.35);
+      const shirt=shirtProp(1.0,'#a9c8ec'); shirt.position.set(-0.25,1.10,0); shirt.rotation.y=0.12; board.add(shirt);
       const ironHome=ironProp(0.62); ironHome.position.set(0.55,1.13,0.1); ironHome.rotation.y=-0.15; board.add(ironHome);
       const basket=reg(basketProp(1.0),2.15,0.95,-0.3,0.85);
-      const washer=reg(washerProp(1.0),-3.15,0.55,0.3,0.9);
-      const eggCart=reg(eggCartProp(1.0),-2.45,-0.35,0.4,0.95);
+      const washer=reg(washerProp(1.0),-2.7,0.8,0.3,0.9);
+      const eggCart=reg(eggCartProp(1.0),-1.95,0.65,0.4,0.95);
       // jemuran kemeja warna-warni (konteks laundry)
       const line=reg((()=>{ const t=new THREE.Group();
         const steel=pbr({color:'#8fa3b5',roughness:0.4,metalness:0.7});
@@ -1053,7 +1053,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(sph(0.085,10,8),pbr({color:flowerCols[i%5],roughness:0.55}),fx,0.48,fz,tufts,{cast:false}).scale.y=0.75; }
       // uap setrika: kepulan putih lembut naik dari soleplate
       const steam=grp(g,0,0,0); const steamList=[];
-      for(let i=0;i<20;i++){ const p=add(sph(0.14,12,9),
+      for(let i=0;i<14;i++){ const p=add(sph(0.14,12,9),
         new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.5,depthWrite:false}),0,0,0,steam,{cast:false});
         steamList.push(p); }
       anim((W2,f)=>{ const on=shots.includes(W2.shot); g.visible=on; if(!on) return;
@@ -1090,11 +1090,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
             w.scale.set(s,s,s); }); }
         if(washer.visible&&washer.userData.drum) washer.userData.drum.rotation.z=f*0.05+off;
         steam.visible=!calm;
-        if(steam.visible) steamList.forEach((p,i)=>{ const u=(f*0.014+i/20)%1;
+        if(steam.visible) steamList.forEach((p,i)=>{ const u=(f*0.014+i/14)%1;
           const src=ironGiant.visible?ironGiant:(homeOn?board:road);
           const sx=homeOn?board.position.x+ironHome.position.x*0.8:src.position.x+(ironGiant.visible?0:glide.position.x*0.85);
           p.position.set(sx+Math.sin(i*7.3+u*4)*0.4,0.45+u*1.9,src.position.z+0.5+Math.cos(i*5.1)*0.35);
-          p.scale.setScalar(0.5+u*1.5); p.material.opacity=0.55*(1-u); });
+          p.scale.setScalar(0.28+u*0.75); p.material.opacity=0.34*(1-u); });
         items.forEach(it=>{ it.blob.visible=it.o.visible;
           if(it.o.visible){ it.blob.position.x=it.o.position.x; it.blob.position.z=it.o.position.z; } }); });
     }
@@ -1114,7 +1114,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['IRON!', 'SAFE!'], '#fdfaf2', '#24222a'),
-  iron: () => ironHeldProp(0.85),
+  iron: () => ironHeldProp(0.58),
   apple: () => appleProp(),
 };
 const heldObjs = {};
