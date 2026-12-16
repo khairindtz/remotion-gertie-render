@@ -872,7 +872,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.07,0.07,1.0,12),pbr({color:'#3a3f46',roughness:0.4,metalness:0.7}),0,0.5,0,g);
       add(cyl(0.45,0.52,0.08,20),pbr({color:'#3a3f46',roughness:0.5,metalness:0.6}),0,0.04,0,g);
       const pole=add(cyl(0.045,0.045,2.6,10),pbr({color:'#7a5230',roughness:0.8}),-0.55,1.9,-0.4,g,{cast:false});
-      const umb=add(new THREE.ConeGeometry(1.65,0.55,10),pbr({color:'#1e7a5a',roughness:0.8,envMapIntensity:0.5}),-0.55,3.15,-0.4,g);
+      const umb=add(new THREE.ConeGeometry(1.35,0.5,10),pbr({color:'#1e7a5a',roughness:0.8,envMapIntensity:0.5}),-0.85,3.35,-0.7,g);
       for(let i=0;i<10;i++){ const a=i/10*Math.PI*2;
         add(sph(0.07,8,6),pbr({color:'#f6f3ee',roughness:0.7}),-0.55+Math.cos(a)*1.58,2.92,-0.4+Math.sin(a)*1.58,g,{cast:false}); }
       // menara piring jatuh-memantul di atas meja: tumpukan utuh naik-turun lembut
@@ -904,7 +904,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const p=plateProp(0.72,i%2?'#e2453c':'#2e5aa8'); p.position.set(0.18,1.0,0.12); t.add(p);
         tables.push(t); }
       // piring terbang memantul pulang + bantalan tangan lembut (cushion teal)
-      const flyPlate=plateProp(1.15,'#e2453c'); g.add(flyPlate);
+      const flyPlate=plateProp(0.95,'#e2453c'); g.add(flyPlate);
       const cushion=add(cyl(0.62,0.72,0.24,20),pbr({color:'#159a8c',roughness:0.8}),2.55,0.26,0.45,g);
       add(cyl(0.5,0.58,0.10,20),pbr({color:'#f2b705',roughness:0.8}),2.55,0.42,0.45,g,{cast:false});
       g.userData.flyPlate=flyPlate; g.userData.cushion=cushion; g.userData.tables=tables;
@@ -1011,15 +1011,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.14,'#dcecf9','#2e5aa8'),-0.9,-4.1,-0.05,1.8);
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
-      const tower=reg(towerProp(0.92),-1.75,0.35,0.20,1.6);
-      const towerGiant=reg(towerProp(1.25),0.9,-1.55,-0.14,2.2);
-      const cafe=reg(cafeRowProp(0.90),1.05,1.0,-0.14,2.7);
+      const tower=reg(towerProp(0.80),-2.05,-0.15,0.20,1.4);
+      const towerGiant=reg(towerProp(1.05),1.15,-1.7,-0.14,1.9);
+      const cafe=reg(cafeRowProp(0.82),1.05,0.75,-0.14,2.4);
       const river=reg(riverBridgeProp(0.86),0.25,-0.85,0.10,2.8);
       const cart=reg(cartProp(1.0),2.35,0.55,-0.30,1.25);
       const cartRiver=reg(cartProp(0.56),0.2,-0.75,0.05,0.75);
-      const apron=reg(apronProp(1.12),1.95,-0.55,-0.22,1.3);
-      const apronBig=reg(apronProp(1.50),1.55,-0.15,-0.18,1.7);
-      const spoonBig=reg(spoonProp(1.85),2.35,0.95,-0.3,0.85);
+      const apron=reg(apronProp(1.05),2.25,0.35,-0.22,1.2);
+      const apronBig=reg(apronProp(1.35),2.05,0.55,-0.18,1.5);
+      const spoonBig=reg(spoonProp(1.6),2.75,1.15,-0.3,0.75);
       // papan jasa Oops Catch + kerucut
       const sign=reg((()=>{ const t=new THREE.Group();
         add(box(1.5,1.9,0.55),pbr({color:'#159a8c',roughness:0.6,envMapIntensity:0.7}),0,0.95,0,t);
