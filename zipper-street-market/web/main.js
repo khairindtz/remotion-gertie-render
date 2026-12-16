@@ -1006,10 +1006,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stallA=reg(marketStallProp(1.0,'#e2453c'),-2.55,-0.75,0.32,1.15);
       const stallB=reg(marketStallProp(0.92,'#159a8c'),2.75,-0.85,-0.30,1.05);
       const stallC=reg(marketStallProp(0.85,'#f2b705'),-3.35,0.55,0.45,0.95);
-      const train=reg(trainProp(1.02),0.15,0.05,-0.14,2.4);
-      const trainTiny=reg(trainProp(0.68),1.85,0.75,-0.35,1.5);
-      const jacket=reg(jacketProp(1.15),-2.0,0.15,0.30,1.4);
-      const jacketBig=reg(jacketProp(1.5),-1.75,-0.35,0.22,1.8);
+      const train=reg(trainProp(0.76),1.05,-0.75,-0.14,1.9);
+      const trainTiny=reg(trainProp(0.54),2.05,0.45,-0.35,1.2);
+      const jacket=reg(jacketProp(1.2),2.05,-0.55,-0.25,1.45);
+      const jacketBig=reg(jacketProp(1.6),2.0,-0.95,-0.20,1.9);
       // kerucut lalu lintas + gerbang tiket stasiun
       const cone=reg((()=>{ const t=new THREE.Group();
         add(box(0.55,0.07,0.55),pbr({color:'#e8762b',roughness:0.7}),0,0.035,0,t);
@@ -1080,10 +1080,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           street.userData.gap.material.emissiveIntensity=0.30+0.18*(0.5+0.5*Math.sin(f*0.03+off)); }
         if(streetGiant.visible){ streetGiant.userData.slider.position.x=Math.sin(f*0.013+off)*2.1;
           streetGiant.userData.mini.position.y=0.08+0.12*(0.5+0.5*Math.cos(f*0.018+off)); }
-        if(train.visible){ train.position.x=x+0.15+Math.sin(f*0.015+off)*1.0;
+        if(train.visible){ train.position.x=x+1.05+Math.sin(f*0.015+off)*0.75;
           train.position.y=Math.abs(Math.sin(f*0.06+off))*0.025;
           train.rotation.y=-0.14+Math.cos(f*0.015+off)*0.05; }
-        if(trainTiny.visible){ trainTiny.position.x=x+1.85+Math.sin(f*0.022+off)*0.7;
+        if(trainTiny.visible){ trainTiny.position.x=x+2.05+Math.sin(f*0.022+off)*0.55;
           trainTiny.position.y=0.30+Math.abs(Math.sin(f*0.05+off))*0.10; }
         if(jacketBig.visible) jacketBig.userData.mini.position.y=0.95+Math.sin(f*0.03+off)*0.05;
         glow.visible=!calm;
