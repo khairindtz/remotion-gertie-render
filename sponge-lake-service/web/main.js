@@ -940,7 +940,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const lake=lakeProp(giant?1.35:1.05,giant?'LAKE STREET':null);
       lake.position.set(mode==='school'?-1.55:-0.55,0.14,mode==='school'?0.55:0.35); g.add(lake);
       const garden=gardenProp(0.92); garden.position.set(mode==='school'?0.95:1.75,0.14,0.55); garden.rotation.y=-0.12; g.add(garden);
-      const bigSponge=spongeProp(giant?1.85:1.35,true);
+      const bigSponge=spongeProp(giant?1.60:1.35,true);
       bigSponge.position.set(mode==='school'?0.95:-0.55,1.55,mode==='school'?0.55:0.35); bigSponge.rotation.y=0.18; g.add(bigSponge);
       const dancer=groundFigure(1.15,'#f7d54d','#1d6fa8'); dancer.position.set(-2.15,0.12,-0.35); g.add(dancer);
       const dancer2=groundFigure(0.85,'#e8762b','#2e8a4e'); dancer2.position.set(-1.15,0.12,1.05); dancer2.rotation.y=0.3; g.add(dancer2);
@@ -1042,7 +1042,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           if(lk.userData.duck){ lk.userData.duck.position.y=0.24+Math.sin(f*0.16+phase)*0.05*k;
             lk.userData.duck.rotation.y=0.5+Math.sin(f*0.08+phase)*0.4*k; } }
         if(cl.userData.bigSponge){ const sp=cl.userData.bigSponge;
-          const base=cl.userData.giant?1.85:1.35;
+          const base=cl.userData.giant?1.60:1.35;
           const squeeze=1-0.28*Math.max(0,Math.sin(f*0.14+phase+1.2))*k;
           sp.scale.set(base*(2-squeeze)*0.92,base*squeeze,base);
           sp.position.y=1.30+0.45*k+Math.sin(f*0.14+phase+1.2)*0.10*k;
