@@ -1001,12 +1001,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const mainDoor=reg(doorProp(1.02,'#c1272d','#8f1d22'),-1.35,-0.95,0.22,1.1);
       const sideDoor=reg(doorProp(0.92,'#2e7d6b','#1f5a4d'),1.55,-1.15,-0.20,1.0);
       const gate=reg(gateProp(0.78),0.15,-1.7,0.03,2.6);
-      const school=reg(schoolProp(0.70),-2.4,-1.9,0.18,1.6);
+      const school=reg(schoolProp(0.70),-1.9,-1.9,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.1,0.02,3.0);
       const cart=reg(cartProp(0.92),2.45,0.75,-0.35,1.2);
       const cartGate=reg(cartProp(0.62),0,0,0,0.8);
-      const pocket=reg(pocketProp(0.72),1.65,0.75,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.60),1.45,1.15,-0.18,0.85);
+      const pocket=reg(pocketProp(0.72),1.25,0.75,-0.22,0.9);
+      const pocketBig=reg(pocketProp(0.60),1.05,1.15,-0.18,0.85);
       const lamp=reg((()=>{ const t=new THREE.Group();
         add(cyl(0.05,0.07,2.5,10),pbr({color:'#2b2f3d',roughness:0.5,metalness:0.6}),0,1.25,0,t);
         add(sph(0.20,16,12),pbr({color:'#ffe9b8',roughness:0.4,emissive:'#ffca3e',emissiveIntensity:0.9}),0,2.65,0,t,{cast:false});
@@ -1039,7 +1039,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         new THREE.MeshBasicMaterial({color:'#ffd94e',transparent:true,opacity:0.5,depthWrite:false}),0,0,0,glow,{cast:false});
         glowList.push(p); }
       const bowDoor=(f,d,phase,amp=1)=>{ if(!d.visible) return;
-        const u=Math.pow(Math.abs(Math.sin(f*0.038+phase)),2); // membungkuk sopan berulang terbaca
+        const u=Math.pow(Math.abs(Math.sin(f*0.038+phase+1.15)),2); // membungkuk sopan berulang terbaca
         d.userData.bow.rotation.x=u*0.42*amp;
         d.userData.swing.rotation.y=-u*0.85*amp;
         if(d.userData.ring) d.userData.ring.rotation.x=Math.sin(f*0.11+phase)*0.35*u; };
