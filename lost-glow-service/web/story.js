@@ -236,7 +236,7 @@ const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === '
 export const actorsAt = (f, T) => { const S = shotAt(f);
   return castAt(S, f).map(([kind, dx, dz, o], i) =>
     actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
-const HELD = { hook: ['book','milo','R','holdUp'], hook2: ['book','milo','R','point'], twist: ['book','milo','R','holdUp'], because: ['book','milo','R','point'], rich3: ['money','doc','R','holdUp'], school: ['homework','student','R','holdUp'], market: ['book','seller','R','holdUp'], clinic: ['book','doc','R','holdUp'], machine: ['book','doc','R','point'], queue2: ['book','doc','R','holdUp'], callback: ['book','doc','R','point'], cta: ['book','doc','R','holdUp'] };
+const HELD = { hook: ['book','milo','R','holdUp'], hook2: ['book','milo','R','point'], twist: ['book','milo','R','holdUp'], because: ['book','milo','R','point'], rich3: ['book','doc','R','holdUp'], school: ['homework','student','R','holdUp'], market: ['book','seller','R','holdUp'], clinic: ['book','doc','R','holdUp'], machine: ['book','doc','R','point'], queue2: ['book','doc','R','holdUp'], callback: ['book','doc','R','point'], cta: ['book','doc','R','holdUp'] };
 const HAND = { holdUp: [0.30, 1.28], hold: [0.11, 1.08], point: [0.55, 1.32], up: [0.30, 1.78], hang: [0.34, 0.92] };
 export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) return null;
   const cast = castAt(S, f).find(([kind]) => kind === h[1]); if (!cast) return null;

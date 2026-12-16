@@ -836,11 +836,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     // Ref: book.jpg buku tua punggung cokelat bergerigi; key.jpg kunci skeleton bow oval;
     // library.jpg gedung batu kolom+arkade; market-cart/school/spoon.
     function halo(s=1,col='#ffd94e'){ const m=new THREE.Mesh(sph(0.62,20,14),
-      new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.20,depthWrite:false}));
+      new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.07,depthWrite:false}));
       m.scale.setScalar(s); return m; }
     function glowBook(s=1,label='LOST'){ const g=new THREE.Group();
-      const cover=pbr({color:'#7a2e3a',roughness:0.62,envMapIntensity:0.7,emissive:'#8a4a12',emissiveIntensity:0.35});
-      const pages=pbr({color:'#fdf3d8',roughness:0.9,emissive:'#ffca3e',emissiveIntensity:0.55});
+      const cover=pbr({color:'#5e2230',roughness:0.62,envMapIntensity:0.7,emissive:'#8a4a12',emissiveIntensity:0.12});
+      const pages=pbr({color:'#fdf3d8',roughness:0.9,emissive:'#ffca3e',emissiveIntensity:0.35});
       add(box(0.92,1.28,0.30),pages,0.05,0,0,g);
       add(box(1.0,1.36,0.09),cover,-0.02,0,0.17,g);
       add(box(1.0,1.36,0.09),cover,-0.02,0,-0.17,g);
@@ -848,7 +848,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<4;i++) add(box(0.20,0.07,0.44),pbr({color:'#d8a83c',roughness:0.35,metalness:0.7,emissive:'#ff9d1e',emissiveIntensity:0.4}),-0.50,-0.45+i*0.30,0,g,{cast:false});
       sign(g,[label],0.72,0.30,-0.02,0.28,0.23,{bg:'#fdf3d8',fg:'#7a2e3a',border:'#d8a83c'});
       sign(g,['★'],0.34,0.34,-0.02,-0.30,0.23,{bg:'#7a2e3a',fg:'#ffd94e',border:null});
-      const h=halo(1.25); h.scale.y=1.35; g.add(h); g.userData.halo=h;
+      const h=halo(0.85); h.scale.y=1.15; g.add(h); g.userData.halo=h;
       g.scale.setScalar(s); return g; }
     function glowKey(s=1){ const g=new THREE.Group();
       const brass=pbr({color:'#d8a83c',roughness:0.28,metalness:0.9,envMapIntensity:1.4,emissive:'#ff9d1e',emissiveIntensity:0.75});
@@ -857,7 +857,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.13,0.13,0.16,14),brass,-0.18,0,0,g).rotation.z=Math.PI/2;
       add(box(0.16,0.34,0.09),brass,0.58,-0.20,0,g);
       add(box(0.14,0.26,0.09),brass,0.34,-0.16,0,g);
-      const h=halo(1.05); h.scale.x=1.5; g.add(h); g.userData.halo=h;
+      const h=halo(0.75); h.scale.x=1.3; g.add(h); g.userData.halo=h;
       g.scale.setScalar(s); return g; }
     function cartProp(scale=1){ const g=new THREE.Group(); const wood=pbr({color:'#a9743f',roughness:0.9}); const wood2=pbr({color:'#7a5230',roughness:0.9});
       add(box(1.8,0.16,1.0),wood,0,0.72,0,g);
@@ -942,14 +942,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='library'){ building=libraryProp(0.88); building.position.set(-0.4,0.1,-2.9); }
       if(building) g.add(building);
       const cart=cartProp(0.92); cart.position.set(1.55,0.12,-0.55); cart.rotation.y=-0.25; g.add(cart);
-      const bk=glowBook(giant?1.05:0.9); bk.position.set(-1.85,0.95,-0.35); bk.rotation.z=0.18; g.add(bk);
-      const key=glowKey(giant?1.15:0.95); key.position.set(-0.55,0.75,0.55); key.rotation.z=0.65; g.add(key);
+      const bk=glowBook(giant?0.9:0.78); bk.position.set(-1.95,0.85,-0.55); bk.rotation.z=0.18; g.add(bk);
+      const key=glowKey(giant?1.0:0.85); key.position.set(-0.75,0.85,0.75); key.rotation.z=0.65; g.add(key);
       // benda hilang kecil bercahaya: payung, sendok, buku mini, kunci mini
       const umb=new THREE.Group(); const canopy=add(new THREE.ConeGeometry(0.62,0.42,14),pbr({color:'#2e9fd8',roughness:0.6,emissive:'#1c6ea8',emissiveIntensity:0.7}),0,0.55,0,umb);
       add(cyl(0.035,0.035,0.95,8),pbr({color:'#5a4632',roughness:0.8}),0,0,0,umb,{cast:false});
-      const uh=halo(0.9,'#7ec8e8'); uh.position.y=0.4; umb.add(uh);
-      umb.position.set(2.35,0.75,0.45); umb.rotation.z=0.5; g.add(umb);
-      const bk2=glowBook(0.55,'DIARY'); bk2.position.set(0.65,0.55,0.85); bk2.rotation.z=-0.4; g.add(bk2);
+      const uh=halo(0.6,'#7ec8e8'); uh.position.y=0.4; umb.add(uh);
+      umb.position.set(2.5,0.65,-0.5); umb.scale.setScalar(0.75); umb.rotation.z=0.5; g.add(umb);
+      const bk2=glowBook(0.42,'DIARY'); bk2.position.set(0.85,0.45,0.15); bk2.rotation.z=-0.4; g.add(bk2);
       const key2=glowKey(0.6); key2.position.set(-2.35,0.55,0.75); key2.rotation.z=-0.5; g.add(key2);
       sign(g,label,1.35,0.44,-0.9,0.36,1.45,{bg:'#7a2e3a',fg:'#ffd94e',border:'#ffd94e'});
       if(giant) sign(g,['MAYOR: LOST!'],1.8,0.46,-0.7,3.55,0.4,{bg:'#c81e24',fg:'#ffffff',border:'#ffd94e'});
@@ -958,9 +958,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function bookHeldProp(scale=1){ const g=new THREE.Group();
       const bk=glowBook(0.92); bk.position.set(0,0.18,0.02); bk.rotation.z=-0.08; g.add(bk);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
-      add(sph(0.20,16,12),skin,-0.42,-0.42,0.30,g).scale.set(0.95,1.15,0.82);
-      for(let i=0;i<4;i++){ const fg=add(cyl(0.050,0.060,0.46,10),skin,-0.62+i*0.13,-0.24,0.48,g,{cast:false}); fg.rotation.z=0.30; fg.rotation.x=-0.35; }
-      const thumb=add(cyl(0.052,0.062,0.40,10),skin,-0.05,-0.20,0.46,g,{cast:false}); thumb.rotation.z=-0.85;
+      add(sph(0.16,16,12),skin,-0.40,-0.40,0.28,g).scale.set(0.95,1.15,0.82);
+      for(let i=0;i<4;i++){ const fg=add(cyl(0.042,0.050,0.32,10),skin,-0.58+i*0.11,-0.28,0.44,g,{cast:false}); fg.rotation.z=0.30; fg.rotation.x=-0.35; }
+      const thumb=add(cyl(0.044,0.052,0.30,10),skin,-0.08,-0.26,0.42,g,{cast:false}); thumb.rotation.z=-0.85;
       g.userData.book=bk; g.rotation.z=-0.05; g.scale.setScalar(scale); return g; }
     function boardProp(scale=1){ const g=new THREE.Group();
       add(box(1.7,2.1,0.10),pbr({color:'#fdf6e0',roughness:0.88}),0,1.15,0,g);
@@ -978,7 +978,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(sph(0.44,28,20),pbr({color:'#ffe9b8',roughness:0.25,metalness:0.9,envMapIntensity:1.2,emissive:'#ffca3e',emissiveIntensity:0.7}),0,0.85,0.07,g,{cast:false}).scale.set(0.72,1.10,0.16);
       const handle=add(box(0.20,1.25,0.07),steel,0,-0.28,0,g); handle.rotation.z=0.04;
       add(sph(0.13,14,10),steel,0,-0.92,0,g,{cast:false}).scale.set(0.85,1.25,0.35);
-      const h=halo(1.15); h.position.y=0.35; h.scale.y=1.5; g.add(h);
+      const h=halo(0.8); h.position.y=0.35; h.scale.y=1.3; g.add(h);
       sign(g,['LOST SPOON'],0.95,0.26,0,-0.55,0.10,{bg:'#7a2e3a',fg:'#ffd94e',border:null});
       g.userData.halo=h; g.scale.setScalar(scale); return g; }
     function pocketProp(scale=1){ const g=new THREE.Group();
@@ -1008,7 +1008,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const schoolGlow=reg(glowClusterProp(0.74,['SCHOOL','GLOWS!'],'school'),-0.85,-1.05,0.06,2.2);
       const cart2=reg(cartProp(0.9),2.65,0.35,-0.3,0.9);
       const pocket=reg(pocketProp(0.72),1.35,0.85,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.55),-0.35,1.05,-0.15,0.9);
+      const pocketBig=reg(pocketProp(0.46),0.15,0.95,-0.15,0.9);
       const skyClouds=[];
       for(const [cx,cy,cz,cs] of [[-3.8,5.6,-4.6,1.1],[0.6,6.2,-5.0,1.35],[4.2,5.4,-4.4,1.0]]){
         const c=new THREE.Group(); const wm=pbr({color:'#ffffff',roughness:0.95,emissive:'#dfeef7',emissiveIntensity:0.18});
@@ -1044,10 +1044,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const pulse=0.75+0.45*k+Math.sin(f*0.14+phase)*0.12;
         if(cl.userData.book){ cl.userData.book.position.y=0.95+Math.sin(f*0.08+phase)*0.07*k;
           cl.userData.book.rotation.z=0.18+Math.sin(f*0.06+phase)*0.06;
-          if(cl.userData.book.userData.halo) cl.userData.book.userData.halo.material.opacity=0.14+0.14*pulse; }
+          if(cl.userData.book.userData.halo) cl.userData.book.userData.halo.material.opacity=0.04+0.05*pulse; }
         if(cl.userData.key){ cl.userData.key.position.y=0.75+Math.sin(f*0.10+phase+1)*0.09*k;
           cl.userData.key.rotation.z=0.65+Math.sin(f*0.07+phase)*0.10;
-          if(cl.userData.key.userData.halo) cl.userData.key.userData.halo.material.opacity=0.14+0.14*pulse; }
+          if(cl.userData.key.userData.halo) cl.userData.key.userData.halo.material.opacity=0.04+0.05*pulse; }
         if(cl.userData.cart&&cl.userData.cart.userData.key)
           cl.userData.cart.userData.key.position.y=1.62+Math.sin(f*0.11+phase)*0.06*k;
         if(cl.userData.umb) cl.userData.umb.rotation.z=0.5+Math.sin(f*0.07+phase)*0.08; };
@@ -1094,7 +1094,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['LOST!', 'GLOW?!'], '#fdfaf2', '#24222a'),
-  book: () => bookHeldProp(0.62),
+  book: () => bookHeldProp(0.48),
   apple: () => appleProp(),
 };
 const heldObjs = {};
