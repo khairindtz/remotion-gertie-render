@@ -1,0 +1,32 @@
+name: Probe stills zipper-street-market
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: zipper-street-market
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: zipper-street-market
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,363,446,524,603,685,768,846,925,1003,1082,1161,1239,1318,1400,1483,1561,1644,1726,1808,1891,1969,2048,2130,2212,2291,2373,2465,2554,2632,2715,2797,2880,86,165,243,329,416,494,573"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipper-street-market-stills
+          path: |
+            zipper-street-market/stills
+            zipper-street-market/seq
+          retention-days: 3
