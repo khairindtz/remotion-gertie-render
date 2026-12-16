@@ -838,13 +838,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function sockProp(s=1,col='#e2453c',stripe='#ffffff'){ const g=new THREE.Group();
       const knit=pbr({color:col,roughness:0.92,envMapIntensity:0.45});
       const knit2=pbr({color:stripe,roughness:0.9,envMapIntensity:0.45});
-      add(cyl(0.27,0.30,1.05,18),knit,0,1.18,0,g);
+      add(cyl(0.24,0.30,1.05,18),knit,0,1.18,0,g);
       add(cyl(0.30,0.30,0.20,18),knit2,0,1.72,0,g,{cast:false});
       add(cyl(0.305,0.305,0.10,18),knit,0,1.56,0,g,{cast:false});
       add(cyl(0.305,0.305,0.10,18),knit2,0,1.42,0,g,{cast:false});
       const heel=add(sph(0.30,18,14),knit,0,0.62,-0.10,g); heel.scale.set(0.95,1.05,0.95);
       const foot=add(cyl(0.27,0.27,0.92,18),knit,0,0.34,0.34,g); foot.rotation.x=Math.PI/2;
-      const toe=add(sph(0.28,18,14),knit2,0,0.34,0.82,g); toe.scale.set(0.96,0.96,0.85);
+      const toe=add(sph(0.28,18,14),knit,0,0.34,0.82,g); toe.scale.set(0.96,0.96,0.85);
+      add(cyl(0.285,0.285,0.14,18),knit2,0,0.34,0.62,g,{cast:false}).rotation.x=Math.PI/2;
       add(box(0.52,0.10,1.18),pbr({color:'#5a4632',roughness:0.9}),0,0.06,0.34,g,{cast:false});
       g.scale.setScalar(s); return g; }
     function pairProp(s=1,giant=false){ const g=new THREE.Group();
@@ -944,12 +945,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='stall'){ building=stallSock(0.78); building.position.set(-2.2,0.1,-2.0); }
       if(mode==='depot'){ building=depotSock(0.88); building.position.set(-0.4,0.1,-2.9); }
       if(building) g.add(building);
-      const pair=pairProp(giant?1.55:1.15,giant); pair.position.set(1.55,0.12,-0.55); g.add(pair);
+      const pair=pairProp(giant?1.22:1.08,giant); pair.position.set(1.45,0.12,-0.55); g.add(pair);
       const dancer=swapFigure(giant?1.45:1.20); dancer.position.set(-1.60,0.12,-0.30); g.add(dancer);
       const dancer2=swapFigure(0.85,'#e8762b','#159a8c'); dancer2.position.set(-0.45,0.12,0.85); dancer2.rotation.y=0.3; g.add(dancer2);
       const dancer3=swapFigure(0.75,'#159a8c','#e2453c'); dancer3.position.set(2.5,0.12,0.55); dancer3.rotation.y=-0.3; g.add(dancer3);
       const parcel=parcelProp(1.0); parcel.position.set(0.75,0.12,0.25); g.add(parcel);
-      const statue=statueProp(giant?1.25:0.95); statue.position.set(-2.45,0.12,0.45); g.add(statue);
+      const statue=statueProp(giant?1.35:0.95); statue.position.set(giant?-1.85:-2.45,0.12,giant?0.55:0.45); g.add(statue);
       sign(g,label,1.35,0.44,-0.9,0.36,1.45,{bg:'#c81e24',fg:'#ffffff',border:'#ffd94e'});
       if(giant) sign(g,['MAYOR SOCKS!'],1.8,0.46,-0.7,3.55,0.4,{bg:'#c81e24',fg:'#ffffff',border:'#ffd94e'});
       g.userData.pair=pair; g.userData.dancer=dancer; g.userData.dancer2=dancer2; g.userData.dancer3=dancer3; g.userData.parcel=parcel; g.userData.statue=statue; g.userData.giant=giant;
@@ -1006,7 +1007,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stall=reg(stallSock(0.80),1.55,-1.55,-0.20,1.4);
       const schoolSockC=reg(sockCluster(0.74,['SCHOOL','SWAP!'],'school'),-0.85,-1.05,0.06,2.2);
       const stall2=reg(stallSock(0.9),2.65,0.35,-0.3,0.9);
-      const pocket=reg(pocketSock(0.72),1.35,0.85,-0.22,0.9);
+      const pocket=reg(pocketSock(0.58),1.55,0.85,-0.22,0.9);
       const pocketBig=reg(pocketSock(0.52),-0.40,0.80,-0.15,0.9);
       for(const [cx,cy,cz,cs] of [[-3.8,5.6,-4.6,1.1],[0.6,6.2,-5.0,1.35],[4.2,5.4,-4.4,1.0]]){
         const c=new THREE.Group(); const wm=pbr({color:'#ffffff',roughness:0.95,emissive:'#dfeef7',emissiveIntensity:0.18});
