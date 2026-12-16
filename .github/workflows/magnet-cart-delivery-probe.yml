@@ -1,0 +1,32 @@
+name: Probe stills magnet-cart-delivery
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: magnet-cart-delivery
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: magnet-cart-delivery
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,206,292,378,461,543,625,708,790,869,947,1026,1105,1183,1262,1340,1423,1505,1584,1662,1741,1823,1906,1984,2063,2145,2227,2306,2388,2475,2557,2639,2722,2800,2883,86,172,258,344,431,509,595"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magnet-cart-delivery-stills
+          path: |
+            magnet-cart-delivery/stills
+            magnet-cart-delivery/seq
+          retention-days: 3
