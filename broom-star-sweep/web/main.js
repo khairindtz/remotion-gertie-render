@@ -888,7 +888,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const sprouts=[];
       for(let i=0;i<5;i++){ const ln=lanternMesh(0.92); ln.position.set(-0.95+i*0.52,0.18,0.52-(i%2)*0.34);
         g.add(ln); sprouts.push(ln); }
-      sign(g,['SCHOOL YARD'],1.7,0.36,0,0.48,1.08,{bg:'#7a4a12',fg:'#ffffff',border:'#ffd94e'});
+      sign(g,['SCHOOL YARD'],1.35,0.32,0,0.42,1.02,{bg:'#7a4a12',fg:'#ffffff',border:'#ffd94e'});
       g.userData.sprouts=sprouts; g.scale.setScalar(s); return g; }
     function groundFigure(s=1,col='#e8762b',col2='#159a8c'){ const g=new THREE.Group();
       const skin=pbr({color:'#ffffff',roughness:0.5,envMapIntensity:0.8});
@@ -955,8 +955,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(building) g.add(building);
       const lake=sidewalkProp(giant?1.30:1.02,giant?'STAR STREET':null);
       lake.position.set(mode==='school'?-1.45:-0.55,0.14,mode==='school'?0.55:0.35); g.add(lake);
-      const garden=lanternYardProp(0.92); garden.position.set(mode==='school'?0.95:1.75,0.14,0.55); garden.rotation.y=-0.12; g.add(garden);
-      const bigSponge=broomProp(giant?1.45:1.22,true);
+      const garden=lanternYardProp(giant?0.66:0.92); garden.position.set(mode==='school'?0.95:(giant?2.05:1.75),0.14,giant?0.15:0.55); garden.rotation.y=-0.12; g.add(garden);
+      const bigSponge=broomProp(giant?1.22:1.22,true);
       bigSponge.position.set(mode==='school'?0.35:-0.15,0.22,mode==='school'?0.75:0.62); bigSponge.rotation.y=0.18; g.add(bigSponge);
       const dancer=groundFigure(1.15,'#ff9d2e','#24365e'); dancer.position.set(-2.15,0.12,-0.35); g.add(dancer);
       const dancer2=groundFigure(0.85,'#e8762b','#159a8c'); dancer2.position.set(-1.15,0.12,1.05); dancer2.rotation.y=0.3; g.add(dancer2);
@@ -1058,7 +1058,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
             st.position.y=0.20+gk*0.55+Math.sin(f*0.18+phase+i)*0.05*gk;
             st.rotation.z=i*0.7+gk*2.2; });
         if(cl.userData.bigSponge){ const sp=cl.userData.bigSponge;
-          const base=cl.userData.giant?1.45:1.22;
+          const base=1.22;
           sp.scale.setScalar(base);
           sp.rotation.z=Math.sin(f*0.16+phase)*0.30*k;
           sp.rotation.y=0.18+Math.cos(f*0.16+phase)*0.22*k;
