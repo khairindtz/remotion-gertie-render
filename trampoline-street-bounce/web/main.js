@@ -863,8 +863,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sz of [-0.95,0.95]){ const bar=add(cyl(0.04,0.04,2.9,10),steel,0,0.16,sz,g,{cast:false}); bar.rotation.z=Math.PI/2; }
       // rangka persegi + bantalan biru keliling (ref arena)
       add(box(3.3,0.14,2.25),steel,0,0.88,0,g);
-      for(const sz of [-1,1]) add(box(3.45,0.20,0.42),sz<0?pad:pad2,0,0.98,sz*0.98,g);
-      for(const sx of [-1,1]) add(box(0.42,0.20,1.6),sx<0?pad2:pad,sx*1.52,0.98,0,g);
+      for(const sz of [-1,1]) add(box(3.45,0.20,0.26),sz<0?pad:pad2,0,0.98,sz*1.02,g);
+      for(const sx of [-1,1]) add(box(0.26,0.20,1.85),sx<0?pad2:pad,sx*1.58,0.98,0,g);
       // bed hitam memantul + garis tengah putih + tanda X merah
       const bed=new THREE.Group(); bed.position.y=0.97; g.add(bed);
       add(box(2.75,0.07,1.62),pbr({color:'#24222a',roughness:0.85}),0,0,0,bed);
@@ -1010,14 +1010,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // trampolin utama + jalan jeli + paket melambung (hook)
-      const tramp=reg(trampolineProp(1.05),-1.55,0.55,0.22,1.9);
-      const trampGiant=reg(trampolineProp(1.5),0.9,-1.35,-0.14,2.7);
-      const street=reg(jellyStreetProp(1.02),0.75,0.75,-0.16,3.1);
-      const river=reg(riverBridgeProp(1.0),0.25,-0.55,0.10,3.2);
+      const tramp=reg(trampolineProp(0.80),-2.15,-0.15,0.22,1.5);
+      const trampGiant=reg(trampolineProp(1.22),0.9,-1.55,-0.14,2.2);
+      const street=reg(jellyStreetProp(0.90),1.05,1.05,-0.16,2.7);
+      const river=reg(riverBridgeProp(0.86),0.25,-0.85,0.10,2.8);
       const cart=reg(cartProp(1.0),2.35,0.55,-0.30,1.25);
-      const cartRiver=reg(cartProp(0.92),0.2,0.15,0.05,1.15);
+      const cartRiver=reg(cartProp(0.70),0.2,0.15,0.05,0.9);
       const pocket=reg(pocketProp(1.12),1.95,-0.55,-0.22,1.3);
-      const pocketBig=reg(pocketProp(1.28),1.85,-0.75,-0.18,1.5);
+      const pocketBig=reg(pocketProp(1.42),2.0,-0.45,-0.18,1.6);
       const peanutBig=reg(peanutProp(1.5),2.6,0.65,-0.3,0.7);
       // loker paket biru (ref parcel) + kerucut
       const locker=reg((()=>{ const t=new THREE.Group();
@@ -1098,8 +1098,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           street.userData.cushion.scale.set(1+land*0.18,1-land*0.35,1+land*0.18); }
         // gerobak memantul melewati sungai: busur aman, roda berputar, sayur utuh
         if(cartRiver.visible){ const u=(f*0.012+0.15)%1;
-          cartRiver.position.x=x-2.6+u*5.2;
-          cartRiver.position.y=Math.sin(u*Math.PI)*1.35;
+          cartRiver.position.x=x-2.2+u*4.4;
+          cartRiver.position.y=0.55+Math.sin(u*Math.PI)*1.05;
           cartRiver.rotation.z=Math.sin(u*Math.PI*2)*0.06;
           cartRiver.userData.wheels.forEach(w=>{ w.rotation.z=-f*0.06; }); }
         if(cart.visible){ cart.position.y=Math.abs(Math.sin(f*0.05+off))*0.16;
