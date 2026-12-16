@@ -840,7 +840,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const hi=add(sph(0.20,16,12),pbr({color:'#ff7a6e',roughness:0.25,emissive:'#a01818',emissiveIntensity:0.35}),-0.24,0.82,0.48,g,{cast:false}); hi.scale.set(0.7,1.1,0.35);
       const st=add(cyl(0.045,0.065,0.42,9),pbr({color:'#6e4525',roughness:0.9}),0.05,1.28,0,g); st.rotation.z=0.22;
       const leaf=add(sph(0.26,16,10),pbr({color:'#2e9a5c',roughness:0.7,envMapIntensity:0.7}),0.34,1.34,0,g); leaf.scale.set(1.35,0.32,0.6); leaf.rotation.z=-0.45;
-      sign(g,['YUM!'],0.62,0.26,0,0.52,0.60,{bg:'#ffffff',fg:'#c81e24',border:'#c81e24'});
+      sign(g,['YUM!'],0.62,0.26,0,0.52,0.66,{bg:'#ffffff',fg:'#c81e24',border:'#c81e24'});
       g.scale.setScalar(s); return g; }
     function candyProp(s=1,col='#ff5fa2'){ const g=new THREE.Group();
       const body=add(sph(0.34,22,16),pbr({color:col,roughness:0.22,envMapIntensity:1.2}),0,0.34,0,g); body.scale.set(1.15,0.9,0.9);
