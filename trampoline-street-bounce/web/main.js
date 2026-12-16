@@ -1010,15 +1010,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // trampolin utama + jalan jeli + paket melambung (hook)
-      const tramp=reg(trampolineProp(0.80),-2.15,-0.15,0.22,1.5);
+      const tramp=reg(trampolineProp(0.88),-1.75,0.40,0.22,1.6);
       const trampGiant=reg(trampolineProp(1.22),0.9,-1.55,-0.14,2.2);
       const street=reg(jellyStreetProp(0.90),1.05,1.05,-0.16,2.7);
       const river=reg(riverBridgeProp(0.86),0.25,-0.85,0.10,2.8);
       const cart=reg(cartProp(1.0),2.35,0.55,-0.30,1.25);
-      const cartRiver=reg(cartProp(0.70),0.2,0.15,0.05,0.9);
+      const cartRiver=reg(cartProp(0.56),0.2,-0.75,0.05,0.75);
       const pocket=reg(pocketProp(1.12),1.95,-0.55,-0.22,1.3);
-      const pocketBig=reg(pocketProp(1.42),2.0,-0.45,-0.18,1.6);
-      const peanutBig=reg(peanutProp(1.5),2.6,0.65,-0.3,0.7);
+      const pocketBig=reg(pocketProp(1.50),1.55,-0.15,-0.18,1.7);
+      const peanutBig=reg(peanutProp(1.85),2.35,0.95,-0.3,0.85);
       // loker paket biru (ref parcel) + kerucut
       const locker=reg((()=>{ const t=new THREE.Group();
         add(box(1.5,1.9,0.55),pbr({color:'#2e5aa8',roughness:0.6,envMapIntensity:0.7}),0,0.95,0,t);
@@ -1099,7 +1099,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // gerobak memantul melewati sungai: busur aman, roda berputar, sayur utuh
         if(cartRiver.visible){ const u=(f*0.012+0.15)%1;
           cartRiver.position.x=x-2.2+u*4.4;
-          cartRiver.position.y=0.55+Math.sin(u*Math.PI)*1.05;
+          cartRiver.position.y=0.95+Math.sin(u*Math.PI)*0.95;
           cartRiver.rotation.z=Math.sin(u*Math.PI*2)*0.06;
           cartRiver.userData.wheels.forEach(w=>{ w.rotation.z=-f*0.06; }); }
         if(cart.visible){ cart.position.y=Math.abs(Math.sin(f*0.05+off))*0.16;
@@ -1143,7 +1143,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['HOP!', 'SAFE!'], '#fdfaf2', '#24222a'),
-  parcel: () => parcelHeldProp(0.62),
+  parcel: () => parcelHeldProp(0.50),
   apple: () => appleProp(),
 };
 const heldObjs = {};
