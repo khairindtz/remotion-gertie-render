@@ -1,0 +1,32 @@
+name: Probe stills trampoline-street-bounce
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: trampoline-street-bounce
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: trampoline-street-bounce
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,199,281,360,438,517,595,674,753,831,910,988,1067,1146,1224,1303,1385,1468,1546,1629,1711,1789,1868,1947,2025,2108,2190,2269,2351,2437,2519,2598,2677,2755,2838,86,165,251,329,408,487,565"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trampoline-street-bounce-stills
+          path: |
+            trampoline-street-bounce/stills
+            trampoline-street-bounce/seq
+          retention-days: 3
