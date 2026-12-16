@@ -872,7 +872,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // lengan elastis: segmen bola menyambung melengkung naik-turun (terbaca elastis, tidak menembus bangunan)
       const N=26;
       for(let i=0;i<=N;i++){ const u=i/N;
-        const px=u*len, py=Math.sin(u*Math.PI)*0.55-u*0.25, pz=Math.sin(u*Math.PI*2)*0.10;
+        const px=u*len, py=Math.sin(u*Math.PI)*0.34-u*0.30, pz=Math.sin(u*Math.PI*2)*0.10;
         const rr=thick*(1.25-0.45*u)*(1+0.10*Math.sin(u*22));
         const s=add(sph(rr,14,10),i%2?skin:skinD,px,py,pz,g,{cast:false}); s.scale.x=1.5; }
       // manset lengan baju di pangkal
@@ -1035,16 +1035,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7),
         reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5)];
       // lengan utama menyeberangi jalan mengambil paket (hook)
-      const mainArm=reg(armProp(4.0,0.17,'#159a8c','parcel'),-2.15,0.55,0.10,0,1.85);
-      const sideArm=reg(armProp(3.1,0.14,'#e8762b','parcel'),-1.7,-0.55,0.28,0,2.35);
+      const mainArm=reg(armProp(3.0,0.145,'#159a8c','parcel'),-1.85,0.55,0.10,0,1.62);
+      const sideArm=reg(armProp(2.6,0.125,'#e8762b','parcel'),-1.6,-0.55,0.28,0,2.15);
       const shelf=reg(shelfProp(0.92),-2.15,-1.55,0.30,1.7);
       const school=reg(schoolProp(0.70),-1.9,-1.9,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.1,0.02,3.0);
       const river=reg(riverBridgeProp(0.95),0.15,-0.85,0.02,3.2);
       const cart=reg(cartProp(0.92),2.45,0.75,-0.35,1.2);
-      const cartArm=reg(armProp(3.6,0.15,'#159a8c','none'),-2.0,0.15,0.06,0,2.15);
-      const cartHang=reg(cartProp(0.60),1.85,0.35,-0.10,0.8,0.95);
-      const giantArm=reg(armProp(4.6,0.30,'#2e5aa8','bridge'),-2.5,0.25,0.05,0,2.9);
+      const cartArm=reg(armProp(2.8,0.135,'#159a8c','none'),-1.8,0.15,0.06,0,1.95);
+      const cartHang=reg(cartProp(0.60),1.25,0.35,-0.10,0.8,0.95);
+      const giantArm=reg(armProp(3.4,0.24,'#2e5aa8','bridge'),-2.1,0.25,0.05,0,2.55);
       const pocket=reg(pocketProp(0.72),1.25,0.75,-0.22,0.9);
       const pocketBig=reg(pocketProp(0.62),0.95,1.15,-0.18,0.85);
       const van=reg(vanProp(0.85),3.15,-1.35,-0.30,1.6);
