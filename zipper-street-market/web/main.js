@@ -864,10 +864,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function zipperHeldProp(scale=1){ const g=new THREE.Group();
       // strip gigi pendek + slider + pull tab oranye di genggaman
       const tape=pbr({color:'#1c3a5c',roughness:0.9});
-      add(box(1.5,0.06,0.30),tape,0.25,-0.55,0.20,g,{cast:false});
-      add(box(1.5,0.06,0.30),tape,0.25,-0.55,-0.20,g,{cast:false});
-      zipperTeeth(g,1.5,0.17,-0.48,0);
-      const sl=sliderProp(0.85); sl.position.set(-0.35,-0.42,0); g.add(sl);
+      add(box(1.0,0.07,0.34),tape,0.15,-0.55,0.22,g,{cast:false});
+      add(box(1.0,0.07,0.34),tape,0.15,-0.55,-0.22,g,{cast:false});
+      zipperTeeth(g,1.0,0.20,-0.46,0);
+      const sl=sliderProp(1.0); sl.position.set(-0.30,-0.40,0); g.add(sl);
       g.scale.setScalar(scale); return g; }
     function zipperStreetProp(scale=1){
       const g=new THREE.Group();
@@ -885,14 +885,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const mini=new THREE.Group(); g.add(mini);
       const awnCols=['#e2453c','#159a8c','#f2b705','#2e5aa8','#ff8fb2'];
       for(let i=0;i<5;i++){ const sx=-2.2+i*1.1;
-        add(box(0.72,0.42,0.5),pbr({color:'#a9743f',roughness:0.9}),sx,0.16,0,mini,{cast:false});
-        const aw=add(box(0.86,0.07,0.62),pbr({color:awnCols[i],roughness:0.8}),sx,0.48,0,mini,{cast:false});
+        add(box(0.72,0.62,0.5),pbr({color:'#a9743f',roughness:0.9}),sx,0.28,0,mini,{cast:false});
+        const aw=add(box(0.92,0.09,0.66),pbr({color:awnCols[i],roughness:0.8}),sx,0.68,0,mini,{cast:false});
         aw.rotation.x=0.18;
-        for(let j=0;j<4;j++) add(sph(0.075,10,8),pbr({color:awnCols[(i+j)%5],roughness:0.55}),sx-0.24+j*0.16,0.40,0.18,mini,{cast:false}); }
+        for(let j=0;j<4;j++) add(sph(0.075,10,8),pbr({color:awnCols[(i+j)%5],roughness:0.55}),sx-0.24+j*0.16,0.60,0.18,mini,{cast:false}); }
       for(let i=0;i<9;i++) add(sph(0.07,10,8),pbr({color:'#ffe9b8',emissive:'#ffca3e',emissiveIntensity:1.4,roughness:0.4}),
-        -2.6+i*0.65,0.72,0,mini,{cast:false});
+        -2.6+i*0.65,0.95,0,mini,{cast:false});
       // slider raksasa meluncur membuka celah
-      const slider=sliderProp(1.35); slider.position.set(0,0.30,0); g.add(slider);
+      const slider=sliderProp(1.6); slider.position.set(0,0.30,0); g.add(slider);
       g.userData.slider=slider; g.userData.mini=mini; g.userData.gap=gap;
       g.scale.setScalar(scale); return g;
     }
@@ -1000,16 +1000,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // trotoar ritsleting raksasa + pasar mungil terang di celah
-      const street=reg(zipperStreetProp(1.0),0.9,-0.45,-0.20,2.7);
+      const street=reg(zipperStreetProp(1.12),0.55,0.30,-0.20,2.9);
       const streetGiant=reg(zipperStreetProp(1.45),1.1,-1.15,-0.16,3.4);
       const arch=reg(archProp(1.0),0.2,-2.15,0,2.6);
       const stallA=reg(marketStallProp(1.0,'#e2453c'),-2.55,-0.75,0.32,1.15);
       const stallB=reg(marketStallProp(0.92,'#159a8c'),2.75,-0.85,-0.30,1.05);
       const stallC=reg(marketStallProp(0.85,'#f2b705'),-3.35,0.55,0.45,0.95);
-      const train=reg(trainProp(0.92),0.55,-0.95,-0.14,2.2);
-      const trainTiny=reg(trainProp(0.52),2.15,0.55,-0.35,1.25);
-      const jacket=reg(jacketProp(1.0),-2.15,0.35,0.30,1.25);
-      const jacketBig=reg(jacketProp(1.35),2.35,-0.75,-0.24,1.6);
+      const train=reg(trainProp(1.02),0.15,0.05,-0.14,2.4);
+      const trainTiny=reg(trainProp(0.68),1.85,0.75,-0.35,1.5);
+      const jacket=reg(jacketProp(1.15),-2.0,0.15,0.30,1.4);
+      const jacketBig=reg(jacketProp(1.5),-1.75,-0.35,0.22,1.8);
       // kerucut lalu lintas + gerbang tiket stasiun
       const cone=reg((()=>{ const t=new THREE.Group();
         add(box(0.55,0.07,0.55),pbr({color:'#e8762b',roughness:0.7}),0,0.035,0,t);
@@ -1080,10 +1080,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           street.userData.gap.material.emissiveIntensity=0.30+0.18*(0.5+0.5*Math.sin(f*0.03+off)); }
         if(streetGiant.visible){ streetGiant.userData.slider.position.x=Math.sin(f*0.013+off)*2.1;
           streetGiant.userData.mini.position.y=0.08+0.12*(0.5+0.5*Math.cos(f*0.018+off)); }
-        if(train.visible){ train.position.x=x+0.55+Math.sin(f*0.015+off)*1.15;
+        if(train.visible){ train.position.x=x+0.15+Math.sin(f*0.015+off)*1.0;
           train.position.y=Math.abs(Math.sin(f*0.06+off))*0.025;
           train.rotation.y=-0.14+Math.cos(f*0.015+off)*0.05; }
-        if(trainTiny.visible){ trainTiny.position.x=x+2.15+Math.sin(f*0.022+off)*0.85;
+        if(trainTiny.visible){ trainTiny.position.x=x+1.85+Math.sin(f*0.022+off)*0.7;
           trainTiny.position.y=0.30+Math.abs(Math.sin(f*0.05+off))*0.10; }
         if(jacketBig.visible) jacketBig.userData.mini.position.y=0.95+Math.sin(f*0.03+off)*0.05;
         glow.visible=!calm;
