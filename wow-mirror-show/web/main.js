@@ -282,7 +282,7 @@ function kiplingHouse(g, x, z, s = 1) { // putih 2 lantai, trim merah, stoop mer
   add(sph(0.055, 10, 8), M.brass, 0.48, 1.5, 2.73, h, { cast: false });
   for (let i = 0; i < 3; i++) add(box(1.7 - i * 0.18, 0.17, 0.42), M.red, 0.15, 0.42 - i * 0.17, 3.0 + i * 0.3, h); // stoop merah
   for (const sx of [-1, 1]) { const rail = add(cyl(0.03, 0.03, 1.15, 8), M.iron, 0.15 + sx * 0.8, 0.75, 3.25, h); rail.rotation.x = 0.5; }
-  sign(h, ['503'], 0.62, 0.34, 1.15, 2.85, 2.68, { bg: '#24222a', fg: '#ffffff', border: '#ffffff' });
+  sign(h, ['WOW'], 0.62, 0.34, 1.15, 2.85, 2.68, { bg: '#24222a', fg: '#ffffff', border: '#ffffff' });
   return h; }
 function colemanStove(g, x, y, z, ry = 0) { // suitcase hijau, lid terbuka, tangki merah (ref 04)
   const s = grp(g, x, y, z, ry); const green = pbr({ color: '#1e6a3e', roughness: 0.4, metalness: 0.35 });
@@ -353,7 +353,7 @@ function cubeVan(g, x, y, z, ry = 0) { // box truck putih (ref 07)
   const s = grp(g, x, y, z, ry);
   add(tbox(3.4, 2.35, 2.0, 2), M.white, -0.9, 1.72, 0, s); // cargo cube
   add(box(3.44, 0.22, 2.04), M.red, -0.9, 2.72, 0, s, { cast: false });
-  sign(s, ['TRADE UP', 'MOVING CO.'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
+  sign(s, ['WOW MIRROR', 'SHOW CO.'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
   const cab = grp(s, 1.55, 0, 0);
   add(tbox(1.5, 1.05, 1.9, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), 0, 0.95, 0, cab);
   add(tbox(1.25, 0.85, 1.84, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), -0.08, 1.85, 0, cab);
@@ -421,7 +421,7 @@ function moneyProp() {
   return g; }
 function carProp(g, x, z, ry = 0) { // mobil merah (ref car.jpg: sedan/convertible merah side view)
   const s = grp(g, x, 0, z, ry);
-  const red = pbr({ color: '#c81e24', roughness: 0.22, metalness: 0.35, envMapIntensity: 1.35 });
+  const red = pbr({ color: '#159a8c', roughness: 0.22, metalness: 0.35, envMapIntensity: 1.35 });
   const body = add(tbox(3.9, 0.72, 1.75, 2), red, 0, 0.68, 0, s);
   const nose = add(tbox(1.1, 0.5, 1.7, 1.6), red, 2.05, 0.58, 0, s); nose.rotation.z = -0.1;
   const cab = add(tbox(1.9, 0.68, 1.6, 1.8), red, -0.25, 1.32, 0, s);
@@ -840,7 +840,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const gold2=pbr({color:'#e8b84b',roughness:0.25,metalness:0.8,envMapIntensity:1.35});
       add(box(1.06,1.72,0.10),gold,0,1.02,0,g);
       add(box(0.90,1.56,0.06),pbr({color:'#bfe6f2',roughness:0.06,metalness:0.9,envMapIntensity:1.6,emissive:'#7fc4de',emissiveIntensity:0.35}),0,1.02,0.055,g,{cast:false});
-      for(const sd of [-1,1]){ const shine=add(box(0.13,1.30,0.02),pbr({color:'#ffffff',roughness:0.1,emissive:'#ffffff',emissiveIntensity:0.55}),sd*0.22,1.05,0.095,g,{cast:false});
+      for(const sd of [-1,1]){ const shine=add(box(0.07,0.95,0.02),pbr({color:'#ffffff',roughness:0.1,emissive:'#ffffff',emissiveIntensity:0.35}),sd*0.20,1.08,0.095,g,{cast:false});
         shine.rotation.z=0.42; }
       for(let i=0;i<5;i++) add(sph(0.085,12,10),gold2,-0.42+i*0.21,1.95,0.03,g,{cast:false}).scale.y=1.25;
       add(sph(0.16,16,12),gold2,0,2.08,0.03,g,{cast:false}).scale.set(1.25,0.85,0.6);
@@ -929,7 +929,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='depot'){ building=depotMirror(0.88); building.position.set(-0.4,0.1,-2.9); }
       if(building) g.add(building);
       const mirror=mirrorProp(giant?1.85:1.30, giant?'MAYOR WOW!':'WOW!'); mirror.position.set(1.55,0.12,-0.55); g.add(mirror);
-      const dancer=dancerProp(giant?1.55:1.15); dancer.position.set(-1.75,0.12,-0.35); g.add(dancer);
+      const dancer=dancerProp(giant?1.65:1.30); dancer.position.set(-1.60,0.12,-0.30); g.add(dancer);
       const dancer2=dancerProp(0.85,'#e8762b','#159a8c'); dancer2.position.set(-0.45,0.12,0.85); dancer2.rotation.y=0.3; g.add(dancer2);
       const dancer3=dancerProp(0.75,'#7a5fd0','#ffd94e'); dancer3.position.set(2.5,0.12,0.55); dancer3.rotation.y=-0.3; g.add(dancer3);
       const crate=crateProp(0.95); crate.position.set(0.75,0.12,0.25); g.add(crate);
@@ -991,7 +991,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const schoolMirrorC=reg(mirrorCluster(0.74,['SCHOOL','WOW!'],'school'),-0.85,-1.05,0.06,2.2);
       const stall2=reg(stallMirror(0.9),2.65,0.35,-0.3,0.9);
       const pocket=reg(pocketMirror(0.72),1.35,0.85,-0.22,0.9);
-      const pocketBig=reg(pocketMirror(0.42),-0.55,0.95,-0.15,0.9);
+      const pocketBig=reg(pocketMirror(0.52),-0.40,0.80,-0.15,0.9);
       for(const [cx,cy,cz,cs] of [[-3.8,5.6,-4.6,1.1],[0.6,6.2,-5.0,1.35],[4.2,5.4,-4.4,1.0]]){
         const c=new THREE.Group(); const wm=pbr({color:'#ffffff',roughness:0.95,emissive:'#dfeef7',emissiveIntensity:0.18});
         for(const [px,py,pr] of [[-0.5,0,0.42],[0,0.22,0.58],[0.55,0,0.45]]) add(sph(pr,18,12),wm,px,py,0,c,{cast:false}).scale.y=0.78;
@@ -1027,7 +1027,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const leap=0.45+0.55*k;
         if(cl.userData.mirror){ cl.userData.mirror.rotation.y=Math.sin(f*0.03+phase)*0.10;
           cl.userData.mirror.position.y=0.12+Math.abs(Math.sin(f*0.10+phase))*0.05*k; }
-        if(cl.userData.dancer){ cl.userData.dancer.scale.setScalar((cl.userData.giant?1.55:1.15)*leap);
+        if(cl.userData.dancer){ cl.userData.dancer.scale.setScalar((cl.userData.giant?1.65:1.30)*leap);
           cl.userData.dancer.position.y=0.12+Math.abs(Math.sin(f*0.16+phase))*0.22*k;
           cl.userData.dancer.rotation.y=Math.sin(f*0.08+phase)*0.35*k; }
         if(cl.userData.dancer2){ cl.userData.dancer2.scale.setScalar(0.85*leap);
