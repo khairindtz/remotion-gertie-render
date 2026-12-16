@@ -859,8 +859,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const g=new THREE.Group(); g.add(p); g.scale.setScalar(scale); return g; }
     function stapleU(scale=1,col='#d7dee6'){
       const g=new THREE.Group(); const m=pbr({color:col,roughness:0.2,metalness:0.92,envMapIntensity:1.35});
-      add(box(0.16,0.14,1.5),m,0,0.62,0,g);
-      for(const sz of [-0.68,0.68]) add(box(0.16,1.25,0.14),m,0,0,sz,g);
+      add(box(0.13,0.12,1.5),m,0,0.45,0,g);
+      for(const sz of [-0.68,0.68]) add(box(0.13,0.92,0.12),m,0,0,sz,g);
       g.scale.setScalar(scale); return g;
     }
     function stapleBridgeProp(scale=1){
@@ -873,11 +873,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(box(8.2,0.30,0.35),pbr({color:'#8a6a48',roughness:0.95}),0,0.15,sz*1.32,g,{cast:false});
         for(let i=0;i<8;i++) add(sph(0.16+((i*29)%10)/60,10,8),pbr({color:'#b3aa98',roughness:0.92}),-3.4+i*0.95,0.42,sz*(1.55+((i*41)%30)/100),g,{cast:false}).scale.y=0.65; }
       const deck=new THREE.Group(); g.add(deck);
-      for(let i=0;i<9;i++){ const s=stapleU(1.55); s.position.set(-2.9+i*0.72,0.72,0); deck.add(s); }
-      for(let i=0;i<11;i++) add(box(0.52,0.09,1.72),pbr({color:i%2?'#a9743f':'#c08a52',roughness:0.88}),-3.15+i*0.63,1.78,0,deck);
-      for(const sz of [-0.82,0.82]){ add(box(6.9,0.09,0.09),pbr({color:'#d92b2b',roughness:0.5}),0,2.42,sz,deck,{cast:false});
-        for(let i=0;i<9;i++) add(cyl(0.04,0.04,0.62,8),pbr({color:'#7a5230',roughness:0.85}),-2.9+i*0.72,2.12,sz,deck,{cast:false}); }
-      const giant=staplerProp(1.35); giant.position.set(2.15,1.86,1.55); giant.rotation.y=-0.5; g.add(giant);
+      for(let i=0;i<9;i++){ const s=stapleU(1.55); s.position.set(-2.9+i*0.72,0.55,0); deck.add(s); }
+      for(let i=0;i<11;i++) add(box(0.52,0.09,1.72),pbr({color:i%2?'#a9743f':'#c08a52',roughness:0.88}),-3.15+i*0.63,1.30,0,deck);
+      for(const sz of [-0.82,0.82]){ add(box(6.9,0.09,0.09),pbr({color:'#d92b2b',roughness:0.5}),0,1.92,sz,deck,{cast:false});
+        for(let i=0;i<9;i++) add(cyl(0.04,0.04,0.62,8),pbr({color:'#7a5230',roughness:0.85}),-2.9+i*0.72,1.62,sz,deck,{cast:false}); }
+      const giant=staplerProp(1.0); giant.position.set(2.3,1.36,1.45); giant.rotation.y=-0.5; g.add(giant);
       g.userData.ripples=ripples; g.userData.giant=giant; g.userData.deck=deck;
       g.scale.setScalar(scale); return g;
     }
@@ -971,16 +971,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.14,'#dcecf9','#2e5aa8'),-0.9,-4.1,-0.05,1.8);
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
-      const bridge=reg(stapleBridgeProp(0.82),0.15,-0.55,0.08,3.0);
-      const bridgeBig=reg(stapleBridgeProp(1.0),0.1,-1.15,-0.06,3.4);
+      const bridge=reg(stapleBridgeProp(0.70),0.35,-1.25,0.08,2.6);
+      const bridgeBig=reg(stapleBridgeProp(0.85),0.3,-1.55,-0.06,3.0);
       const desk=reg(deskProp(0.95),-2.0,0.35,0.22,1.5);
       const schoolDesk=reg(deskProp(0.9,true),1.7,0.45,-0.2,1.4);
       const cart=reg(cartProp(0.92),2.45,0.75,-0.35,1.2);
       const cartBridge=reg(cartProp(0.62),0,0,0,0.8);
-      const pocket=reg(pocketProp(1.0),1.55,0.7,-0.22,1.15);
-      const pocketBig=reg(pocketProp(1.28),1.25,1.0,-0.18,1.4);
-      const square=reg(squareProp(0.92),0.15,-0.4,0.06,2.6);
-      const giantStapler=reg(staplerProp(1.5),-2.2,0.9,0.45,1.8);
+      const pocket=reg(pocketProp(0.72),2.05,0.55,-0.22,0.9);
+      const pocketBig=reg(pocketProp(0.92),1.85,0.8,-0.18,1.1);
+      const square=reg(squareProp(0.78),0.15,0.75,0.06,2.2);
+      const giantStapler=reg(staplerProp(1.05),-2.7,0.55,0.45,1.4);
       const sign=reg((()=>{ const t=new THREE.Group();
         add(box(1.5,1.9,0.55),pbr({color:'#d92b2b',roughness:0.6,envMapIntensity:0.7}),0,0.95,0,t);
         for(let r=0;r<4;r++) for(let c=0;c<3;c++)
@@ -1048,7 +1048,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           else { square.position.x=x+0.15; square.position.y=0; } }
         if(cartBridge.visible){ const u=(f*0.0085+off*0.11)%1;
           const b=bridgeBig.visible?bridgeBig:bridge; const bs=b.scale.x;
-          cartBridge.position.set(b.position.x-2.6*bs+u*5.2*bs,1.83*bs,b.position.z);
+          cartBridge.position.set(b.position.x-2.6*bs+u*5.2*bs,1.35*bs,b.position.z);
           cartBridge.rotation.y=b.rotation.y;
           cartBridge.userData.wheels.forEach(w=>{ w.rotation.z=-f*0.07; }); }
         if(cart.visible){ cart.position.y=Math.abs(Math.sin(f*0.05+off))*0.08;
@@ -1081,7 +1081,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['CLICK!', 'SAFE!'], '#fdfaf2', '#24222a'),
-  parcel: () => staplerHeldProp(0.85),
+  parcel: () => staplerHeldProp(0.60),
   apple: () => appleProp(),
 };
 const heldObjs = {};
