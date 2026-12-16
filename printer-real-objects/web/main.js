@@ -892,7 +892,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(giant) for(const sx of [-0.75,0.75]) add(box(0.18,0.55,0.7),pbr({color:'#7a5230',roughness:0.9}),sx,-0.02,-0.1,g);
       g.scale.setScalar(scale); return g;
     }
-    function printerHeldProp(scale=1){ const p=printerProp(0.42,['REAL!'],'spoon'); p.position.set(0,-0.42,0); p.rotation.y=-0.18;
+    function printerHeldProp(scale=1){ const p=printerProp(0.42,['REAL!'],'stall'); p.position.set(0,-0.42,0); p.rotation.y=-0.18;
       const g=new THREE.Group(); g.add(p); g.scale.setScalar(scale); return g; }
     function boardProp(scale=1){
       const g=new THREE.Group();
@@ -1054,7 +1054,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const desk=reg(deskProp(0.95),-1.85,-1.35,0.25,1.6);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.15,0.02,3.0);
-      const ferris=reg(ferrisProp(0.92),1.15,0.65,-0.10,2.0);
+      const ferris=reg(ferrisProp(0.76),1.35,0.10,-0.10,2.0);
       const stallBg=reg(stallProp(0.80),0.85,-1.45,-0.22,1.4,1.55);
       const stallSchool=reg(stallProp(0.78),1.85,0.15,-0.15,1.4,0.25);
       const pocket=reg(pocketProp(0.72),1.15,0.80,-0.22,0.9);
