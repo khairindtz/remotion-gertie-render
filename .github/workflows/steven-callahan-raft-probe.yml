@@ -1,0 +1,32 @@
+name: Probe stills steven-callahan-raft
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: steven-callahan-raft
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: steven-callahan-raft
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,128,214,300,382,461,539,622,704,783,865,951,1033,1116,1198,1277,1355,1434,1513,1591,1670,1748,1827,1909,1992,2070,2149,2227,2306,2385,2463,2542,2620,2703,2795,2883,94,180,266,352,431,509,588"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steven-callahan-raft-stills
+          path: |
+            steven-callahan-raft/stills
+            steven-callahan-raft/seq
+          retention-days: 3
