@@ -1,0 +1,32 @@
+name: Probe stills washing-line-clothes-fly-home
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: washing-line-clothes-fly-home
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: washing-line-clothes-fly-home
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,360,438,517,595,674,753,831,910,988,1067,1146,1228,1310,1389,1468,1546,1625,1703,1786,1868,1947,2025,2104,2182,2261,2343,2426,2504,2583,2662,2740,2819,86,165,243,329,408,487,565"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: washing-line-clothes-fly-home-stills
+          path: |
+            washing-line-clothes-fly-home/stills
+            washing-line-clothes-fly-home/seq
+          retention-days: 3
