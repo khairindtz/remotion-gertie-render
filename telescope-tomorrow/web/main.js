@@ -913,7 +913,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.31,0.31,0.09,22),pbr({color:'#ffd94e',roughness:0.7}),0,1.48,0,op,{cast:false});
       for(const sd of [-1,1]){ add(new THREE.TorusGeometry(0.085,0.026,8,18),pbr({color:'#24222a',roughness:0.4}),sd*0.12,1.44,0.26,op,{cast:false});
         add(sph(0.045,10,8),pbr({color:'#24222a',roughness:0.4}),sd*0.12,1.44,0.27,op,{cast:false});
-        const arm=add(cyl(0.045,0.055,0.68,10),pbr({color:'#ffffff',roughness:0.55}),sd*0.40,1.05,0.28,op,{cast:false});
+        const arm=add(cyl(0.045,0.055,0.68,10),pbr({color:'#2456c8',roughness:0.6}),sd*0.40,1.05,0.28,op,{cast:false});
         arm.rotation.x=-0.85; arm.rotation.z=sd*-0.35;
         add(sph(0.10,12,10),pbr({color:'#ffffff',roughness:0.55}),sd*0.48,0.88,0.58,op,{cast:false}).scale.set(0.9,1.15,0.8);
         const leg2=add(cyl(0.075,0.085,0.55,12),pbr({color:'#24365e',roughness:0.85}),sd*0.18,0.30,0.02,op); leg2.rotation.z=sd*0.16;
@@ -964,11 +964,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sd of [-1,1]){ add(new THREE.TorusGeometry(0.085,0.028,8,18),pbr({color:'#24222a',roughness:0.4}),sd*0.12,1.58,0.27,g,{cast:false});
         add(sph(0.045,10,8),pbr({color:'#24222a',roughness:0.4}),sd*0.12,1.58,0.28,g,{cast:false});
         if(listen){
-          const arm=add(cyl(0.045,0.055,0.62,10),skin,sd*0.42,1.38,0.10,g);
+          const arm=add(cyl(0.045,0.055,0.62,10),pbr({color:col,roughness:0.6}),sd*0.42,1.38,0.10,g);
           arm.rotation.z=sd*0.95; arm.rotation.x=-0.25;
           add(sph(0.105,14,10),skin,sd*0.36,1.58,0.16,g,{cast:false}).scale.set(0.9,1.15,0.8);
         } else {
-          const arm=add(cyl(0.045,0.055,0.72,10),skin,sd*0.42,1.42,0.05,g); arm.rotation.z=sd*-0.85;
+          const arm=add(cyl(0.045,0.055,0.72,10),pbr({color:col,roughness:0.6}),sd*0.42,1.42,0.05,g); arm.rotation.z=sd*-0.85;
           add(sph(0.10,14,10),skin,sd*0.72,1.72,0.05,g,{cast:false}).scale.set(0.9,1.15,0.8);
         }
         const leg=add(cyl(0.075,0.085,0.58,12),pbr({color:'#24365e',roughness:0.85}),sd*0.20,0.34,0.02,g); leg.rotation.z=sd*0.18;
@@ -1125,7 +1125,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(cyl(0.016,0.022,0.42,6),pbr({color:'#2e7d32',roughness:0.9}),fx,0.21,fz,tufts,{cast:false});
         add(sph(0.085,10,8),pbr({color:flowerCols[i%5],roughness:0.55}),fx,0.48,fz,tufts,{cast:false}).scale.y=0.75; }
       const dust=grp(g,0,0,0); const dustList=[];
-      for(let i=0;i<14;i++){ const p=add(sph(0.06,8,6),pbr({color:'#ffe9b8',roughness:0.9,emissive:'#ffd94e',emissiveIntensity:0.45}),0,0,0,dust,{cast:false});
+      for(let i=0;i<14;i++){ const p=add(sph(0.035,8,6),pbr({color:'#ffd94e',roughness:0.9,emissive:'#ffca3e',emissiveIntensity:0.8}),0,0,0,dust,{cast:false});
         p.scale.set(1.3,0.6,0.8); dustList.push(p); }
       const smoothK=(k)=>{ k=Math.max(0,Math.min(1,k)); return k*k*(3-2*k); };
       const tagAnim=(b,f,phase,k,baseY)=>{ if(!b) return;
