@@ -954,10 +954,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='depot'){ building=facadeSeesaw(0.82,'market','SEESAW LIFT CO.'); building.position.set(0.65,0.1,-2.7); }
       if(building) g.add(building);
       const yard=balconyYardProp(giant?0.66:0.92); yard.position.set(mode==='school'?1.15:1.85,0.14,giant?0.15:0.55); yard.rotation.y=-0.12; g.add(yard);
-      const bigSeesaw=seesawProp(giant?1.35:1.05,true);
+      const bigSeesaw=seesawProp(giant?1.02:1.05,true);
       bigSeesaw.position.set(-0.35,0.20,0.45); bigSeesaw.rotation.y=0.10; g.add(bigSeesaw);
       let cart=null;
-      if(giant){ cart=cartProp(0.95); cart.position.set(1.55,1.55,0.45); cart.rotation.y=-0.15; g.add(cart); }
+      if(giant){ cart=cartProp(0.78); cart.position.set(1.05,1.30,0.45); cart.rotation.y=-0.15; g.add(cart); }
       const dancer=groundFigure(1.15,'#159a8c','#ffd94e'); dancer.position.set(-2.35,0.12,-0.35); g.add(dancer);
       const dancer2=groundFigure(0.85,'#e8762b','#2456c8'); dancer2.position.set(-1.35,0.12,1.15); dancer2.rotation.y=0.3; g.add(dancer2);
       const dancer3=groundFigure(0.75,'#7a5fd0','#e2453c'); dancer3.position.set(2.55,0.12,0.35); dancer3.rotation.y=-0.3; g.add(dancer3);
@@ -967,11 +967,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.dancer=dancer; g.userData.dancer2=dancer2; g.userData.dancer3=dancer3; g.userData.giant=giant; g.userData.mode=mode;
       g.scale.setScalar(scale); return g; }
     function seesawHeldProp(scale=1){ const g=new THREE.Group();
-      const ss=seesawProp(0.42,true); ss.position.set(0.05,-0.35,0.02); ss.rotation.set(-0.08,0.25,-0.06); g.add(ss);
+      const ss=seesawProp(0.42,true); ss.position.set(0.05,-0.85,0.02); ss.rotation.set(-0.08,0.25,-0.06); g.add(ss);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
-      add(sph(0.16,16,12),skin,-0.55,0.18,0.28,g).scale.set(0.95,1.15,0.82);
-      for(let i=0;i<4;i++){ const fg=add(cyl(0.048,0.056,0.26,10),skin,-0.66+i*0.10,0.28,0.40,g,{cast:false}); fg.rotation.z=0.95; fg.rotation.x=-0.35; }
-      const thumb=add(cyl(0.055,0.063,0.26,10),skin,-0.30,0.32,0.40,g,{cast:false}); thumb.rotation.z=-0.85;
+      add(sph(0.16,16,12),skin,-0.55,-0.32,0.28,g).scale.set(0.95,1.15,0.82);
+      for(let i=0;i<4;i++){ const fg=add(cyl(0.048,0.056,0.26,10),skin,-0.66+i*0.10,-0.22,0.40,g,{cast:false}); fg.rotation.z=0.95; fg.rotation.x=-0.35; }
+      const thumb=add(cyl(0.055,0.063,0.26,10),skin,-0.30,-0.18,0.40,g,{cast:false}); thumb.rotation.z=-0.85;
       g.userData.seesaw=ss; g.scale.setScalar(scale); return g; }
     function spoonHeldProp(scale=1){ const g=new THREE.Group();
       const sp=spoonProp(0.95); sp.position.set(0.05,-0.15,0.02); sp.rotation.z=-0.15; g.add(sp);
@@ -1055,7 +1055,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(cl.userData.bigSeesaw){ const ss=cl.userData.bigSeesaw;
           const tilt=Math.sin(f*0.11+phase)*0.20*k + 0.10*k;
           if(ss.userData.plank) ss.userData.plank.rotation.z=tilt;
-          if(cl.userData.cart){ cl.userData.cart.position.y=1.55+Math.sin(f*0.11+phase)*0.28*k+0.15*k;
+          if(cl.userData.cart){ cl.userData.cart.position.y=1.30+Math.sin(f*0.11+phase)*0.22*k+0.12*k;
             cl.userData.cart.rotation.z=Math.sin(f*0.11+phase)*0.05*k; } }
         if(cl.userData.yard&&cl.userData.yard.userData.sprouts)
           cl.userData.yard.userData.sprouts.forEach((pc,i)=>{ const gk=smoothK(Math.max(0,Math.min(1,k*1.4-i*0.08)));
