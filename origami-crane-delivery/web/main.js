@@ -861,32 +861,26 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const shade=pbr({color:giant?'#a8161c':'#e8dcc4',roughness:0.7,flatShading:true,side:THREE.DoubleSide});
       // badan belah ketupat memanjang (lipatan tengah)
       const body=add(new THREE.OctahedronGeometry(0.42,0),paper,0,0.95,0,g);
-      body.scale.set(0.72,0.62,1.35);
+      body.scale.set(0.68,0.50,1.25);
       const belly=add(new THREE.ConeGeometry(0.30,0.55,4),shade,0,0.68,0,g,{cast:false});
       belly.rotation.x=Math.PI; belly.rotation.y=Math.PI/4; belly.scale.set(0.8,1,1.3);
       // sayap segitiga pipih runcing (ref: wing triangle lebar, ujung tajam) + garis lipat
       const wings=[];
       for(const sd of [-1,1]){
         const pivot=new THREE.Group(); pivot.position.set(sd*0.10,1.08,0); g.add(pivot);
-        const geo=new THREE.BufferGeometry();
-        const v=new Float32Array([0,0,0.42, 0,0,-0.44, sd*1.30,0.16,-0.02,
-                                  0,0.08,0.05, 0,0,0.42, sd*1.30,0.16,-0.02,
-                                  0,0.08,0.05, sd*1.30,0.16,-0.02, 0,0,-0.44]);
-        geo.setAttribute('position',new THREE.BufferAttribute(v,3)); geo.computeVertexNormals();
-        const wing=add(geo,sd<0?paper:paper2,0,0,0,pivot);
-        const ridge=add(cyl(0.018,0.03,1.22,6),shade,sd*0.62,0.06,0.0,pivot,{cast:false});
-        ridge.rotation.z=sd*Math.PI/2.15; ridge.rotation.y=sd*0.05;
-        // bintik kertas warna di sayap
-        for(let i=0;i<4;i++){ const dot=add(sph(0.045,8,6),paper2,sd*(0.35+i*0.22),0.045,0.12-(i%2)*0.22,pivot,{cast:false}); dot.scale.y=0.35; }
+        const geo=new THREE.ConeGeometry(0.46,1.35,4);
+        geo.rotateY(Math.PI/4); geo.rotateZ(-sd*Math.PI/2);
+        const wing=add(geo,sd<0?paper:paper2,sd*0.68,0.02,0,pivot);
+        wing.scale.set(1,0.20,1.05);
         pivot.userData.sd=sd; wings.push(pivot); }
       // leher panjang runcing naik ke depan + kepala paruh bengkok ke bawah (ref orizuru)
-      const neck=add(new THREE.ConeGeometry(0.10,0.95,4),paper,0,1.28,0.52,g);
+      const neck=add(new THREE.ConeGeometry(0.14,0.95,4),paper,0,1.28,0.52,g);
       neck.rotation.x=0.62; neck.rotation.y=Math.PI/4; neck.scale.set(0.55,1,1);
-      const head=add(new THREE.ConeGeometry(0.075,0.42,4),paper2,0,1.62,0.82,g,{cast:false});
+      const head=add(new THREE.ConeGeometry(0.10,0.46,4),paper2,0,1.62,0.82,g,{cast:false});
       head.rotation.x=2.05; head.rotation.y=Math.PI/4; head.scale.set(0.6,1,1);
       for(const sd of [-1,1]) add(sph(0.028,8,6),pbr({color:'#24222a',roughness:0.4}),sd*0.05,1.66,0.76,g,{cast:false});
       // ekor segitiga tegak tinggi ke belakang (ciri paling khas ref)
-      const tail=add(new THREE.ConeGeometry(0.16,1.15,4),paper2,0,1.45,-0.52,g);
+      const tail=add(new THREE.ConeGeometry(0.21,1.15,4),paper2,0,1.45,-0.52,g);
       tail.rotation.x=-0.42; tail.rotation.y=Math.PI/4; tail.scale.set(0.38,1,1);
       // parcel kecil tergantung tali di bawah badan (delivery!)
       const parcel=parcelProp(0.85); parcel.position.set(0,0.18,0.05); g.add(parcel);
