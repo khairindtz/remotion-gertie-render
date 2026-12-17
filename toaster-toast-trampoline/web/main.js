@@ -853,8 +853,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(2.6,0.20,1.6),pbr({color:'#a8c686',roughness:0.95}),0,0.10,0,g,{cast:false});
       const person=operatorPerson(0.92); person.position.set(-0.95,0.20,0.42); person.rotation.y=0.55; g.add(person);
       if(mode==='spoon'){
-        const unit=rotaryPhone3D(0.72,'#e8762b'); unit.position.set(0.55,0.20,-0.35); unit.rotation.y=-0.4; g.add(unit);
-        const pocket=pocketPhone3D(0.85); pocket.position.set(0.30,0.20,0.52); pocket.rotation.y=-0.35; g.add(pocket);
+        const unit=rotaryPhone3D(0.60,'#e8762b'); unit.position.set(0.55,0.20,-0.35); unit.rotation.y=-0.4; g.add(unit);
+        const pocket=pocketPhone3D(0.68); pocket.position.set(0.30,0.20,0.52); pocket.rotation.y=-0.35; g.add(pocket);
         const bowl=add(sph(0.30,24,18),pbr({color:'#dfe6ee',roughness:0.16,metalness:0.88,envMapIntensity:1.35}),-0.05,1.45,0.52,g);
         bowl.scale.set(0.80,1.18,0.30); bowl.rotation.z=0.25;
         const handle=add(cyl(0.04,0.06,0.80,12),pbr({color:'#c9d4e0',roughness:0.2,metalness:0.85,envMapIntensity:1.2}),0.16,0.95,0.52,g);
@@ -869,7 +869,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(box(0.50,0.13,0.36),pbr({color:'#e2453c',roughness:0.6}),0.85,0.32,0.75,g,{cast:false});
         add(box(0.44,0.11,0.32),pbr({color:'#ffd94e',roughness:0.6}),0.87,0.44,0.75,g,{cast:false});
       } else {
-        const unit=rotaryPhone3D(0.95,'#c81e24'); unit.position.set(0.35,0.20,-0.30); unit.rotation.y=-0.4; g.add(unit);
+        const unit=rotaryPhone3D(0.95,'#d92323'); unit.position.set(0.35,0.20,-0.30); unit.rotation.y=-0.4; g.add(unit);
         const card=tipCard(0.9); card.position.set(1.0,0.20,0.45); card.rotation.y=-0.35; g.add(card);
         const card2=tipCard(0.68,'#fff3d8'); card2.position.set(-0.35,0.20,0.72); card2.rotation.y=0.25; g.add(card2);
         const pocket=pocketPhone3D(0.72); pocket.position.set(0.45,0.20,0.68); pocket.rotation.y=-0.3; g.add(pocket);
@@ -924,7 +924,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       frame.rotation.x=Math.PI/2;
       const pad=add(new THREE.TorusGeometry(1.08,0.11,10,44),pbr({color:'#43a8e8',roughness:0.7}),0,0.66,0,g,{cast:false});
       pad.rotation.x=Math.PI/2; pad.scale.set(1,1,0.55);
-      const mat=toastSlice3D(1.85); mat.rotation.x=-Math.PI/2; mat.position.set(0,0.60,0); g.add(mat);
+      const mat=toastSlice3D(1.70); mat.rotation.x=-Math.PI/2; mat.position.set(0,0.64,0); g.add(mat);
       for(let i=0;i<12;i++){ const a=i/12*Math.PI*2;
         const spr=add(new THREE.TorusGeometry(0.075,0.022,8,16),pbr({color:'#c9d4e0',roughness:0.3,metalness:0.85,envMapIntensity:1.2}),
           Math.cos(a)*1.0,0.62,Math.sin(a)*1.0,g,{cast:false}); spr.rotation.y=-a; }
@@ -934,18 +934,18 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         leg.rotation.z=Math.cos(a)*0.22; leg.rotation.x=-Math.sin(a)*0.22;
         add(box(0.30,0.06,0.12),pbr({color:'#5a6b7d',roughness:0.5,metalness:0.6}),
           Math.cos(a)*1.02,0.03,Math.sin(a)*1.02,g,{cast:false}).rotation.y=-a;
-        const pole=add(cyl(0.035,0.035,1.55,10),pbr({color:'#2b2f3d',roughness:0.5,metalness:0.5}),
+        const pole=add(cyl(0.025,0.025,1.55,10),pbr({color:'#2b2f3d',roughness:0.5,metalness:0.5}),
           Math.cos(a)*1.10,1.38,Math.sin(a)*1.10,g,{cast:false}); }
       const net=add(new THREE.CylinderGeometry(1.12,1.12,1.45,36,1,true),
-        pbr({color:'#bfeaff',roughness:0.4,transparent:true,opacity:0.13,side:THREE.DoubleSide}),0,1.40,0,g,{cast:false});
-      const parcel=parcel3D(0.95); parcel.position.set(0.05,1.28,0.05); parcel.rotation.y=-0.35; parcel.rotation.z=0.08; g.add(parcel);
+        pbr({color:'#bfeaff',roughness:0.4,transparent:true,opacity:0.07,side:THREE.DoubleSide}),0,1.40,0,g,{cast:false});
+      const parcel=parcel3D(0.82); parcel.position.set(0.05,1.40,0.05); parcel.rotation.y=-0.35; parcel.rotation.z=0.08; g.add(parcel);
       for(let i=0;i<3;i++){ const arc=add(new THREE.TorusGeometry(0.55+i*0.22,0.035,8,28,Math.PI*0.85),
           pbr({color:i%2?'#ffd94e':'#ffffff',roughness:0.4,emissive:'#ffca3e',emissiveIntensity:0.55,transparent:true,opacity:0.95}),
           -0.15,1.05+i*0.16,0.55,g,{cast:false}); arc.rotation.z=0.25; }
       const butter2=add(box(0.30,0.12,0.30),pbr({color:'#ffd94e',roughness:0.35,envMapIntensity:0.9}),-0.55,0.78,0.45,g,{cast:false});
       butter2.rotation.y=0.5;
       g.scale.setScalar(s); return g; }
-    function toaster3D(s=1,accent='#c81e24'){ const g=new THREE.Group();
+    function toaster3D(s=1,accent='#d92323'){ const g=new THREE.Group();
       // pemanggang retro merah asli (ref toaster.jpg): badan glossy
       // membulat, panel atas chrome 2 slot, tuas samping + kenop,
       // dial coklat + tombol, trim chrome bawah, roti melompat keluar
@@ -993,10 +993,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // UNIT TRAMPOLIN ROTI: pemanggang merah melontarkan roti,
       // trampolin roti dengan paket memantul aman, penjepit bersandar.
       // (nama fungsi warisan template)
-      const toaster=toaster3D(0.95,col); toaster.position.set(-0.85,0,0.05); toaster.rotation.y=0.35; g.add(toaster);
-      const tramp=toastTrampoline3D(0.92); tramp.position.set(0.85,0,0.25); tramp.rotation.y=-0.3; g.add(tramp);
-      const toastFly=toastSlice3D(0.62); toastFly.position.set(-0.05,2.55,-0.35); toastFly.rotation.z=0.35; toastFly.rotation.y=0.4; g.add(toastFly);
-      const tongs=tongs3D(0.85); tongs.position.set(-1.75,0.55,0.72); tongs.rotation.z=0.35; g.add(tongs);
+      const toaster=toaster3D(0.82,col); toaster.position.set(-0.70,0,0.05); toaster.rotation.y=0.35; g.add(toaster);
+      const tramp=toastTrampoline3D(0.80); tramp.position.set(0.72,0,0.25); tramp.rotation.y=-0.3; g.add(tramp);
+      const toastFly=toastSlice3D(0.55); toastFly.position.set(-0.05,2.30,-0.35); toastFly.rotation.z=0.35; toastFly.rotation.y=0.4; g.add(toastFly);
+      const tongs=tongs3D(0.85); tongs.position.set(-1.45,0.55,0.72); tongs.rotation.z=0.35; g.add(tongs);
       g.scale.setScalar(s); return g; }
     function pocketPhone3D(s=1,col='#c81e24'){ const g=new THREE.Group();
       // pemanggang saku: toaster mini + trampolin roti mini (bukan slab)
@@ -1041,7 +1041,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // trampolin roti paket memantul + kartu rute + tukang roti.
       const tube=new THREE.Group(); tube.position.set(0.30,0,0.05); g.add(tube);
       const card=tipCard(giant?1.15:0.95); card.position.set(0.85,0,-0.45); card.rotation.y=-0.3; tube.add(card);
-      const unit=rotaryPhone3D(giant?1.35:1.0,giant?'#c81e24':'#e8762b');
+      const unit=rotaryPhone3D(giant?1.35:1.0,giant?'#d92323':'#e8762b');
       unit.position.set(-0.25,giant?0.15:0.05,0.40); unit.rotation.y=-0.45; tube.add(unit);
       const customer=operatorPerson(1.0,'#dcecf9'); customer.position.set(1.55,0,0.75); customer.rotation.y=-0.35; tube.add(customer);
       const lens=customer; const foam=[];
@@ -1356,7 +1356,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['TOASTER', 'PARCEL?!'], '#fdfaf2', '#24222a'),
-  toasterheld: () => toasterHeldProp(0.55),
+  toasterheld: () => toasterHeldProp(0.46),
   spoonheld: () => spoonHeldProp(0.55),
   apple: () => appleProp(),
 };
