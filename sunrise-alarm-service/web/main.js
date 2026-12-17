@@ -997,15 +997,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='depot'){ building=facadeProp(0.82,'market','SUNRISE CO.'); building.position.set(0.65,0.1,-2.7); }
       if(building) g.add(building);
       // matahari terbit di belakang atap, naik saat alarm ring (animasi k)
-      const sun=sunRise(giant?1.05:0.85); sun.position.set(-1.55,2.1,-2.9); g.add(sun);
+      const sun=sunRise(giant?1.2:1.0); sun.position.set(-1.35,2.7,-2.9); g.add(sun);
       const yard=yardProp(giant?0.66:0.92); yard.position.set(mode==='school'?1.15:1.85,0.14,giant?0.15:0.55); yard.rotation.y=-0.12; g.add(yard);
-      const bigAlarm=alarmClock(giant?0.78:0.72,giant);
+      const bigAlarm=alarmClock(giant?0.70:0.72,giant);
       bigAlarm.position.set(-0.55,0.20,0.35); bigAlarm.rotation.y=0.10; g.add(bigAlarm);
       // petani/walikota memutar alarm, mitten kontak sisi jam, ikut bergoyang ring
       const winder=groundFigure(giant?1.05:0.92,giant?'#24365e':'#e8762b',giant?'#ffd94e':'#f2c14e',true);
       winder.position.set(-1.55,0.14,0.95); winder.rotation.y=0.55; g.add(winder);
       let cart=null;
-      if(giant){ cart=cartProp(0.72); cart.position.set(1.15,0.16,0.95); cart.rotation.y=-0.15; g.add(cart); }
+      if(giant){ cart=cartProp(0.64); cart.position.set(1.35,0.16,0.95); cart.rotation.y=-0.15; g.add(cart); }
       const dancer=groundFigure(1.15,'#3a6ea5','#f2c14e'); dancer.position.set(-2.35,0.12,-0.35); g.add(dancer);
       const dancer2=groundFigure(0.85,'#43a047','#ffd94e'); dancer2.position.set(-1.35,0.12,1.35); dancer2.rotation.y=0.3; g.add(dancer2);
       const dancer3=groundFigure(0.75,'#7a5fd0','#e2453c'); dancer3.position.set(2.55,0.12,0.35); dancer3.rotation.y=-0.3; g.add(dancer3);
@@ -1062,7 +1062,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.6,-3.9,-0.12,1.5);
       const bigCl=reg(alarmCluster(0.98,['RING!','SUN?!'],'depot'),-0.55,-1.15,-0.06,2.4);
       const sideCl=reg(alarmCluster(0.88,['MARKET','DAWN!'],'market'),-2.45,-0.65,0.30,2.1);
-      const giantCl=reg(alarmCluster(1.18,['MAIN','MARKET!'],'main',true),-0.65,-0.75,0.08,2.7);
+      const giantCl=reg(alarmCluster(1.05,['MAIN','MARKET!'],'main',true),-0.65,-0.75,0.08,2.7);
       const board=reg(boardProp(0.95),-2.95,-0.55,0.28,1.0);
       const stall=reg(stallProp(0.80),1.85,-1.55,-0.20,1.4);
       const schoolCl=reg(alarmCluster(0.86,['SCHOOL','SUNRISE!'],'school'),-0.85,-1.05,0.06,2.2);
@@ -1102,8 +1102,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const leap=0.55+0.45*k;
         // alarm ring -> matahari naik perlahan (exposure blend hati-hati, naik bertahap per shot)
         if(cl.userData.sun){ const sun=cl.userData.sun;
-          sun.position.y=2.1+k*1.55;
-          sun.position.x=-1.55+k*0.35;
+          sun.position.y=2.7+k*1.5;
+          sun.position.x=-1.35+k*0.3;
           if(sun.userData.rays) sun.userData.rays.rotation.z=f*0.012+phase;
           if(sun.userData.glow){ sun.userData.glow.material.opacity=0.20+0.20*k;
             const gs=0.9+0.35*k; sun.userData.glow.scale.set(gs,gs,0.35); } }
