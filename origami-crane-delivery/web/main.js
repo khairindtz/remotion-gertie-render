@@ -869,9 +869,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sd of [-1,1]){
         const pivot=new THREE.Group(); pivot.position.set(sd*0.10,1.08,0); g.add(pivot);
         const geo=new THREE.BufferGeometry();
-        const v=new Float32Array([0,0,0.34, 0,0,-0.36, sd*1.25,0.10,-0.02,
-                                  0,0.05,0.05, 0,0,0.34, sd*1.25,0.10,-0.02,
-                                  0,0.05,0.05, sd*1.25,0.10,-0.02, 0,0,-0.36]);
+        const v=new Float32Array([0,0,0.42, 0,0,-0.44, sd*1.30,0.16,-0.02,
+                                  0,0.08,0.05, 0,0,0.42, sd*1.30,0.16,-0.02,
+                                  0,0.08,0.05, sd*1.30,0.16,-0.02, 0,0,-0.44]);
         geo.setAttribute('position',new THREE.BufferAttribute(v,3)); geo.computeVertexNormals();
         const wing=add(geo,sd<0?paper:paper2,0,0,0,pivot);
         const ridge=add(cyl(0.018,0.03,1.22,6),shade,sd*0.62,0.06,0.0,pivot,{cast:false});
@@ -896,7 +896,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       ALLCRANES.push(g); g.scale.setScalar(s); return g; }
     function deliveryTag(s=1,lines=['PARCEL','DELIVERED!']){ const g=new THREE.Group();
       const parcel=parcelProp(1.15,lines); parcel.position.set(0,0,0); g.add(parcel);
-      const mini=craneProp(0.42); mini.position.set(0,0.62,-0.05); g.add(mini);
+      const mini=craneProp(0.58); mini.position.set(0,0.55,-0.05); mini.rotation.y=-0.4; g.add(mini);
       g.userData.mini=mini; g.scale.setScalar(s); return g; }
     function cartProp(s=1){ const g=new THREE.Group();
       const wood=pbr({color:'#a9743f',roughness:0.9}); const wood2=pbr({color:'#7a5230',roughness:0.9});
@@ -991,7 +991,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const s of [-1,1]){ const slab=add(box(2.6,0.11,1.25),pbr({color:roof,roughness:0.75}),0,3.68,s*0.52,g); slab.rotation.x=-s*0.55; }
       add(box(0.68,1.3,0.09),pbr({color:'#7a3b2e',roughness:0.75}),0,0.65,0.87,g,{cast:false});
       pivot.scale.setScalar(scale); return pivot; }
-    const PARCEL_WORDS=[['RICE','DELIVERED!'],['KIND','WORDS!'],['CRANE','PLEASE!'],['FRESH','BREAD?'],['THANK','YOU!'],['LOST','KEY?']];
+    const PARCEL_WORDS=[['RICE','DELIVERED!'],['BREAD','DELIVERED!'],['NOTES','DELIVERED!'],['FRESH','EGGS!'],['THANK','YOU!'],['LOST','KEY?']];
     function craneCluster(scale=1,label=['CRANE!','DELIVERED?!'],mode='market',giant=false){ const g=new THREE.Group();
       add(box(5.4,0.14,3.4),pbr({color:'#7fae5e',roughness:0.95}),0,0.07,-0.7,g,{cast:false});
       add(box(5.4,0.16,1.15),pbr({color:'#b9b3a4',roughness:0.92}),0,0.08,1.02,g,{cast:false});
@@ -1007,7 +1007,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.06,0.09,1.15,10),pbr({color:'#2b2f3d',roughness:0.5,metalness:0.6}),-0.55,0.72,0.35,g);
       add(cyl(0.42,0.48,0.10,20),pbr({color:'#2b2f3d',roughness:0.6}),-0.55,0.20,0.35,g,{cast:false});
       const bigCrane=craneProp(giant?1.25:1.05,giant);
-      bigCrane.position.set(-0.55,1.30,0.35); bigCrane.rotation.y=0.10; g.add(bigCrane);
+      bigCrane.position.set(-0.55,1.30,0.35); bigCrane.rotation.y=-0.45; g.add(bigCrane);
       const parcels=[];
       const bpos=giant?[[-2.15,3.15,0.2],[1.15,3.45,-0.2],[2.35,2.45,0.3]]:[[-2.05,2.85,0.2],[1.05,3.15,-0.2]];
       bpos.forEach((p,i)=>{ const b=deliveryTag(giant?0.85:0.72,PARCEL_WORDS[(i+(giant?3:0))%6]);
@@ -1027,7 +1027,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.dancer=dancer; g.userData.dancer2=dancer2; g.userData.dancer3=dancer3; g.userData.giant=giant; g.userData.mode=mode;
       g.scale.setScalar(scale); return g; }
     function craneHeldProp(scale=1){ const g=new THREE.Group();
-      const cr=craneProp(0.55); cr.position.set(0.22,-0.85,0.02); cr.rotation.set(-0.05,0.25,-0.04); g.add(cr);
+      const cr=craneProp(0.78); cr.position.set(0.22,-0.95,0.02); cr.rotation.set(-0.05,-0.45,-0.04); g.add(cr);
       const parcel=deliveryTag(0.40,['PARCEL','DELIVERED!']); parcel.position.set(0.92,-0.02,0.05); g.add(parcel);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
       const mitten=add(sph(0.15,16,12),skin,-0.10,-0.62,0.26,g); mitten.scale.set(1.05,0.85,0.9);
@@ -1109,7 +1109,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(cl.userData.bigCrane){ const cr=cl.userData.bigCrane;
           cr.rotation.z=Math.sin(f*0.09+phase)*0.05*k;
           cr.position.y=1.30+Math.abs(Math.sin(f*0.11+phase))*0.14*k;
-          if(cr.userData.wings) cr.userData.wings.forEach((w)=>{ w.rotation.z=-w.userData.sd*Math.sin(f*0.32+phase)*0.38*k; }); }
+          if(cr.userData.wings) cr.userData.wings.forEach((w)=>{ w.rotation.z=-w.userData.sd*(0.62+Math.sin(f*0.32+phase)*0.30)*k; }); }
         if(cl.userData.parcels) cl.userData.parcels.forEach((b,i)=>{
           if(b.userData.bs===undefined){ b.userData.bs=b.scale.x; b.userData.by=b.position.y; }
           parcelAnim(b,f,phase+i*1.7,k,b.userData.by); });
@@ -1146,7 +1146,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         lamp.visible=!homeOn;
         const kk=smoothK(Math.min(1,W2.k*1.25));
         ALLCRANES.forEach((cr)=>{ if(cr.userData.wings) cr.userData.wings.forEach((w)=>{
-          w.rotation.z=-w.userData.sd*(0.12+Math.sin(f*0.30+cr.userData.phase)*0.34); }); });
+          w.rotation.z=-w.userData.sd*(0.62+Math.sin(f*0.30+cr.userData.phase)*0.30); }); });
         if(stall.visible&&stall.userData.shelfParcel){ const b=stall.userData.shelfParcel;
           if(b.userData.bs===undefined){ b.userData.bs=b.scale.x; b.userData.by=b.position.y; }
           parcelAnim(b,f,off+2,kk,b.userData.by); }
