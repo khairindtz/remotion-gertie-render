@@ -1,0 +1,32 @@
+name: Probe stills bimo-floating-islands
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: bimo-floating-islands
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: bimo-floating-islands
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,131,219,313,406,494,582,671,759,847,935,1024,1112,1199,1287,1375,1462,1550,1637,1725,1813,1900,1988,2076,2164,2257,2350,2438,2526,2613,2701,2789,2877,2965,3053,3141,92,180,268,367,456,543,632,720"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bimo-floating-islands-stills
+          path: |
+            bimo-floating-islands/stills
+            bimo-floating-islands/seq
+          retention-days: 3
