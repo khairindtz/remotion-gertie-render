@@ -409,7 +409,7 @@ function phoneProp() {
 function icePackProp() { // kompres es biru (ref clinic-machine.jpg ice pack)
   const g = new THREE.Group();
   const pack = add(tbox(0.52, 0.38, 0.14, 1), pbr({ color: '#7cc4e8', roughness: 0.22, metalness: 0.05, envMapIntensity: 1.3, transparent: true, opacity: 0.92 }), 0, 0, 0, g);
-  sign(g, ['ICE'], 0.34, 0.2, 0, 0, 0.08, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
+  sign(g, ['1943'], 0.34, 0.2, 0, 0, 0.08, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   for (let i = 0; i < 5; i++) add(sph(0.035, 8, 6), M.white, -0.18 + i * 0.09, 0.22, 0.03, g, { cast: false });
   g.rotation.z = 0.15; return g; }
 function moneyProp() {
