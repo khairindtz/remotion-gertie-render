@@ -1,0 +1,32 @@
+name: Probe stills william-rankin-thunderstorm
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: william-rankin-thunderstorm
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: william-rankin-thunderstorm
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,356,438,517,599,682,760,839,917,996,1078,1164,1247,1325,1404,1486,1572,1655,1733,1812,1891,1969,2048,2126,2205,2284,2362,2441,2519,2598,2680,2763,2841,86,165,243,322,408,487,565"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: william-rankin-thunderstorm-stills
+          path: |
+            william-rankin-thunderstorm/stills
+            william-rankin-thunderstorm/seq
+          retention-days: 3
