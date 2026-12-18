@@ -1489,7 +1489,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const calm=['milo','tiny','soup'].includes(W2.shot);
         bigCl.visible=['hook','hook2','twist','because','hats','market','patient','result','queue','queue2','callback','cta','library','library2','broke','idea','clinic','machine','milo','tiny'].includes(W2.shot);
         sideCl.visible=['hats','queue','queue2','market2','rally','idea'].includes(W2.shot);
-        giantCl.visible=['rich2','rich3','lonely','lonely2'].includes(W2.shot);
+        giantCl.visible=['lonely2'].includes(W2.shot);
         schoolCl.visible=['school','school2'].includes(W2.shot);
         board.visible=['library','idea','clinic'].includes(W2.shot);
         stall.visible=['twist','market','market2','patient','result','queue','hook','hook2'].includes(W2.shot);
