@@ -1251,7 +1251,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // naga RAKSASA tidur + kota kapsul kecil + turbin + trio,
       // kontras skala; kaki menapak terlihat.
       const tube=new THREE.Group(); tube.position.set(0.25,0,0.05); g.add(tube);
-      const dr=mountainWalk3D(giant?1.62:1.38,giant); dr.position.set(1.05,0.10,-0.45); dr.rotation.y=-0.18; tube.add(dr);
+      const dr=mountainWalk3D(giant?1.34:1.22,giant); dr.position.set(1.30,0.10,-0.45); dr.rotation.y=-0.18; tube.add(dr);
       const plaza=streetUnit(giant?0.95:0.82); plaza.position.set(-0.55,0,0.55); plaza.rotation.y=0.2; tube.add(plaza);
       const tur=turbine3D(0.95,1.1); tur.position.set(1.85,0,-0.75); tur.visible=false; tube.add(tur);
       const turB=turbine3D(0.72,1.35); turB.position.set(-1.95,0,-0.95); turB.visible=false; tube.add(turB);
