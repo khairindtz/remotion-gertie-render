@@ -58,11 +58,11 @@ export const SHOTS = [
   SH('idea',     59.62, 62.50, 'valley', 'day',    [1.2, 3.0, -1.0], { r: [24.5, 24], ang: [3, 2], h: [7.4, 7.3], fov: [46, 46] }),
   SH('clinic',   62.57, 65.42, 'archive', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
   SH('machine',  65.49, 68.34, 'archive', 'indoor', [-0.3, 2.5, -0.8], { r: [10.6, 10.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
-  SH('patient',  68.41, 71.26, 'archive', 'indoor', [0.3, 2.3, -0.4], { r: [9.8, 9.6], ang: [-4, -5], h: [3.1, 3.05], fov: [44, 44] }),
-  SH('result',   71.33, 74.20, 'valley', 'day',    [2.2, 2.5, 0], { r: [16.5, 16.1], ang: [6, 5], h: [5.4, 5.3], fov: [45, 45] }),
+  SH('patient',  68.41, 71.26, 'archive', 'indoor', [0, 2.45, -0.6], { r: [10.6, 10.4], ang: [0, 0], h: [3.3, 3.25], fov: [44, 44] }),
+  SH('result',   71.33, 74.20, 'valley', 'day',    [1.5, 2.5, 0], { r: [18, 17.6], ang: [4, 3], h: [5.6, 5.5], fov: [45, 45] }),
   SH('rich',     74.27, 77.12, 'valley', 'golden', [-1.2, 3.0, -2.0], { r: [21.5, 21], ang: [-5, -6], h: [6.6, 6.5], fov: [46, 46] }),
   SH('lonely',   77.19, 80.04, 'valley', 'golden', [-3.6, 2.6, -0.6], { r: [13.5, 13.2], ang: [7, 6], h: [4.2, 4.15], fov: [45, 45] }),
-  SH('rich2',    80.11, 82.96, 'home',   'indoor', [0.8, 2.4, -0.8], { r: [10.4, 10.15], ang: [-4, -5], h: [3.3, 3.25], fov: [44, 44] }),
+  SH('rich2',    80.11, 82.96, 'home',   'indoor', [0.35, 2.45, -0.8], { r: [10.8, 10.55], ang: [0, 0], h: [3.4, 3.35], fov: [44, 44] }),
   SH('rich3',    83.03, 85.88, 'valley', 'golden', [-1.0, 2.9, -1.5], { r: [20.5, 20], ang: [4, 3], h: [6.2, 6.1], fov: [46, 46] }),
   SH('wings',    85.95, 88.80, 'valley', 'golden', [0, 3.2, -2.5], { r: [24.5, 24], ang: [-3, -4], h: [7.2, 7.1], fov: [46, 46] }),
   SH('fine',     88.87, 91.72, 'plaza',  'day',    [0, 1.55, 0.6], { r: [8.0, 7.8], ang: [0, 1], h: [2.75, 2.7], fov: [44, 44] }),
@@ -165,8 +165,8 @@ function castAt(S, f) {
       ezra(-2.1, 0.3, { expr: 'laugh', R: 'point', look: 0.6 });
       ex(1, 2.2, 0.1, { expr: 'shock', L: 'mouth', R: 'mouth' }); break;
     case 'rally': mayor(0, 0.15, { expr: 'grin', s: 1.12, R: 'up', L: 'point' });
-      ezra(-1.95, 0.9, { expr: 'shock', L: 'mouth', look: 0.5 });
-      wren(1.95, 0.9, { expr: 'shock', R: 'mouth', look: -0.5, blink: 0 }); break;
+      ezra(-1.55, 0.9, { expr: 'shock', L: 'mouth', look: 0.5 });
+      wren(1.55, 0.9, { expr: 'shock', R: 'mouth', look: -0.5, blink: 0 }); break;
     case 'library2': ezra(-0.6, 4.2, { expr: 'shock', s: 1.08, L: 'mouth', R: 'point', blink: 0 });
       wren(1.1, 4.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
     case 'broke': wren(1.15, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'point', blink: 0 });
@@ -184,7 +184,7 @@ function castAt(S, f) {
     case 'patient': wren(1.05, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'mouth', blink: 0 });
       ezra(-1.05, 0.6, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
     case 'result': ezra(-1.6, 4.3, { expr: 'grin', s: 1.05, R: 'point', L: 'hip', look: 0.6 });
-      ex(7, 5.9, 2.1, { expr: 'neutral', s: 1.05, L: 'mouth', R: 'holdUp' });
+      ex(7, 5.35, 2.1, { expr: 'neutral', s: 1.05, L: 'mouth', R: 'holdUp' });
       wren(0.1, 4.6, { expr: 'laugh', L: 'mouth' }); break;
     case 'rich': ezra(-1.4, 4.7, { expr: 'grin', s: 1.05, R: 'up', L: 'point' });
       wren(0.3, 5.0, { expr: 'shock', L: 'mouth', R: 'wave' }); line(5, 2.0, 11); break;

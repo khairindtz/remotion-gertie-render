@@ -894,7 +894,7 @@ function buildValley() {
   vis(dragonCovered, ['wings', 'callback']);
   // kota kapsul kecil di foreground — kontras skala lawan naga
   const city = grp(g, 0, 0, 0);
-  capsuleCity(city, [[-4.7, 2.4, 1.3, '#ffffff', '#e8762b'], [4.9, 2.0, 1.25, '#d8f2ee', '#159a8c'],
+  capsuleCity(city, [[-4.2, 2.4, 1.3, '#ffffff', '#e8762b'], [4.35, 2.0, 1.25, '#d8f2ee', '#159a8c'],
     [6.6, -1.4, 1.05, '#ffffff', '#ffd94e'], [-6.8, -1.6, 1.1, '#ffe9d8', '#e86a9a']]);
   put(city, clockTower(1.25), -6.4, 0, -4.6);
   vis(city, ['hook', 'twist', 'hats', 'library', 'callback', 'idea', 'rich3']);
@@ -904,7 +904,7 @@ function buildValley() {
   const cat = put(g, catPudding(0.95), 1.7, 0, 5.4, -0.3);
   vis(cat, ['hook', 'callback']);
   // mata raksasa terbuka (insiden)
-  const eye = grp(g, 2.35, 2.95, -4.55); eye.scale.setScalar(1.35);
+  const eye = grp(g, 2.45, 2.50, -4.25); eye.scale.setScalar(1.45);
   add(sph(0.62, 24, 18), flat('#ffffff', 0.35), 0, 0, 0, eye, { cast: false }).scale.set(1, 1.12, 0.62);
   add(sph(0.30, 20, 14), flat('#e8762b', 0.4), 0, 0, 0.34, eye, { cast: false }).scale.set(1, 1.1, 0.5);
   add(sph(0.15, 16, 12), flat('#173f35', 0.35), 0, 0, 0.48, eye, { cast: false }).scale.set(0.8, 1.25, 0.5);
@@ -936,8 +936,8 @@ function buildValley() {
       splash.scale.setScalar(0.25 + sk * 1.05); splash.visible = sk > 0; }
   });
   // mesin selimut raksasa
-  const machine = put(g, blanketMachine3D(1.32), -6.1, 0, -0.4, 0.28);
-  vis(machine, ['rich', 'lonely', 'rich3', 'wings']);
+  const machine = put(g, blanketMachine3D(1.18), -6.3, 0, -0.4, 0.28);
+  vis(machine, ['rich', 'lonely', 'rich3']);
   const gearGlow = add(new THREE.TorusGeometry(0.85, 0.09, 10, 32),
     pbr({ color: '#ffd94e', roughness: 0.4, emissive: '#ffca3e', emissiveIntensity: 1.1 }), -3.55, 1.35, 0.9, g, { cast: false });
   vis(gearGlow, ['lonely']);
@@ -946,7 +946,7 @@ function buildValley() {
   const seekerSet = grp(g, 0, 0, 0);
   const rockM = add(new THREE.DodecahedronGeometry(1.25, 0), flat('#8d9299'), 4.4, 0.85, 2.6, seekerSet);
   rockM.scale.set(1.2, 0.95, 0.95);
-  sign(seekerSet, ['98... 99...'], 2.9, 0.9, 4.7, 3.35, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
+  sign(seekerSet, ['98... 99...'], 2.6, 0.82, 4.15, 3.3, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
   vis(seekerSet, ['result']);
   return g;
 }
@@ -1094,7 +1094,6 @@ function buildWeather() {
   const desk = grp(g, 0, 0, -2.15);
   add(box(3.6, 0.14, 1.05), flat('#24365e', 0.7), 0, 1.02, 0, desk);
   add(box(3.3, 0.95, 0.9), flat('#159a8c', 0.75), 0, 0.5, 0, desk);
-  sign(desk, ['SNORE NEWS'], 2.5, 0.55, 0, 0.52, 0.48, { bg: '#24365e', fg: '#ffffff', border: '#ffd94e' });
   // topi terbang
   const hats = grp(g, 0, 0, 0); const hList = [];
   for (let i = 0; i < 5; i++) { const h = grp(hats, 0, 0, 0);
