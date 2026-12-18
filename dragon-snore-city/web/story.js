@@ -30,40 +30,40 @@ export const lightFor = (S, f = 99999) => { const cur = { ...LIGHTS[S.light] };
   return out; };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',0.00,3.24,'street','day',[0,1.55,0.55],{r:[4.35,4.15],ang:[-9,-6],h:[1.30,1.38],fov:[43,42]}),
+  SH('hook',0.00,3.24,'street','day',[0,1.65,0.45],{r:[5.0,4.8],ang:[-9,-6],h:[1.55,1.6],fov:[43,42]}),
   SH('hook2',3.31,6.16,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('twist',6.23,9.11,'street','day',[0,1.6,-0.6],{r:[11.2,10.7],ang:[-5,-2],h:[5.4,5.1],fov:[48,47]}),
-  SH('hats',9.18,12.05,'street','golden',[0,1.9,-0.4],{r:[9.4,9.0],ang:[-7,-4],h:[3.1,3.0],fov:[47,46]}),
-  SH('library',12.12,15.36,'street','golden',[0,1.85,-0.3],{r:[8.8,8.45],ang:[10,7],h:[2.7,2.6],fov:[46,45]}),
+  SH('twist',6.23,9.11,'street','day',[0,1.7,-0.6],{r:[9.7,9.3],ang:[-5,-2],h:[4.6,4.4],fov:[48,47]}),
+  SH('hats',9.18,12.05,'street','golden',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
+  SH('library',12.12,15.36,'street','golden',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
   SH('milo',15.43,18.28,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('tiny',18.35,21.20,'street','day',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
   SH('market',21.27,24.12,'market','day',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
   SH('market2',24.19,27.04,'market','day',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
   SH('soup',27.11,29.96,'home','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
   SH('soup',30.03,32.88,'home','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('queue',32.95,36.19,'clinicout','day',[0,1.9,-0.4],{r:[9.4,9.0],ang:[-7,-4],h:[3.1,3.0],fov:[47,46]}),
+  SH('queue',32.95,36.19,'clinicout','day',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
   SH('queue2',36.26,39.11,'clinicout','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('school',39.18,42.03,'school','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
   SH('school2',42.10,44.95,'school','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('rally',45.02,47.87,'rally','day',[0,1.85,-0.3],{r:[8.8,8.45],ang:[10,7],h:[2.7,2.6],fov:[46,45]}),
+  SH('rally',45.02,47.87,'rally','day',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
   SH('library2',47.94,50.79,'street','golden',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
   SH('broke',50.86,53.71,'street','golden',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('office',53.78,56.63,'office','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
   SH('fired',56.70,59.55,'office','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('idea',59.62,62.50,'street','day',[0,1.6,-0.6],{r:[11.2,10.7],ang:[-5,-2],h:[5.4,5.1],fov:[48,47]}),
+  SH('idea',59.62,62.50,'street','day',[0,1.7,-0.6],{r:[9.7,9.3],ang:[-5,-2],h:[4.6,4.4],fov:[48,47]}),
   SH('clinic',62.57,65.42,'clinic','clinic',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
   SH('machine',65.49,68.34,'clinic','clinic',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('patient',68.41,71.26,'clinic','clinic',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
   SH('result',71.33,74.20,'clinic','clinic',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('rich',74.27,77.12,'mansion','golden',[0,1.9,-0.4],{r:[9.4,9.0],ang:[-7,-4],h:[3.1,3.0],fov:[47,46]}),
+  SH('rich',74.27,77.12,'mansion','golden',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
   SH('lonely',77.19,80.04,'mansion','golden',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
   SH('rich2',80.11,82.96,'clinic','clinic',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('rich3',83.03,85.88,'clinic','clinic',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('wings',85.95,88.80,'clinic','clinic',[0,1.85,-0.3],{r:[8.8,8.45],ang:[10,7],h:[2.7,2.6],fov:[46,45]}),
+  SH('wings',85.95,88.80,'clinic','clinic',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
   SH('fine',88.87,91.72,'clinic','clinic',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
   SH('soup',91.79,94.64,'home','indoor',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
   SH('laugh',94.71,97.56,'home','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('callback',97.63,101.23,'street','golden',[0,1.55,0.55],{r:[4.35,4.15],ang:[-9,-6],h:[1.30,1.38],fov:[43,42]}),
+  SH('callback',97.63,101.23,'street','golden',[0,1.65,0.45],{r:[5.0,4.8],ang:[-9,-6],h:[1.55,1.6],fov:[43,42]}),
   SH('library',101.30,104.18,'street','golden',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
   SH('cta',104.25,107.13,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]})
 ];
@@ -244,7 +244,7 @@ const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === '
 export const actorsAt = (f, T) => { const S = shotAt(f);
   return castAt(S, f).map(([kind, dx, dz, o], i) =>
     actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
-const HELD = { hook: ['gearheld','milo','R','holdUp'], rich3: ['gearheld','doc','R','holdUp'], rich2: ['gearheld','doc','R','point'], school: ['homework','student','R','holdUp'], callback: ['gearheld','doc','R','point'], cta: ['gearheld','doc','R','holdUp'] };
+const HELD = { rich3: ['gearheld','doc','R','holdUp'], rich2: ['gearheld','doc','R','point'], school: ['homework','student','R','holdUp'] };
 const HAND = { holdUp: [0.30, 1.28], hold: [0.11, 1.08], point: [0.55, 1.32], up: [0.30, 1.78], hang: [0.34, 0.92] };
 export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) return null;
   const cast = castAt(S, f).find(([kind]) => kind === h[1]); if (!cast) return null;

@@ -525,7 +525,7 @@ function buildSchool() {
   const g = setGroup('school');
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['SNORE', 'SCHOOL'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['SNORE', 'SCHOOL'], 4.2, 1.7, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -569,7 +569,7 @@ function buildMarket() {
   stall(4.6, -3.2, '#7a5fd0', 'GOLD TICKET');
   wideHatStand(g, 3.2, -1.2);
   for (let i = 0; i < 5; i++) { const crate = add(tbox(0.75, 0.55, 0.75, 1), M.wood, -3.6 + i * 1.7, 0.28, 1.9 - (i % 2) * 0.5, g);
-    crate.rotation.y = i * 0.35; }
+    crate.rotation.y = i * 0.35; crate.position.z -= 2.6; }
   tree(g, -7.6, -1.4, 1.15, false, 12); tree(g, 7.8, -1.6, 1.1, false, 14);
   bush(g, -4.4, 0.8, 1); bush(g, 5.2, 0.7, 1.05); grassTufts(g, 60, 43, 12, 1.5);
   lampPost(g, -4.8, 2.6, true); lampPost(g, 5.0, 2.6, true);
@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['DRAGON SNORE CITY!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['DRAGON SNORE CITY!'], 4.4, 0.85, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -680,7 +680,7 @@ function buildOffice() {
 function buildClinic() {
   const g = setGroup('clinic');
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
-  sign(g, ['ARCHIVE'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(g, ['ARCHIVE'], 3.6, 0.80, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['OLD', 'RECORDS'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['900 YEARS', 'OLD!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
@@ -723,7 +723,7 @@ function buildClinicOut() {
   const clinic = grp(g, 0, 0, -5.2);
   add(tbox(10.5, 6.2, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 3.1, 0, clinic);
   add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 6.42, 0, clinic);
-  sign(clinic, ['ARCHIVE'], 7.6, 1.25, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(clinic, ['ARCHIVE'], 5.2, 1.05, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   add(box(1.7, 2.9, 0.12), M.woodD, 0, 1.45, 1.84, clinic, { cast: false });
   add(box(1.45, 2.65, 0.08), M.glass, 0, 1.42, 1.88, clinic, { cast: false }).userData.ndSkip = true;
   for (const wx of [-3.6, -1.9, 1.9, 3.6]) { add(box(1.35, 1.8, 0.1), toon({ color: '#159a8c' }), wx, 2.5, 1.84, clinic, { cast: false });
@@ -806,7 +806,7 @@ function buildSky() {
     rf.rotation.y = Math.PI / 4; rf.scale.z = 0.85;
     for (const wx of [-w / 4, w / 4]) add(box(0.42, 0.55, 0.06), emissive('#ffe2a8', 1.0), wx, h * 0.55, w * 0.44, b, { cast: false });
   }
-  sign(g, ['ARCHIVE'], 4.6, 0.85, 5.6, 2.6, -2.2, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0', ry: -0.2 });
+  sign(g, ['ARCHIVE'], 3.4, 0.75, 5.6, 2.6, -2.2, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0', ry: -0.2 });
   for (let i = 0; i < 16; i++) tree(g, -18 + i * 2.4 + (i % 3), -6.5 + (i % 4) * 3.4, 0.75 + (i % 3) * 0.18, i % 3 === 0, 60 + i);
   grassTufts(g, 90, 67, 18, -2);
   // awan 3D melayang
@@ -862,7 +862,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const tur=turbine3D(0.62,1.2); tur.position.set(1.45,0.20,-0.85); g.add(tur);
       } else {
         const plaza=plazaUnit(0.88); plaza.position.set(0.30,0.20,-0.40); g.add(plaza);
-        const dr=dragon3D(0.92); dr.position.set(1.05,0.20,0.45); dr.rotation.y=-0.55; g.add(dr);
+        const dr=dragon3D(1.18); dr.position.set(1.15,0.20,0.30); dr.rotation.y=-0.55; g.add(dr);
         const lau=laundry3D(0.72); lau.position.set(-0.55,0.20,0.85); lau.rotation.y=0.25; g.add(lau);
       }
       const tur2=turbine3D(0.78,1.0); tur2.position.set(-1.35,0.20,-0.85); g.add(tur2);
@@ -916,7 +916,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // Zzz melayang + napas: badan mengembang pelan
       const zs=[];
       for(let i=0;i<3;i++){ const z=new THREE.Group();
-        sign(z,['Z'],0.34+i*0.10,0.34+i*0.10,0,0,0,{bg:'#7a5fd0',fg:'#ffffff',border:'#ffd94e'});
+        sign(z,['Z'],0.20+i*0.05,0.20+i*0.05,0,0,0,{bg:'#7a5fd0',fg:'#ffffff',border:'#ffd94e'});
         z.position.set(1.95+i*0.34,1.35+i*0.42,0.95); g.add(z); zs.push(z); }
       const ph=Math.random()*6.28;
       anim((W2,f)=>{ const br=1+Math.sin(f*0.045+ph)*0.022;
@@ -1233,7 +1233,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // naga RAKSASA tidur + kota kapsul kecil + turbin + trio,
       // kontras skala; kaki menapak terlihat.
       const tube=new THREE.Group(); tube.position.set(0.25,0,0.05); g.add(tube);
-      const dr=dragon3D(giant?1.55:1.25,giant); dr.position.set(0.35,0,-0.55); dr.rotation.y=-0.35; tube.add(dr);
+      const dr=dragon3D(giant?1.95:1.65,giant); dr.position.set(0.45,0,-0.85); dr.rotation.y=-0.35; tube.add(dr);
       const plaza=plazaUnit(giant?0.95:0.82); plaza.position.set(-0.55,0,0.55); plaza.rotation.y=0.2; tube.add(plaza);
       const tur=turbine3D(0.95,1.1); tur.position.set(1.85,0,-0.75); tube.add(tur);
       const turB=turbine3D(0.72,1.35); turB.position.set(-1.95,0,-0.95); tube.add(turB);
@@ -1349,7 +1349,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const tags=[];
       const bpos=giant?[[-2.15,2.55,0.2],[1.15,2.85,-0.2],[2.35,1.95,0.3]]:[[-2.05,2.35,0.2],[1.05,2.60,-0.2]];
       bpos.forEach((p,i)=>{ const b=teleTag(giant?0.72:0.62,TOM_WORDS[(i+(giant?3:0))%6],mode==='school'?'school':'market');
-        b.position.set(p[0],p[1],p[2]); g.add(b); tags.push(b); });
+        b.position.set(p[0],p[1],p[2]); b.visible=false; g.add(b); tags.push(b); });
       const yard=yardProp(giant?0.66:0.92); yard.position.set(mode==='school'?1.15:1.85,0.14,giant?0.15:0.55); yard.rotation.y=-0.12; g.add(yard);
       const listener=groundFigure(giant?1.05:0.92,giant?'#24365e':'#e8762b',giant?'#c8c2b8':'#24365e',true);
       listener.position.set(-2.15,0.14,1.05); listener.rotation.y=0.55; g.add(listener);
@@ -1409,10 +1409,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const reg=(o,lx,lz,ry=0,bs=1.2,ly=0)=>{ o.position.set(x+lx,ly,z+lz); o.rotation.y=ry; g.add(o);
         if(ly===0){ const blob=add(cyl(1,1,0.02,24),new THREE.MeshBasicMaterial({color:'#16222e',transparent:true,opacity:0.22,depthWrite:false}),x+lx,0.03,z+lz,g,{cast:false});
           blob.scale.set(bs,1,bs*0.72); items.push({o,blob}); } return o; };
-      reg(houseProp(1.02,'#f4e3c2','#b85c38'),-4.1,-4.0,0.10,1.7);
-      reg(houseProp(1.14,'#dcecf9','#e8762b'),-1.3,-4.6,-0.05,1.8);
-      reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-4.4,0.07,1.7);
-      reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.6,-3.9,-0.12,1.5);
+      const houses=[reg(houseProp(1.02,'#ffffff','#e8762b'),-4.1,-4.0,0.10,1.7),
+      reg(houseProp(1.14,'#d8f2ee','#159a8c'),-1.3,-4.6,-0.05,1.8),
+      reg(houseProp(1.06,'#ffffff','#7a5fd0'),1.9,-4.4,0.07,1.7),
+      reg(houseProp(0.92,'#fdf3d8','#43a047'),4.6,-3.9,-0.12,1.5)];
       const bigCl=reg(teleCluster(0.98,['TODAY:','LOUD!'],'depot'),-0.55,-1.15,-0.06,2.4);
       const sideCl=reg(teleCluster(0.88,['SNORE','DRY!'],'market'),-2.45,-0.65,0.30,2.1);
       const giantCl=reg(teleCluster(1.05,['GOLD','TICKET!'],'main',true),-0.65,-0.75,0.08,2.7);
@@ -1485,16 +1485,16 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(cl.userData.dancer3){ cl.userData.dancer3.scale.setScalar(0.75*leap);
           cl.userData.dancer3.position.y=0.12+Math.abs(Math.sin(f*0.17+phase+2))*0.15*k; } };
       anim((W2,f)=>{ const on=shots.includes(W2.shot); g.visible=on; if(!on) return;
-        const homeOn=['fine','wings','fly','laugh'].includes(W2.shot);
+        const homeOn=['fine','wings','fly','laugh'].includes(W2.shot); houses.forEach(h=>{ h.visible=!['home','office','clinic','school'].includes(setName); });
         const calm=['milo','tiny','soup'].includes(W2.shot);
         bigCl.visible=['hook','hook2','twist','because','hats','market','patient','result','queue','queue2','callback','cta','library','library2','broke','idea','clinic','machine','milo','tiny'].includes(W2.shot);
         sideCl.visible=['hats','queue','queue2','market2','rally','idea'].includes(W2.shot);
         giantCl.visible=['rich2','rich3','lonely','lonely2'].includes(W2.shot);
         schoolCl.visible=['school','school2'].includes(W2.shot);
-        board.visible=['hook','hook2','because','hats','library','library2','broke','idea','clinic','machine','queue','queue2','callback','cta'].includes(W2.shot);
+        board.visible=['library','idea','clinic'].includes(W2.shot);
         stall.visible=['twist','market','market2','patient','result','queue','hook','hook2'].includes(W2.shot);
-        stall2.visible=!homeOn;
-        pocket.visible=homeOn||calm||['library','library2','broke','idea','callback','cta'].includes(W2.shot);
+        stall2.visible=['market','market2'].includes(W2.shot);
+        pocket.visible=homeOn;
         pocketBig.visible=['fly','laugh','callback','fine'].includes(W2.shot);
         lamp.visible=!homeOn;
         const kk=smoothK(Math.min(1,W2.k*1.25));
