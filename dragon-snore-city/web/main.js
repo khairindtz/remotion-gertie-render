@@ -946,7 +946,7 @@ function buildValley() {
   const seekerSet = grp(g, 0, 0, 0);
   const rockM = add(new THREE.DodecahedronGeometry(1.25, 0), flat('#8d9299'), 4.4, 0.85, 2.6, seekerSet);
   rockM.scale.set(1.2, 0.95, 0.95);
-  sign(seekerSet, ['98... 99...'], 2.6, 0.82, 4.15, 3.3, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
+  sign(seekerSet, ['98... 99...'], 2.6, 0.82, 3.85, 3.3, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
   vis(seekerSet, ['result']);
   return g;
 }
