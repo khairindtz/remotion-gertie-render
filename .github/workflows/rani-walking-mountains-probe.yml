@@ -1,0 +1,32 @@
+name: Probe stills rani-walking-mountains
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: rani-walking-mountains
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: rani-walking-mountains
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,131,224,318,406,494,588,682,770,858,946,1040,1133,1221,1310,1398,1487,1575,1663,1751,1839,1927,2016,2104,2192,2280,2368,2456,2544,2633,2721,2809,2897,2985,3073,3161,92,180,279,367,456,543,643,731"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rani-walking-mountains-stills
+          path: |
+            rani-walking-mountains/stills
+            rani-walking-mountains/seq
+          retention-days: 3
