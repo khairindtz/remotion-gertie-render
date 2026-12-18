@@ -1,0 +1,32 @@
+name: Probe stills dragon-snore-city
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: dragon-snore-city
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: dragon-snore-city
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,48,142,230,318,412,505,593,680,768,856,943,1037,1130,1218,1305,1393,1480,1568,1656,1743,1831,1919,2007,2095,2182,2270,2358,2446,2533,2621,2708,2796,2884,2982,3082,3170,103,190,279,367,466,554,642,729"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dragon-snore-city-stills
+          path: |
+            dragon-snore-city/stills
+            dragon-snore-city/seq
+          retention-days: 3
