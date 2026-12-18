@@ -530,7 +530,7 @@ function wideHatStand(g, x, z) { // rak topi lebar (ref wide-hat.jpg)
       add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tailPts),32,0.17,10),skin2,0,0,0,g);
       const spade=add(new THREE.ConeGeometry(0.24,0.5,4),pbr({color:'#e8762b',roughness:0.55}),tailPts[10].x,0.42,tailPts[10].z,g,{cast:false});
       spade.scale.z=0.4; spade.rotation.z=-0.6;
-      if(covered){ const bl=blanket3D(1.5); bl.position.set(-0.15,1.18,-0.15); bl.rotation.set(0.25,0.3,0.12); g.add(bl); }
+      if(covered){ const bl=blanket3D(2.15); bl.position.set(-0.15,1.30,-0.15); bl.rotation.set(0.25,0.3,0.12); g.add(bl); }
       // Zzz melayang + napas: badan mengembang pelan
       const zs=[];
       for(let i=0;i<3;i++){ const z=new THREE.Group();
@@ -593,7 +593,7 @@ function wideHatStand(g, x, z) { // rak topi lebar (ref wide-hat.jpg)
       g.scale.setScalar(s); return g; }
     function mountain3D(s=1){ const g=new THREE.Group();
       const m=add(new THREE.ConeGeometry(1.6,2.6,7),pbr({color:'#8a86a8',roughness:0.95}),0,1.3,0,g); m.scale.z=0.75;
-      const cap=add(new THREE.ConeGeometry(0.62,1.0,7),pbr({color:'#ffffff',roughness:0.8}),0,2.35,0,g,{cast:false}); cap.scale.z=0.75;
+      const cap=add(new THREE.ConeGeometry(0.46,0.78,7),pbr({color:'#ffffff',roughness:0.8}),0,2.42,0,g,{cast:false}); cap.scale.z=0.75;
       const m2=add(new THREE.ConeGeometry(1.05,1.8,7),pbr({color:'#7a7698',roughness:0.95}),1.35,0.9,-0.3,g); m2.scale.z=0.75;
       g.scale.setScalar(s); return g; }
     function drone3D(s=1){ const g=new THREE.Group();
@@ -887,24 +887,24 @@ function plazaDisc(g, r, z = 0) {
 // ---------- VALLEY: naga raksasa + kota kecil (extreme-wide skala) ----------
 function buildValley() {
   const g = setGroup('valley'); meadow(g); backdrop(g);
-  const dragon = put(g, dragon3D(3.0), -1.6, 0, -9.5, -0.35);
+  const dragon = put(g, dragon3D(3.35), -1.4, 0, -8.6, -0.35);
   vis(dragon, ['hook', 'hook2', 'twist', 'hats', 'library', 'library2', 'office', 'fired', 'idea',
     'result', 'rich', 'lonely', 'rich2', 'rich3']);
-  const dragonCovered = put(g, dragon3D(3.0, true), -1.6, 0, -9.5, -0.35);
+  const dragonCovered = put(g, dragon3D(3.35, true), -1.4, 0, -8.6, -0.35);
   vis(dragonCovered, ['wings', 'callback']);
   // kota kapsul kecil di foreground — kontras skala lawan naga
   const city = grp(g, 0, 0, 0);
-  capsuleCity(city, [[-5.2, 2.2, 1.05, '#ffffff', '#e8762b'], [5.4, 1.8, 1.0, '#d8f2ee', '#159a8c'],
-    [7.0, -1.6, 0.85, '#ffffff', '#ffd94e'], [-7.2, -1.8, 0.9, '#ffe9d8', '#e86a9a']]);
+  capsuleCity(city, [[-4.7, 2.4, 1.3, '#ffffff', '#e8762b'], [4.9, 2.0, 1.25, '#d8f2ee', '#159a8c'],
+    [6.6, -1.4, 1.05, '#ffffff', '#ffd94e'], [-6.8, -1.6, 1.1, '#ffe9d8', '#e86a9a']]);
   put(city, clockTower(1.25), -6.4, 0, -4.6);
   vis(city, ['hook', 'twist', 'hats', 'library', 'callback', 'idea', 'rich3']);
   put(g, turbine3D(1.7, 1.1), -8.6, 0, -7.5);
   put(g, turbine3D(1.45, 1.35), 8.8, 0, -8.5);
-  plazaDisc(g, 3.4, 4.6);
+  plazaDisc(g, 2.9, 4.8);
   const cat = put(g, catPudding(0.95), 1.7, 0, 5.4, -0.3);
   vis(cat, ['hook', 'callback']);
   // mata raksasa terbuka (insiden)
-  const eye = grp(g, 2.05, 2.75, -5.1);
+  const eye = grp(g, 2.35, 2.95, -4.55); eye.scale.setScalar(1.35);
   add(sph(0.62, 24, 18), flat('#ffffff', 0.35), 0, 0, 0, eye, { cast: false }).scale.set(1, 1.12, 0.62);
   add(sph(0.30, 20, 14), flat('#e8762b', 0.4), 0, 0, 0.34, eye, { cast: false }).scale.set(1, 1.1, 0.5);
   add(sph(0.15, 16, 12), flat('#173f35', 0.35), 0, 0, 0.48, eye, { cast: false }).scale.set(0.8, 1.25, 0.5);
@@ -936,17 +936,17 @@ function buildValley() {
       splash.scale.setScalar(0.25 + sk * 1.05); splash.visible = sk > 0; }
   });
   // mesin selimut raksasa
-  const machine = put(g, blanketMachine3D(1.75), -5.6, 0, -0.6, 0.28);
+  const machine = put(g, blanketMachine3D(1.32), -6.1, 0, -0.4, 0.28);
   vis(machine, ['rich', 'lonely', 'rich3', 'wings']);
   const gearGlow = add(new THREE.TorusGeometry(0.85, 0.09, 10, 32),
-    pbr({ color: '#ffd94e', roughness: 0.4, emissive: '#ffca3e', emissiveIntensity: 1.1 }), -2.35, 1.55, 0.9, g, { cast: false });
+    pbr({ color: '#ffd94e', roughness: 0.4, emissive: '#ffca3e', emissiveIntensity: 1.1 }), -3.55, 1.35, 0.9, g, { cast: false });
   vis(gearGlow, ['lonely']);
   anim((W2, f) => { if (W2.shot === 'lonely') { const s = 1 + Math.sin(f * 0.16) * 0.10; gearGlow.scale.setScalar(s); } });
   // batu pencari petak umpet
   const seekerSet = grp(g, 0, 0, 0);
   const rockM = add(new THREE.DodecahedronGeometry(1.25, 0), flat('#8d9299'), 4.4, 0.85, 2.6, seekerSet);
   rockM.scale.set(1.2, 0.95, 0.95);
-  sign(seekerSet, ['98... 99...'], 2.3, 0.72, 4.4, 3.05, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
+  sign(seekerSet, ['98... 99...'], 2.9, 0.9, 4.7, 3.35, 2.6, { bg: '#ffffff', fg: '#24365e', border: '#7a5fd0' });
   vis(seekerSet, ['result']);
   return g;
 }
@@ -962,7 +962,7 @@ function buildPlaza() {
   put(g, turbine3D(1.35, 1.3), 10.5, 0, -9.5);
   put(g, dragon3D(2.1), -13.5, 0, -13, -0.3);
   put(g, pine3D(1.7), -7.6, 0, -0.5); put(g, pine3D(1.7), 7.6, 0, -0.5);
-  const drone = put(g, drone3D(1.15), 3.6, 5.6, -3.2);
+  const drone = put(g, drone3D(1.15), 3.4, 4.7, -3.2);
   const cat = put(g, catPudding(1.0), 0, 0, 1.55, -0.15);
   vis(cat, ['milo', 'fine', 'cta', 'queue2', 'laugh']);
   // tiket emas beterbangan (golden snore)
@@ -983,10 +983,10 @@ function buildOverlook() {
   const deck = add(box(15, 0.22, 4.6), flat('#e8dcc4'), 0, 0.08, 2.6, g, { cast: false });
   for (const y of [0.62, 1.08]) add(cyl(0.055, 0.055, 14.6, 10), flat('#159a8c', 0.55), 0, y, 0.75, g).rotation.z = Math.PI / 2;
   for (let i = 0; i < 9; i++) add(cyl(0.06, 0.06, 1.16, 10), flat('#0f7a6e', 0.55), -7 + i * 1.75, 0.58, 0.75, g);
-  capsuleCity(g, [[-6.5, -7.5, 1.15, '#ffffff', '#e8762b'], [-3.6, -9.5, 0.95, '#d8f2ee', '#159a8c'],
-    [4.2, -8.5, 1.05, '#ffffff', '#ffd94e']]);
-  put(g, clockTower(1.35), -5.1, 0, -11);
-  put(g, dragon3D(2.3), 8.6, 0, -13.5, -0.4);
+  capsuleCity(g, [[-4.6, -7.5, 1.15, '#ffffff', '#e8762b'], [-1.8, -9.5, 0.95, '#d8f2ee', '#159a8c'],
+    [2.6, -8.5, 1.05, '#ffffff', '#ffd94e']]);
+  put(g, clockTower(1.35), -3.4, 0, -11);
+  put(g, dragon3D(2.3), 6.8, 0, -12.5, -0.4);
   put(g, turbine3D(1.5, 1.2), -10.5, 0, -10);
   put(g, turbine3D(1.25, 1.4), 12.5, 0, -9);
   for (const [x, z, s] of [[-9, -4, 1.6], [9.5, -4.5, 1.7], [-12, -7, 2.0], [13, -6, 1.9]])
@@ -1021,8 +1021,8 @@ function interiorClean(name, wallCol, floorCol, signLines, signBg, signFg) {
     bushM.scale.y = 0.85;
   }
   // SATU papan besar utuh di tengah atas
-  add(box(5.9, 1.55, 0.14), flat('#24365e', 0.7), 0, 7.05, -5.14, g, { cast: false });
-  sign(g, signLines, 5.6, 1.3, 0, 7.05, -5.04, { bg: signBg, fg: signFg, border: '#ffd94e' });
+  add(box(5.3, 1.4, 0.14), flat('#24365e', 0.7), 0, 6.55, -5.14, g, { cast: false });
+  sign(g, signLines, 5.0, 1.18, 0, 6.55, -5.04, { bg: signBg, fg: signFg, border: '#ffd94e' });
   const rug = add(cyl(2.5, 2.5, 0.035, 36), flat('#e86a9a', 0.95), 0, 0.02, 0.9, g, { cast: false });
   rug.scale.z = 0.68;
   const rug2 = add(cyl(1.9, 1.9, 0.04, 36), flat('#fdf0dc', 0.95), 0, 0.03, 0.9, g, { cast: false });
@@ -1110,12 +1110,12 @@ function buildWeather() {
 }
 function buildArchive() {
   const g = interiorClean('archive', '#f2e8dc', '#cbb490', ['ARCHIVE 900'], '#24365e', '#ffd94e');
-  put(g, archive3D(2.0), -0.4, 0, -3.1);
+  put(g, archive3D(1.9), 0, 0, -3.1);
   for (const sd of [-1, 1]) {
-    add(box(1.15, 2.5, 0.55), flat('#7a5230', 0.9), sd * 4.35, 1.25, -4.15, g);
+    add(box(1.15, 2.5, 0.55), flat('#7a5230', 0.9), sd * 3.65, 1.25, -4.15, g);
     const cols = ['#e2453c', '#ffd94e', '#43a047', '#3fa8d8', '#7a5fd0', '#e8762b'];
     for (let sh = 0; sh < 4; sh++) for (let i = 0; i < 4; i++)
-      add(box(0.20, 0.46, 0.38), flat(cols[(i + sh * 2) % 6], 0.8), sd * 4.35 - 0.38 + i * 0.26, 0.42 + sh * 0.58, -3.85, g, { cast: false });
+      add(box(0.20, 0.46, 0.38), flat(cols[(i + sh * 2) % 6], 0.8), sd * 3.65 - 0.38 + i * 0.26, 0.42 + sh * 0.58, -3.85, g, { cast: false });
   }
   const cat = put(g, catPudding(0.9), 2.15, 0, 1.15, -0.4);
   vis(cat, ['clinic', 'machine', 'patient']);
@@ -1123,10 +1123,10 @@ function buildArchive() {
 }
 function buildHome() {
   const g = interiorClean('home', '#fdeeda', '#d8b890', ['SNORE HOME'], '#e8762b', '#ffffff');
-  const fan = put(g, fanUnit3D(1.75), -3.3, 0, -2.6, 0.25);
+  const fan = put(g, fanUnit3D(1.65), -2.65, 0, -2.6, 0.25);
   vis(fan, ['soup3', 'fan']);
   // tempat tidur Pudding + gir ditemukan
-  const bedSet = grp(g, 3.15, 0, -1.9);
+  const bedSet = grp(g, 2.55, 0, -1.9);
   const bed = add(cyl(1.05, 1.15, 0.42, 28), flat('#e86a9a', 0.9), 0, 0.21, 0, bedSet);
   add(cyl(0.82, 0.82, 0.20, 28), flat('#fdf0dc', 0.95), 0, 0.46, 0, bedSet, { cast: false });
   const gear = gear3D(0.95); gear.position.set(0.25, 0.78, 0.35); gear.rotation.x = -0.5; bedSet.add(gear);

@@ -35,30 +35,30 @@ export const lightFor = (S, f = 99999) => { const cur = { ...LIGHTS[S.light] };
 // interior simetris tableau. Gerak dari karakter/mesin/lanskap, bukan kamera.
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',     0.00, 3.24, 'valley',   'day',    [0, 3.4, -2.5], { r: [28.5, 27.8], ang: [0, -1.5], h: [8.6, 8.4], fov: [47, 47] }),
+  SH('hook',     0.00, 3.24, 'valley',   'day',    [0, 3.4, -2.5], { r: [24.5, 24], ang: [0, -1.5], h: [7.4, 7.3], fov: [47, 47] }),
   SH('hook2',    3.31, 6.16, 'valley',   'day',    [1.2, 2.5, -3.0], { r: [19, 18.6], ang: [-7, -8], h: [5.2, 5.1], fov: [45, 45] }),
   SH('twist',    6.23, 9.11, 'valley',   'day',    [0, 3.2, -2.5], { r: [22.5, 22], ang: [6, 5], h: [7.2, 7.1], fov: [46, 46] }),
   SH('hats',     9.18, 12.05, 'valley',  'golden', [0, 3.0, -2.0], { r: [24, 23.5], ang: [-4, -5], h: [6.4, 6.3], fov: [46, 46] }),
   SH('library',  12.12, 15.36, 'valley', 'golden', [0.6, 2.7, -2.5], { r: [20.5, 20], ang: [8, 7], h: [5.6, 5.5], fov: [45, 45] }),
   SH('milo',     15.43, 18.28, 'plaza',  'day',    [0, 1.55, 0.6], { r: [7.8, 7.55], ang: [0, 0], h: [2.7, 2.65], fov: [44, 44] }),
-  SH('tiny',     18.35, 21.20, 'overlook', 'day',  [0, 2.3, -1.0], { r: [9.6, 9.4], ang: [0, 1.5], h: [3.6, 3.55], fov: [45, 45] }),
+  SH('tiny',     18.35, 21.20, 'overlook', 'day',  [0, 2.3, -1.0], { r: [10.6, 10.4], ang: [0, 1.5], h: [3.6, 3.55], fov: [45, 45] }),
   SH('market',   21.27, 24.12, 'laundry', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
-  SH('market2',  24.19, 27.04, 'laundry', 'indoor', [0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('market2',  24.19, 27.04, 'laundry', 'indoor', [0.3, 2.5, -0.8], { r: [10.6, 10.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
   SH('soup',     27.11, 29.96, 'bakery', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
-  SH('soup2',    30.03, 32.88, 'bakery', 'indoor', [-0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('soup2',    30.03, 32.88, 'bakery', 'indoor', [-0.3, 2.5, -0.8], { r: [10.6, 10.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
   SH('queue',    32.95, 36.19, 'plaza',  'day',    [0, 2.9, -1.5], { r: [16.5, 16.1], ang: [-3, -4], h: [6.2, 6.1], fov: [46, 46] }),
   SH('queue2',   36.26, 39.11, 'plaza',  'day',    [0.4, 1.6, 0.4], { r: [8.2, 8.0], ang: [4, 3.5], h: [2.8, 2.75], fov: [44, 44] }),
   SH('school',   39.18, 42.03, 'school', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
-  SH('school2',  42.10, 44.95, 'school', 'indoor', [0.5, 2.5, -0.8], { r: [9.6, 9.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('school2',  42.10, 44.95, 'school', 'indoor', [0.5, 2.5, -0.8], { r: [10.6, 10.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
   SH('rally',    45.02, 47.87, 'weather', 'indoor', [0, 2.8, -1.4], { r: [11.4, 11.15], ang: [0, 0], h: [3.55, 3.5], fov: [44, 44] }),
-  SH('library2', 47.94, 50.79, 'valley', 'golden', [1.0, 2.6, -3.0], { r: [17.5, 17.1], ang: [-6, -7], h: [4.9, 4.85], fov: [45, 45] }),
+  SH('library2', 47.94, 50.79, 'valley', 'golden', [1.7, 2.7, -3.0], { r: [16.5, 16.1], ang: [-6, -7], h: [4.9, 4.85], fov: [45, 45] }),
   SH('broke',    50.86, 53.71, 'plaza',  'golden', [0, 1.6, 0.4], { r: [8.6, 8.4], ang: [-4, -3.5], h: [2.9, 2.85], fov: [44, 44] }),
   SH('office',   53.78, 56.63, 'valley', 'day',    [-0.6, 2.9, -1.5], { r: [20.5, 20.1], ang: [5, 4], h: [6.0, 5.9], fov: [46, 46] }),
   SH('fired',    56.70, 59.55, 'valley', 'day',    [1.2, 2.6, -3.0], { r: [18, 17.6], ang: [-8, -9], h: [5.0, 4.95], fov: [45, 45] }),
   SH('idea',     59.62, 62.50, 'valley', 'day',    [1.2, 3.0, -1.0], { r: [24.5, 24], ang: [3, 2], h: [7.4, 7.3], fov: [46, 46] }),
   SH('clinic',   62.57, 65.42, 'archive', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
-  SH('machine',  65.49, 68.34, 'archive', 'indoor', [-0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
-  SH('patient',  68.41, 71.26, 'archive', 'indoor', [0.3, 2.3, -0.4], { r: [8.6, 8.4], ang: [-4, -5], h: [2.9, 2.85], fov: [44, 44] }),
+  SH('machine',  65.49, 68.34, 'archive', 'indoor', [-0.3, 2.5, -0.8], { r: [10.6, 10.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('patient',  68.41, 71.26, 'archive', 'indoor', [0.3, 2.3, -0.4], { r: [9.8, 9.6], ang: [-4, -5], h: [3.1, 3.05], fov: [44, 44] }),
   SH('result',   71.33, 74.20, 'valley', 'day',    [2.2, 2.5, 0], { r: [16.5, 16.1], ang: [6, 5], h: [5.4, 5.3], fov: [45, 45] }),
   SH('rich',     74.27, 77.12, 'valley', 'golden', [-1.2, 3.0, -2.0], { r: [21.5, 21], ang: [-5, -6], h: [6.6, 6.5], fov: [46, 46] }),
   SH('lonely',   77.19, 80.04, 'valley', 'golden', [-3.6, 2.6, -0.6], { r: [13.5, 13.2], ang: [7, 6], h: [4.2, 4.15], fov: [45, 45] }),
@@ -68,7 +68,7 @@ export const SHOTS = [
   SH('fine',     88.87, 91.72, 'plaza',  'day',    [0, 1.55, 0.6], { r: [8.0, 7.8], ang: [0, 1], h: [2.75, 2.7], fov: [44, 44] }),
   SH('soup3',    91.79, 94.64, 'home',   'indoor', [-0.6, 2.5, -0.8], { r: [10.6, 10.35], ang: [4, 5], h: [3.35, 3.3], fov: [44, 44] }),
   SH('laugh',    94.71, 97.56, 'plaza',  'day',    [0, 2.2, -0.8], { r: [13.5, 13.2], ang: [0, -1.5], h: [4.6, 4.55], fov: [45, 45] }),
-  SH('callback', 97.63, 101.23, 'valley', 'golden', [0, 3.4, -2.5], { r: [28.5, 27.8], ang: [0, 1.5], h: [8.6, 8.4], fov: [47, 47] }),
+  SH('callback', 97.63, 101.23, 'valley', 'golden', [0, 3.4, -2.5], { r: [24.5, 24], ang: [0, 1.5], h: [7.4, 7.3], fov: [47, 47] }),
   SH('fan',      101.30, 104.18, 'home', 'indoor', [-0.8, 2.4, -0.8], { r: [10.2, 10.0], ang: [-5, -6], h: [3.25, 3.2], fov: [44, 44] }),
   SH('cta',      104.25, 107.13, 'plaza', 'day',   [0, 1.55, 0.6], { r: [7.8, 7.55], ang: [0, 0], h: [2.7, 2.65], fov: [44, 44] }),
 ];
@@ -155,7 +155,7 @@ function castAt(S, f) {
     case 'soup2': ezra(0.9, 0.7, { expr: 'smile', s: 1.08, R: 'holdUp', L: 'hip' });
       wren(-1.2, 0.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
     case 'queue': ezra(-1.6, 2.6, { expr: 'grin', s: 1.05, R: 'up', L: 'point' });
-      wren(0.2, 3.0, { expr: 'shock', L: 'up', R: 'up', blink: 0 }); line(6, 0.4, 11); break;
+      wren(0.2, 3.0, { expr: 'shock', L: 'up', R: 'up', blink: 0 }); line(6, 0.4, 9); break;
     case 'queue2': wren(1.15, 0.8, { expr: 'laugh', s: 1.1, R: 'holdUp', L: 'up', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
       ezra(-0.9, 0.6, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
     case 'school': A.push(['student', -0.9, 0.7, { expr: 'nervous', s: 1.15, R: 'holdUp', look: 0.4 }]);
@@ -164,9 +164,9 @@ function castAt(S, f) {
     case 'school2': A.push(['student', 0.1, 0.8, { expr: 'shock', s: 1.25, L: 'up', R: 'up', blink: 0 }]);
       ezra(-2.1, 0.3, { expr: 'laugh', R: 'point', look: 0.6 });
       ex(1, 2.2, 0.1, { expr: 'shock', L: 'mouth', R: 'mouth' }); break;
-    case 'rally': mayor(0, -0.55, { expr: 'grin', s: 1.12, R: 'up', L: 'point' });
-      ezra(-2.5, 0.9, { expr: 'shock', L: 'mouth', look: 0.5 });
-      wren(2.5, 0.9, { expr: 'shock', R: 'mouth', look: -0.5, blink: 0 }); break;
+    case 'rally': mayor(0, 0.15, { expr: 'grin', s: 1.12, R: 'up', L: 'point' });
+      ezra(-1.95, 0.9, { expr: 'shock', L: 'mouth', look: 0.5 });
+      wren(1.95, 0.9, { expr: 'shock', R: 'mouth', look: -0.5, blink: 0 }); break;
     case 'library2': ezra(-0.6, 4.2, { expr: 'shock', s: 1.08, L: 'mouth', R: 'point', blink: 0 });
       wren(1.1, 4.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
     case 'broke': wren(1.15, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'point', blink: 0 });
@@ -184,7 +184,7 @@ function castAt(S, f) {
     case 'patient': wren(1.05, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'mouth', blink: 0 });
       ezra(-1.05, 0.6, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
     case 'result': ezra(-1.6, 4.3, { expr: 'grin', s: 1.05, R: 'point', L: 'hip', look: 0.6 });
-      ex(7, 4.4, 1.35, { expr: 'neutral', s: 1.0, L: 'mouth', R: 'holdUp' });
+      ex(7, 5.9, 2.1, { expr: 'neutral', s: 1.05, L: 'mouth', R: 'holdUp' });
       wren(0.1, 4.6, { expr: 'laugh', L: 'mouth' }); break;
     case 'rich': ezra(-1.4, 4.7, { expr: 'grin', s: 1.05, R: 'up', L: 'point' });
       wren(0.3, 5.0, { expr: 'shock', L: 'mouth', R: 'wave' }); line(5, 2.0, 11); break;
