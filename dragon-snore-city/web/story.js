@@ -1,8 +1,8 @@
 // Video 491 dragon-snore-city UJI formula Gremozy + kamera/dunia referensi kecuali karakter
 // 36 shot hard-cut slow-push, kota kapsul toy-like, TANPA MUSIK, caption Anton 0,00dtk.
 export const FPS = 30, TOTAL = 3221;
-export const SETX = { street: 0, school: 60, market: 120, rally: 180, home: 240, office: 300,
-  clinic: 360, clinicout: 420, mansion: 480, sky: 540 };
+export const SETX = { valley: 0, plaza: 90, overlook: 180, laundry: 270, bakery: 360,
+  school: 450, weather: 540, archive: 630, home: 720 };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 const lerp = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
@@ -13,11 +13,11 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 75, fogFar: 540, skyTop: '#2f7fe0', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 30, rimI: 1.15, bounceI: 0.4 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 70, fogFar: 520, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 30, rimI: 1.25, bounceI: 0.45 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 16, rimI: 0.95, bounceI: 0.55 },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 16, rimI: 1.0, bounceI: 0.5 },
+  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 26, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 const _hexLerp = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
   const ch = (sh) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * t);
@@ -28,224 +28,201 @@ export const lightFor = (S, f = 99999) => { const cur = { ...LIGHTS[S.light] };
   for (const k of Object.keys(cur)) { if (typeof cur[k] === 'number' && typeof prev[k] === 'number') out[k] = lerp(prev[k], cur[k], t);
     else if (typeof cur[k] === 'string' && cur[k][0] === '#' && prev[k] && prev[k][0] === '#') out[k] = _hexLerp(prev[k], cur[k], t); }
   return out; };
+// ===== SHOT PLAN REFERENSI (perbaikan 19 Des 2026) =====
+// Kamera DIAM / push-orbit SANGAT pelan, hard cut tiap gag 3-5 dtk.
+// TIDAK ada flight, dutch/miring, goyang, zoom agresif, whip transition.
+// Framing baku: extreme-wide skala / medium frontal trio plaza / rear-view overlook /
+// interior simetris tableau. Gerak dari karakter/mesin/lanskap, bukan kamera.
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',0.00,3.24,'street','day',[0,1.80,0.35],{r:[5.9,5.65],ang:[-9,-6],h:[2.05,2.0],fov:[43,42]}),
-  SH('hook2',3.31,6.16,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('twist',6.23,9.11,'street','day',[0,1.7,-0.6],{r:[9.7,9.3],ang:[-5,-2],h:[4.6,4.4],fov:[48,47]}),
-  SH('hats',9.18,12.05,'street','golden',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
-  SH('library',12.12,15.36,'street','golden',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
-  SH('milo',15.43,18.28,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('tiny',18.35,21.20,'street','day',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
-  SH('market',21.27,24.12,'market','day',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('market2',24.19,27.04,'market','day',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('soup',27.11,29.96,'home','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('soup',30.03,32.88,'home','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('queue',32.95,36.19,'clinicout','day',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
-  SH('queue2',36.26,39.11,'clinicout','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('school',39.18,42.03,'school','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('school2',42.10,44.95,'school','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('rally',45.02,47.87,'rally','day',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
-  SH('library2',47.94,50.79,'street','golden',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
-  SH('broke',50.86,53.71,'street','golden',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('office',53.78,56.63,'office','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('fired',56.70,59.55,'office','indoor',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('idea',59.62,62.50,'street','day',[0,1.7,-0.6],{r:[9.7,9.3],ang:[-5,-2],h:[4.6,4.4],fov:[48,47]}),
-  SH('clinic',62.57,65.42,'clinic','clinic',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('machine',65.49,68.34,'clinic','clinic',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('patient',68.41,71.26,'clinic','clinic',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
-  SH('result',71.33,74.20,'clinic','clinic',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('rich',74.27,77.12,'mansion','golden',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
-  SH('lonely',77.19,80.04,'mansion','golden',[0,1.9,-0.4],{r:[8.3,8.0],ang:[-7,-4],h:[2.8,2.7],fov:[47,46]}),
-  SH('rich2',80.11,82.96,'clinic','clinic',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('rich3',83.03,85.88,'clinic','clinic',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
-  SH('wings',85.95,88.80,'clinic','clinic',[0,1.85,-0.3],{r:[7.9,7.6],ang:[10,7],h:[2.5,2.4],fov:[46,45]}),
-  SH('fine',88.87,91.72,'clinic','clinic',[-0.2,1.55,0.5],{r:[3.55,3.38],ang:[5,3],h:[1.62,1.6],fov:[42,41]}),
-  SH('soup',91.79,94.64,'home','indoor',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]}),
-  SH('laugh',94.71,97.56,'home','indoor',[0,1.5,-0.2],{r:[6.9,6.65],ang:[1,-1],h:[1.95,1.9],fov:[45,44]}),
-  SH('callback',97.63,101.23,'street','golden',[0,1.80,0.35],{r:[5.9,5.65],ang:[-9,-6],h:[2.05,2.0],fov:[43,42]}),
-  SH('library',101.30,104.18,'street','golden',[0.2,1.45,0.3],{r:[5.3,5.05],ang:[-13,-10],h:[1.85,1.8],fov:[44,43]}),
-  SH('cta',104.25,107.13,'street','day',[0,1.45,0.45],{r:[5.5,5.25],ang:[7,4],h:[1.75,1.7],fov:[44,43]})
+  SH('hook',     0.00, 3.24, 'valley',   'day',    [0, 3.4, -2.5], { r: [28.5, 27.8], ang: [0, -1.5], h: [8.6, 8.4], fov: [47, 47] }),
+  SH('hook2',    3.31, 6.16, 'valley',   'day',    [1.2, 2.5, -3.0], { r: [19, 18.6], ang: [-7, -8], h: [5.2, 5.1], fov: [45, 45] }),
+  SH('twist',    6.23, 9.11, 'valley',   'day',    [0, 3.2, -2.5], { r: [22.5, 22], ang: [6, 5], h: [7.2, 7.1], fov: [46, 46] }),
+  SH('hats',     9.18, 12.05, 'valley',  'golden', [0, 3.0, -2.0], { r: [24, 23.5], ang: [-4, -5], h: [6.4, 6.3], fov: [46, 46] }),
+  SH('library',  12.12, 15.36, 'valley', 'golden', [0.6, 2.7, -2.5], { r: [20.5, 20], ang: [8, 7], h: [5.6, 5.5], fov: [45, 45] }),
+  SH('milo',     15.43, 18.28, 'plaza',  'day',    [0, 1.55, 0.6], { r: [7.8, 7.55], ang: [0, 0], h: [2.7, 2.65], fov: [44, 44] }),
+  SH('tiny',     18.35, 21.20, 'overlook', 'day',  [0, 2.3, -1.0], { r: [9.6, 9.4], ang: [0, 1.5], h: [3.6, 3.55], fov: [45, 45] }),
+  SH('market',   21.27, 24.12, 'laundry', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
+  SH('market2',  24.19, 27.04, 'laundry', 'indoor', [0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('soup',     27.11, 29.96, 'bakery', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
+  SH('soup2',    30.03, 32.88, 'bakery', 'indoor', [-0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('queue',    32.95, 36.19, 'plaza',  'day',    [0, 2.9, -1.5], { r: [16.5, 16.1], ang: [-3, -4], h: [6.2, 6.1], fov: [46, 46] }),
+  SH('queue2',   36.26, 39.11, 'plaza',  'day',    [0.4, 1.6, 0.4], { r: [8.2, 8.0], ang: [4, 3.5], h: [2.8, 2.75], fov: [44, 44] }),
+  SH('school',   39.18, 42.03, 'school', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
+  SH('school2',  42.10, 44.95, 'school', 'indoor', [0.5, 2.5, -0.8], { r: [9.6, 9.4], ang: [-5, -6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('rally',    45.02, 47.87, 'weather', 'indoor', [0, 2.8, -1.4], { r: [11.4, 11.15], ang: [0, 0], h: [3.55, 3.5], fov: [44, 44] }),
+  SH('library2', 47.94, 50.79, 'valley', 'golden', [1.0, 2.6, -3.0], { r: [17.5, 17.1], ang: [-6, -7], h: [4.9, 4.85], fov: [45, 45] }),
+  SH('broke',    50.86, 53.71, 'plaza',  'golden', [0, 1.6, 0.4], { r: [8.6, 8.4], ang: [-4, -3.5], h: [2.9, 2.85], fov: [44, 44] }),
+  SH('office',   53.78, 56.63, 'valley', 'day',    [-0.6, 2.9, -1.5], { r: [20.5, 20.1], ang: [5, 4], h: [6.0, 5.9], fov: [46, 46] }),
+  SH('fired',    56.70, 59.55, 'valley', 'day',    [1.2, 2.6, -3.0], { r: [18, 17.6], ang: [-8, -9], h: [5.0, 4.95], fov: [45, 45] }),
+  SH('idea',     59.62, 62.50, 'valley', 'day',    [1.2, 3.0, -1.0], { r: [24.5, 24], ang: [3, 2], h: [7.4, 7.3], fov: [46, 46] }),
+  SH('clinic',   62.57, 65.42, 'archive', 'indoor', [0, 2.75, -1.2], { r: [11.2, 10.95], ang: [0, 0], h: [3.5, 3.45], fov: [44, 44] }),
+  SH('machine',  65.49, 68.34, 'archive', 'indoor', [-0.3, 2.5, -0.8], { r: [9.6, 9.4], ang: [5, 6], h: [3.1, 3.05], fov: [44, 44] }),
+  SH('patient',  68.41, 71.26, 'archive', 'indoor', [0.3, 2.3, -0.4], { r: [8.6, 8.4], ang: [-4, -5], h: [2.9, 2.85], fov: [44, 44] }),
+  SH('result',   71.33, 74.20, 'valley', 'day',    [2.2, 2.5, 0], { r: [16.5, 16.1], ang: [6, 5], h: [5.4, 5.3], fov: [45, 45] }),
+  SH('rich',     74.27, 77.12, 'valley', 'golden', [-1.2, 3.0, -2.0], { r: [21.5, 21], ang: [-5, -6], h: [6.6, 6.5], fov: [46, 46] }),
+  SH('lonely',   77.19, 80.04, 'valley', 'golden', [-3.6, 2.6, -0.6], { r: [13.5, 13.2], ang: [7, 6], h: [4.2, 4.15], fov: [45, 45] }),
+  SH('rich2',    80.11, 82.96, 'home',   'indoor', [0.8, 2.4, -0.8], { r: [10.4, 10.15], ang: [-4, -5], h: [3.3, 3.25], fov: [44, 44] }),
+  SH('rich3',    83.03, 85.88, 'valley', 'golden', [-1.0, 2.9, -1.5], { r: [20.5, 20], ang: [4, 3], h: [6.2, 6.1], fov: [46, 46] }),
+  SH('wings',    85.95, 88.80, 'valley', 'golden', [0, 3.2, -2.5], { r: [24.5, 24], ang: [-3, -4], h: [7.2, 7.1], fov: [46, 46] }),
+  SH('fine',     88.87, 91.72, 'plaza',  'day',    [0, 1.55, 0.6], { r: [8.0, 7.8], ang: [0, 1], h: [2.75, 2.7], fov: [44, 44] }),
+  SH('soup3',    91.79, 94.64, 'home',   'indoor', [-0.6, 2.5, -0.8], { r: [10.6, 10.35], ang: [4, 5], h: [3.35, 3.3], fov: [44, 44] }),
+  SH('laugh',    94.71, 97.56, 'plaza',  'day',    [0, 2.2, -0.8], { r: [13.5, 13.2], ang: [0, -1.5], h: [4.6, 4.55], fov: [45, 45] }),
+  SH('callback', 97.63, 101.23, 'valley', 'golden', [0, 3.4, -2.5], { r: [28.5, 27.8], ang: [0, 1.5], h: [8.6, 8.4], fov: [47, 47] }),
+  SH('fan',      101.30, 104.18, 'home', 'indoor', [-0.8, 2.4, -0.8], { r: [10.2, 10.0], ang: [-5, -6], h: [3.25, 3.2], fov: [44, 44] }),
+  SH('cta',      104.25, 107.13, 'plaza', 'day',   [0, 1.55, 0.6], { r: [7.8, 7.55], ang: [0, 0], h: [2.7, 2.65], fov: [44, 44] }),
 ];
 export const shotAt = (f) => { let prev = SHOTS[0]; for (const s of SHOTS) { if (f >= s.a && f <= s.b) return s; if (s.b < f) prev = s; } return prev; };
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
-function camRaw(S, f) {
-  const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
+export const camAt = (f) => {
+  // Kamera referensi: diam total / push-orbit sangat pelan. Tanpa drift, bob, roll, whip.
+  const S = shotAt(f), t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
   const F = focusOf(S), c = S.cam;
   const r = lerp(c.r[0], c.r[1], t), ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
-  const drift = Math.sin(f * 0.021) * 0.015, bob = Math.sin(f * 0.017 + 1.3) * 0.010;
-  return { pos: [F[0] + Math.sin(ang) * r + drift, h + bob, F[2] + Math.cos(ang) * r],
-    look: [F[0] + Math.sin(f * 0.013) * 0.04, F[1] + Math.sin(f * 0.019) * 0.02, F[2]],
-    fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.15,
-    shadowAt: F };
-}
-export const camAt = (f) => {
-  const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 2; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
-  if (i > 0 && f - S.a < TRANS) {
-    const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
-    const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
-    const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
-    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
-      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
-  }
-  return c;
+  return { pos: [F[0] + Math.sin(ang) * r, h, F[2] + Math.cos(ang) * r],
+    look: F, fov: lerp(c.fov[0], c.fov[1], t), roll: 0, shadowAt: F };
 };
 export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
-  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
+  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: S.dof ?? 5, near: 1 }; };
 export const worldAt = (f) => { const S = shotAt(f);
   return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
-const MILO = { hat: 'cap', hatCol: '#e8762b', outfit: 'hoodie', top: '#159a8c', pants: '#24365e', shoes: '#3a2a1c' };
-const MILO_DOC = { hat: 'cap', hatCol: '#e8762b', outfit: 'hoodie', top: '#159a8c', pants: '#24365e', shoes: '#3a2a1c' };
-const NEIGH = { hat: 'cap', hatCol: '#e86a9a', outfit: 'tee', top: '#ffd94e', pants: '#7a5fd0', shoes: '#333' };
-const BOSS = { hat: 'fedora', hatCol: '#24222a', band: '#b8282b', outfit: 'suit', top: '#2b2f3d', shirt: '#f6f3ee', tie: '#b8282b', moustache: '#3a2a22', shoes: '#2b2118' };
-const STUDENT = { kid: true, hat: 'cap', hatCol: '#2e9a5c', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#e8762b', shoes: '#222' };
-const SELLER = { hat: 'straw', outfit: 'overalls', top: '#4f9a5c', pants: '#5d86b8', shoes: '#333' };
-const POLI = { hairStyle: 'hair', hair: '#c8c2b8', outfit: 'suit', top: '#1c3a6e', shirt: '#f6f3ee', tie: '#d92b2b', shoes: '#222' };
+
+// Karakter bean-head BERBADAN kita (pengecualian referensi): kepala putih besar,
+// badan pear, lengan/kaki noodle berisi, tangan mitten, sepatu menapak.
+const EZRA = { hat: 'cap', hatCol: '#e8762b', outfit: 'hoodie', top: '#159a8c', pants: '#24365e', shoes: '#e8762b' };
+const WREN = { hat: 'cap', hatCol: '#e86a9a', outfit: 'tee', top: '#ffd94e', pants: '#7a5fd0', shoes: '#333333' };
+const MAYOR = { hat: 'fedora', hatCol: '#24222a', band: '#b8282b', outfit: 'suit', top: '#2b2f3d', shirt: '#f6f3ee', tie: '#b8282b', moustache: '#3a2a22', shoes: '#2b2118' };
+const STUDENT = { kid: true, hat: 'cap', hatCol: '#2e9a5c', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#e8762b', shoes: '#222222' };
 const EXTRAS = [
-  { hairStyle: 'long', hair: '#c8c2b8', outfit: 'tee', top: '#e86a9a', pants: '#7a3a6a' },
-  { hairStyle: 'bun', hair: '#1e1714', outfit: 'suit', top: '#3f7a8c', shirt: '#fff', tie: '#e0a81c' },
-  { hat: 'straw', outfit: 'tee', top: '#e2453c', pants: '#3b5b9a' },
-  { hat: 'straw', outfit: 'hoodie', top: '#3fa8d8', pants: '#333a4a' },
-  { hat: 'fedora', hatCol: '#7a5230', band: '#159a8c', outfit: 'tee', top: '#f2f0ea', pants: '#24222a' },
-  { hairStyle: 'pigtails', hair: '#8a4a22', outfit: 'tee', top: '#4f9a5c', pants: '#e86a9a' },
-  { hat: 'straw', outfit: 'overalls', top: '#f2b733', pants: '#5d86b8' },
-  { hairStyle: 'curly', hair: '#241a14', outfit: 'hoodie', top: '#c0453e', pants: '#2e3a5c' },
-  { kid: true, hairStyle: 'pigtails', hair: '#2b211c', outfit: 'school', top: '#ffffff', pants: '#7a3a6a', backpack: '#3fa8d8' },
-  { kid: true, hat: 'cap', hatCol: '#d92b2b', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#2e9a5c' },
+  { hairStyle: 'long', hair: '#c8c2b8', outfit: 'tee', top: '#e86a9a', pants: '#7a3a6a', shoes: '#333333' },
+  { hairStyle: 'bun', hair: '#1e1714', outfit: 'suit', top: '#3f7a8c', shirt: '#ffffff', tie: '#e0a81c', shoes: '#222222' },
+  { hat: 'straw', outfit: 'tee', top: '#e2453c', pants: '#3b5b9a', shoes: '#333333' },
+  { hat: 'straw', outfit: 'hoodie', top: '#3fa8d8', pants: '#333a4a', shoes: '#222222' },
+  { hat: 'fedora', hatCol: '#7a5230', band: '#159a8c', outfit: 'tee', top: '#f2f0ea', pants: '#24222a', shoes: '#333333' },
+  { hairStyle: 'pigtails', hair: '#8a4a22', outfit: 'tee', top: '#4f9a5c', pants: '#e86a9a', shoes: '#333333' },
+  { hat: 'straw', outfit: 'overalls', top: '#f2b733', pants: '#5d86b8', shoes: '#333333' },
+  { hairStyle: 'curly', hair: '#241a14', outfit: 'hoodie', top: '#c0453e', pants: '#2e3a5c', shoes: '#222222' },
+  { kid: true, hairStyle: 'pigtails', hair: '#2b211c', outfit: 'school', top: '#ffffff', pants: '#7a3a6a', backpack: '#3fa8d8', shoes: '#222222' },
+  { kid: true, hat: 'cap', hatCol: '#d92b2b', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#2e9a5c', shoes: '#222222' },
 ];
 function actor(T, f, outfit, who, set, dx, dz, o = {}) {
   const seed = o.seed ?? 3;
   const talk = who ? talkAt(who, f) : 0;
-  const bob = o.blinkact ? Math.abs(Math.sin(f * 0.16 + seed)) * 0.035 : (o.bob ?? Math.abs(Math.sin(f * 0.09 + seed * 2.1)) * 0.018);
-  const opts = { expr: o.blinkact ? (Math.sin(f * 0.14 + seed) > 0 ? 'shock' : 'grin') : (o.expr || 'neutral'), look: o.look ?? 0, L: o.L || 'hang', R: o.blinkact ? 'point' : (o.R || 'hang'),
-    headTilt: q(o.blinkact ? -6 + Math.sin(f * 0.16 + seed) * 4 : (o.tilt ?? Math.sin(f * 0.05 + seed) * 2.2), 1), blink: o.blink ?? blinkAt(f, seed),
-    talk, pose: o.pose || 'stand', walk: o.walk, squash: o.squash || 0, weight: 1.38,
-    ear: 0.35, earFlap: 0 };
+  const bob = o.bob ?? Math.abs(Math.sin(f * 0.07 + seed * 2.1)) * 0.014;
+  const opts = { expr: o.expr || 'neutral', look: o.look ?? 0, L: o.L || 'hang', R: o.R || 'hang',
+    headTilt: q(o.tilt ?? Math.sin(f * 0.04 + seed) * 1.6, 1), blink: o.blink ?? blinkAt(f, seed),
+    talk, pose: o.pose || 'stand', walk: o.walk, squash: o.squash || 0, weight: 1.12,
+    ear: 0.32, earFlap: 0, back: !!o.back };
   const key = JSON.stringify([outfit, opts, o.flip || 0]);
   return { key, x: SETX[set] + dx, y: (o.ground ?? 0) + bob + (o.yOff || 0), z: dz, s: o.s || 1,
     ground: o.ground ?? 0, roll: o.roll || 0, order: o.order || 2, tint: o.tint,
-    draw: (p) => { const g = p.g; g.translate(300, 978); g.scale((o.flip ? -1 : 1) * 1.32, 1.32); T.rick(g, outfit, opts); } };
+    draw: (p) => { const g = p.g; g.translate(300, 978); g.scale((o.flip ? -1 : 1) * 1.5, 1.6); T.rick(g, outfit, opts); } };
 }
-const gest = (f, a, b, speed = 0.16, ph = 0) => ({ a, b, t: q(0.5 + 0.5 * Math.sin(f * speed + ph), 1) });
-const grow = (lt, from, to, delay = 0.3, dur = 0.95) => {
-  const t = smooth(clamp((lt - delay) / dur));
-  return lerp(from, to, t) + Math.sin(t * Math.PI) * 0.22 * Math.sign(to - from || 1);
-};
+const gest = (f, a, b, speed = 0.13, ph = 0) => ({ a, b, t: q(0.5 + 0.5 * Math.sin(f * speed + ph), 1) });
+
 function castAt(S, f) {
   const lt = (f - S.a) / FPS, k = clamp((f - S.a) / Math.max(1, S.b - S.a));
   const A = [];
-  const milo = (dx, dz, o = {}) => A.push(['milo', dx, dz, { ear: 0.35, ...o }]);
-  const doc = (dx, dz, o = {}) => A.push(['doc', dx, dz, { ear: 0.35, ...o }]);
-  const neigh = (dx, dz, o = {}) => A.push(['neigh', dx, dz, { ear: 0.35, ...o }]);
-  const boss = (dx, dz, o = {}) => A.push(['boss', dx, dz, { ear: 0.35, ...o }]);
-  const ex = (i, dx, dz, o = {}) => A.push(['ex' + i, dx, dz, { ear: 0.35, ...o }]);
-  const crowd = (n, z0 = -0.6, spread = 5.6, ear = 0.35) => {
-    for (let i = 0; i < n; i++) ex(i % 10, -spread / 2 + i * (spread / Math.max(1, n - 1)), z0 - (i % 3) * 0.55,
-      { expr: i % 3 ? 'smile' : 'shock', ear: 0.35, s: 0.92 + (i % 3) * 0.05,
-        R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth', bob: Math.abs(Math.sin(f * 0.16 + i * 1.7)) * 0.045 });
-  };
+  const ezra = (dx, dz, o = {}) => A.push(['ezra', dx, dz, o]);
+  const wren = (dx, dz, o = {}) => A.push(['wren', dx, dz, o]);
+  const mayor = (dx, dz, o = {}) => A.push(['mayor', dx, dz, o]);
+  const ex = (i, dx, dz, o = {}) => A.push(['ex' + i, dx, dz, o]);
+  const line = (n, z, spread, o = {}) => { for (let i = 0; i < n; i++)
+    ex(i % 10, -spread / 2 + i * (spread / Math.max(1, n - 1)), z - (i % 2) * 0.7,
+      { expr: i % 3 ? 'smile' : 'shock', s: 0.96, R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth',
+        bob: Math.abs(Math.sin(f * 0.13 + i * 1.7)) * 0.035, ...o }); };
   switch (S.id) {
-    case 'hook': milo(-0.38, 1.05, { walk: (f % 36) / 36, expr: 'shock', s: 1.12, R: 'point', L: 'hip', blinkact: true, blink: 0 });
-      neigh(0.68, 0.45, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'holdUp', look: -0.4 }); break;
-    case 'hook2': milo(-0.75, 0.7, { walk: (f % 36) / 36, expr: 'grin', R: gest(f, 'point', 'up', 0.14), L: 'hip', blinkact: true });
-      neigh(0.85, 0.3, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); ex(2, 2.1, -0.7, { ear: 0.35 }); break;
-    case 'twist': neigh(0.45, 0.5, { expr: 'shock', ear: 0.35, L: 'up', R: 'up', blink: 0, bob: Math.abs(Math.sin(f * 0.3)) * 0.06 });
-      milo(-1.15, 0.1, { expr: 'laugh', R: 'point', L: 'hip', look: 0.6 }); break;
-    case 'because': milo(-0.7, 0.5, { walk: (f % 36) / 36, expr: 'smirk', R: 'point', L: 'hip', look: 0.3 });
-      neigh(0.8, 0.25, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang' }); crowd(4, -1.5, 6.4, 1.7); break;
-    case 'school': A.push(['student', -0.35, 0.25, { expr: 'nervous', ear: 0.35, s: 1.18, R: 'holdUp', L: 'hang', look: 0.4 }]);
-      ex(1, 1.05, -0.35, { expr: 'stern', ear: 0.35, L: 'cross', R: 'point', look: -0.5 });
-      ex(8, -1.75, -0.6, { expr: 'shock', ear: 0.35, s: 1.1, L: 'mouth' }); ex(9, 2.15, -0.8, { expr: 'laugh', ear: 0.35, s: 1.1, R: 'point' }); break;
-    case 'school2': A.push(['student', 0, 0.35, { expr: 'shock', ear: 0.35, earFlap: 0, s: 1.32, L: 'up', R: 'up', blink: 0 }]);
-      milo(-1.9, -0.2, { expr: 'laugh', R: 'point', look: 0.6 }); ex(1, 1.85, -0.5, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth' });
-      ex(8, -3.1, -1.1, { expr: 'shock', ear: 0.35, s: 1.1 }); ex(9, 3.15, -1.15, { expr: 'laugh', ear: 0.35, s: 1.1, R: 'up' }); break;
-    case 'market': A.push(['seller', -0.55, -0.5, { expr: 'grin', ear: 0.35, R: 'holdUp', L: 'wave', look: 0.3 }]);
-      milo(0.95, 0.45, { expr: 'think', L: 'chin', R: 'cross', look: -0.5 }); ex(2, 2.25, -0.5, { ear: 0.35 }); ex(5, -2.35, -0.4, { ear: 0.35 }); break;
-    case 'market2': A.push(['seller', 0.25, 0, { expr: 'shock', ear: 0.35, earFlap: 0, L: 'up', R: 'up', blink: 0 }]);
-      milo(-1.35, 0.35, { expr: 'laugh', R: 'point', look: 0.6 }); ex(2, 1.85, -0.6, { expr: 'laugh', ear: 0.35, R: 'wave' }); break;
-    case 'rally': A.push(['poli', -0.4, -0.85, { expr: 'grin', ear: 0.35, ground: 0.72, R: 'up', L: 'point', s: 1.05 }]);
-      milo(1.25, 0.55, { expr: 'shock', L: 'mouth', look: -0.5 }); crowd(5, 1.15, 6.8, 1.6); break;
-    case 'rally2': A.push(['poli', -0.4, -0.85, { expr: 'shock', ear: 0.35, earFlap: 0, ground: 0.72, L: 'up', R: 'up', blink: 0, s: 1.05 }]);
-      milo(1.45, 0.6, { expr: 'laugh', R: 'point', look: -0.6 }); crowd(6, 1.2, 7.6, 1.8); break;
-    case 'hats': milo(-0.4, 0.7, { expr: 'grin', R: gest(f, 'wave', 'point', 0.15), L: 'hip' }); crowd(7, -0.7, 8.6, 2.0); break;
-    case 'hats2': neigh(0.5, 0.4, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hip', tilt: -5 });
-      milo(-0.95, 0.55, { expr: 'smirk', R: 'point', L: 'hip', look: 0.6 }); break;
-    case 'milo': milo(-0.35, 0.55, { expr: 'grin', s: 1.06, R: 'thumb', L: 'hip', look: 0.15 });
-      neigh(1.15, -0.1, { expr: 'shock', ear: 0.35, L: 'mouth', s: 0.94 }); ex(3, -2.2, -0.7, { ear: 0.35 }); break;
-    case 'tiny': milo(-0.3, 0.55, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', tilt: 5, s: 1.08 });
-      neigh(1.0, 0, { expr: 'laugh', ear: 0.35, R: 'point', look: -0.6, s: 0.95 }); break;
-    case 'soup': neigh(0.95, -0.2, { expr: 'smirk', ear: 0.35, R: gest(f, 'point', 'hold', 0.18), look: -0.5 });
-      milo(-0.75, 0.35, { expr: 'nervous', L: 'hold', R: 'hold', look: 0.4 }); ex(0, -2.15, -0.7, { expr: 'smile', ear: 0.35, R: 'wave' }); break;
-    case 'soup2': milo(-0.45, 0.4, { expr: 'nervous', R: 'holdUp', L: 'hang', look: -0.5 });
-      ex(0, -1.95, -0.55, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 });
-      neigh(1.15, -0.15, { expr: 'shock', ear: 0.35, L: 'mouth' }); break;
-    case 'library': neigh(0.65, 0.25, { expr: 'nervous', ear: 0.35, R: 'point', L: 'mouth', look: -0.5 });
-      milo(-0.95, 0.45, { expr: 'think', L: 'chin', R: 'cross', look: 0.5 }); ex(4, 2.3, -0.8, { ear: 0.35 }); break;
-    case 'library2': milo(-0.55, 0.55, { expr: 'smirk', R: 'point', L: 'hip', blinkact: true });
-      neigh(0.95, 0.15, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'holdUp', blink: 0 }); break;
-    case 'office': boss(0.75, -0.55, { expr: 'stern', ear: 0.35, R: 'point', L: 'hip', look: -0.5 });
-      milo(-0.95, 0.3, { expr: 'nervous', L: 'hold', R: 'hold', look: 0.5 }); ex(7, 2.4, -1.0, { ear: 0.35 }); break;
-    case 'office2': milo(-0.5, 0.4, { expr: 'nervous', R: 'holdUp', L: 'hang', look: 0.5 });
-      boss(1.05, -0.35, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break;
-    case 'fired': boss(0.55, -0.2, { expr: 'angry', ear: 0.35, earFlap: 0, R: 'point', L: 'hip', look: -0.6, s: 1.06 });
-      milo(-1.05, 0.45, { expr: 'shock', L: 'mouth', R: 'hang', blink: 0, yOff: -smooth(clamp((lt - 0.9) / 0.7)) * 0.12 }); break;
-    case 'broke': milo(-0.3, 0.65, { expr: 'bored', ear: 0.35, L: 'hang', R: 'hang', tilt: 6, walk: (f % 60) / 60, bob: 0.01 });
-      neigh(1.7, -0.4, { expr: 'smile', ear: 0.35, R: 'wave', s: 0.94 }); crowd(3, -1.7, 7.5, 1.9); break;
-    case 'idea': milo(-0.4, 0.75, { expr: 'think', L: 'chin', R: 'point', look: 0.3 }); crowd(7, -0.8, 9.2, 2.1); break;
-    case 'idea2': milo(-0.35, 0.55, { expr: 'grin', ear: 0.35, R: 'up', L: 'point', bob: Math.abs(Math.sin(f * 0.26)) * 0.07, blink: 0 });
-      neigh(1.15, 0, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth' }); break;
-    case 'clinic': doc(-0.5, 0.35, { walk: (f % 36) / 36, expr: 'grin', R: gest(f, 'wave', 'point', 0.16), L: 'hip', blinkact: true });
-      neigh(0.95, -0.15, { expr: 'nervous', ear: 0.35, L: 'mouth' }); ex(2, 2.35, -0.8, { ear: 0.35 }); ex(6, -2.5, -0.8, { ear: 0.35 }); break;
-    case 'machine': doc(-0.8, 0.3, { walk: (f % 36) / 36, expr: 'grin', R: 'point', L: 'holdUp', look: 0.5 });
-      neigh(0.85, -0.1, { expr: 'nervous', ear: 0.35, pose: 'sit', ground: 0.78, L: 'hang', R: 'hang', bob: 0 }); break;
-    case 'patient': neigh(0.55, 0.3, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'point', look: -0.5 });
-      doc(-0.8, 0.45, { expr: 'smile', R: 'thumb', L: 'hip', look: 0.5 }); break;
-    case 'result': neigh(0.45, 0.35, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0,
-        bob: Math.abs(Math.sin(f * 0.28)) * 0.06 });
-      doc(-0.85, 0.4, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
-    case 'queue': doc(-0.5, 0.9, { expr: 'grin', R: 'wave', L: 'hip' }); crowd(8, -0.5, 10.5, 2.1); break;
-    case 'queue2': doc(0, 1.0, { walk: (f % 36) / 36, expr: 'laugh', R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); crowd(9, -0.7, 12.5, 2.2); break;
-    case 'rich': milo(-0.6, 0.75, { expr: 'grin', R: 'up', L: 'point', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
-      neigh(1.35, 0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'wave' }); ex(2, -2.7, -0.6, { ear: 0.35 }); ex(5, 3.1, -0.7, { ear: 0.35 }); break;
-    case 'rich2': boss(0.6, 0.25, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', tilt: 5, look: -0.5 });
-      doc(-1.05, 0.45, { expr: 'smirk', L: 'cross', R: 'cross', look: 0.5 }); break;
-    case 'rich3': doc(-0.7, 0.4, { walk: (f % 36) / 36, expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 });
-      boss(0.95, -0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break;
-    case 'lonely': milo(-0.25, 0.7, { expr: 'bored', ear: 0.35, L: 'hang', R: 'hang', tilt: 7, s: 1.02 }); break;
-    case 'lonely2': neigh(0.85, 0.1, { expr: 'smile', ear: 0.35, R: 'point', L: 'hip', look: -0.5 });
-      doc(-0.85, 0.45, { expr: 'think', L: 'chin', R: 'cross', look: 0.4 }); break;
-    case 'fine': doc(-0.4, 0.5, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', s: 1.07, blink: 0 });
-      neigh(1.0, -0.05, { expr: 'smile', ear: 0.35, look: -0.5, s: 0.95 }); break;
-    case 'wings': { const lift = smooth(clamp((lt - 0.75) / 1.7));
-      doc(0, 0.25, { expr: 'shock', ear: 0.35, earFlap: 0,
-        ground: 0, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
-      neigh(1.75, 0.55, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break; }
-    case 'fly': boss(lerp(-1.6, 0.6, smooth(k)), 0.3, { expr: 'smile', ear: 0.35, earFlap: 0,
-        ground: 0, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
-    case 'laugh': neigh(0.72, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); boss(-0.55, 0.3, { expr: 'smile', ear: 0.35, earFlap: 0, ground: 0,
-        L: 'up', R: 'wave', bob: 0, s: 1.22 }); break;
-    case 'callback': { const down = smooth(clamp(k / 0.85));
-      doc(-0.55, 0.85, { expr: 'laugh', ear: 0.35, earFlap: 0, ground: 0, blinkact: true,
-        L: 'up', R: 'point', bob: 0, s: 1.1 });
-      neigh(0.95, 0.4, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'holdUp', blink: 0 }); break; }
-    case 'cta': doc(-0.55, 0.8, { walk: (f % 36) / 36, expr: 'wink', ear: 0.35, earFlap: 0, ground: 0, R: 'wave', L: 'thumb', s: 1.1 });
-      neigh(0.72, 0.35, { expr: 'laugh', ear: 0.35, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
-    default: milo(0, 0, { expr: 'grin', R: 'up' });
+    case 'hook': ezra(-0.9, 5.2, { expr: 'grin', s: 1.05, R: 'point', L: 'hip' });
+      wren(0.55, 5.0, { expr: 'shock', L: 'mouth', R: 'holdUp', look: -0.4, blink: 0 }); break;
+    case 'hook2': wren(2.6, 3.4, { expr: 'shock', s: 1.1, L: 'mouth', R: 'point', blink: 0 });
+      ezra(0.9, 3.8, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
+    case 'twist': ezra(-1.3, 4.6, { expr: 'grin', s: 1.05, R: gest(f, 'point', 'up'), L: 'hip' });
+      wren(0.3, 4.9, { expr: 'shock', L: 'up', R: 'up', blink: 0, bob: Math.abs(Math.sin(f * 0.22)) * 0.05 }); break;
+    case 'hats': line(5, 4.2, 9.5, { expr: 'shock' });
+      ezra(0, 5.6, { expr: 'grin', s: 1.05, R: 'wave', L: 'hip' }); break;
+    case 'library': ezra(-1.1, 4.4, { expr: 'smile', s: 1.05, R: 'point', L: 'hip', look: 0.4 });
+      wren(0.6, 4.7, { expr: 'smile', R: 'wave' }); break;
+    case 'milo': ezra(-1.35, 0.7, { expr: 'grin', s: 1.08, R: 'thumb', L: 'hip' });
+      wren(1.35, 0.7, { expr: 'smile', s: 1.05, R: 'wave', look: -0.3 }); break;
+    case 'tiny': ezra(-1.25, 2.15, { back: true, s: 1.12, ground: 0.19, L: 'hang', R: 'hang', bob: 0.004 });
+      wren(1.25, 2.15, { back: true, s: 1.08, ground: 0.19, L: 'hang', R: 'hang', bob: 0.004 }); break;
+    case 'market': ezra(-1.25, 0.6, { expr: 'grin', s: 1.05, R: 'point', L: 'hip', look: 0.4 });
+      wren(1.05, 0.9, { expr: 'smile', R: 'wave' }); break;
+    case 'market2': wren(0.2, 0.7, { expr: 'shock', s: 1.1, L: 'up', R: 'up', blink: 0, bob: Math.abs(Math.sin(f * 0.24)) * 0.05 });
+      ezra(-1.7, 0.4, { expr: 'laugh', R: 'point', look: 0.6 }); break;
+    case 'soup': ezra(-1.25, 0.6, { expr: 'grin', s: 1.05, R: gest(f, 'point', 'hold'), L: 'hip', look: 0.4 });
+      wren(1.05, 0.9, { expr: 'smile', L: 'hold', R: 'hold' }); break;
+    case 'soup2': ezra(0.9, 0.7, { expr: 'smile', s: 1.08, R: 'holdUp', L: 'hip' });
+      wren(-1.2, 0.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
+    case 'queue': ezra(-1.6, 2.6, { expr: 'grin', s: 1.05, R: 'up', L: 'point' });
+      wren(0.2, 3.0, { expr: 'shock', L: 'up', R: 'up', blink: 0 }); line(6, 0.4, 11); break;
+    case 'queue2': wren(1.15, 0.8, { expr: 'laugh', s: 1.1, R: 'holdUp', L: 'up', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 });
+      ezra(-0.9, 0.6, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
+    case 'school': A.push(['student', -0.9, 0.7, { expr: 'nervous', s: 1.15, R: 'holdUp', look: 0.4 }]);
+      ex(1, 1.35, 0.3, { expr: 'stern', L: 'cross', R: 'point', look: -0.5 });
+      ex(8, -2.6, -0.4, { expr: 'shock', s: 1.05, L: 'mouth' }); ex(9, 3.0, -0.5, { expr: 'laugh', s: 1.05, R: 'point' }); break;
+    case 'school2': A.push(['student', 0.1, 0.8, { expr: 'shock', s: 1.25, L: 'up', R: 'up', blink: 0 }]);
+      ezra(-2.1, 0.3, { expr: 'laugh', R: 'point', look: 0.6 });
+      ex(1, 2.2, 0.1, { expr: 'shock', L: 'mouth', R: 'mouth' }); break;
+    case 'rally': mayor(0, -0.55, { expr: 'grin', s: 1.12, R: 'up', L: 'point' });
+      ezra(-2.5, 0.9, { expr: 'shock', L: 'mouth', look: 0.5 });
+      wren(2.5, 0.9, { expr: 'shock', R: 'mouth', look: -0.5, blink: 0 }); break;
+    case 'library2': ezra(-0.6, 4.2, { expr: 'shock', s: 1.08, L: 'mouth', R: 'point', blink: 0 });
+      wren(1.1, 4.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
+    case 'broke': wren(1.15, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'point', blink: 0 });
+      ezra(-1.0, 0.6, { expr: 'nervous', L: 'mouth', look: 0.5 }); break;
+    case 'office': mayor(-1.9, 4.9, { expr: 'stern', s: 1.1, R: 'point', L: 'hip', look: 0.5 });
+      ezra(0.2, 5.3, { expr: 'nervous', L: 'hold', R: 'hold' }); line(4, 2.2, 10); break;
+    case 'fired': ezra(-0.8, 3.9, { expr: 'shock', s: 1.08, L: 'mouth', R: 'point', blink: 0 });
+      wren(0.9, 4.2, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); break;
+    case 'idea': ezra(-1.5, 5.2, { expr: 'shock', s: 1.05, L: 'up', R: 'up', blink: 0 });
+      wren(0.1, 5.5, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 }); line(5, 2.6, 11); break;
+    case 'clinic': ezra(-1.25, 0.6, { expr: 'think', s: 1.05, L: 'chin', R: 'point', look: 0.4 });
+      wren(0.95, 0.9, { expr: 'nervous', L: 'mouth' }); break;
+    case 'machine': ezra(-0.9, 0.7, { expr: 'smile', s: 1.08, R: 'point', L: 'hip', look: 0.4 });
+      wren(1.25, 0.5, { expr: 'shock', L: 'mouth', blink: 0 }); break;
+    case 'patient': wren(1.05, 0.8, { expr: 'shock', s: 1.1, L: 'mouth', R: 'mouth', blink: 0 });
+      ezra(-1.05, 0.6, { expr: 'grin', R: 'thumb', L: 'hip', look: 0.5 }); break;
+    case 'result': ezra(-1.6, 4.3, { expr: 'grin', s: 1.05, R: 'point', L: 'hip', look: 0.6 });
+      ex(7, 4.4, 1.35, { expr: 'neutral', s: 1.0, L: 'mouth', R: 'holdUp' });
+      wren(0.1, 4.6, { expr: 'laugh', L: 'mouth' }); break;
+    case 'rich': ezra(-1.4, 4.7, { expr: 'grin', s: 1.05, R: 'up', L: 'point' });
+      wren(0.3, 5.0, { expr: 'shock', L: 'mouth', R: 'wave' }); line(5, 2.0, 11); break;
+    case 'lonely': ezra(-1.5, 2.6, { expr: 'nervous', s: 1.12, L: 'mouth', R: 'point', tilt: 4 });
+      wren(0.6, 3.0, { expr: 'think', L: 'chin', R: 'cross', look: -0.5 }); break;
+    case 'rich2': ezra(0.55, 0.8, { expr: 'grin', s: 1.1, R: 'point', L: 'hip', look: 0.6 });
+      wren(-1.55, 0.5, { expr: 'shock', L: 'mouth', R: 'up', blink: 0 }); break;
+    case 'rich3': line(6, 3.1, 11.5, { expr: 'grin', L: 'hold', R: 'hold', tilt: -4,
+        bob: Math.abs(Math.sin(f * 0.18)) * 0.03 });
+      ezra(0, 4.9, { expr: 'grin', s: 1.08, L: 'hold', R: 'hold', tilt: -5 }); break;
+    case 'wings': ezra(-1.2, 5.0, { expr: 'smile', s: 1.05, R: 'wave', L: 'hip' });
+      wren(0.5, 5.3, { expr: 'smile', R: 'wave' }); line(5, 2.4, 11); break;
+    case 'fine': ezra(-0.95, 0.7, { expr: 'smile', s: 1.1, L: 'hang', R: 'hang', blink: 0, bob: 0.004 });
+      wren(1.15, 0.7, { expr: 'smile', s: 1.05, bob: 0.004 }); break;
+    case 'soup3': wren(0.75, 0.8, { expr: 'nervous', s: 1.1, L: 'hold', R: 'hold', look: -0.4 });
+      ezra(-1.5, 0.5, { expr: 'shock', L: 'mouth', blink: 0 }); break;
+    case 'laugh': mayor(0, 0.9, { expr: 'grin', s: 1.15, L: 'up', R: 'wave' }); line(6, -1.3, 11.5);
+      ezra(-3.4, 1.6, { expr: 'smile', R: 'wave' }); wren(3.4, 1.6, { expr: 'smile', L: 'wave' }); break;
+    case 'callback': ezra(-0.9, 5.2, { expr: 'bored', s: 1.05, L: 'hang', R: 'hang', tilt: 5 });
+      wren(0.55, 5.0, { expr: 'smile', R: 'wave' }); break;
+    case 'fan': ezra(-0.7, 0.8, { expr: 'bored', s: 1.12, L: 'hang', R: 'point', tilt: 6, look: -0.5 });
+      wren(1.35, 0.5, { expr: 'smile', L: 'wave' }); break;
+    case 'cta': ezra(-1.35, 0.7, { expr: 'wink', s: 1.1, R: 'wave', L: 'thumb' });
+      wren(1.35, 0.7, { expr: 'laugh', s: 1.05, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.22)) * 0.05 }); break;
+    default: ezra(0, 0, { expr: 'grin', R: 'up' });
   }
   return A;
 }
-const OUTFIT_OF = (kind) => kind === 'milo' ? MILO : kind === 'doc' ? MILO_DOC : kind === 'neigh' ? NEIGH
-  : kind === 'boss' ? BOSS : kind === 'student' ? STUDENT : kind === 'seller' ? SELLER : kind === 'poli' ? POLI
+const OUTFIT_OF = (kind) => kind === 'ezra' ? EZRA : kind === 'wren' ? WREN
+  : kind === 'mayor' ? MAYOR : kind === 'student' ? STUDENT
   : EXTRAS[+kind.slice(2) % EXTRAS.length];
-const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === 'neigh' ? 'neighbor'
-  : kind === 'boss' ? 'boss' : kind === 'student' ? 'student' : kind === 'seller' ? 'seller'
-  : kind === 'poli' ? 'politician' : null;
+const WHO_OF = (kind) => kind === 'ezra' ? 'hero' : kind === 'wren' ? 'neighbor'
+  : kind === 'mayor' ? 'boss' : kind === 'student' ? 'student' : null;
 export const actorsAt = (f, T) => { const S = shotAt(f);
   return castAt(S, f).map(([kind, dx, dz, o], i) =>
     actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
-const HELD = { rich3: ['gearheld','doc','R','holdUp'], rich2: ['gearheld','doc','R','point'], school: ['homework','student','R','holdUp'] };
-const HAND = { holdUp: [0.30, 1.28], hold: [0.11, 1.08], point: [0.55, 1.32], up: [0.30, 1.78], hang: [0.34, 0.92] };
+const HELD = { queue2: ['money', 'wren', 'R', 'holdUp'], school: ['homework', 'student', 'R', 'holdUp'] };
+const HAND = { holdUp: [0.43, 1.12], hold: [0.21, 0.88], point: [0.72, 1.17], up: [0.43, 1.38], hang: [0.40, 0.72] };
 export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) return null;
   const cast = castAt(S, f).find(([kind]) => kind === h[1]); if (!cast) return null;
   const [, dx, dz, o] = cast, [hx, hy] = HAND[h[3]] || HAND.holdUp;
@@ -253,20 +230,11 @@ export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) retu
     side: h[2] === 'R' ? 1 : -1, hx, hy }; };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
-  const S = shotAt(f), X = SETX[S.set], out = [], lt = (f - S.a) / FPS;
-  const sparkle = (n, cx, cy, cz, spread = 1.6) => { for (let i = 0; i < n; i++) {
-    const t = ((f * 0.02 + i / n) % 1), a = i * 2.4 + f * 0.01;
-    out.push(FX('star' + q(t, 1), (p) => T.fxStars(p, t), [X + cx + Math.cos(a) * spread, cy + Math.sin(t * 6.28) * 0.5, cz + Math.sin(a) * 0.7], 0.34)); } };
-  if (['idea2', 'result', 'rich', 'wings', 'laugh', 'cta'].includes(S.id)) sparkle(6, 0, 2.3, 0);
-  if (['queue', 'queue2', 'rich', 'cta'].includes(S.id)) {
-    for (let i = 0; i < 14; i++) { const t = ((f * 0.008 + i / 14) % 1), cols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
-      out.push(FX('conf' + (i % 4), (p) => { p.poly([[260, 420], [340, 420], [340, 470], [260, 470]], cols[i % 4], 8); },
-        [X - 3.2 + (i % 7) * 1.05, 4.0 - t * 3.7, -0.4 + (i % 3) * 0.8], 0.16, { roll: q(t * 9 + i, 1) })); } }
-  if (S.id === 'school2' && lt > 0.4 && lt < 1.6) { const t = q((lt - 0.4) / 1.2, 2);
-    out.push(FX('puff' + t, (p) => T.fxPuff(p, t), [X - 1.4, 0.35, 0.7], 0.7));
-    out.push(FX('puff2' + t, (p) => T.fxPuff(p, t), [X + 1.5, 0.35, 0.6], 0.65)); }
-  if (S.id === 'rally2' && lt > 0.5 && lt < 1.7) { const t = q((lt - 0.5) / 1.2, 2);
-    out.push(FX('burst' + t, (p) => T.fxBurst(p, t), [X - 0.4, 3.3, -0.6], 0.8)); }
-  if (S.id === 'patient') sparkle(4, 0.55, 2.15, 0.3, 0.9);
+  const S = shotAt(f), X = SETX[S.set], out = [];
+  if (['queue', 'queue2', 'cta', 'wings'].includes(S.id)) {
+    for (let i = 0; i < 5; i++) { const t = ((f * 0.02 + i / 5) % 1), a = i * 2.4 + f * 0.008;
+      out.push(FX('star' + q(t, 1), (p) => T.fxStars(p, t),
+        [X + Math.cos(a) * 2.4, 3.1 + Math.sin(t * 6.28) * 0.45, 0.6 + Math.sin(a) * 0.8], 0.30)); }
+  }
   return out;
 };
