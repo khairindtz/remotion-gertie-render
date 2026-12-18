@@ -353,7 +353,7 @@ function cubeVan(g, x, y, z, ry = 0) { // box truck putih (ref 07)
   const s = grp(g, x, y, z, ry);
   add(tbox(3.4, 2.35, 2.0, 2), M.white, -0.9, 1.72, 0, s); // cargo cube
   add(box(3.44, 0.22, 2.04), M.red, -0.9, 2.72, 0, s, { cast: false });
-  sign(s, ['COMFORT', 'KINDLY'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
+  sign(s, ['SNORE', 'POWER'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
   const cab = grp(s, 1.55, 0, 0);
   add(tbox(1.5, 1.05, 1.9, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), 0, 0.95, 0, cab);
   add(tbox(1.25, 0.85, 1.84, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), -0.08, 1.85, 0, cab);
@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['RAIN', 'ONLY SAD'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['SNORE', 'POWER'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -506,8 +506,8 @@ function buildStreet() {
     const aw = add(box(4.5, 0.07, 1.25), toon({ color: awn }), 0, 2.55, 1.05, s); aw.rotation.x = 0.34;
     for (let i = 0; i < 6; i++) add(box(0.42, 0.09, 1.27), M.white, -1.9 + i * 0.76, 2.56, 1.05, s, { cast: false }).rotation.x = 0.34;
     return s; };
-  shop(-3.4, 'SNORE FLOUR', '#7a3a1e', '#ffd94e', '#c0453e');
-  shop(1.6, 'SNORE DRY', '#1c3a5c', '#ffffff', '#159a8c');
+  shop(-3.4, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
+  shop(1.6, 'LAUNDRY', '#1c3a5c', '#ffffff', '#159a8c');
   shop(6.2, 'ARCHIVE', '#1e6a3e', '#ffffff', '#e0a81c');
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
@@ -850,20 +850,20 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // tidur + turbin; school=sekolah PR terbang, spoon=tiket emas.
       const accent=mode==='school'?'#24365e':(mode==='spoon'?'#b8860b':'#0f7a6e');
       add(box(3.1,0.20,2.1),pbr({color:'#7ec850',roughness:0.95}),0,0.10,0,g,{cast:false});
-      const person=ezraPerson(0.88); person.position.set(-1.05,0.20,0.55); person.rotation.y=0.45; g.add(person);
+      const person=ezraPerson(0.72); person.position.set(-1.05,0.20,0.55); person.rotation.y=0.45; g.add(person);
       if(mode==='spoon'){
         const plaza=plazaUnit(0.82); plaza.position.set(0.35,0.20,-0.35); g.add(plaza);
-        const dr=dragon3D(0.78); dr.position.set(0.95,0.20,0.55); dr.rotation.y=-0.5; g.add(dr);
+        const fan=fanUnit3D(0.72); fan.position.set(1.35,0.20,0.65); fan.rotation.y=-0.4; g.add(fan);
         for(let i=0;i<4;i++){ const tk=goldenTicket3D(0.62);
           tk.position.set(-0.5+i*0.55,1.65+((i*37)%10)/10*0.7,0.75); tk.rotation.set(0.3,i*0.5,0.4-i*0.2); g.add(tk); }
       } else if(mode==='school'){
         const sch=schoolUnit3D(0.92); sch.position.set(0.45,0.20,-0.35); sch.rotation.y=-0.18; g.add(sch);
-        const dr=dragon3D(0.62); dr.position.set(-0.95,0.20,-0.75); dr.rotation.y=0.6; g.add(dr);
+        const arc=archive3D(0.72); arc.position.set(-1.15,0.20,-0.55); arc.rotation.y=0.35; g.add(arc);
         const tur=turbine3D(0.62,1.2); tur.position.set(1.45,0.20,-0.85); g.add(tur);
       } else {
         const plaza=plazaUnit(0.88); plaza.position.set(0.30,0.20,-0.40); g.add(plaza);
-        const dr=dragon3D(1.18); dr.position.set(1.15,0.20,0.30); dr.rotation.y=-0.55; g.add(dr);
-        const lau=laundry3D(0.72); lau.position.set(-0.55,0.20,0.85); lau.rotation.y=0.25; g.add(lau);
+        const can=cannon3D(0.82); can.position.set(1.25,0.20,0.55); can.rotation.y=-0.45; g.add(can);
+        const lau=laundry3D(0.66); lau.position.set(-0.65,0.20,0.90); lau.rotation.y=0.25; g.add(lau);
       }
       const tur2=turbine3D(0.78,1.0); tur2.position.set(-1.35,0.20,-0.85); g.add(tur2);
       const sun=tur2.userData.rotor;
@@ -1233,12 +1233,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // naga RAKSASA tidur + kota kapsul kecil + turbin + trio,
       // kontras skala; kaki menapak terlihat.
       const tube=new THREE.Group(); tube.position.set(0.25,0,0.05); g.add(tube);
-      const dr=dragon3D(giant?1.95:1.65,giant); dr.position.set(0.45,0,-0.85); dr.rotation.y=-0.35; tube.add(dr);
-      const plaza=plazaUnit(giant?0.95:0.82); plaza.position.set(-0.55,0,0.55); plaza.rotation.y=0.2; tube.add(plaza);
+      const dr=dragon3D(giant?1.42:1.18,giant); dr.position.set(0.55,0,-1.05); dr.rotation.y=-0.55; tube.add(dr);
+      const plaza=plazaUnit(giant?0.80:0.72); plaza.position.set(-0.55,0,0.55); plaza.rotation.y=0.2; tube.add(plaza);
       const tur=turbine3D(0.95,1.1); tur.position.set(1.85,0,-0.75); tube.add(tur);
       const turB=turbine3D(0.72,1.35); turB.position.set(-1.95,0,-0.95); tube.add(turB);
       const lau=laundry3D(0.66); lau.position.set(-1.55,0,0.85); lau.rotation.y=0.4; tube.add(lau);
       const bak=bakery3D(0.62); bak.position.set(1.75,0,0.75); bak.rotation.y=-0.4; tube.add(bak);
+      if(giant){ const bm=blanketMachine3D(0.85); bm.position.set(-1.95,0,0.75); bm.rotation.y=0.45; tube.add(bm);
+        const arc=archive3D(0.78); arc.position.set(2.05,0,0.65); arc.rotation.y=-0.45; tube.add(arc); }
       const customer=catPudding(0.85); customer.position.set(1.55,0,1.05); customer.rotation.y=-0.4; tube.add(customer);
       const lens=customer; const foam=[];
       const op=ezraPerson(1.0); op.position.set(-1.62,0,0.85); op.rotation.y=0.5; g.add(op);
@@ -1246,7 +1248,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.tube=tube; g.userData.lens=lens; g.userData.op=op; g.userData.foam=foam;
       g.userData.phase=ALLTELES.length*1.37;
       ALLTELES.push(g); g.scale.setScalar(s); return g; }
-    function teleTag(s=1,lines=['RAIN','ONLY SAD!'],mode='market'){ const g=new THREE.Group();
+    function teleTag(s=1,lines=['SNORE','POWER!'],mode='market'){ const g=new THREE.Group();
       const disc=tomorrowProp(0.82,lines,mode); disc.position.set(0.25,0,0); g.add(disc);
       const mini=telescopeProp(0.42); mini.position.set(-0.95,0,0.35); mini.rotation.y=0.85; g.add(mini);
       g.userData.mini=mini; g.userData.disc=disc; g.scale.setScalar(s); return g; }
