@@ -1233,12 +1233,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // naga RAKSASA tidur + kota kapsul kecil + turbin + trio,
       // kontras skala; kaki menapak terlihat.
       const tube=new THREE.Group(); tube.position.set(0.25,0,0.05); g.add(tube);
-      const dr=dragon3D(giant?1.42:1.18,giant); dr.position.set(0.55,0,-1.05); dr.rotation.y=-0.55; tube.add(dr);
+      const dr=dragon3D(giant?1.55:1.32,giant); dr.position.set(0.10,0,-0.65); dr.rotation.y=-1.25; tube.add(dr);
       const plaza=plazaUnit(giant?0.80:0.72); plaza.position.set(-0.55,0,0.55); plaza.rotation.y=0.2; tube.add(plaza);
       const tur=turbine3D(0.95,1.1); tur.position.set(1.85,0,-0.75); tube.add(tur);
       const turB=turbine3D(0.72,1.35); turB.position.set(-1.95,0,-0.95); tube.add(turB);
-      const lau=laundry3D(0.66); lau.position.set(-1.55,0,0.85); lau.rotation.y=0.4; tube.add(lau);
-      const bak=bakery3D(0.62); bak.position.set(1.75,0,0.75); bak.rotation.y=-0.4; tube.add(bak);
       if(giant){ const bm=blanketMachine3D(0.85); bm.position.set(-1.95,0,0.75); bm.rotation.y=0.45; tube.add(bm);
         const arc=archive3D(0.78); arc.position.set(2.05,0,0.65); arc.rotation.y=-0.45; tube.add(arc); }
       const customer=catPudding(0.85); customer.position.set(1.55,0,1.05); customer.rotation.y=-0.4; tube.add(customer);
