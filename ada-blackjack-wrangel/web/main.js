@@ -849,7 +849,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // ADA BLACKJACK WRANGEL: unit Arktik tenda/beruang/kucing/
       // sekunar/es; school=pulau Wrangel besar, spoon=jahit+teropong.
       const accent=mode==='school'?'#2e8a6e':(mode==='spoon'?'#a33b2e':'#2ea8c8');
-      add(box(2.6,0.20,1.6),pbr({color:'#eaf4fa',roughness:0.9}),0,0.10,0,g,{cast:false});
+      add(box(2.6,0.20,1.6),pbr({color:'#d8c9ae',roughness:0.9}),0,0.10,0,g,{cast:false});
       const person=operatorPerson(0.92); person.position.set(-0.95,0.20,0.42); person.rotation.y=0.55; g.add(person);
       if(mode==='spoon'){
         const unit=rotaryPhone3D(0.58,'#a33b2e'); unit.position.set(0.55,0.20,-0.35); unit.rotation.y=-0.3; g.add(unit);
@@ -882,7 +882,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function tent3D(s=1){ const g=new THREE.Group();
       // tenda kanvas ekspedisi (ref canvas-tent.jpg): prisma
       // krem, tiang, pintu gelap, tali pancang, salju atap
-      const body=add(new THREE.CylinderGeometry(0.85,0.85,1.7,3,1),pbr({color:'#e8dcc0',roughness:0.9}),0,0.62,0,g);
+      const body=add(new THREE.CylinderGeometry(0.85,0.85,1.7,3,1),pbr({color:'#d3ba96',roughness:0.9}),0,0.62,0,g);
       body.rotation.z=Math.PI/2; body.rotation.y=Math.PI/2; body.scale.set(1,1,0.78);
       add(box(0.52,0.72,0.06),pbr({color:'#3a2e26',roughness:0.9}),0,0.38,0.62,g,{cast:false});
       add(cyl(0.035,0.035,1.15,8),pbr({color:'#7a5230',roughness:0.85}),0,0.95,0.60,g,{cast:false});
@@ -897,27 +897,27 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const hull=add(sph(0.62,24,14),pbr({color:'#4a3220',roughness:0.6}),0,0.34,0,g);
       hull.scale.set(1.9,0.55,0.62);
       add(box(1.6,0.14,0.62),pbr({color:'#fdfaf2',roughness:0.6}),0,0.56,0,g,{cast:false});
-      add(box(0.6,0.32,0.5),pbr({color:'#ffffff',roughness:0.65}),-0.3,0.78,0,g);
+      add(box(0.6,0.32,0.5),pbr({color:'#e6d7bc',roughness:0.65}),-0.3,0.78,0,g);
       for(const mx of [-0.35,0.45]){ add(cyl(0.03,0.04,2.2,10),pbr({color:'#7a5230',roughness:0.85}),mx,1.7,0,g);
-        const sail=add(new THREE.ConeGeometry(0.5,1.7,3),pbr({color:'#ffffff',roughness:0.75}),mx-0.28,1.75,0.02,g,{cast:false});
+        const sail=add(new THREE.ConeGeometry(0.5,1.7,3),pbr({color:'#e6d7bc',roughness:0.75}),mx-0.28,1.75,0.02,g,{cast:false});
         sail.scale.set(1,1,0.10); sail.rotation.z=0.22; }
       add(box(0.34,0.20,0.04),pbr({color:'#c81e24',roughness:0.7}),0.62,2.72,0,g,{cast:false});
       g.scale.setScalar(s); return g; }
     function polarBear3D(s=1){ const g=new THREE.Group();
       // beruang kutub (ref polar-bear.jpg): badan krem besar,
       // leher panjang, moncong, telinga kecil, cakar
-      const body=add(sph(0.55,24,16),pbr({color:'#f7f0dd',roughness:0.9}),0,0.78,0,g);
+      const body=add(sph(0.55,24,16),pbr({color:'#d9c3a0',roughness:0.9}),0,0.78,0,g);
       body.scale.set(1.55,0.95,0.78);
-      const neck=add(sph(0.34,20,14),pbr({color:'#f7f0dd',roughness:0.9}),0.82,0.95,0,g,{cast:false});
+      const neck=add(sph(0.34,20,14),pbr({color:'#d9c3a0',roughness:0.9}),0.82,0.95,0,g,{cast:false});
       neck.scale.set(1.15,0.85,0.72);
-      add(sph(0.27,20,14),pbr({color:'#fdfaf2',roughness:0.9}),1.18,1.02,0,g);
-      const muzzle=add(sph(0.16,16,12),pbr({color:'#efe3c8',roughness:0.9}),1.42,0.94,0,g,{cast:false});
+      add(sph(0.27,20,14),pbr({color:'#e2cfae',roughness:0.9}),1.18,1.02,0,g);
+      const muzzle=add(sph(0.16,16,12),pbr({color:'#cbb28c',roughness:0.9}),1.42,0.94,0,g,{cast:false});
       muzzle.scale.set(1.25,0.75,0.8);
       add(sph(0.055,10,8),pbr({color:'#24222a',roughness:0.4}),1.58,0.98,0,g,{cast:false});
       for(const sd of [-1,1]){ add(sph(0.045,10,8),pbr({color:'#24222a',roughness:0.4}),1.30,1.12,sd*0.16,g,{cast:false});
-        add(sph(0.09,12,10),pbr({color:'#f7f0dd',roughness:0.9}),1.05,1.28,sd*0.17,g,{cast:false});
-        for(const lx of [-0.55,0.55]){ add(cyl(0.13,0.15,0.62,12),pbr({color:'#f7f0dd',roughness:0.9}),lx,0.31,sd*0.30,g);
-          add(box(0.34,0.11,0.24),pbr({color:'#efe3c8',roughness:0.9}),lx+0.06,0.055,sd*0.30,g,{cast:false}); } }
+        add(sph(0.09,12,10),pbr({color:'#d9c3a0',roughness:0.9}),1.05,1.28,sd*0.17,g,{cast:false});
+        for(const lx of [-0.55,0.55]){ add(cyl(0.13,0.15,0.62,12),pbr({color:'#d9c3a0',roughness:0.9}),lx,0.31,sd*0.30,g);
+          add(box(0.34,0.11,0.24),pbr({color:'#cbb28c',roughness:0.9}),lx+0.06,0.055,sd*0.30,g,{cast:false}); } }
       g.scale.setScalar(s); return g; }
     function cat3D(s=1){ const g=new THREE.Group();
       // kucing tabby Victoria (ref tabby-cat.jpg): badan abu
@@ -938,13 +938,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function island3D(s=1){ const g=new THREE.Group();
       // Pulau Wrangel (ref wrangel-island.jpg): tundra salju,
       // bukit, tenda, beruang jauh, laut es
-      const snow=add(cyl(1.05,1.3,0.24,28),pbr({color:'#fdfaf2',roughness:0.95}),0,0.12,0,g,{cast:false});
+      const snow=add(cyl(1.05,1.3,0.24,28),pbr({color:'#d8c9ae',roughness:0.95}),0,0.12,0,g,{cast:false});
       snow.scale.set(1.3,1,0.85);
-      const hill=add(new THREE.ConeGeometry(0.75,0.85,8),pbr({color:'#dfe9ee',roughness:0.95}),-0.55,0.55,-0.35,g,{cast:false});
+      const hill=add(new THREE.ConeGeometry(0.75,0.85,8),pbr({color:'#c4b498',roughness:0.95}),-0.55,0.55,-0.35,g,{cast:false});
       hill.scale.set(1.2,1,0.8);
       const tent=tent3D(0.55); tent.position.set(0.45,0.22,0.25); g.add(tent);
       const bear=polarBear3D(0.5); bear.position.set(-0.85,0.22,0.45); bear.rotation.y=0.5; g.add(bear);
-      for(let i=0;i<5;i++) add(sph(0.10,10,8),pbr({color:'#ffffff',roughness:0.9}),-1.0+i*0.5,0.26,0.78,g,{cast:false}).scale.set(1.5,0.45,0.8);
+      for(let i=0;i<5;i++) add(sph(0.10,10,8),pbr({color:'#e0d2b8',roughness:0.9}),-1.0+i*0.5,0.26,0.78,g,{cast:false}).scale.set(1.5,0.45,0.8);
       g.scale.setScalar(s); return g; }
     function adaPerson(s=1,topCol='#a33b2e',hairCol='#1c1410'){ const g=new THREE.Group();
       // Ada parka (ref parka.jpg): parka merah trim bulu krem,
@@ -970,7 +970,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function arcticUnit3D(s=1,accent='#a33b2e'){ const g=new THREE.Group();
       // unit WRANGEL: salju + tenda + beruang + kucing +
       // sekunar + gunung es + matahari hangat
-      add(box(3.2,0.20,1.8),pbr({color:'#eaf4fa',roughness:0.9}),0,0.10,0,g,{cast:false});
+      add(box(3.2,0.20,1.8),pbr({color:'#d8c9ae',roughness:0.9}),0,0.10,0,g,{cast:false});
       const ice=iceberg3D(0.8); ice.position.set(-1.2,0.20,-0.5); g.add(ice);
       const tent=tent3D(0.85); tent.position.set(-0.55,0.20,0.30); tent.rotation.y=0.2; g.add(tent);
       const bear=polarBear3D(0.72); bear.position.set(1.05,0.20,0.55); bear.rotation.y=-0.4; g.add(bear);
@@ -993,8 +993,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // alat jahit Ada + teropong (prop, bukan mesin cerita):
       // gulungan benang merah, jarum, teropong kuningan
       add(cyl(0.16,0.16,0.42,18),pbr({color:'#c81e24',roughness:0.7}),-0.34,0.62,0.28,g);
-      add(cyl(0.20,0.20,0.07,18),pbr({color:'#e8dcc0',roughness:0.85}),-0.34,0.86,0.28,g,{cast:false});
-      add(cyl(0.20,0.20,0.07,18),pbr({color:'#e8dcc0',roughness:0.85}),-0.34,0.38,0.28,g,{cast:false});
+      add(cyl(0.20,0.20,0.07,18),pbr({color:'#d3ba96',roughness:0.85}),-0.34,0.86,0.28,g,{cast:false});
+      add(cyl(0.20,0.20,0.07,18),pbr({color:'#d3ba96',roughness:0.85}),-0.34,0.38,0.28,g,{cast:false});
       const needle=add(cyl(0.018,0.008,0.85,8),pbr({color:'#c9d4e0',roughness:0.25,metalness:0.85,envMapIntensity:1.2}),-0.05,0.95,0.30,g);
       needle.rotation.z=0.7;
       for(const sd of [-1,1]){ add(cyl(0.11,0.13,0.55,14),pbr({color:'#8a6a2e',roughness:0.35,metalness:0.7,envMapIntensity:1.1}),0.38+sd*0.14,0.62,0.30,g);
