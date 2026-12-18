@@ -679,7 +679,7 @@ function buildOffice() {
 }
 function buildClinic() {
   const g = setGroup('clinic');
-  interior(g, texM(P.plaster(91, 185), 3, 2, '#d9c3a5'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10, '#c9b699'));
+  interior(g, texM(P.plaster(91, 185), 3, 2, '#c9ad8a'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10, '#b7a487'));
   sign(g, ['WRANGEL'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['WRANGEL', 'TICKETS'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['5 COINS', 'PER OBJECT!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
@@ -692,7 +692,7 @@ function buildClinic() {
   add(cyl(0.42, 0.48, 0.09, 20), M.iron, 0, 0.05, 0, treat);
   // freezer kompres es
   const frz = grp(g, -3.9, 0, -2.6);
-  add(tbox(1.7, 1.25, 1.0, 1.4), toon({ color: '#d8c8ae' }), 0, 0.63, 0, frz);
+  add(tbox(1.7, 1.25, 1.0, 1.4), toon({ color: '#cbb894' }), 0, 0.63, 0, frz);
   add(box(1.5, 0.75, 0.06), M.glass, 0, 0.82, 0.51, frz, { cast: false }).userData.ndSkip = true;
   for (let i = 0; i < 6; i++) { const ip = icePackProp(); ip.position.set(-0.5 + (i % 3) * 0.5, 0.62 + Math.floor(i / 3) * 0.42, 0.42);
     ip.scale.setScalar(0.72); frz.add(ip); }
